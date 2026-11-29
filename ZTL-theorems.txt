@@ -1,7 +1,7 @@
 ZTL — the theorem inventory
 ============================================================
 
-5289 theorems across 276 modules, all on the empty axiom list.
+5332 theorems across 279 modules, all on the empty axiom list.
 
 Every theorem below is machine-checked by the Lean 4 kernel
 on the EMPTY axiom list (no Classical.choice, no Quot.sound,
@@ -5875,4 +5875,53 @@ inventory/axiom_audit.py, which re-checks every line in CI.
     QZTower.G5.half_nonneg
     QZTower.G5.nrg
     QZTower.G5.sqg
+
+## QZ21.lean  (33)
+    QZ21.rx1
+    QZ21.rx2
+    QZ21.rx3
+    QZ21.ix1
+    QZ21.ix2
+    QZ21.ix3
+    QZ21.ext_h_nat
+    QZ21.h_S
+    QZ21.gchk_sound
+    QZ21.sc_mul
+    QZ21.mul_lit
+    QZ21.lit2_eq
+    QZ21.lit_mul_eq
+    QZ21.lit_congr
+    QZ21.sc_one
+    QZ21.h_one_mat
+    QZ21.lit_one
+    QZ21.good_g
+    QZ21.lit_obs
+    QZ21.lit_add
+    QZ21.lit_smul
+    QZ21.prod_nil
+    QZ21.prod_g
+    QZ21.op_nil
+    QZ21.op_g
+    QZ21.scalar_g
+    QZ21.held_all
+    QZ21.pauli_g
+    QZ21.fsts_gpairs
+    QZ21.comb_g
+    QZ21.lit_mv
+    QZ21.fixed_g
+    QZ21.span_g
+
+## QZ21R2.lean  (3)
+    QZ21R2.root2_sq
+    QZ21R2.r2_one_ne
+    QZ21R2.zr2_nat_ne
+
+## QZ22.lean  (7)
+    QZ22.bev_congr
+    QZ22.imp_true
+    QZ22.not_true
+    QZ22.sweep_given
+    QZ22.bound_given
+    QZ22.floor_given
+    QZ22.none_given
 

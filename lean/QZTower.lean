@@ -13,6 +13,8 @@ and √g ∉ Q(√5) (from (a + b√5)² = g one would get a² + 5b² = −1/2).
 1. `noRoot_of_neg_norm`: in F[√d] (QZ19), if the norm N(e) = a² − d·b² of e = a + b√d is NEGATIVE, then e has no
    square root: x·x = e·(y·y) forces y = 0. (Norms multiply: N(x)² = N(e)·N(y)²; the left side is ≥ 0, the right
    ≤ 0, so N(y) = 0 and y = 0.) So F[√d][√e] is again an ordered field of the kernel, by `QZ19.extOF` once more.
+   `noRoot_of_norm_noRoot`, the general form: if N(e) has no square root in F, e has none in F[√d] (a negative
+   norm is the special case; KCBS's sin²(4π/5) = (5 − √5)/8 has the positive norm 5/16, rootless in Q by Sqrt5).
 2. g = (√5 − 1)/2 in Q(√5) has N(g) = 1/4 − 5/4 = −1 < 0 and g > 0: the field `r5g` = Q(√5)(√g), with
    √g·√g = g computed by the kernel (`sqg`).
 -/
@@ -45,6 +47,24 @@ theorem noRoot_of_neg_norm (nr : NoRoot F dd) (e : Ed dd) (hle : F.le (nrm (QZ15
     cases F.mul_eq_zero hy2 with
     | inl hy0 => exact zero_of_nrm_zero F nr hy0
     | inr hy0 => exact zero_of_nrm_zero F nr hy0
+
+/-- THE GENERAL FORM: if the NORM of e has no square root in F, e has none in F[√d]. (x·x = e·(y·y) gives
+N(x)·N(x) = N(e)·(N(y)·N(y)), so N(y) = 0 by the hypothesis, and y = 0.) A negative norm is the special case
+`noRoot_of_neg_norm`; KCBS's sin²(4π/5) = (5 − √5)/8 has the POSITIVE norm 5/16, which has no root in Q (Sqrt5). -/
+theorem noRoot_of_norm_noRoot (nr : NoRoot F dd) (e : Ed dd) (hN : NoRoot F (nrm (QZ15.ofCR F) e)) :
+    NoRoot (extOF F dle nr) e := by
+  intro x y h
+  have hx : nrm (QZ15.ofCR F) (emul (QZ15.ofCR F) x x) =
+      F.mul (nrm (QZ15.ofCR F) x) (nrm (QZ15.ofCR F) x) := nrm_mul (QZ15.ofCR F) x x
+  have hy : nrm (QZ15.ofCR F) (emul (QZ15.ofCR F) e (emul (QZ15.ofCR F) y y)) =
+      F.mul (nrm (QZ15.ofCR F) e) (F.mul (nrm (QZ15.ofCR F) y) (nrm (QZ15.ofCR F) y)) := by
+    rw [nrm_mul (QZ15.ofCR F) e _, nrm_mul (QZ15.ofCR F) y y]
+    rfl
+  have h' : emul (QZ15.ofCR F) x x = emul (QZ15.ofCR F) e (emul (QZ15.ofCR F) y y) := h
+  have eq : F.mul (nrm (QZ15.ofCR F) x) (nrm (QZ15.ofCR F) x) =
+      F.mul (nrm (QZ15.ofCR F) e) (F.mul (nrm (QZ15.ofCR F) y) (nrm (QZ15.ofCR F) y)) := by
+    rw [← hx, ← hy, h']
+  exact zero_of_nrm_zero F nr (hN _ _ eq)
 
 end QZTower
 
@@ -105,6 +125,7 @@ theorem sqg : r5g.mul rootg rootg = gg := by
 end QZTower.G5
 
 #print axioms QZTower.noRoot_of_neg_norm
+#print axioms QZTower.noRoot_of_norm_noRoot
 #print axioms QZTower.G5.g_norm
 #print axioms QZTower.G5.nng
 #print axioms QZTower.G5.nrg

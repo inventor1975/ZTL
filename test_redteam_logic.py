@@ -97,7 +97,8 @@ check(r["verdict"] == "Z" and r["disposition"] == "OPEN",
 for text in ("p & q", "p | ~p", "p -> q", "~p", "p ^ q", "p = q", "~~p"):
     r = ztljudge.judge(text, {})
     check(r["verdict"] in ("T", "F"), f"L2 compound {text!r} must be two-valued: got {r['verdict']}")
-for doc in ("ONBOARDING.md", "SPEC.md", "README.md", "ztl.py"):
+# (ONBOARDING.md stood first in this list until 2026-11-29, when the cold-start file left this repository)
+for doc in ("SPEC.md", "README.md", "ztl.py"):
     txt = open(os.path.join(HERE, doc), encoding="utf-8").read().lower()
     check("verdicts are always t or f" not in txt and "verdicts are always two-valued" not in txt
           and "verdicts are always\ntwo-valued" not in txt,

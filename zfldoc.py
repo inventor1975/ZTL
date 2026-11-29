@@ -41,6 +41,13 @@ OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)),
 # here, and a deleted one cannot linger.
 CODE_HELP = {
     "E_EMPTY": ("the table has no rows", "в таблице нет строк"),
+    "E_FORM_TYPE": ("a value of the wrong kind where the table is read: `rows` that is not a list of rows, or a "
+                    "truth value (true) in a cell that holds text. A number in a cell is read as text written "
+                    "without quotes; null and false are an empty cell; true is neither — write the cell as text, "
+                    "in quotes",
+                    "значение не того вида там, где читается таблица: `rows` — не список строк, либо истинностное "
+                    "значение (true) в текстовой ячейке. Число в ячейке читается как текст без кавычек; null и "
+                    "false — пустая ячейка; true — ни то ни другое: запишите ячейку текстом, в кавычках"),
     "E_TOOLONG": ("a formula longer than 2000 characters — the readers cost the square "
                   "of the length (4.6 s at 39 KB, 0.21 s at 4 KB, measured 2026-09-24); "
                   "split the question",

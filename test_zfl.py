@@ -1179,6 +1179,46 @@ def sec27_a_quantum_question_is_said_not_dropped():
     print("   observable / subspace: one warning each, the verdict as without the field; no field or a blank one: silent")
 
 
+def sec29_a_wrong_type_at_the_door_is_refused_not_raised():
+    """(2026-11-29) Fuzzing of the QZ judge, reproduced with zfl.run alone: `"rows": 1.5` raised TypeError in coerce, and
+    `true` in a cell that is read as text raised AttributeError / TypeError in validate (name, means, status, ground,
+    degree, value, unit, expires_on). A public judge meets input it did not write: there an exception is a 500, a
+    refusal is an answer. Now: E_FORM_TYPE, addressed to the cell. What is NOT changed: a number in a cell is still
+    text written without quotes; `false` and null still read as an empty cell; a flag (sample, convention) is a flag."""
+    print("-" * 72)
+    print("§29 a wrong TYPE at the door: a refusal with a code and a cell, never an exception")
+    base = {"name": "p", "means": "m", "status": "unverified"}
+    def errs(doc):
+        r = zfl.run(doc)                                         # must not raise: that is the check
+        return [(i["code"], i["where"]) for i in r["issues"] if i["level"] == "error"]
+    for bad in (1.5, True, "abc", {"a": 1}):
+        e = errs({"rows": bad, "claim": "p"})
+        assert ("E_FORM_TYPE", "rows") in e, (bad, e)
+    for empty in (None, 0, "", []):
+        e = errs({"rows": empty, "claim": "p"})
+        assert ("E_FORM_TYPE", "rows") not in e and ("E_EMPTY", "table") in e, (empty, e)
+    n = 0
+    for cell in sorted(zfl.TEXT_CELLS):
+        row = dict(base, status="verified", ground="g") if cell not in ("status", "ground") else dict(base)
+        row[cell] = True
+        e = errs({"rows": [row], "claim": "p"})
+        assert ("E_FORM_TYPE", f"row 1 / {cell}") in e, (cell, e)
+        n += 1
+        for other in (False, None, 3, 2.5, ["a"], {"a": 1}):      # whatever these give, it is not E_FORM_TYPE and not a raise
+            row[cell] = other
+            assert not any(c == "E_FORM_TYPE" for c, _ in errs({"rows": [row], "claim": "p"})), (cell, other)
+    assert n == len(zfl.TEXT_CELLS) >= 12
+    e = errs({"rows": [base, dict(base, name="q", ground=True)], "claim": "p"})
+    assert e == [("E_FORM_TYPE", "row 2 / ground")], e           # addressed to the row and the cell
+    r = zfl.run({"rows": [dict(base, status="verified", ground="g", sample=True, convention=True)], "claim": "p"})
+    assert not any(i["code"] == "E_FORM_TYPE" for i in r["issues"]), "a flag written true is a flag"
+    twice = zfl.coerce(zfl.coerce({"rows": [dict(base, ground=True)], "claim": "p"}))      # the door, passed twice
+    assert [i["where"] for i in zfl.validate(twice) if i["code"] == "E_FORM_TYPE"] == ["row 1 / ground"], "the refusal survives a second pass"
+    hint = [i["hint"] for i in zfl.validate({"rows": [dict(base, means=True)], "claim": "p"}) if i["code"] == "E_FORM_TYPE"][0]
+    assert "true" in hint and "quotes" in hint, hint
+    print(f"   rows that are not a list; true in each of the {n} text cells: E_FORM_TYPE at the cell. Numbers, false, null, flags: as before")
+
+
 def sec28_a_field_that_is_not_read_is_said():
     """(2026-11-28) `coerce` carries an allow-list of the document's fields and drops the rest. Until today in
     silence: now each dropped field is NAMED (W_UNREAD_FIELD), the verdict is as without it, a field the kernel
@@ -1233,6 +1273,7 @@ if __name__ == "__main__":
     sec26_the_cheapest_order_of_checks()
     sec27_a_quantum_question_is_said_not_dropped()
     sec28_a_field_that_is_not_read_is_said()
+    sec29_a_wrong_type_at_the_door_is_refused_not_raised()
     sec4b_every_example_runs_and_json_types_are_taken_as_they_come()
     sec5_the_spec_can_build_the_form_and_the_page()
     print("=" * 72)

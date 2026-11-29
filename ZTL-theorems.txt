@@ -1,7 +1,7 @@
 ZTL — the theorem inventory
 ============================================================
 
-5340 theorems across 280 modules, all on the empty axiom list.
+5568 theorems across 288 modules, all on the empty axiom list.
 
 Every theorem below is machine-checked by the Lean 4 kernel
 on the EMPTY axiom list (no Classical.choice, no Quot.sound,
@@ -5934,4 +5934,248 @@ inventory/axiom_audit.py, which re-checks every line in CI.
     QZ23.not_le_scale
     QZ23.ip_zvec
     QZ23.qf_lit_z
+
+## QZ24.lean  (26)
+    QZ24.push_congr
+    QZ24.weight_nonneg
+    QZ24.weight_sand
+    QZ24.push_chain
+    QZ24.impossible
+    QZ24.chain_congr
+    QZ24.chain_app
+    QZ24.chain_zero
+    QZ24.prefix_zero
+    QZ24.possible
+    QZ24.band2
+    QZ24.slit_zero
+    QZ24.mul_slit
+    QZ24.step_z
+    QZ24.slit_sym
+    QZ24.recM_sym
+    QZ24.allrec_sound
+    QZ24.tree_sound
+    QZ24.verdict_tree
+    QZ24.path_sound
+    QZ24.sacc_ne
+    QZ24.possible_path
+    QZ24.recM_no
+    QZ24.bor_true
+    QZ24.mem_of
+    QZ24.sc_ne
+
+## QZ25.lean  (24)
+    QZ25.ra
+    QZ25.rb
+    QZ25.ia
+    QZ25.ib
+    QZ25.zi_le
+    QZ25.zi_le_rev
+    QZ25.two_is
+    QZ25.nrm_z
+    QZ25.bor_t
+    QZ25.band_t
+    QZ25.bor_f
+    QZ25.band_i
+    QZ25.zleB_complete
+    QZ25.pos_z
+    QZ25.npos_z
+    QZ25.nat_a
+    QZ25.nat_b
+    QZ25.zi_ext
+    QZ25.h_pair
+    QZ25.R2.q_one_ne
+    QZ25.R2.zr2_h
+    QZ25.R2.sub_h
+    QZ25.R2.le_z
+    QZ25.R2.not_le_z
+
+## QZ26.lean  (28)
+    QZ26.gram_congr
+    QZ26.weight_gram
+    QZ26.qf_smul
+    QZ26.gram_slit
+    QZ26.qf_slit
+    QZ26.qf_zzero
+    QZ26.qf_zadd
+    QZ26.wsum_z
+    QZ26.qf_zsc
+    QZ26.prob_z
+    QZ26.sacc_len
+    QZ26.wsum_paths
+    QZ26.prob_paths
+    QZ26.not_comm_z
+    QZ26.beq_bool
+    QZ26.beq_bool_refl
+    QZ26.beqL_sound
+    QZ26.beqL_refl
+    QZ26.memLB_sound
+    QZ26.memLB_complete
+    QZ26.allLB_sound
+    QZ26.bnot_t
+    QZ26.nodupLB_sound
+    QZ26.bimp_t
+    QZ26.listed_all
+    QZ26.band_tt
+    QZ26.band_ii
+    QZ26.listed_iff
+
+## QZ27B.lean  (15)
+    QZ27B.half_tw
+    QZ27B.half_tw1
+    QZ27B.bit_tw
+    QZ27B.bit_tw1
+    QZ27B.S_dbl
+    QZ27B.mlc
+    QZ27B.m4
+    QZ27B.mixed
+    QZ27B.tw_ne_tw1
+    QZ27B.mem_half
+    QZ27B.mem_tail_of_ne
+    QZ27B.dbl_nodup
+    QZ27B.Control.zx_is_kron
+    QZ27B.Control.zx_neg
+    QZ27B.Control.dbl01
+
+## QZ27A.lean  (53)
+    QZ27A.mul_zero
+    QZ27A.zero_mul
+    QZ27A.neg_congr
+    QZ27A.mul_neg
+    QZ27A.neg_mul
+    QZ27A.fix_l
+    QZ27A.fix_r
+    QZ27A.fix_mul
+    QZ27A.fix_mul_r
+    QZ27A.one_exp
+    QZ27A.op_mul_exp
+    QZ27A.sign_zero
+    QZ27A.anti_zero
+    QZ27A.W_congr
+    QZ27A.comm_one
+    QZ27A.comm_zero
+    QZ27A.comm_add
+    QZ27A.comm_mul_r
+    QZ27A.comm_W
+    QZ27A.sandwich
+    QZ27A.W_mul
+    QZ27A.b_and_self
+    QZ27A.b_and_comm
+    QZ27A.b_demorgan
+    QZ27A.b_or_l
+    QZ27A.b_or_r
+    QZ27A.W_isP
+    QZ27A.and_of_imp
+    QZ27A.and_of_imp'
+    QZ27A.W_le
+    QZ27A.W_comm
+    QZ27A.ng_congr
+    QZ27A.W_ng
+    QZ27A.ng_ng
+    QZ27A.W_true
+    QZ27A.W_false
+    QZ27A.W_at
+    QZ27A.reads_neg
+    QZ27A.reads_meet
+    QZ27A.reads_join
+    QZ27A.orth_congr2
+    QZ27A.e_join_orth
+    QZ27A.e_same
+    QZ27A.band_l
+    QZ27A.band_r
+    QZ27A.imp_and
+    QZ27A.W_and_of_imp
+    QZ27A.W_le_chk
+    QZ27A.reads_fm
+    QZ27A.of_self_neg
+    QZ27A.mat_noTwo
+    QZ27A.sign_zero_needs_noTwo
+    QZ27A.f2_not_noTwo
+
+## QZ27P.lean  (55)
+    QZ27P.jm_mul
+    QZ27P.lm_mul
+    QZ27P.jm_neg
+    QZ27P.lm_mul_sign
+    QZ27P.zi_zng
+    QZ27P.zmat_mul
+    QZ27P.bit_mem
+    QZ27P.R_neg
+    QZ27P.idx_fst
+    QZ27P.hi_flip
+    QZ27P.R_mul
+    QZ27P.jm_one
+    QZ27P.lm_one
+    QZ27P.jm_tr
+    QZ27P.lm_tr
+    QZ27P.sne
+    QZ27P.hb0
+    QZ27P.hb1
+    QZ27P.hb_inj
+    QZ27P.one_kron
+    QZ27P.R_one
+    QZ27P.tr_flip
+    QZ27P.R_tr
+    QZ27P.xs
+    QZ27P.fst_dup
+    QZ27P.snd_dup
+    QZ27P.sgn_dup
+    QZ27P.mul_dup
+    QZ27P.R_sym
+    QZ27P.R_sq
+    QZ27P.two_ne
+    QZ27P.dbl_eq
+    QZ27P.hf_dbl
+    QZ27P.P_double
+    QZ27P.smul_l
+    QZ27P.smul_r
+    QZ27P.P_mul
+    QZ27P.sq_one_add
+    QZ27P.P_good
+    QZ27P.P_comm
+    QZ27P.op_entry
+    QZ27P.isOp_double
+    QZ27P.dbl_ng
+    QZ27P.isOp_ng
+    QZ27P.dbl_cancel
+    QZ27P.le_of_fix
+    QZ27P.r4
+    QZ27P.same_double
+    QZ27P.xc
+    QZ27P.ac
+    QZ27P.fst_swap
+    QZ27P.snd_swap
+    QZ27P.mul_swap
+    QZ27P.idx_snd
+    QZ27P.R_comm
+
+## QZ27S.lean  (18)
+    QZ27S.nd01
+    QZ27S.idx_nodup
+    QZ27S.has_mem
+    QZ27S.has_neg
+    QZ27S.has_congr
+    QZ27S.fix_of_le
+    QZ27S.fix_mul
+    QZ27S.fix_congr
+    QZ27S.le_of_has
+    QZ27S.same_has
+    QZ27S.same_reads
+    QZ27S.has_unique
+    QZ27S.reads_flip
+    QZ27S.mul_str
+    QZ27S.neg_str
+    QZ27S.comm_str
+    QZ27S.verdict_true
+    QZ27S.verdict_false
+
+## QZ27C.lean  (9)
+    QZ27C.nd
+    QZ27C.qs
+    QZ27C.product_is
+    QZ27C.below
+    QZ27C.reads_p
+    QZ27C.verdict_plus
+    QZ27C.reads_m
+    QZ27C.verdict_minus
+    QZ27C.check_sees
 

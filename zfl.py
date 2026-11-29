@@ -733,7 +733,10 @@ def expand_sets(field, own_rows, claim):
 # until W_QZ_FIELD. A second patch of one rule means the rule had the wrong form: not "warn of this field and that",
 # but "say every field that is not read" (W_UNREAD_FIELD). The verdict never depended on such a field and does not now.
 TOP_FIELDS = ("rows", "claim", "grounds", "ask", "need", "independent", "sets")
-_TOP_CARRIED = ("sets_refused", "_unread")       # written by coerce itself; coerce runs more than once
+_TOP_CARRIED = ("sets_refused", "_unread", "_type_errors")   # written by coerce itself; coerce runs more than once
+# THE CELLS THAT ARE READ AS TEXT: every column of a row that is not a yes/no flag. A truth value there is a wrong
+# TYPE (see coerce): `true` cannot be turned into text without inventing the text.
+TEXT_CELLS = frozenset(c["key"] for c in COLUMNS if c.get("type") != "bool")
 FOREIGN_FIELDS = {"functional": "it is the QZ judge's: an inequality between averages (qz_judge.py, functional.py)"}
 
 
@@ -775,7 +778,20 @@ def coerce(doc):
             out["independent"] = iv                        # unreadable: E_INDEPENDENT, not a silent "no"
         else:
             out["independent"] = iv is True or (isinstance(iv, str) and iv.strip().lower() in ("true", "yes", "1"))
-    for r in (doc.get("rows") or []):
+    # A WRONG TYPE AT THE DOOR IS A REFUSAL, NOT AN EXCEPTION (2026-11-29, fuzzing of the QZ judge, reproduced with
+    # zfl.run alone: `"rows": 1.5` raised TypeError in the loop below, and `true` in a text cell - name, means, status,
+    # ground, degree, value, unit, expires_on - stayed a truth value and raised AttributeError or TypeError at the first
+    # `.strip()` or `len()` in validate; six places). A number in a cell is text written without quotes and is read as
+    # text below; `false` and null read as an empty cell, as before; but `true` has no text, and `rows` that is not a
+    # list has no rows. Both are said by validate as E_FORM_TYPE, addressed to the cell. Carried in the document,
+    # because coerce runs more than once and the second pass no longer sees the original value.
+    type_errors = [list(e) for e in doc.get("_type_errors") or [] if isinstance(e, (list, tuple)) and len(e) == 2]
+    rows_in = doc.get("rows")
+    if rows_in is not None and not isinstance(rows_in, (list, tuple)):
+        if rows_in not in ("", 0, False):     # an empty stand-in for "no rows" stays E_EMPTY, as before
+            type_errors.append(["rows", f"'rows' is a list of rows; here it is {type(rows_in).__name__}"])
+        rows_in = []
+    for r in (rows_in or []):
         if not isinstance(r, dict) or r.get("from_sets"):
             continue                          # membership rows are re-made below, never carried over
         row = {}
@@ -791,11 +807,17 @@ def coerce(doc):
                 row[k] = STATUS_ALIASES[v.strip()]
             elif v is None:
                 row[k] = ""
+            elif v is True and k in TEXT_CELLS:
+                type_errors.append([f"row {len(out['rows']) + 1} / {k}",
+                                    f"a truth value (true) where text is read: write the {k} as text, in quotes"])
+                row[k] = ""
             elif isinstance(v, bool):
                 row[k] = v
             else:
                 row[k] = str(v)
         out["rows"].append(row)
+    if type_errors:
+        out["_type_errors"] = type_errors
     # NAIVE SETS: membership cells become rows here, at the one door every reader passes (run, validate, backread).
     sets = doc.get("sets")
     if sets:
@@ -847,6 +869,8 @@ def validate(doc):
     _cmp_rows = compare_rows(rows)            # ONCE: per row it was O(rows^2) (the robustness check F5 caught it)
     if doc.get("sets_refused"):
         issues.append(_issue("error", "E_SETS", "sets", doc["sets_refused"]))
+    for _w, _h in doc.get("_type_errors") or []:
+        issues.append(_issue("error", "E_FORM_TYPE", _w, _h))
     for _k in doc.get("_unread") or []:
         issues.append(_issue(
             "warn", "W_UNREAD_FIELD", f"document / {_k}",

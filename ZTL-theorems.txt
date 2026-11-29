@@ -1,7 +1,7 @@
 ZTL — the theorem inventory
 ============================================================
 
-5568 theorems across 288 modules, all on the empty axiom list.
+5587 theorems across 290 modules, all on the empty axiom list.
 
 Every theorem below is machine-checked by the Lean 4 kernel
 on the EMPTY axiom list (no Classical.choice, no Quot.sound,
@@ -6178,4 +6178,27 @@ inventory/axiom_audit.py, which re-checks every line in CI.
     QZ27C.reads_m
     QZ27C.verdict_minus
     QZ27C.check_sees
+
+## QZ27W.lean  (10)
+    QZ27W.ms
+    QZ27W.mt
+    QZ27W.mm
+    QZ27W.negM_congr
+    QZ27W.le_self
+    QZ27W.rq
+    QZ27W.rtop
+    QZ27W.rneg
+    QZ27W.rmeet
+    QZ27W.fixI
+
+## QZ27C2.lean  (9)
+    QZ27C2.nd
+    QZ27C2.qs
+    QZ27C2.r1
+    QZ27C2.r2
+    QZ27C2.below
+    QZ27C2.rz
+    QZ27C2.verdict_agree
+    QZ27C2.verdict_differ
+    QZ27C2.check_sees
 

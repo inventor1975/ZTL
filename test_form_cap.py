@@ -119,11 +119,12 @@ while time.time() < t_end:
 check(worst < 2.0, f"worst zfl.run over {tried} random documents: {worst:.2f} s CPU (< 2 s; 0.86 s wall on a quiet machine)")
 
 print("### 4. past zreach's cap, a direct call of the judge says UNSETTLED, not OPEN / ON CREDIT")
-y = [f"y{i}" for i in range(14)]
+# since zcdcl (the same day) width 14 is decided with evidence (test_zcdcl.py); xor of 40 is past our searcher too
+y = [f"y{i}" for i in range(40)]
 for f, truth in (("(" + " ^ ".join(y) + ") <-> (" + " ^ ".join(reversed(y)) + ")", "EARNED IF STABLE"),
                  ("(" + " ^ ".join(y) + ") <-> ~(" + " ^ ".join(reversed(y)) + ")", "REFUTED IF STABLE")):
     r = ztljudge.judge(f, {a: "Z" for a in y})
-    check(r["disposition"] == "UNSETTLED", f"width 14, really {truth}: {r['disposition']} (was ON CREDIT / OPEN)")
+    check(r["disposition"] == "UNSETTLED", f"width 40, really {truth}: {r['disposition']} (was ON CREDIT / OPEN)")
 
 if FAILS:
     print(f"FORM CAP RED: {len(FAILS)} failed")

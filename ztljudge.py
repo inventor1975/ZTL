@@ -567,9 +567,10 @@ def judge(text, marking=None, budget=None):
       ON CREDIT verdict T now, but some completion makes it F — a
                 verification can kill it.
       OPEN      not established — the completions disagree; verify.
-      UNSETTLED not established, and the completions were NOT searched (the claim is past the form cap of
-                `zreach`: too many repeated dirty atoms meet at one node) — so neither OPEN nor ON CREDIT,
-                which are statements about the completions, may be said. The verdict is still given.
+      UNSETTLED not established, and nothing CHECKED says how the completions stand: the claim is past the form
+                cap of `zreach` (too many repeated dirty atoms meet at one node) and our searcher `zcdcl`
+                brought no evidence within its limit — so neither OPEN nor ON CREDIT, which are statements
+                about the completions, may be said. The verdict is still given.
       E         not established, and it CANNOT BE: what the claim rests on has
                 no subject. Not a fifth kind of ignorance — the same fourth
                 corner `znumjudge` has reported since 2026-08-12, arriving here
@@ -720,13 +721,48 @@ def _stable(phi, k, repeated):
         import zreach
         r = zreach.reach(phi, {a: k.get(a, Z) for a in _atoms(phi)}, "completion", max_work=None)
         if "refused" in r:
-            return None, r["refused"] + " - the classical answer under one value per atom is not searched"
+            got = _stable_by_search(phi, k)
+            if got[0] is not None:
+                return got
+            return None, r["refused"] + "; " + got[1]
         vals = r["values"]
         return (T if vals == frozenset((T,)) else F if vals == frozenset((F,)) else N), None
     if len(repeated) <= _STABLE_CAP:
         # classics first, decided in ONE place (zread.stable): one value per atom, every completion
         return zread_stable(phi, k), None
     return None, f"{len(repeated)} repeated dirty atoms exceed the cap of {_STABLE_CAP} (2^{len(repeated)} passes)"
+
+
+_SEARCH_CONFLICTS = 20000   # the SEARCHER's limit (zcdcl), never a verdict: past it the claim stays UNSETTLED
+
+
+def _stable_by_search(phi, k):
+    """PAST ZREACH'S FORM, A SEARCH THAT BRINGS ITS OWN EVIDENCE (2026-11-30, the curator: «свой… не хочется сторонне
+    зависеть»). `zcdcl` (our conflict-driven solver) asks: can a completion make the claim F? can one make it T? A
+    "yes" is a completion, re-evaluated here by `ev`; a "no" is an LRAT certificate, checked here by `zlrat` — the
+    Python twin of lean/ZLrat.lean's `check`, whose soundness is proved on the empty axiom list. Only what is CHECKED
+    counts: T in every completion (no completion makes it F) -> T; F in every completion -> F; a completion each way
+    -> N. A search that hits its limit, or evidence that fails its check, settles nothing: (None, why), and the claim
+    stays UNSETTLED. The rule of 2026-10-09 — search outside, check in ZTL — with the search ours."""
+    import zcdcl
+    import zlrat
+    fixed = {a: v for a, v in k.items() if v in (T, F)}
+    found = {}
+    for target in (F, T):
+        res, ev_or_cert = zcdcl.can_be(phi, fixed, target, max_conflicts=_SEARCH_CONFLICTS)
+        if res == "YES":
+            m2 = dict(k, **ev_or_cert)
+            if ev(phi, {a: m2.get(a, F) for a in _atoms(phi)}) != target:
+                return None, "the searcher's completion failed its re-evaluation (a searcher bug: nothing is said)"
+            found[target] = True
+        elif res == "NO":
+            cnf, steps = ev_or_cert
+            if not zlrat.check_formula(cnf, steps):
+                return None, "the searcher's certificate was rejected by the LRAT check (a searcher bug: nothing is said)"
+            return (T if target == F else F), None
+        else:
+            return None, f"our searcher (zcdcl) stopped at its limit of {_SEARCH_CONFLICTS} conflicts without evidence"
+    return N, None
 
 
 def _occurrences(phi, acc):

@@ -1788,9 +1788,12 @@ is reported beside them, and on such formulas the two differ by design. The judg
 repeated dirty atoms: enough for that, not necessarily the fewest ((r ∨ r) ∨ ¬(p ∧ ¬p) names r
 beside p). REFUTED and REFUTED IF STABLE mirror them; ON CREDIT is T now with the completions
 disagreeing, OPEN not T now with the completions disagreeing. Both say how the completions stand, so neither
-is said when the completions were not searched: a claim on which too many repeated dirty atoms meet at one node of the
-formula (more than the cap of `zreach`, the pass that decides the cleanings) is UNSETTLED, its verdict still given
-(2026-11-30; ZFL's validator refuses such a claim before the judge, so only a direct call of the judge meets it).
+is said unless something checked says how the completions stand. Where too many repeated dirty atoms meet at one node
+of the formula (more than the cap of `zreach`, the pass that decides the cleanings), our conflict-driven searcher
+`zcdcl` looks for a completion each way and for a refutation; a completion is re-evaluated by the judge and a
+refutation is an LRAT certificate checked by the twin of `ZLrat.check` (proved sound on the empty axiom list). What it
+does not bring within its limit leaves the claim UNSETTLED, its verdict still given (2026-11-30; ZFL's validator
+refuses such a claim before the judge, so only a direct call of the judge meets it).
 The judge's grant, EARNED or EARNED
 IF STABLE, is exactly classical evaluation over all completions (`grant_iff_enum`). Under the
 dirty criterion every EARNED IF STABLE is a wrong grant — wrong as a warranty of the reading, not a

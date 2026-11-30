@@ -657,13 +657,14 @@ def sec11_a_public_service_cannot_be_made_to_raise_or_to_stall():
     # (width 1) and pass; "xor of 11 <-> xor of 11" meets at its root (width 11) and is capped.
     assert not any(i["code"] == "E_TOOBIG" for i in zfl.validate(
         {"claim": " & ".join(f"({x} | ~{x})" for x in rep), "rows": _rows(rep)})), "11 repeated, width 1, pass"
-    assert any(i["code"] == "E_TOOBIG" for i in zfl.validate(
+    # 2026-11-30, later: past the form the judge SEARCHES (zcdcl, checked evidence) — no refusal on repeated atoms
+    assert not any(i["code"] == "E_TOOBIG" for i in zfl.validate(
         {"claim": "(" + " ^ ".join(rep) + ") <-> (" + " ^ ".join(reversed(rep)) + ")", "rows": _rows(rep)})), \
-        "11 repeated meeting at one node are capped"
+        "11 repeated meeting at one node: admitted, the judge decides or says UNSETTLED"
     many = [f"c{i}" for i in range(65)]
     assert any(i["code"] == "E_TOOBIG" for i in zfl.validate(
         {"claim": " & ".join(many), "rows": _rows(many)})), "65 distinct are capped"
-    print("   plain atoms: 10 REPEATED unless no more than 10 meet at one node; 64 in all: ok")
+    print("   plain atoms: repeated ones not capped (exact within the form, searched past it); 64 in all: ok")
     big = {"claim": "*".join(["a"] * 200) + " > b", "rows": [
         {"name": "a", "means": "a", "status": "verified", "ground": "doc", "value": "1" + "0" * 1000},
         {"name": "b", "means": "b", "status": "verified", "ground": "doc", "value": "1"}]}

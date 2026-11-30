@@ -139,15 +139,12 @@ claim4, names4 = W.fam_longbal(16, random.Random("judgescan:longbal:16:2000:2"),
 W.use_fixed_lazy(True)
 t4, _ = W.timed(lambda: ztljudge.judge(claim4, {a: "Z" for a in names4}), BUDGET)
 W.use_fixed_lazy(False)
-# RESOLVED 2026-09-27 by the cap, not by the judge: plain atoms stay capped at 10,
-# so this claim never reaches the judge from the studio. The judge alone remains
-# exponential in repeated marks — that is what the cap is for.
-import zfl
-codes4 = [i["code"] for i in zfl.validate({"claim": claim4, "rows": [
-    {"name": a, "means": a, "status": "unverified"} for a in names4]})]
-check("E_TOOBIG" in codes4,
-      f"W4 16 plain atoms must be refused by the validator before the judge ({codes4}); "
-      f"the judge alone took {fmt(t4)}")
+# RESOLVED 2026-09-27 by the cap; RESOLVED AGAIN 2026-11-30 by the judge itself: past the old count of 10 repeated
+# atoms the grade takes its budget path (an exact zreach pass, or a refusal) and IF STABLE goes by zreach / zcdcl —
+# so zfl no longer refuses this claim, and the whole run must stay under the bound (it took 64 s in the judge then).
+issues4, t4z = run_real({"claim": claim4, "rows": [{"name": a, "means": a, "status": "unverified"} for a in names4]})
+check(not issues4 and t4z is not None and t4z < BOUND,
+      f"W4 16 plain atoms 13-14 times each: admitted, zfl.run {fmt(t4z)} (the judge alone {fmt(t4)}; was ~64 s) ({issues4})")
 
 # ---- controls: what the atom cap bounds today
 for fam in ("xorcycle", "grid", "repeat", "random"):

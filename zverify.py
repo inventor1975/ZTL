@@ -58,6 +58,9 @@ def _has_z_literal(phi):
     return any(_has_z_literal(c) for c in phi[1:])
 
 
+_REFINE_CAP = 10   # atoms open at one node for the refinement pass (3 values each): 3^10 worlds at most
+
+
 def _reach_exact(phi, marking, v, mode):
     """THE EXACT PASS WHERE THE BUDGET WOULD REFUSE (2026-11-09). `zreach` — the set of values over every completion
     (mode "completion") or every refinement (mode "refinement"), atoms shared by two subtrees enumerated at their
@@ -75,7 +78,11 @@ def _reach_exact(phi, marking, v, mode):
     if _has_z_literal(phi):
         return None                       # a literal Z: outside lean/ZReach.lean's Fm (top/bot only) — the old path
     import zreach
-    r = zreach.reach(phi, {a: (s if s in (T, F) else Z) for a, s in marking.items()}, mode)
+    # REFINEMENTS KEEP Z AMONG THE VALUES (3 per atom): past 10 atoms open at one node the pass refuses here
+    # (2026-11-30, MEASURED: width 12 in refinement mode, 1.1 M node evaluations, ~3 s for one grade, once zfl admitted
+    # such claims); completions (2 per atom) keep zreach's own cap.
+    cap = min(zreach.CAP, _REFINE_CAP) if mode == "refinement" else zreach.CAP
+    r = zreach.reach(phi, {a: (s if s in (T, F) else Z) for a, s in marking.items()}, mode, cap=cap)
     if "refused" in r:
         return None
     return r["values"] == frozenset((v,))

@@ -859,31 +859,10 @@ MAX_FORMULA_CHARS = 2000
 MAX_EVENTS = 6
 
 
-def _form_fits(doc, rows):
-    """True when the claim as the judge reads it, and every defined ground, are within zreach's form cap (see the cap
-    note in `validate`). Any doubt is False — the old refusal."""
-    try:
-        import zreach
-        texts = []
-        claim = normalise((doc.get("claim") or "").strip(), rows)
-        inl = inline_definitions(claim, rows) if claim else None
-        texts += [inl or claim]                # what `run` hands the judge (a cyclic system: cyclic_stable, own cap)
-        texts += [(r.get("ground") or "") for r in rows if (r.get("status") or "") == "defined"]
-        for t in texts:
-            if not t.strip():
-                continue
-            if _reading_atoms(t)[1]:
-                return False                   # comparisons: the reading's own atoms, not measured here
-            if zreach.width(formalize(t)) > MAX_SHARED:
-                return False
-        return True
-    except Exception:
-        return False
-
-
-MAX_SHARED = 10    # repeated atoms open at ONE node of the formula the judge reads (zreach.width) — the old number on
-                   # the right measure. MEASURED 2026-11-30, 187k random formulas <= 2000 chars, all atoms dirty: worst
-                   # zfl.run 3.6 s at width 12, 1.3 s at width <= 10.
+MAX_SHARED = 10    # repeated atoms open at ONE node of the formula the judge reads (zreach.width): within it the exact
+                   # pass decides, past it the judge's search. MEASURED 2026-11-30, 187k random formulas <= 2000 chars,
+                   # all atoms dirty: worst zfl.run 3.6 s at width 12, 1.3 s at width <= 10.
+ZFL_SEARCH_CONFLICTS = 2000   # the searcher's limit per question on this public path (never a verdict: UNSETTLED)
 
 
 def validate(doc):
@@ -972,12 +951,13 @@ def validate(doc):
     # (zverify._reach_exact). MEASURED 2026-11-30, every atom dirty: 100 conjuncts (x -> x) — width 1, refused here
     # before; "xor of all <-> xor of all" — width n, still refused. Where the form cannot be read (comparisons, a
     # cyclic definition, a parse failure) the old count refusal stands: conservative, never wider than before.
-    if len(_repeated) > MAX_ATOMS and not _form_fits(doc, rows):
-        issues.append(_issue("error", "E_TOOBIG", "table",
-                             f"{len(_repeated)} plain atoms occur more than once in the "
-                             f"formulas and more than {MAX_SHARED} of them meet at one place "
-                             f"in the formula (or its form could not be read): the exact "
-                             f"guarantee branches there — split the question"))
+    # PAST THE FORM, THE JUDGE SEARCHES (2026-11-30, the curator: «пускай через zfl шире формы»). No refusal on
+    # repeated atoms any more: within MAX_SHARED atoms meeting at one node the judge decides IF STABLE exactly by
+    # zreach; past it, by our solver zcdcl with checked evidence (a completion re-evaluated, an LRAT certificate
+    # checked by zlrat), limited to ZFL_SEARCH_CONFLICTS conflicts per question; what it does not settle within
+    # that is UNSETTLED, never OPEN. MEASURED the same day: Peres's 33 rays (width 25) REFUTED IF STABLE in 0.02 s;
+    # PHP(8,7) needs <= 2000 conflicts (0.5 s); a parity "xor of 14 <-> xor of 14" needs 20000 (6.6 s) and stays
+    # UNSETTLED here — parity is hard for resolution.
     if len(_used) > MAX_DISTINCT_ATOMS:
         issues.append(_issue("error", "E_TOOBIG", "table",
                              f"{len(_used)} plain atoms in the formulas: capped at "
@@ -2514,7 +2494,7 @@ def cyclic_stable(claim, rows):
             fresh.append({**r, "ground": re.sub(r"(?<![\wА-Яа-яЁё])[A-Za-zА-Яа-яЁё_][\wА-Яа-яЁё]*", sub, r["ground"])})
         else:
             fresh.append(r)
-    per_occ = judge(claim, resolved_marking(fresh + extra))
+    per_occ = judge(claim, resolved_marking(fresh + extra), search=ZFL_SEARCH_CONFLICTS)
     if per_occ["disposition"] in ("EARNED", "REFUTED"):
         return per_occ
     outs = set()
@@ -2522,7 +2502,7 @@ def cyclic_stable(claim, rows):
         fixed = {n: v for n, v in zip(repeated, vals)}
         rows_c = [({**r, "status": "verified" if fixed[r["name"]] else "refuted", "ground": "completion"}
                    if r.get("name") in fixed else r) for r in rows]
-        d = judge(claim, resolved_marking(rows_c))["disposition"]
+        d = judge(claim, resolved_marking(rows_c), search=ZFL_SEARCH_CONFLICTS)["disposition"]
         outs.add("T" if d == "EARNED" else "F" if d == "REFUTED" else "?")
         if "?" in outs or len(outs) > 1:
             break
@@ -2833,7 +2813,7 @@ def run(doc, ground_registry=None):
             # least fixed point, and ZTL is the greedy reading ON TOP of it.
             # WRITTEN OUT, where that is faithful (2026-11-24): see inline_definitions.
             inlined = inline_definitions(claim, rows)
-            r = judge(inlined, resolved_marking(rows)) if inlined else (cyclic_stable(claim, rows) or judge(claim, resolved_marking(rows)))
+            r = judge(inlined, resolved_marking(rows), search=ZFL_SEARCH_CONFLICTS) if inlined else (cyclic_stable(claim, rows) or judge(claim, resolved_marking(rows), search=ZFL_SEARCH_CONFLICTS))
         except Exception as exc:
             issues.append(_issue("error", "E_UNREADABLE", "claim",
                                  f"the instruments could not read this "
@@ -2950,7 +2930,7 @@ def run(doc, ground_registry=None):
         def _judge_once(mk):
             k = _key(mk)
             if k not in _judged:
-                _judged[k] = judge(claim, mk)
+                _judged[k] = judge(claim, mk, search=ZFL_SEARCH_CONFLICTS)
             return _judged[k]
         for ev in sorted(events):
             # The crossing is applied to the ROWS, not to the marking, so

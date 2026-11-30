@@ -340,9 +340,7 @@ def _happened(phi, m, budget=None):
         # the old count: over it each bit takes the exact pass `zreach` (lean/ZReach.lean) and refuses aloud only
         # where that pass refuses by form — `check_budget_never_lies`: a budget never changes a grade, it only
         # replaces it with a refusal. At or under the count nothing changes: no budget, the old exact path.
-        occ = {}
-        _occurrences(phi, occ)
-        if sum(1 for a, n in occ.items() if n > 1 and m.get(a, Z) in (Z, E)) > _EXACT_REPEATED:
+        if _past_count(phi, m):
             budget = 2 ** _EXACT_REPEATED
     g = grade(phi, _grade_marking(m), budget)
     unver = sorted(a for a in _atoms(phi) if m.get(a, Z) == Z)
@@ -386,7 +384,8 @@ def join(text_a, text_b, operator, marking=None):
     m = _full(("and", a, b), marking)          # one shared marking for both
     ra, rb = _happened(a, m), _happened(b, m)
     vj = BINOPS[operator](ra["verdict"], rb["verdict"])
-    gj = grade((_BIN[operator], a, b), _grade_marking(m))
+    jphi = (_BIN[operator], a, b)
+    gj = grade(jphi, _grade_marking(m), 2 ** _EXACT_REPEATED if _past_count(jphi, m) else None)
     return {"left": ra, "right": rb, "operator": _OP_NAME[operator],
             "joined_formula": _show((_BIN[operator], a, b)),
             "verdict": vj, "grade": gj,
@@ -436,6 +435,12 @@ def _joint(phi, m, unv):
     не могут. Та же семья, что первый рог Менона: функция отвечала верно на
     свой вопрос, а спрашивали её не о том."""
     unv = [a for a in unv if a in _atoms(phi)]
+    if _past_count(phi, m):
+        # PAST THE OLD COUNT NOTHING IS SAID HERE (2026-11-30, MEASURED: a 3-CNF of 91 clauses over 30 atoms spent
+        # 740 s in this function — two exact grades per ground, each exponential in the repeated atoms). Under the
+        # grade's budget a grade may be a refusal, and "no single ground moves it" would then rest on refusals:
+        # the list is left empty — no claim — rather than said on that ground.
+        return []
     if len(unv) < 2:
         return []
     return [] if any(_moves(phi, m, a) for a in unv) else list(unv)
@@ -546,7 +551,7 @@ def _no_subject(gone):
             "answer in either direction")
 
 
-def judge(text, marking=None, budget=None):
+def judge(text, marking=None, budget=None, search=None):
     """Triage a claim by its WARRANT, not merely its truth. The verdict alone
     cannot tell 'earned' from 'true-on-credit', nor 'refuted' from 'not yet
     established' — the warranty GRADE does, and it names the weak link.
@@ -646,7 +651,7 @@ def judge(text, marking=None, budget=None):
         disp = "REFUTED"
         why = (f"false under every read of every occurrence, whatever {_besides(unv, gone)} turn out to be"
                if unv or gone else "grounded false")
-    elif (stable := _stable(phi, k, repeated))[0] is not None:
+    elif (stable := _stable(phi, k, repeated, search))[0] is not None:
         stable, stable_why = stable
         if stable in (T, F):
             if_stable = repeated
@@ -701,7 +706,15 @@ _STABLE_CAP = 16   # repeated dirty atoms enumerated for IF STABLE on the OLD pa
 _EXACT_REPEATED = 10   # repeated dirty atoms the grade walks exactly with no budget (zfl.MAX_ATOMS, the old gate)
 
 
-def _stable(phi, k, repeated):
+def _past_count(phi, m):
+    """More than _EXACT_REPEATED repeated dirty atoms: past what zfl admitted before 2026-11-30, where the grade's exact
+    walk is exponential in the count — there the grade takes its budget path and `_joint` says nothing."""
+    occ = {}
+    _occurrences(phi, occ)
+    return sum(1 for a, n in occ.items() if n > 1 and m.get(a, Z) in (Z, E)) > _EXACT_REPEATED
+
+
+def _stable(phi, k, repeated, search=None):
     """IF STABLE: one value per atom, every completion of the dirty atoms -> (T | F | N, None) or (None, why refused).
 
     THE CAP IS ON THE FORM, NOT ON THE COUNT (2026-11-30, the curator: «определённые операторы подряд — да, не более
@@ -721,7 +734,7 @@ def _stable(phi, k, repeated):
         import zreach
         r = zreach.reach(phi, {a: k.get(a, Z) for a in _atoms(phi)}, "completion", max_work=None)
         if "refused" in r:
-            got = _stable_by_search(phi, k)
+            got = _stable_by_search(phi, k, search)
             if got[0] is not None:
                 return got
             return None, r["refused"] + "; " + got[1]
@@ -733,10 +746,11 @@ def _stable(phi, k, repeated):
     return None, f"{len(repeated)} repeated dirty atoms exceed the cap of {_STABLE_CAP} (2^{len(repeated)} passes)"
 
 
-_SEARCH_CONFLICTS = 20000   # the SEARCHER's limit (zcdcl), never a verdict: past it the claim stays UNSETTLED
+_SEARCH_CONFLICTS = 20000   # the SEARCHER's limit (zcdcl), never a verdict: past it the claim stays UNSETTLED. A caller
+                            # may pass its own (judge(..., search=N)); zfl passes ZFL_SEARCH_CONFLICTS (a public service)
 
 
-def _stable_by_search(phi, k):
+def _stable_by_search(phi, k, limit=None):
     """PAST ZREACH'S FORM, A SEARCH THAT BRINGS ITS OWN EVIDENCE (2026-11-30, the curator: «свой… не хочется сторонне
     зависеть»). `zcdcl` (our conflict-driven solver) asks: can a completion make the claim F? can one make it T? A
     "yes" is a completion, re-evaluated here by `ev`; a "no" is an LRAT certificate, checked here by `zlrat` — the
@@ -749,7 +763,7 @@ def _stable_by_search(phi, k):
     fixed = {a: v for a, v in k.items() if v in (T, F)}
     found = {}
     for target in (F, T):
-        res, ev_or_cert = zcdcl.can_be(phi, fixed, target, max_conflicts=_SEARCH_CONFLICTS)
+        res, ev_or_cert = zcdcl.can_be(phi, fixed, target, max_conflicts=limit or _SEARCH_CONFLICTS)
         if res == "YES":
             m2 = dict(k, **ev_or_cert)
             if ev(phi, {a: m2.get(a, F) for a in _atoms(phi)}) != target:
@@ -761,7 +775,7 @@ def _stable_by_search(phi, k):
                 return None, "the searcher's certificate was rejected by the LRAT check (a searcher bug: nothing is said)"
             return (T if target == F else F), None
         else:
-            return None, f"our searcher (zcdcl) stopped at its limit of {_SEARCH_CONFLICTS} conflicts without evidence"
+            return None, f"our searcher (zcdcl) stopped at its limit of {limit or _SEARCH_CONFLICTS} conflicts without evidence"
     return N, None
 
 

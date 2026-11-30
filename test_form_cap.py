@@ -2,8 +2,9 @@
 """THE CAP ON REPEATED ATOMS IS ON THE FORM, NOT THE COUNT (2026-11-30, the curator: «определённые операторы подряд —
 да, не более 10 атомов, но в целом и 1000 работает»).
 
-zfl refused every claim with more than 10 repeated plain atoms (MAX_ATOMS). Past that count it now measures the formula
-the judge reads with `zreach.width` — the most repeated atoms open at ONE node — and refuses past MAX_SHARED (10).
+zfl refused every claim with more than 10 repeated plain atoms (MAX_ATOMS). It refuses none on that ground now: within
+MAX_SHARED (10) atoms meeting at one node of the formula the judge reads (`zreach.width`) the judge decides exactly; past
+it, its search (zcdcl) decides with checked evidence or says UNSETTLED (zfl passes ZFL_SEARCH_CONFLICTS).
 Past the count the judge decides IF STABLE through `zreach` (lean/ZReach.lean, zero axioms) and the grade gets the
 budget of the old count (an over-budget bit takes the exact pass `zreach` or refuses aloud). At or under the count
 nothing changed: the old exact paths, no budget.
@@ -57,10 +58,18 @@ r = zfl.run(doc(" & ".join(f"({a} -> {a})" for a in x[:60]), x[:60]))
 check(disp(r) == "EARNED IF STABLE", f"60 conjuncts (x -> x), all dirty: EARNED IF STABLE ({disp(r)}, {codes(r)})")
 r = zfl.run(doc(" & ".join(f"({x[i]} -> {x[(i + 1) % 20]})" for i in range(20)), x[:20]))
 check(disp(r) == "OPEN", f"closed chain of 20 implications: OPEN ({disp(r)}, {codes(r)})")
-for n, refused in ((10, False), (11, True)):
+# since the same afternoon zfl admits past the form (the curator: «пускай через zfl шире формы»): xor of 11 is decided
+# exactly (zreach's own cap is 12), xor of 30 is searched within ZFL_SEARCH_CONFLICTS and stays UNSETTLED (parity),
+# ~PHP(6,5) (width 30) is decided by the search with a checked certificate
+for n, want in ((10, "EARNED IF STABLE"), (11, "EARNED IF STABLE"), (30, "UNSETTLED")):
     r = zfl.run(doc("(" + " ^ ".join(x[:n]) + ") <-> (" + " ^ ".join(reversed(x[:n])) + ")", x[:n]))
-    got = "E_TOOBIG" in codes(r)
-    check(got == refused, f"xor of {n} <-> xor of {n} (width {n}): refused={got}, want {refused}")
+    check(disp(r) == want, f"xor of {n} <-> xor of {n} (width {n}): {disp(r)} {codes(r)}, want {want}")
+P, H = 6, 5
+pv = [f"p{i}_{j}" for i in range(P) for j in range(H)]
+php = "~(" + " & ".join(["(" + " | ".join(f"p{i}_{j}" for j in range(H)) + ")" for i in range(P)] +
+                        [f"~(p{i}_{j} & p{k}_{j})" for j in range(H) for i in range(P) for k in range(i + 1, P)]) + ")"
+r = zfl.run(doc(php, pv))
+check(disp(r) == "EARNED IF STABLE", f"~PHP(6,5), width {zreach.width(formalize(php))}: {disp(r)} {codes(r)} (our search, a checked certificate)")
 check(zreach.width(formalize(" & ".join(f"({a} -> {a})" for a in x))) == 1, "zreach.width of 100 conjuncts (x -> x) is 1")
 
 print("### 2. agreement with the exact old path")

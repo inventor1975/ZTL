@@ -1792,7 +1792,7 @@ is said unless something checked says how the completions stand. Where too many 
 of the formula (more than the cap of `zreach`, the pass that decides the cleanings), our conflict-driven searcher
 `zcdcl` looks for a completion each way and for a refutation; a completion is re-evaluated by the judge and a
 refutation is an LRAT certificate checked by the twin of `ZLrat.check` (proved sound on the empty axiom list). What it
-does not bring within its limit leaves the claim UNSETTLED, its verdict still given (2026-11-30; ZFL's validator
+does not bring within its limit leaves the claim UNSEARCHED, its verdict still given (2026-11-30; ZFL's validator
 refuses such a claim before the judge, so only a direct call of the judge meets it).
 The judge's grant, EARNED or EARNED
 IF STABLE, is exactly classical evaluation over all completions (`grant_iff_enum`). Under the

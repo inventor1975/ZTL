@@ -7,8 +7,8 @@
   3. the Lean kernel accepts our solver's certificates for W(3,3) and W(3,4) (lrat/lrat2lean.py -> `lake env lean`):
      the chain ends in a theorem on the empty axiom list, not in this file's word
   4. the judge's IF STABLE past zreach's form: `_stable_by_search` equals the exact enumeration on random claims; "xor
-     of 14 <-> xor of 14" is EARNED IF STABLE, its mirror REFUTED IF STABLE (both were UNSETTLED); xor of 40 stays
-     UNSETTLED (parity is hard for resolution — a searcher's limit, said, never a verdict)
+     of 14 <-> xor of 14" is EARNED IF STABLE, its mirror REFUTED IF STABLE (both were UNSEARCHED); xor of 40 stays
+     UNSEARCHED (parity is hard for resolution — a searcher's limit, said, never a verdict)
 MEASURED before this test: 3,000 random CNF vs brute force, 0 wrong; 991,763 random claims, search == exact.
 """
 import itertools
@@ -127,10 +127,10 @@ y = [f"y{i}" for i in range(14)]
 for f, want in (("(" + " ^ ".join(y) + ") <-> (" + " ^ ".join(reversed(y)) + ")", "EARNED IF STABLE"),
                 ("(" + " ^ ".join(y) + ") <-> ~(" + " ^ ".join(reversed(y)) + ")", "REFUTED IF STABLE")):
     d = ztljudge.judge(f, {a: "Z" for a in y})["disposition"]
-    check(d == want, f"width 14 past zreach's cap: {d} (want {want}; was UNSETTLED)")
+    check(d == want, f"width 14 past zreach's cap: {d} (want {want}; was UNSEARCHED)")
 y = [f"y{i}" for i in range(40)]
 d = ztljudge.judge("(" + " ^ ".join(y) + ") <-> (" + " ^ ".join(reversed(y)) + ")", {a: "Z" for a in y})["disposition"]
-check(d == "UNSETTLED", f"xor of 40 <-> xor of 40: {d} (the searcher's limit, said as UNSETTLED)")
+check(d == "UNSEARCHED", f"xor of 40 <-> xor of 40: {d} (the searcher's limit, said as UNSEARCHED)")
 
 if FAILS:
     print(f"ZCDCL RED: {len(FAILS)} failed")

@@ -19,7 +19,7 @@ wrong "no" pass the checker.
 WHAT IT IS. Two watched literals; first-UIP conflict analysis; activity-ordered decisions (bumped on conflicts,
 decayed), saved phases; Luby restarts. No clause deletion, no minimisation of learned clauses (each would complicate
 the certificate; neither changes what is answered). The search may be given `max_conflicts`: past it, it says
-"UNKNOWN" — a SEARCHER's limit, never a verdict (the caller labels the claim UNSETTLED, not OPEN).
+"UNKNOWN" — a SEARCHER's limit, never a verdict (the caller labels the claim UNSEARCHED, not OPEN).
 
 CNF: clauses of nonzero integers (DIMACS). `normalize` drops duplicate literals inside a clause (the checker's `unk`
 would see a duplicate as two unknowns) and is the formula the certificate refers to.

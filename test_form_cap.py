@@ -4,7 +4,7 @@
 
 zfl refused every claim with more than 10 repeated plain atoms (MAX_ATOMS). It refuses none on that ground now: within
 MAX_SHARED (10) atoms meeting at one node of the formula the judge reads (`zreach.width`) the judge decides exactly; past
-it, its search (zcdcl) decides with checked evidence or says UNSETTLED (zfl passes ZFL_SEARCH_CONFLICTS).
+it, its search (zcdcl) decides with checked evidence or says UNSEARCHED (zfl passes ZFL_SEARCH_CONFLICTS).
 Past the count the judge decides IF STABLE through `zreach` (lean/ZReach.lean, zero axioms) and the grade gets the
 budget of the old count (an over-budget bit takes the exact pass `zreach` or refuses aloud). At or under the count
 nothing changed: the old exact paths, no budget.
@@ -15,7 +15,7 @@ nothing changed: the old exact paths, no budget.
      exact old path (`_EXACT_REPEATED` lifted: zread.stable over all 2^r completions, the grade with no budget); a
      grade differs only by an honest refusal (undetermined / sound-or-better)
   3. cost: the worst accepted document of the random pool stays under a second
-  4. a direct call of the judge past zreach's cap says UNSETTLED (the curator's «да», 2026-11-30): OPEN and ON CREDIT
+  4. a direct call of the judge past zreach's cap says UNSEARCHED (the curator's «да», 2026-11-30): OPEN and ON CREDIT
      are statements about the completions, and they were not searched
 MEASURED 2026-11-30 before this test was written: 215,636 such claims, 0 differing dispositions or verdicts, 223 grades
 refused, 0 wrong; worst zfl.run of 187k random formulas <= 2000 characters at MAX_SHARED 10: 0.86 s (12: 3.6 s)."""
@@ -59,9 +59,9 @@ check(disp(r) == "EARNED IF STABLE", f"60 conjuncts (x -> x), all dirty: EARNED 
 r = zfl.run(doc(" & ".join(f"({x[i]} -> {x[(i + 1) % 20]})" for i in range(20)), x[:20]))
 check(disp(r) == "OPEN", f"closed chain of 20 implications: OPEN ({disp(r)}, {codes(r)})")
 # since the same afternoon zfl admits past the form (the curator: «пускай через zfl шире формы»): xor of 11 is decided
-# exactly (zreach's own cap is 12), xor of 30 is searched within ZFL_SEARCH_CONFLICTS and stays UNSETTLED (parity),
+# exactly (zreach's own cap is 12), xor of 30 is searched within ZFL_SEARCH_CONFLICTS and stays UNSEARCHED (parity),
 # ~PHP(6,5) (width 30) is decided by the search with a checked certificate
-for n, want in ((10, "EARNED IF STABLE"), (11, "EARNED IF STABLE"), (30, "UNSETTLED")):
+for n, want in ((10, "EARNED IF STABLE"), (11, "EARNED IF STABLE"), (30, "UNSEARCHED")):
     r = zfl.run(doc("(" + " ^ ".join(x[:n]) + ") <-> (" + " ^ ".join(reversed(x[:n])) + ")", x[:n]))
     check(disp(r) == want, f"xor of {n} <-> xor of {n} (width {n}): {disp(r)} {codes(r)}, want {want}")
 P, H = 6, 5
@@ -127,13 +127,13 @@ while time.time() < t_end:
     tried += 1
 check(worst < 2.0, f"worst zfl.run over {tried} random documents: {worst:.2f} s CPU (< 2 s; 0.86 s wall on a quiet machine)")
 
-print("### 4. past zreach's cap, a direct call of the judge says UNSETTLED, not OPEN / ON CREDIT")
+print("### 4. past zreach's cap, a direct call of the judge says UNSEARCHED, not OPEN / ON CREDIT")
 # since zcdcl (the same day) width 14 is decided with evidence (test_zcdcl.py); xor of 40 is past our searcher too
 y = [f"y{i}" for i in range(40)]
 for f, truth in (("(" + " ^ ".join(y) + ") <-> (" + " ^ ".join(reversed(y)) + ")", "EARNED IF STABLE"),
                  ("(" + " ^ ".join(y) + ") <-> ~(" + " ^ ".join(reversed(y)) + ")", "REFUTED IF STABLE")):
     r = ztljudge.judge(f, {a: "Z" for a in y})
-    check(r["disposition"] == "UNSETTLED", f"width 40, really {truth}: {r['disposition']} (was ON CREDIT / OPEN)")
+    check(r["disposition"] == "UNSEARCHED", f"width 40, really {truth}: {r['disposition']} (was ON CREDIT / OPEN)")
 
 if FAILS:
     print(f"FORM CAP RED: {len(FAILS)} failed")

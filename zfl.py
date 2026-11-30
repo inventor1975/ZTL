@@ -862,7 +862,7 @@ MAX_EVENTS = 6
 MAX_SHARED = 10    # repeated atoms open at ONE node of the formula the judge reads (zreach.width): within it the exact
                    # pass decides, past it the judge's search. MEASURED 2026-11-30, 187k random formulas <= 2000 chars,
                    # all atoms dirty: worst zfl.run 3.6 s at width 12, 1.3 s at width <= 10.
-ZFL_SEARCH_CONFLICTS = 2000   # the searcher's limit per question on this public path (never a verdict: UNSETTLED)
+ZFL_SEARCH_CONFLICTS = 2000   # the searcher's limit per question on this public path (never a verdict: UNSEARCHED)
 
 
 def validate(doc):
@@ -955,9 +955,9 @@ def validate(doc):
     # repeated atoms any more: within MAX_SHARED atoms meeting at one node the judge decides IF STABLE exactly by
     # zreach; past it, by our solver zcdcl with checked evidence (a completion re-evaluated, an LRAT certificate
     # checked by zlrat), limited to ZFL_SEARCH_CONFLICTS conflicts per question; what it does not settle within
-    # that is UNSETTLED, never OPEN. MEASURED the same day: Peres's 33 rays (width 25) REFUTED IF STABLE in 0.02 s;
+    # that is UNSEARCHED, never OPEN. MEASURED the same day: Peres's 33 rays (width 25) REFUTED IF STABLE in 0.02 s;
     # PHP(8,7) needs <= 2000 conflicts (0.5 s); a parity "xor of 14 <-> xor of 14" needs 20000 (6.6 s) and stays
-    # UNSETTLED here — parity is hard for resolution.
+    # UNSEARCHED here — parity is hard for resolution.
     if len(_used) > MAX_DISTINCT_ATOMS:
         issues.append(_issue("error", "E_TOOBIG", "table",
                              f"{len(_used)} plain atoms in the formulas: capped at "

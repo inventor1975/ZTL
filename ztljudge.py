@@ -572,10 +572,12 @@ def judge(text, marking=None, budget=None, search=None):
       ON CREDIT verdict T now, but some completion makes it F — a
                 verification can kill it.
       OPEN      not established — the completions disagree; verify.
-      UNSETTLED not established, and nothing CHECKED says how the completions stand: the claim is past the form
+      UNSEARCHED not established, and nothing CHECKED says how the completions stand: the claim is past the form
                 cap of `zreach` (too many repeated dirty atoms meet at one node) and our searcher `zcdcl`
                 brought no evidence within its limit — so neither OPEN nor ON CREDIT, which are statements
                 about the completions, may be said. The verdict is still given.
+                (Named UNSEARCHED, not UNSETTLED, 2026-11-30, the curator's «да»: QZ's judge uses UNSETTLED for
+                "the stable reading settles nothing" — the completions disagree — a different fact.)
       E         not established, and it CANNOT BE: what the claim rests on has
                 no subject. Not a fifth kind of ignorance — the same fourth
                 corner `znumjudge` has reported since 2026-08-12, arriving here
@@ -668,7 +670,7 @@ def judge(text, marking=None, budget=None, search=None):
             if_stable = repeated
             disp += " IF STABLE"
         why += (f"; stability not searched: {stable[1]}" + ("; settled by the warranty grade instead" if if_stable else ""))
-        # UNSETTLED, NOT OPEN / ON CREDIT (2026-11-30, the curator's «да»). OPEN says "the completions disagree" and ON
+        # UNSEARCHED, NOT OPEN / ON CREDIT (2026-11-30, the curator's «да»). OPEN says "the completions disagree" and ON
         # CREDIT "some completion makes it F": both are statements about the completions, and here the completions
         # were not searched. A label that would depend on a search not made is replaced by one that says so; the
         # verdict itself (the forward reading) is still given. zfl never sends such a claim (its form cap is below
@@ -677,7 +679,7 @@ def judge(text, marking=None, budget=None, search=None):
             why = (f"not settled, and the completions were not searched ({stable[1]}): the verdict is {v} now; "
                    f"verify {unv} to settle it outright" if unv else
                    f"not settled, and the completions were not searched ({stable[1]}): the verdict is {v} now")
-            disp = "UNSETTLED"
+            disp = "UNSEARCHED"
     # EARNED and REFUTED are the forced T and F, nothing else: a hereditary grade without them (only with a
     # constant Z, which no refinement touches) is not a settlement.
     if disp in ("EARNED", "REFUTED") and lv != (T if disp == "EARNED" else F):
@@ -689,7 +691,7 @@ def judge(text, marking=None, budget=None, search=None):
             disp, why = "OPEN", "not established"
     # The declaration is billed, always — an absence that removes a settlement
     # is a claim about the world, and must be contestable as one.
-    joint = ([] if disp in ("EARNED", "REFUTED", "E", "UNSETTLED") or disp.endswith("IF STABLE")
+    joint = ([] if disp in ("EARNED", "REFUTED", "E", "UNSEARCHED") or disp.endswith("IF STABLE")
              else _joint(phi, _full(phi, marking), unv))
     if joint:
         why += (f"; and NO SINGLE ground moves it — {joint} must be filled"
@@ -746,7 +748,7 @@ def _stable(phi, k, repeated, search=None):
     return None, f"{len(repeated)} repeated dirty atoms exceed the cap of {_STABLE_CAP} (2^{len(repeated)} passes)"
 
 
-_SEARCH_CONFLICTS = 20000   # the SEARCHER's limit (zcdcl), never a verdict: past it the claim stays UNSETTLED. A caller
+_SEARCH_CONFLICTS = 20000   # the SEARCHER's limit (zcdcl), never a verdict: past it the claim stays UNSEARCHED. A caller
                             # may pass its own (judge(..., search=N)); zfl passes ZFL_SEARCH_CONFLICTS (a public service)
 
 
@@ -757,7 +759,7 @@ def _stable_by_search(phi, k, limit=None):
     Python twin of lean/ZLrat.lean's `check`, whose soundness is proved on the empty axiom list. Only what is CHECKED
     counts: T in every completion (no completion makes it F) -> T; F in every completion -> F; a completion each way
     -> N. A search that hits its limit, or evidence that fails its check, settles nothing: (None, why), and the claim
-    stays UNSETTLED. The rule of 2026-10-09 — search outside, check in ZTL — with the search ours."""
+    stays UNSEARCHED. The rule of 2026-10-09 — search outside, check in ZTL — with the search ours."""
     import zcdcl
     import zlrat
     fixed = {a: v for a, v in k.items() if v in (T, F)}
@@ -833,7 +835,7 @@ def load_claims(path):
     return claims
 
 
-DISPOSITIONS = ("EARNED", "EARNED IF STABLE", "ON CREDIT", "OPEN", "UNSETTLED", "REFUTED IF STABLE", "REFUTED", "E")
+DISPOSITIONS = ("EARNED", "EARNED IF STABLE", "ON CREDIT", "OPEN", "UNSEARCHED", "REFUTED IF STABLE", "REFUTED", "E")
 
 
 def ledger(claims):

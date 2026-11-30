@@ -660,7 +660,7 @@ def sec11_a_public_service_cannot_be_made_to_raise_or_to_stall():
     # 2026-11-30, later: past the form the judge SEARCHES (zcdcl, checked evidence) — no refusal on repeated atoms
     assert not any(i["code"] == "E_TOOBIG" for i in zfl.validate(
         {"claim": "(" + " ^ ".join(rep) + ") <-> (" + " ^ ".join(reversed(rep)) + ")", "rows": _rows(rep)})), \
-        "11 repeated meeting at one node: admitted, the judge decides or says UNSETTLED"
+        "11 repeated meeting at one node: admitted, the judge decides or says UNSEARCHED"
     many = [f"c{i}" for i in range(65)]
     assert any(i["code"] == "E_TOOBIG" for i in zfl.validate(
         {"claim": " & ".join(many), "rows": _rows(many)})), "65 distinct are capped"

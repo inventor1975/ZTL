@@ -332,6 +332,18 @@ def _happened(phi, m, budget=None):
     Поэтому бюджет добавлен во ВХОД, чтобы обходить вход не приходилось."""
     k = _kernel(m)
     v = ev(phi, k)
+    if budget is None:
+        # PAST THE OLD COUNT, THE GRADE GOES BY FORM (2026-11-30). zfl refused every claim with more than
+        # _EXACT_REPEATED repeated plain atoms; it now admits those within zreach's form cap, and on them the grade's
+        # old exact walk is exponential in the COUNT — MEASURED today: six independent blocks "xor of 10 <-> xor of
+        # 10", 60 atoms, width 10: 31 s, all of it zverify._values. So past the count the grade gets the budget of
+        # the old count: over it each bit takes the exact pass `zreach` (lean/ZReach.lean) and refuses aloud only
+        # where that pass refuses by form — `check_budget_never_lies`: a budget never changes a grade, it only
+        # replaces it with a refusal. At or under the count nothing changes: no budget, the old exact path.
+        occ = {}
+        _occurrences(phi, occ)
+        if sum(1 for a, n in occ.items() if n > 1 and m.get(a, Z) in (Z, E)) > _EXACT_REPEATED:
+            budget = 2 ** _EXACT_REPEATED
     g = grade(phi, _grade_marking(m), budget)
     unver = sorted(a for a in _atoms(phi) if m.get(a, Z) == Z)
     gone = sorted(a for a in _atoms(phi) if m.get(a) == E)
@@ -630,9 +642,8 @@ def judge(text, marking=None, budget=None):
         disp = "REFUTED"
         why = (f"false under every read of every occurrence, whatever {_besides(unv, gone)} turn out to be"
                if unv or gone else "grounded false")
-    elif len(repeated) <= _STABLE_CAP:
-        # classics first, decided in ONE place (zread.stable): one value per atom, every completion
-        stable = zread_stable(phi, k)
+    elif (stable := _stable(phi, k, repeated))[0] is not None:
+        stable, stable_why = stable
         if stable in (T, F):
             if_stable = repeated
             what = "true" if stable == T else "false"
@@ -647,8 +658,7 @@ def judge(text, marking=None, budget=None):
         if disp in ("EARNED", "REFUTED") and not _has_const_z(phi):
             if_stable = repeated
             disp += " IF STABLE"
-        why += (f"; stability not searched: {len(repeated)} repeated dirty atoms exceed the cap of {_STABLE_CAP} "
-                f"(2^{len(repeated)} passes)" + ("; settled by the warranty grade instead" if if_stable else ""))
+        why += (f"; stability not searched: {stable[1]}" + ("; settled by the warranty grade instead" if if_stable else ""))
     # EARNED and REFUTED are the forced T and F, nothing else: a hereditary grade without them (only with a
     # constant Z, which no refinement touches) is not a settlement.
     if disp in ("EARNED", "REFUTED") and lv != (T if disp == "EARNED" else F):
@@ -673,7 +683,37 @@ def _has_const_z(phi):
     return phi == Z if isinstance(phi, str) else any(_has_const_z(c) for c in phi[1:])
 
 
-_STABLE_CAP = 16   # repeated dirty atoms enumerated for IF STABLE: 2^16 forced passes at most
+_STABLE_CAP = 16   # repeated dirty atoms enumerated for IF STABLE on the OLD path only (a literal Z in the claim)
+_EXACT_REPEATED = 10   # repeated dirty atoms the grade walks exactly with no budget (zfl.MAX_ATOMS, the old gate)
+
+
+def _stable(phi, k, repeated):
+    """IF STABLE: one value per atom, every completion of the dirty atoms -> (T | F | N, None) or (None, why refused).
+
+    THE CAP IS ON THE FORM, NOT ON THE COUNT (2026-11-30, the curator: «определённые операторы подряд — да, не более
+    10 атомов, но в целом и 1000 работает»). The old path (`zread.stable`) enumerated all 2^r completions of the r
+    repeated dirty atoms, so it was capped at r <= 16 — MEASURED today, every atom dirty: a conjunction of 20 (x -> x)
+    took 11.2 s, 24 more than 60 s, though its conjuncts share nothing. `zreach` enumerates an atom only at the lowest
+    node where two branches meet, and refuses aloud past `zreach.CAP` atoms open at ONE node: the same conjunction of
+    100 is 0.001 s, while "xor of all atoms <-> xor of all atoms" (every atom meets at the root) is refused by its
+    form. The answer is the same set of values: lean/ZReach.lean (zero axioms) — the pass never misses a value — and
+    every value it reports carries a witness re-evaluated by `ev`. A literal Z in the claim is outside ZReach's Fm:
+    there the old path stands, with its old cap. So does every claim with at most _EXACT_REPEATED repeated dirty atoms —
+    the documents zfl admitted before — word for word: on small claims the old path is the cheaper one (MEASURED
+    2026-11-30, 200 s of random formulas: worst 0.08 s on it, 0.82 s with zreach on every claim)."""
+    if len(repeated) <= _EXACT_REPEATED:
+        return zread_stable(phi, k), None
+    if not _has_const_z(phi) and all(v in (T, F, Z) for v in k.values()):
+        import zreach
+        r = zreach.reach(phi, {a: k.get(a, Z) for a in _atoms(phi)}, "completion", max_work=None)
+        if "refused" in r:
+            return None, r["refused"] + " - the classical answer under one value per atom is not searched"
+        vals = r["values"]
+        return (T if vals == frozenset((T,)) else F if vals == frozenset((F,)) else N), None
+    if len(repeated) <= _STABLE_CAP:
+        # classics first, decided in ONE place (zread.stable): one value per atom, every completion
+        return zread_stable(phi, k), None
+    return None, f"{len(repeated)} repeated dirty atoms exceed the cap of {_STABLE_CAP} (2^{len(repeated)} passes)"
 
 
 def _occurrences(phi, acc):

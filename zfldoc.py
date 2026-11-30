@@ -59,17 +59,18 @@ CODE_HELP = {
                         "больше 6 событий истечения в одном документе — эпохальный пол читает "
                         "утверждение по обе стороны каждого (800 событий — 76,7 с, промерено "
                         "27.09.2026); разделите вопрос"),
-    "E_TOOBIG": ("more than 10 atoms NAMED MORE THAN ONCE in the formulas, or more "
-                 "than 64 atoms in all. The exact guarantee branches only on atoms "
-                 "that repeat; an atom named once costs almost nothing (40 read-once "
-                 "atoms: under 0.01 s; 30 repeated atoms in a pigeonhole witness: "
-                 "0.66 s — measured 2026-09-29). Rows are not capped. Split the "
-                 "question, not the table",
-                 "больше 10 атомов, НАЗВАННЫХ БОЛЕЕ ОДНОГО РАЗА, или больше 64 атомов "
-                 "всего. Точная гарантия ветвится только по повторным атомам; атом, "
-                 "названный один раз, почти бесплатен (40 таких — меньше 0,01 с; 30 "
-                 "повторных в формуле о голубях — 0,66 с, промерено 29.09.2026). "
-                 "Строки НЕ ограничены. Делить надо вопрос, а не таблицу"),
+    "E_TOOBIG": ("more than 10 atoms named more than once MEET AT ONE PLACE in the formula "
+                 "(where two of its branches both mention them), or more than 64 atoms in "
+                 "all. The exact guarantee branches only there: 100 conjuncts (x -> x) "
+                 "share nothing and pass, \"xor of 11 <-> xor of 11\" meets at its root "
+                 "and does not (measured 2026-11-30). An atom named once costs almost "
+                 "nothing. Rows are not capped. Split the question, not the table",
+                 "больше 10 атомов, названных более одного раза, СХОДЯТСЯ В ОДНОМ МЕСТЕ "
+                 "формулы (где обе её ветви их называют), или больше 64 атомов всего. "
+                 "Точная гарантия ветвится только там: 100 конъюнктов (x -> x) ничего не "
+                 "делят и проходят, «xor из 11 <-> xor из 11» сходится в корне и не "
+                 "проходит (промерено 30.11.2026). Атом, названный один раз, почти "
+                 "бесплатен. Строки НЕ ограничены. Делить надо вопрос, а не таблицу"),
     "E_NONAME": ("a row without a name", "строка без имени"),
     "E_BADNAME": ("a name a formula could not use",
                   "имя, непригодное для формулы"),

@@ -94,7 +94,26 @@ class _Tree:
         return x
 
 
-def reach(phi, marking, mode="completion", cap=CAP):
+def width(phi, dirty=None):
+    """THE FORM MEASURE `reach` refuses on, read off the tree without enumerating anything: the most dirty atoms open
+    at one inner node (enumerated there, or fixed by an ancestor's world and passing through it). `reach` refuses
+    exactly when this exceeds its `cap` (the same two sets, `own` and `ext`, at the same inner nodes); every atom of
+    phi is dirty when `dirty` is None — the worst case of any marking. Read-once atoms add nothing: a conjunction of
+    1000 (x -> x) has width 1, "xor of all <-> xor of all" has width n."""
+    if dirty is None:
+        dirty, stack = set(), [phi]
+        while stack:
+            p = stack.pop()
+            if isinstance(p, str):
+                if p not in VALUES:
+                    dirty.add(p)
+            else:
+                stack.extend(p[1:])
+    tr = _Tree(phi, dirty)
+    return max((len(tr.own.get(i, [])) + len(tr.ext[i]) for i in range(len(tr.label)) if tr.kids[i]), default=0)
+
+
+def reach(phi, marking, mode="completion", cap=CAP, max_work=MAX_WORK):
     """-> {"values": frozenset, "witness": {value: filling}} or {"refused": why}.
     marking: atom -> T / F / Z (Z = dirty). mode "completion": every dirty atom filled T or F; "refinement": a dirty
     atom may also stay Z (zverify's refinements). A witness gives every dirty atom of phi a value (Z = left open)."""
@@ -127,8 +146,8 @@ def reach(phi, marking, mode="completion", cap=CAP):
         if len(leaf_vals) ** len(own) > MAX_WORLDS:
             raise _Refuse(f"{len(leaf_vals)}^{len(own)} worlds at one node (cap {MAX_WORLDS})")
         work[0] += 1
-        if work[0] > MAX_WORK:
-            raise _Refuse(f"more than {MAX_WORK} node evaluations")
+        if max_work is not None and work[0] > max_work:
+            raise _Refuse(f"more than {max_work} node evaluations")
         out = {}
         for world in itertools.product(leaf_vals, repeat=len(own)):
             env2 = dict(env, **dict(zip(own, world))) if own else env

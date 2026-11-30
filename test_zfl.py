@@ -651,14 +651,19 @@ def sec11_a_public_service_cannot_be_made_to_raise_or_to_stall():
     assert not any(i["code"] == "E_TOOBIG" for i in zfl.validate(
         {"claim": " & ".join(once), "rows": _rows(once)})), "40 atoms named once are not capped"
     rep = [f"b{i}" for i in range(11)]
-    assert any(i["code"] == "E_TOOBIG" for i in zfl.validate(
-        {"claim": " & ".join(f"({x} | ~{x})" for x in rep), "rows": _rows(rep)})), "11 repeated are capped"
     assert not any(i["code"] == "E_TOOBIG" for i in zfl.validate(
         {"claim": " & ".join(f"({x} | ~{x})" for x in rep[:10]), "rows": _rows(rep[:10])})), "10 repeated pass"
+    # 2026-11-30: past 10 repeated the FORM decides (zreach.width, MAX_SHARED): 11 conjuncts (b | ~b) meet nowhere
+    # (width 1) and pass; "xor of 11 <-> xor of 11" meets at its root (width 11) and is capped.
+    assert not any(i["code"] == "E_TOOBIG" for i in zfl.validate(
+        {"claim": " & ".join(f"({x} | ~{x})" for x in rep), "rows": _rows(rep)})), "11 repeated, width 1, pass"
+    assert any(i["code"] == "E_TOOBIG" for i in zfl.validate(
+        {"claim": "(" + " ^ ".join(rep) + ") <-> (" + " ^ ".join(reversed(rep)) + ")", "rows": _rows(rep)})), \
+        "11 repeated meeting at one node are capped"
     many = [f"c{i}" for i in range(65)]
     assert any(i["code"] == "E_TOOBIG" for i in zfl.validate(
         {"claim": " & ".join(many), "rows": _rows(many)})), "65 distinct are capped"
-    print("   plain atoms: 10 REPEATED, 64 in all (read-once ones cost nothing): ok")
+    print("   plain atoms: 10 REPEATED unless no more than 10 meet at one node; 64 in all: ok")
     big = {"claim": "*".join(["a"] * 200) + " > b", "rows": [
         {"name": "a", "means": "a", "status": "verified", "ground": "doc", "value": "1" + "0" * 1000},
         {"name": "b", "means": "b", "status": "verified", "ground": "doc", "value": "1"}]}

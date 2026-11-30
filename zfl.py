@@ -859,6 +859,33 @@ MAX_FORMULA_CHARS = 2000
 MAX_EVENTS = 6
 
 
+def _form_fits(doc, rows):
+    """True when the claim as the judge reads it, and every defined ground, are within zreach's form cap (see the cap
+    note in `validate`). Any doubt is False — the old refusal."""
+    try:
+        import zreach
+        texts = []
+        claim = normalise((doc.get("claim") or "").strip(), rows)
+        inl = inline_definitions(claim, rows) if claim else None
+        texts += [inl or claim]                # what `run` hands the judge (a cyclic system: cyclic_stable, own cap)
+        texts += [(r.get("ground") or "") for r in rows if (r.get("status") or "") == "defined"]
+        for t in texts:
+            if not t.strip():
+                continue
+            if _reading_atoms(t)[1]:
+                return False                   # comparisons: the reading's own atoms, not measured here
+            if zreach.width(formalize(t)) > MAX_SHARED:
+                return False
+        return True
+    except Exception:
+        return False
+
+
+MAX_SHARED = 10    # repeated atoms open at ONE node of the formula the judge reads (zreach.width) — the old number on
+                   # the right measure. MEASURED 2026-11-30, 187k random formulas <= 2000 chars, all atoms dirty: worst
+                   # zfl.run 3.6 s at width 12, 1.3 s at width <= 10.
+
+
 def validate(doc):
     """Machine-readable issues, addressed to a CELL. The repair loop and the
     form's inline errors read the same list — `where` is `row 2 / ground`
@@ -937,12 +964,20 @@ def validate(doc):
     # So: repeated plain atoms <= 10 (the old number, now on the only part that
     # costs), all plain atoms <= 64 (a generous ceiling on the table, not on cost).
     _repeated = {a for a in _used if _seen[a] > 1}
-    if len(_repeated) > MAX_ATOMS:
+    # THE FORM, NOT THE COUNT (2026-11-30, the curator: «определённые операторы подряд — да, не более 10 атомов, но в
+    # целом и 1000 работает»). The count above is now only the TRIGGER: past it, the formula the judge will actually
+    # read (the claim with its definitions written out, `inline_definitions`) and every defined ground are measured
+    # by `zreach.width` — the most repeated atoms open at ONE node, where the exact guarantee branches. Within
+    # MAX_SHARED the judge decides IF STABLE through `zreach` (ztljudge._stable) and the grade through it too
+    # (zverify._reach_exact). MEASURED 2026-11-30, every atom dirty: 100 conjuncts (x -> x) — width 1, refused here
+    # before; "xor of all <-> xor of all" — width n, still refused. Where the form cannot be read (comparisons, a
+    # cyclic definition, a parse failure) the old count refusal stands: conservative, never wider than before.
+    if len(_repeated) > MAX_ATOMS and not _form_fits(doc, rows):
         issues.append(_issue("error", "E_TOOBIG", "table",
                              f"{len(_repeated)} plain atoms occur more than once in the "
-                             f"formulas: the exact guarantee branches on each of them, "
-                             f"so they are capped at {MAX_ATOMS} (atoms named once cost "
-                             f"almost nothing — split the question)"))
+                             f"formulas and more than {MAX_SHARED} of them meet at one place "
+                             f"in the formula (or its form could not be read): the exact "
+                             f"guarantee branches there — split the question"))
     if len(_used) > MAX_DISTINCT_ATOMS:
         issues.append(_issue("error", "E_TOOBIG", "table",
                              f"{len(_used)} plain atoms in the formulas: capped at "

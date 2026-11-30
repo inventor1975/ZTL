@@ -1,7 +1,7 @@
 ZTL — the theorem inventory
 ============================================================
 
-5607 theorems across 292 modules, all on the empty axiom list.
+5699 theorems across 294 modules, all on the empty axiom list.
 
 Every theorem below is machine-checked by the Lean 4 kernel
 on the EMPTY axiom list (no Classical.choice, no Quot.sound,
@@ -6225,4 +6225,100 @@ inventory/axiom_audit.py, which re-checks every line in CI.
     QZ28C.inconsistent
     QZ28C.inconsistent2
     QZ28C.check_sees
+
+## QZ29.lean  (35)
+    QZ29.trc_congr
+    QZ29.trc_add
+    QZ29.trc_negM
+    QZ29.trc_zero
+    QZ29.trc_comm
+    QZ29.self_neg_zero
+    QZ29.ones_ne
+    QZ29.trc_one_ne
+    QZ29.ngc
+    QZ29.negM_mul
+    QZ29.mul_negM
+    QZ29.trc_anti_zero
+    QZ29.anti_mul
+    QZ29.half_trc
+    QZ29.step_ne
+    QZ29.comm_has
+    QZ29.comm_mem
+    QZ29.pm_le_l
+    QZ29.pm_le_r
+    QZ29.top_ne
+    QZ29.sq_str
+    QZ29.ne_bot
+    QZ29.consistent
+    QZ29.excl
+    QZ29.not_opposite
+    QZ29.not_opposite_neg
+    QZ29.witness_not_le
+    QZ29.witness_not_le_neg
+    QZ29.start_w
+    QZ29.step_w
+    QZ29.keep_w
+    QZ29.fixr_k
+    QZ29.fixr_e
+    QZ29.fixr_mul
+    QZ29.fixr_congr
+
+## QZ29C.lean  (57)
+    QZ29C.nd
+    QZ29C.qs
+    QZ29C.rq0
+    QZ29C.tied
+    QZ29C.fk0
+    QZ29C.fk1
+    QZ29C.fk2
+    QZ29C.fk3
+    QZ29C.ce0
+    QZ29C.below
+    QZ29C.verdict
+    QZ29C.hs0
+    QZ29C.hs1
+    QZ29C.hs2
+    QZ29C.hs3
+    QZ29C.t0
+    QZ29C.kz1
+    QZ29C.t1
+    QZ29C.b1
+    QZ29C.kz2
+    QZ29C.dk2
+    QZ29C.t2
+    QZ29C.b2
+    QZ29C.kz3
+    QZ29C.dk3
+    QZ29C.t3
+    QZ29C.b3
+    QZ29C.kz4
+    QZ29C.dk4
+    QZ29C.t4
+    QZ29C.b4
+    QZ29C.consistent
+    QZ29C.not_opposite
+    QZ29C.check_sees
+    QZ29CU.nd
+    QZ29CU.qs
+    QZ29CU.rq0
+    QZ29CU.tied
+    QZ29CU.hs0
+    QZ29CU.t0
+    QZ29CU.kz1
+    QZ29CU.t1
+    QZ29CU.b1
+    QZ29CU.consistent
+    QZ29CU.Wt.hq0
+    QZ29CU.Wt.u0
+    QZ29CU.Wt.cz1
+    QZ29CU.Wt.u1
+    QZ29CU.Wt.row
+    QZ29CU.Wt.ev
+    QZ29CU.Wf.hq0
+    QZ29CU.Wf.u0
+    QZ29CU.Wf.cz1
+    QZ29CU.Wf.u1
+    QZ29CU.Wf.row
+    QZ29CU.Wf.ev
+    QZ29CU.undetermined
 

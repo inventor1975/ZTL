@@ -1,7 +1,7 @@
 ZTL — the theorem inventory
 ============================================================
 
-5699 theorems across 294 modules, all on the empty axiom list.
+5840 theorems across 295 modules, all on the empty axiom list.
 
 Every theorem below is machine-checked by the Lean 4 kernel
 on the EMPTY axiom list (no Classical.choice, no Quot.sound,
@@ -6321,4 +6321,147 @@ inventory/axiom_audit.py, which re-checks every line in CI.
     QZ29CU.Wf.row
     QZ29CU.Wf.ev
     QZ29CU.undetermined
+
+## ZFine.lean  (141)
+    ZFine.dv_TTTT_1
+    ZFine.dv_TTTT_2
+    ZFine.dv_TTTT_3
+    ZFine.dv_TTTT_4
+    ZFine.dv_TTTF_1
+    ZFine.dv_TTTF_2
+    ZFine.dv_TTTF_3
+    ZFine.dv_TTTF_4
+    ZFine.dv_TTFT_1
+    ZFine.dv_TTFT_2
+    ZFine.dv_TTFT_3
+    ZFine.dv_TTFT_4
+    ZFine.dv_TTFF_1
+    ZFine.dv_TTFF_2
+    ZFine.dv_TTFF_3
+    ZFine.dv_TTFF_4
+    ZFine.dv_TFTT_1
+    ZFine.dv_TFTT_2
+    ZFine.dv_TFTT_3
+    ZFine.dv_TFTT_4
+    ZFine.dv_TFTF_1
+    ZFine.dv_TFTF_2
+    ZFine.dv_TFTF_3
+    ZFine.dv_TFTF_4
+    ZFine.dv_TFFT_1
+    ZFine.dv_TFFT_2
+    ZFine.dv_TFFT_3
+    ZFine.dv_TFFT_4
+    ZFine.dv_TFFF_1
+    ZFine.dv_TFFF_2
+    ZFine.dv_TFFF_3
+    ZFine.dv_TFFF_4
+    ZFine.dv_FTTT_1
+    ZFine.dv_FTTT_2
+    ZFine.dv_FTTT_3
+    ZFine.dv_FTTT_4
+    ZFine.dv_FTTF_1
+    ZFine.dv_FTTF_2
+    ZFine.dv_FTTF_3
+    ZFine.dv_FTTF_4
+    ZFine.dv_FTFT_1
+    ZFine.dv_FTFT_2
+    ZFine.dv_FTFT_3
+    ZFine.dv_FTFT_4
+    ZFine.dv_FTFF_1
+    ZFine.dv_FTFF_2
+    ZFine.dv_FTFF_3
+    ZFine.dv_FTFF_4
+    ZFine.dv_FFTT_1
+    ZFine.dv_FFTT_2
+    ZFine.dv_FFTT_3
+    ZFine.dv_FFTT_4
+    ZFine.dv_FFTF_1
+    ZFine.dv_FFTF_2
+    ZFine.dv_FFTF_3
+    ZFine.dv_FFTF_4
+    ZFine.dv_FFFT_1
+    ZFine.dv_FFFT_2
+    ZFine.dv_FFFT_3
+    ZFine.dv_FFFT_4
+    ZFine.dv_FFFF_1
+    ZFine.dv_FFFF_2
+    ZFine.dv_FFFF_3
+    ZFine.dv_FFFF_4
+    ZFine.dlin_1
+    ZFine.dlin_2
+    ZFine.dlin_3
+    ZFine.dlin_4
+    ZFine.wtot
+    ZFine.wmix00
+    ZFine.wmix01
+    ZFine.wmix10
+    ZFine.wmix11
+    ZFine.s16_TTTT
+    ZFine.s16_TTTF
+    ZFine.s16_TTFT
+    ZFine.s16_TTFF
+    ZFine.s16_TFTT
+    ZFine.s16_TFTF
+    ZFine.s16_TFFT
+    ZFine.s16_TFFF
+    ZFine.s16_FTTT
+    ZFine.s16_FTTF
+    ZFine.s16_FTFT
+    ZFine.s16_FTFF
+    ZFine.s16_FFTT
+    ZFine.s16_FFTF
+    ZFine.s16_FFFT
+    ZFine.s16_FFFF
+    ZFine.dzero_1
+    ZFine.dzero_2
+    ZFine.dzero_3
+    ZFine.dzero_4
+    ZFine.sum_1
+    ZFine.sum_2
+    ZFine.sum_3
+    ZFine.sum_4
+    ZFine.regroup
+    ZFine.fourmix
+    ZFine.four_x
+    ZFine.two_x
+    ZFine.four_two
+    ZFine.dscale_1
+    ZFine.dscale_2
+    ZFine.dscale_3
+    ZFine.dscale_4
+    ZFine.sum4c
+    ZFine.eight_x
+    ZFine.zero_le_one
+    ZFine.zero_le_two
+    ZFine.zero_le_four
+    ZFine.abs_four
+    ZFine.abs_nfour
+    ZFine.neg_le_abs
+    ZFine.add_abs_nonneg
+    ZFine.sub_abs_nonneg
+    ZFine.one_mul'
+    ZFine.negone_mul
+    ZFine.sg_le_abs
+    ZFine.neg_nonneg_of_nonpos
+    ZFine.abs_eq_sg
+    ZFine.absc
+    ZFine.wts_nonneg
+    ZFine.wts_tot
+    ZFine.wts_mix00
+    ZFine.wts_mix01
+    ZFine.wts_mix10
+    ZFine.wts_mix11
+    ZFine.mixture_of_local
+    ZFine.abs_step
+    ZFine.local_of_mixture
+    ZFine.zero_le_eight
+    ZFine.scale8
+    ZFine.le_of_eight
+    ZFine.local_iff_mixture
+    ZFine.ineq16_of_local
+    ZFine.local_of_ineq16
+    ZFine.cube_chsh_of_ineq16
+    ZFine.ineq16_of_cube_chsh
+    ZFine.local_iff_chsh
+    ZFine.fine
 

@@ -14,6 +14,8 @@ nothing changed: the old exact paths, no budget.
      exact old path (`_EXACT_REPEATED` lifted: zread.stable over all 2^r completions, the grade with no budget); a
      grade differs only by an honest refusal (undetermined / sound-or-better)
   3. cost: the worst accepted document of the random pool stays under a second
+  4. a direct call of the judge past zreach's cap says UNSETTLED (the curator's «да», 2026-11-30): OPEN and ON CREDIT
+     are statements about the completions, and they were not searched
 MEASURED 2026-11-30 before this test was written: 215,636 such claims, 0 differing dispositions or verdicts, 223 grades
 refused, 0 wrong; worst zfl.run of 187k random formulas <= 2000 characters at MAX_SHARED 10: 0.86 s (12: 3.6 s)."""
 import random
@@ -110,11 +112,18 @@ while time.time() < t_end:
     f = gen(rg, atoms, rg.choice([6, 7, 8, 9]))
     if len(f) > zfl.MAX_FORMULA_CHARS:
         continue
-    t = time.time()
+    t = time.process_time()            # CPU time of this process: run_all runs 20-30 stands at once, wall time lies
     zfl.run(doc(f, atoms))
-    worst = max(worst, time.time() - t)
+    worst = max(worst, time.process_time() - t)
     tried += 1
-check(worst < 2.0, f"worst zfl.run over {tried} random documents: {worst:.2f} s (< 2 s; 0.86 s measured on a quiet machine)")
+check(worst < 2.0, f"worst zfl.run over {tried} random documents: {worst:.2f} s CPU (< 2 s; 0.86 s wall on a quiet machine)")
+
+print("### 4. past zreach's cap, a direct call of the judge says UNSETTLED, not OPEN / ON CREDIT")
+y = [f"y{i}" for i in range(14)]
+for f, truth in (("(" + " ^ ".join(y) + ") <-> (" + " ^ ".join(reversed(y)) + ")", "EARNED IF STABLE"),
+                 ("(" + " ^ ".join(y) + ") <-> ~(" + " ^ ".join(reversed(y)) + ")", "REFUTED IF STABLE")):
+    r = ztljudge.judge(f, {a: "Z" for a in y})
+    check(r["disposition"] == "UNSETTLED", f"width 14, really {truth}: {r['disposition']} (was ON CREDIT / OPEN)")
 
 if FAILS:
     print(f"FORM CAP RED: {len(FAILS)} failed")

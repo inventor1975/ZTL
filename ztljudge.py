@@ -567,6 +567,9 @@ def judge(text, marking=None, budget=None):
       ON CREDIT verdict T now, but some completion makes it F — a
                 verification can kill it.
       OPEN      not established — the completions disagree; verify.
+      UNSETTLED not established, and the completions were NOT searched (the claim is past the form cap of
+                `zreach`: too many repeated dirty atoms meet at one node) — so neither OPEN nor ON CREDIT,
+                which are statements about the completions, may be said. The verdict is still given.
       E         not established, and it CANNOT BE: what the claim rests on has
                 no subject. Not a fifth kind of ignorance — the same fourth
                 corner `znumjudge` has reported since 2026-08-12, arriving here
@@ -659,6 +662,16 @@ def judge(text, marking=None, budget=None):
             if_stable = repeated
             disp += " IF STABLE"
         why += (f"; stability not searched: {stable[1]}" + ("; settled by the warranty grade instead" if if_stable else ""))
+        # UNSETTLED, NOT OPEN / ON CREDIT (2026-11-30, the curator's «да»). OPEN says "the completions disagree" and ON
+        # CREDIT "some completion makes it F": both are statements about the completions, and here the completions
+        # were not searched. A label that would depend on a search not made is replaced by one that says so; the
+        # verdict itself (the forward reading) is still given. zfl never sends such a claim (its form cap is below
+        # zreach's), so only a direct call of the judge can meet it.
+        if not if_stable and disp in ("OPEN", "ON CREDIT"):
+            why = (f"not settled, and the completions were not searched ({stable[1]}): the verdict is {v} now; "
+                   f"verify {unv} to settle it outright" if unv else
+                   f"not settled, and the completions were not searched ({stable[1]}): the verdict is {v} now")
+            disp = "UNSETTLED"
     # EARNED and REFUTED are the forced T and F, nothing else: a hereditary grade without them (only with a
     # constant Z, which no refinement touches) is not a settlement.
     if disp in ("EARNED", "REFUTED") and lv != (T if disp == "EARNED" else F):
@@ -670,7 +683,7 @@ def judge(text, marking=None, budget=None):
             disp, why = "OPEN", "not established"
     # The declaration is billed, always — an absence that removes a settlement
     # is a claim about the world, and must be contestable as one.
-    joint = ([] if disp in ("EARNED", "REFUTED", "E") or disp.endswith("IF STABLE")
+    joint = ([] if disp in ("EARNED", "REFUTED", "E", "UNSETTLED") or disp.endswith("IF STABLE")
              else _joint(phi, _full(phi, marking), unv))
     if joint:
         why += (f"; and NO SINGLE ground moves it — {joint} must be filled"
@@ -770,7 +783,7 @@ def load_claims(path):
     return claims
 
 
-DISPOSITIONS = ("EARNED", "EARNED IF STABLE", "ON CREDIT", "OPEN", "REFUTED IF STABLE", "REFUTED", "E")
+DISPOSITIONS = ("EARNED", "EARNED IF STABLE", "ON CREDIT", "OPEN", "UNSETTLED", "REFUTED IF STABLE", "REFUTED", "E")
 
 
 def ledger(claims):

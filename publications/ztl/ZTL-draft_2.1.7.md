@@ -1787,7 +1787,11 @@ IF STABLE. The dispositions read a claim through the readings and the cleanings 
 is reported beside them, and on such formulas the two differ by design. The judge names the
 repeated dirty atoms: enough for that, not necessarily the fewest ((r ∨ r) ∨ ¬(p ∧ ¬p) names r
 beside p). REFUTED and REFUTED IF STABLE mirror them; ON CREDIT is T now with the completions
-disagreeing, OPEN not T now with the completions disagreeing. The judge's grant, EARNED or EARNED
+disagreeing, OPEN not T now with the completions disagreeing. Both say how the completions stand, so neither
+is said when the completions were not searched: a claim on which too many repeated dirty atoms meet at one node of the
+formula (more than the cap of `zreach`, the pass that decides the cleanings) is UNSETTLED, its verdict still given
+(2026-11-30; ZFL's validator refuses such a claim before the judge, so only a direct call of the judge meets it).
+The judge's grant, EARNED or EARNED
 IF STABLE, is exactly classical evaluation over all completions (`grant_iff_enum`). Under the
 dirty criterion every EARNED IF STABLE is a wrong grant — wrong as a warranty of the reading, not a
 failed law: the laws of the matrix among them, non-contradiction first, remain laws; under the stable

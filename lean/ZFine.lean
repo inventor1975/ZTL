@@ -23,8 +23,8 @@ h3 +−+−, h4 +−−+), mutually orthogonal. With d_k = <E, h_k> (the coordin
      through the 16 sign combinations Σ s_k d_k ≤ 4, which are exactly 4·(±E(x,y)) ≤ 4 and 2·(±CHSH) ≤ 4.
 
 For EVERY ordered field of the kernel (`ZNet.OF`). The mixture is stated with total weight 8 (8·E), so that no division
-is needed. NOT CLAIMED: Fine's full theorem with marginals (here the correlator form, the form of the QZ judge's layer
-for averages); novelty — the mathematics is Fine's (1982) and the cross-polytope picture is known; what is ours is the
+is needed. NOT CLAIMED HERE: Fine's full theorem with marginals (here the correlator form, the form of the QZ judge's
+layer for averages; the full theorem is ZFineFull.lean); novelty — the mathematics is Fine's (1982) and the cross-polytope picture is known; what is ours is the
 reading (the mixture of STABLE readings = ZTL's "if stable") and the proof on the empty axiom list.
 -/
 

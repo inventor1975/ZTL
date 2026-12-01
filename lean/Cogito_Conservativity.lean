@@ -80,12 +80,15 @@ theorem thinking_preserved (M : ThoughtModel) (o : M.Event → Prop)
 where the witnessed thinking is owned and an extension where NOTHING is
 owned — with identical thinking-facts, the witnessed occurrence included.
 The second is Lichtenberg's world: es denkt, and nobody is home.  Hence no
-ownership claim is entailed by the thinking-facts, in either direction. -/
+ownership claim is entailed by the thinking-facts, in either direction.
+(Stated on the two extensions of M themselves, the witnessed thinking named
+and the thinking-identity in the statement: 2026-12-02; before, the
+statement fixed only the type of events.) -/
 theorem bearer_underdetermined (M : ThoughtModel) :
-    (∃ N : BearerModel, N.Event = M.Event ∧ (∃ e, N.Owned e))
-    ∧ (∃ N : BearerModel, N.Event = M.Event ∧ ¬ (∃ e, N.Owned e)) :=
-  ⟨⟨extend M (fun _ => True), rfl, ⟨M.witness, trivial⟩⟩,
-   ⟨extend M (fun _ => False), rfl, fun ⟨_, h⟩ => h⟩⟩
+    (extend M (fun _ => True)).Owned M.witness
+    ∧ ¬ (∃ e, (extend M (fun _ => False)).Owned e)
+    ∧ (∀ (o : M.Event → Prop) (e : M.Event), (extend M o).Thinking e ↔ M.Thinking e) :=
+  ⟨trivial, fun ⟨_, h⟩ => h, fun _ _ => Iff.rfl⟩
 
 /-- SENSUS EST, ERGO EST — the curator's emendation (V. Reznik, 2026-05,
 measured 2026-08-08).  From a witnessed occurrence the existence of
@@ -110,9 +113,9 @@ coexists with total ownerlessness.  Packaged for citation: same events,
 same thinkings, everything owned and nothing owned — two extensions of one
 thinking model. -/
 theorem bridge_necessary (M : ThoughtModel) :
-    (∃ N : BearerModel, N.Owned = fun _ => True)
-    ∧ (∃ N : BearerModel, N.Owned = fun _ => False) :=
-  ⟨⟨extend M (fun _ => True), rfl⟩, ⟨extend M (fun _ => False), rfl⟩⟩
+    (∀ e : M.Event, (extend M (fun _ => True)).Owned e)
+    ∧ (∀ e : M.Event, ¬ (extend M (fun _ => False)).Owned e) :=
+  ⟨fun _ => trivial, fun _ h => h⟩
 
 /-! ## Verdict
 

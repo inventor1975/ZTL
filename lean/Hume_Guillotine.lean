@@ -68,12 +68,14 @@ theorem facts_preserved (M : DescModel) (o : M.Act → Prop) (a : M.Act) :
 some act ought to be done and an extension where no act ought to be done —
 with identical descriptive facts.  Hence no contingent ought-sentence is
 entailed by the descriptions, in either direction: two models of the same
-descriptions disagree on it. -/
+descriptions disagree on it.  (Stated on the two extensions of M themselves,
+with the facts-identity in the statement: 2026-12-02; before, the statement
+fixed only the type of acts.) -/
 theorem ought_underdetermined (M : DescModel) :
-    (∃ N : NormedModel, N.Act = M.Act ∧ (∃ a, N.Ought a))
-    ∧ (∃ N : NormedModel, N.Act = M.Act ∧ ¬ (∃ a, N.Ought a)) :=
-  ⟨⟨extend M (fun _ => True), rfl, ⟨M.witness, trivial⟩⟩,
-   ⟨extend M (fun _ => False), rfl, fun ⟨_, h⟩ => h⟩⟩
+    (∃ a, (extend M (fun _ => True)).Ought a)
+    ∧ ¬ (∃ a, (extend M (fun _ => False)).Ought a)
+    ∧ (∀ (o : M.Act → Prop) (a : M.Act), (extend M o).Fact a ↔ M.Fact a) :=
+  ⟨⟨M.witness, trivial⟩, fun ⟨_, h⟩ => h, fun _ _ => Iff.rfl⟩
 
 /-- THE BRIDGE, AND ONLY THE BRIDGE.  Add the normative premise "whatever has
 the fact ought not be done" (a bridge: it MENTIONS ought) and the derivation
@@ -88,9 +90,9 @@ theorem bridge_delivers (N : NormedModel)
 opposite norm.  Packaged for citation: same act, same facts, ought and
 not-ought — in two extensions of one descriptive model. -/
 theorem bridge_necessary (M : DescModel) :
-    (∃ N : NormedModel, N.Ought = fun _ => True)
-    ∧ (∃ N : NormedModel, N.Ought = fun _ => False) :=
-  ⟨⟨extend M (fun _ => True), rfl⟩, ⟨extend M (fun _ => False), rfl⟩⟩
+    (∀ a : M.Act, (extend M (fun _ => True)).Ought a)
+    ∧ (∀ a : M.Act, ¬ (extend M (fun _ => False)).Ought a) :=
+  ⟨fun _ => trivial, fun _ h => h⟩
 
 /-! ## Verdict
 

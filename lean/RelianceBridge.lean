@@ -265,8 +265,11 @@ theorem inert_when_all_verified (b : Nat → Bool) (φ : Fm) :
     evalF (fun n => emb (b n)) φ = emb (cval b φ) :=
   evalF_agrees b φ
 
-/-- **Nothing gained on tautologies.** Every ZTL tautology is already a
-classical one, so the layer never manufactures a new law. -/
+/-- **Nothing gained on tautologies.** Every ZTL tautology (T under every
+valuation, Z allowed anywhere) is already a classical one, so the layer
+never manufactures a new tautology. Laws counted with their marking are a
+different count: there ZTL has strictly more (`V.strictly_more_laws`,
+`ZStrength.lean`), each implying the classical law of the same formula. -/
 theorem no_new_laws (φ : Fm) (h : ∀ v : Nat → V, evalF v φ = T) :
     ∀ b : Nat → Bool, cval b φ = true :=
   ztl_taut_is_classical φ h

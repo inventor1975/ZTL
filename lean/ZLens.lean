@@ -3,7 +3,11 @@ import ZDirty
 import ZRead
 
 /-!
-# ZLens — what ZTL adds to classical logic, and why it cannot overtake it. Zero axioms.
+# ZLens — what the judge's strict verdict adds to classical logic, and why it cannot overtake classical consequence. Zero axioms.
+
+Scope (2026-12-02): this file is about VERDICTS. About LAWS — a formula together with its marking — ZTL has
+strictly more than classical logic (`ZStrength.lean`: `V.strictly_more_laws`, `V.proper_conservative_extension`);
+the two statements are about different objects and both hold.
 
 One statement, assembled from pieces already proved elsewhere (`ClassicalAgreement`, `ZDirty`).
 Nothing in it is new mathematics; the point is to say in one place what the lens is.
@@ -24,7 +28,7 @@ reading of every occurrence (`ZRead.earnedR` / `refutedR`). With that:
 
 Hence, as theorems (scope: propositional formulas, independent atoms, checked values taken as given,
 the STRICT verdict only — EARNED IF STABLE is not covered):
-* "never ahead of classical": by 2 a strict verdict is a classical consequence of the checked atoms
+* "the strict verdict is never ahead of classical consequence": by 2 a strict verdict is a classical consequence of the checked atoms
   taken as premises, never more; by 5, with nothing checked, it is a classical tautology. By 4 it is
   sometimes LESS decisive (the stable reading grants `p → p`; the loss belongs to the strict verdict).
 * "what it adds": by 1 and 3 the record of which claims the checks so far already settle, a record

@@ -25,20 +25,21 @@ The report carries **two registers side by side**:
 | field | register | question it answers |
 |---|---|---|
 | `disposition`, `verdict`, `grade` | greedy | do I sign this, and how well is it held up? |
-| `lazy` | Kleene | is the matter still running (`Z`) or settled? |
+| `forced` | forced reading | is the claim T or F under every read of every occurrence (`T` / `F`), or not forced (`N`)? (Named `lazy` before 2026-11-22, when the strong Kleene register was removed.) |
 | `dirty` (also returned as `unverified`) | — | the dirty atoms the verdict rests on — every hole |
-| `pending` | Kleene label | the holes still holding the answer up |
+| `pending` | label of the forced reading | the holes still holding the answer up (empty when the forced reading decides) |
 
-**Dispositions** (since 2026-10-29: seven):
+**Dispositions** (since 2026-11-30: seven, plus `E`):
 
 | disposition | meaning |
 |---|---|
-| `EARNED` | T under every read of every occurrence (strong Kleene T): true whatever the dirty atoms turn out to be, even if each occurrence is read on its own |
+| `EARNED` | T under every read of every occurrence (the forced T): true whatever the dirty atoms turn out to be, even if each occurrence is read on its own |
 | `EARNED IF STABLE` | not settled read by read, but T in every cleaning (every completion of the dirty atoms by T or F): true once they are verified, to either value; for a claim about the world, if each dirty atom stands for one fact at all its occurrences (between check and use; in premise and conclusion). On a formula about the mark itself the cleaning decides: `~(p = p)` (p is dirty) is `REFUTED IF STABLE`. `if_stable` names the repeated dirty atoms — enough to make every atom stable, not necessarily the fewest. Verify the dirty atoms to settle it. |
 | `ON CREDIT` | T now, and the completions disagree: a verification can overturn it |
 | `OPEN` | not T now, and the completions disagree: not established |
+| `UNSEARCHED` | not established, and nothing checked says how the completions stand: the claim is past the exact pass's cap for repeated dirty atoms and the judge's own searcher `zcdcl` brought no evidence within its limit. The verdict is still given. |
 | `REFUTED IF STABLE` | the mirror of `EARNED IF STABLE`: F in every completion |
-| `REFUTED` | F under every read of every occurrence (strong Kleene F) |
+| `REFUTED` | F under every read of every occurrence (the forced F) |
 | `E` | unjudgeable: what the claim rests on has no subject |
 
 `if_stable` is empty except on the two `IF STABLE` dispositions. Examples, all
@@ -130,10 +131,13 @@ Classes: `PARADOX` (0 models, incurable), `INTRINSIC` (1 model, forced),
 `UNDERDETERMINED` (≥2, cured by stipulation), `INPUT` (dirty),
 `DOWNSTREAM` (infected, culprits named).
 
-**Two registers, and mixing them is the classic slip.** The passport reads
-the LAZY register (Z propagates: what kind of refusal is this?); the judge
-reads the GREEDY one (Z collapses: do I sign this or not?). The same cell
-can be Z in one and F in the other, and that is not a contradiction.
+**Two readings, and mixing them is the classic slip.** The passport reads
+the grounding (an ungrounded sentence stays at phase N: what kind of refusal
+is this?); the judge reads the greedy tables (no compound is Z: do I sign
+this or not?). The same cell can be N in one and F in the other, and that
+is not a contradiction. (Before 2026-11-22 the passport's reading was called
+the LAZY register and identified with strong Kleene logic; that register was
+removed.)
 
 ## For humans, not for scripts
 

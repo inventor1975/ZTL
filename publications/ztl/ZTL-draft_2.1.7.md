@@ -1,7 +1,7 @@
 # ZTL — Zero-Trust Logic — v2.1.7
 
-**V. Reznik. Preprint, v2.1.7 — DRAFT of 2026-11-28, not yet deposited: the version DOI
-is reserved at deposit and replaces this line
+**V. Reznik. Preprint, v2.1.7 — 2026-12-01. Version DOI:
+[10.5281/zenodo.24729956](https://doi.org/10.5281/zenodo.24729956)
 (this file is the source; the PDF is built by `publications/ztl/mkpreprint.py`).
 Concept DOI:
 [10.5281/zenodo.21318981](https://doi.org/10.5281/zenodo.21318981)**
@@ -3858,7 +3858,7 @@ v1.2: [10.5281/zenodo.21440066](https://doi.org/10.5281/zenodo.21440066);
 v1.1: [10.5281/zenodo.21323552](https://doi.org/10.5281/zenodo.21323552);
 v1.0: [10.5281/zenodo.21318982](https://doi.org/10.5281/zenodo.21318982).
 
-v2.1.7 (draft begun 2026-11-13, last revised 2026-11-28, not yet deposited) states the relation to classical logic as a
+v2.1.7 (2026-12-01; draft begun 2026-11-13) states the relation to classical logic as a
 theorem (`ZStrength.lean`, twelve theorems, empty axiom list). A law is a formula with its marking;
 on the all-verified marking ZTL's laws are exactly the classical laws; a law under any marking
 implies the classical law; laws with no atom verified exist, and that layer is not the classical
@@ -3874,6 +3874,11 @@ paradox, the 1068 cautious one-sentence nets gone; Kleene-stated theorems remove
 `curry_kleene_home`, `yablo_lazy_home`, `rd_is_kleene`, `strict_*_iff_kleene`, `where_agrees_nnf`, the semiring
 embedding of `ZProv`, among others). Changed text: §2, §8, §9, §10, §11, §15–19, §27. Corpus (re-measured 2026-11-30): 6,018 theorems
 across 296 modules, all on the empty axiom list; Python and Lean asked the same 611 questions (2026-11-28), zero divergences.
+The same release, 2026-11-30: the judge no longer refuses a formula by form for its repeated atoms — past the cap of its
+exact pass, our conflict-driven searcher `zcdcl` looks for a completion each way and for a refutation (an LRAT
+certificate, checked by the twin of `ZLrat.check`, proved sound); what the search does not settle is UNSEARCHED, its
+verdict still given (§19). Checked before deposit, 2026-12-01: `run_all.py` ALL GREEN, 270 stands and Lean; the
+per-theorem audit 6,018 theorems across 296 modules on the empty axiom list.
 The same draft, 2026-11-28 (Claude Opus 5.5): a correction pass over a referee's findings — the strength theorem's
 domain named wherever a passage seemed to contradict it (laws of the matrix against the judge's warranty, §§3.1, 7,
 10); non-contradiction on a dirty atom said to be a law of the matrix and EARNED IF STABLE, not forced (§3.1); the

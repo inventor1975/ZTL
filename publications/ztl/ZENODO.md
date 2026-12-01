@@ -1,3 +1,13 @@
+**v2.1.7 PREPARED 2026-12-01 (Logik2): draft https://zenodo.org/uploads/24729956, reserved version DOI
+10.5281/zenodo.24729956 — NOT published; the curator reads it and presses Publish.** Filled by deposit.py
+--into-draft: exactly ONE file ZTL-preprint-v2.1.7.pdf, 550621 bytes, md5 28c4bf6ee49809ab0ff2ff26665501d8 equal to
+the repository copy (the inherited v2.1.6 PDF deleted, 204); version 2.1.7; 54 keywords (as v2.1.6); cc-by-4.0;
+preprint; date Created 2026-12-01; creator Reznik, Vitaly with ORCID; Repository URL github.com/inventor1975/ZTL;
+isNewVersionOf 10.5281/zenodo.23776523 (resource type publication-preprint) and three isSupplementedBy GitHub links
+(resource type software, set through the RDM draft). Description: ZENODO-v2.1.7-description.md (prose gate: one review
+round, decision in its .zfl). Before the build: preflight GREEN, run_all ALL GREEN (270 stands + Lean), axiom audit
+6,018/296, link check green.
+
 **v2.1.6 PUBLISHED 2026-10-29 (by the curator): version DOI 10.5281/zenodo.23776523**
 (https://zenodo.org/records/23776523). The judge's dispositions by strong Kleene and by cleanings (the compositional and
 thorough semantics of three-valued model checking); ZComplete, ZSpeaks, ZBochvar, ZClone directional completeness, ZDirty

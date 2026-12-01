@@ -2,6 +2,19 @@
 
 Changes to what a client of `ztljudge` receives. Announced here before anything is retired.
 
+## 2026-11-22 … 2026-11-30 — the pure branch (preprint v2.1.7)
+
+- The output field `lazy` is renamed `forced` (`N` for "not forced"): `EARNED` / `REFUTED` are the forced T / F — every
+  reading of every occurrence — computed in one pass by rules proved from the readings (`lean/ZRead.lean`,
+  `lean/ZForced.lean`). The dispositions are unchanged on 48,384 cells. No Kleene table is postulated any longer.
+- Grounding reads classics first (the passport): a sentence is grounded when its definition is classically true (false)
+  under every value of every open atom. Changes, all corrections: the strong liar, revenge and the Henkin-style sentence
+  are grounded by their form; Curry with ⊥ := s∧¬s is a paradox.
+- A formula with many repeated atoms is no longer refused by form (`E_TOOBIG` now only past the hard limits): past the
+  cap of the exact pass, the judge's own conflict-driven searcher (`zcdcl`) looks for a completion each way and for a
+  refutation, an LRAT certificate checked by the twin of `ZLrat.check` (proved sound). What it does not settle within
+  its limit is reported as `UNSEARCHED`, with the verdict still given.
+
 ## 2026-10-29 (evening) — `IF STABLE` decided by completions
 
 - `EARNED` and `REFUTED` are now exactly strong Kleene T and F (the lazy register), nothing else.

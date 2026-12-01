@@ -1,5 +1,11 @@
+**v2.1.7 PUBLISHED 2026-12-01 (by the curator): version DOI 10.5281/zenodo.24729956**
+(https://zenodo.org/records/24729956). Verified against the API WITHOUT a token after publication: version 2.1.7,
+exactly ONE file ZTL-preprint-v2.1.7.pdf, 550621 bytes, md5 28c4bf6ee49809ab0ff2ff26665501d8 equal to the repository
+copy, the four relations with their resource types, 54 keywords, cc-by-4.0, Repository URL, latest of the concept. The
+curator added two fields by hand in the form: language English and copyright "© 2026 Vitaly Reznik" — deposit.py now
+sets both (and the relations' resource types) itself. Source commit 14a8109. Below: the preparation record.
 **v2.1.7 PREPARED 2026-12-01 (Logik2): draft https://zenodo.org/uploads/24729956, reserved version DOI
-10.5281/zenodo.24729956 — NOT published; the curator reads it and presses Publish.** Filled by deposit.py
+10.5281/zenodo.24729956.** Filled by deposit.py
 --into-draft: exactly ONE file ZTL-preprint-v2.1.7.pdf, 550621 bytes, md5 28c4bf6ee49809ab0ff2ff26665501d8 equal to
 the repository copy (the inherited v2.1.6 PDF deleted, 204); version 2.1.7; 54 keywords (as v2.1.6); cc-by-4.0;
 preprint; date Created 2026-12-01; creator Reznik, Vitaly with ORCID; Repository URL github.com/inventor1975/ZTL;

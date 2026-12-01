@@ -688,7 +688,254 @@ def render(lang="en"):
         parts.append(f"<tr><td><code>{_esc(code)}</code></td>"
                      f"<td>{_esc(pick(CODE_HELP.get(code, ('—', '—')), lang))}</td></tr>")
     parts.append("</table>")
+    parts.append(render_output(lang))
     return "\n".join(parts)
+
+
+# ------------------------------------------------------------ what comes back
+#
+# WHAT COMES BACK (2026-12-02, the curator: «генерируй»). The page described
+# only what goes IN; what comes out lived in the code, and the site described
+# it by hand — which drifts at the first change. So the same discipline as the
+# codes: every disposition, warranty grade, passport kind and report section is
+# READ OUT OF THE SOURCE, and `--check` fails on one the page cannot explain.
+# The dispositions, grades and kinds come from the copies of the core both trees
+# share byte for byte; the report sections from this tree's zfl.py (the core's
+# and the studio's differ, so the page shows the sections ITS zfl.py produces,
+# and an entry written for the other tree is noted, not rendered).
+
+def dispositions_in_source():
+    """The dispositions the judge can return (ztljudge.DISPOSITIONS)."""
+    return set(ztljudge.DISPOSITIONS)
+
+
+def grades_in_source():
+    """The warranty grades zverify.grade can return, read out of it."""
+    import zverify
+    src = open(zverify.__file__, encoding="utf-8").read()
+    body = src[src.index("def _grade("):]
+    body = body[:body.index("\ndef ", 1)]
+    return set(re.findall(r'"([a-z][a-z-]+)"', body.split("ats = atoms")[1]))
+
+
+def passport_kinds_in_source():
+    """The passport kinds zpassport emits, read out of it."""
+    import zpassport
+    src = open(zpassport.__file__, encoding="utf-8").read()
+    return set(re.findall(r'\("([A-Z]{4,})",', src))
+
+
+def report_fields_in_source():
+    """The report's sections and the fields run() adds to them, read out of zfl.py."""
+    src = open(zfl.__file__, encoding="utf-8").read()
+    secs = set(re.findall(r'report\["([a-z_]+)"\] *=', src))
+    subs = {f"{a}.{b}" for a, b in re.findall(r'report\["([a-z_]+)"\]\["([a-z_]+)"\] *=', src)}
+    return secs | subs
+
+
+OUT_HEAD = {
+    "en": ("What comes back", "The disposition", "The warranty grade", "The passport of a defined row",
+           "The report, section by section",
+           "One table in, one report out: the judge's disposition of the claim, the grade of its warranty, and a "
+           "section for every instrument the table called. A section that is not there was not called; one that "
+           "is there says what that instrument found."),
+    "ru": ("Что приходит в ответ", "Диспозиция", "Ступень гарантии", "Паспорт определённой строки",
+           "Отчёт, раздел за разделом",
+           "Таблица на входе, один отчёт на выходе: диспозиция утверждения от судьи, ступень его гарантии и раздел "
+           "от каждого прибора, которого таблица позвала. Раздела нет — прибор не звали; раздел есть — он говорит, "
+           "что прибор нашёл."),
+}
+
+DISP_HELP = {
+    "EARNED": ("true under every reading of every occurrence of the unverified values: settled whatever they turn "
+               "out to be",
+               "истинно при каждом прочтении каждого вхождения непроверенных значений: решено, чем бы они ни "
+               "оказались"),
+    "EARNED IF STABLE": ("not settled read by read, but true after every verification of the unverified values, to "
+                         "either answer — provided each keeps one value until then; the judge names which",
+                         "по прочтениям не решено, но истинно после любой проверки непроверенных значений, с любым "
+                         "ответом, — если каждое держит одно значение до тех пор; судья называет какие"),
+    "ON CREDIT": ("true as written now, and some verification would refute it",
+                  "истинно как написано сейчас, и какая-то проверка его опровергнет"),
+    "OPEN": ("not true as written, and the verifications disagree: not established",
+             "не истинно как написано, и проверки расходятся: не установлено"),
+    "UNSEARCHED": ("not established, and nothing checked says how the verifications stand: too many repeated "
+                   "unverified values meet in one place for the exact pass, and the judge's own searcher found no "
+                   "evidence either way within its limit; the value as written is still given",
+                   "не установлено, и ничего проверенного не говорит, как стоят проверки: слишком много повторных "
+                   "непроверенных значений сходится в одном месте для точного прохода, а собственный поисковик судьи "
+                   "в своём пределе не нашёл свидетельства ни туда, ни сюда; значение как написано всё равно дано"),
+    "REFUTED IF STABLE": ("the mirror of EARNED IF STABLE: false after every verification",
+                          "зеркало EARNED IF STABLE: ложно после любой проверки"),
+    "REFUTED": ("false under every reading of every occurrence: settled whatever the unverified values turn out to be",
+                "ложно при каждом прочтении каждого вхождения: решено, чем бы ни оказались непроверенные значения"),
+    "E": ("unjudgeable: the claim rests on a name with no subject (an absent row, or an interval written backwards); "
+          "nothing to verify — repair the claim or withdraw it",
+          "не судимо: утверждение опирается на имя без предмета (отсутствующая строка или интервал, записанный "
+          "задом наперёд); проверять нечего — исправьте утверждение или снимите его"),
+}
+
+GRADE_HELP = {
+    "hereditary": ("no verification of any of the unverified values, in any combination, changes the verdict",
+                   "никакая проверка непроверенных значений, в любом сочетании, не меняет вердикт"),
+    "sound": ("every full verification agrees with the verdict, but a partial one can change it on the way",
+              "каждая полная проверка согласна с вердиктом, но частичная может изменить его по дороге"),
+    "sound-or-better": ("every full verification agrees with the verdict; whether partial ones can change it was not "
+                        "computed within the budget",
+                        "каждая полная проверка согласна с вердиктом; могут ли его изменить частичные, в пределах "
+                        "бюджета не вычислено"),
+    "until-verification": ("some verification changes the verdict: it holds until then",
+                           "какая-то проверка меняет вердикт: он держится до неё"),
+    "undetermined": ("the grade could not be computed within the budget: said, not guessed",
+                     "ступень не удалось вычислить в пределах бюджета: сказано, а не угадано"),
+}
+
+PASSPORT_HELP = {
+    "GROUNDED": ("the grounding gives it a classical value: no passport is needed",
+                 "обоснование даёт ей классическое значение: паспорт не нужен"),
+    "INTRINSIC": ("not grounded, yet exactly one classical model exists: the value is forced, not chosen",
+                  "не обосновано, но классическая модель ровно одна: значение вынуждено, а не выбрано"),
+    "UNDERDETERMINED": ("two or more classical models: open until someone stipulates a value",
+                        "две классические модели или больше: открыто, пока кто-то не установит значение"),
+    "PARADOX": ("no classical model: the refusal is permanent, no act can lift it",
+                "классической модели нет: отказ навсегда, никакой акт его не снимет"),
+    "INPUT": ("an unverified input brought into the system: open until verified",
+              "непроверенный вход, внесённый в систему: открыто до проверки"),
+    "DOWNSTREAM": ("sound itself, but it reads quarantined rows below; the culprits are named",
+                   "сама по себе в порядке, но читает строки в карантине ниже; виновники названы"),
+}
+
+REPORT_HELP = {
+    "judge": ("the claim judged as a whole: verdict (its value as written), disposition, grade, the unverified names "
+              "it rests on, and why",
+              "утверждение, судимое целиком: вердикт (значение как написано), диспозиция, ступень, непроверенные "
+              "имена, на которых оно держится, и почему"),
+    "judge.why": ("the reason in words, with what to verify", "причина словами и что проверить"),
+    "judge.classical_safe": ("every statement the claim reads is verified, so the classical laws, the substitution of "
+                             "equivalents and the excluded middle hold for it",
+                             "каждое утверждение, которое читает утверждение, проверено, поэтому для него верны "
+                             "классические законы, замена равносильных и исключённое третье"),
+    "judge.credit": ("UNREDEEMABLE: the claim is on credit and rests on a row whose ground is refuted or expired, so "
+                     "no later verification can redeem it",
+                     "UNREDEEMABLE: утверждение в кредит и опирается на строку, чьё основание опровергнуто или "
+                     "истекло, поэтому никакая будущая проверка его не погасит"),
+    "judge.unredeemable": ("the rows that make the claim unredeemable", "строки, из-за которых утверждение непогашаемо"),
+    "judge.search_not_proof": ("rows marked verified on a search that found nothing: read as unverified, since a "
+                               "search proves no 'none'",
+                               "строки, помеченные проверенными по поиску, который ничего не нашёл: читаются как "
+                               "непроверенные, ведь поиск не доказывает «нет»"),
+    "judge.chance": ("rows with a degree between 0 and 1: chance, which no document settles",
+                     "строки со степенью между 0 и 1: случай, который не решит никакой документ"),
+    "what_to_check": ("the smallest sets of checks after which the claim is EARNED, REFUTED, or settled either way "
+                      "(SETTLED)",
+                      "наименьшие наборы проверок, после которых утверждение EARNED, REFUTED или решено в любую "
+                      "сторону (SETTLED)"),
+    "check_plan": ("the cheapest order of checks, each next one chosen by the last answer (given a cost of checking "
+                   "on every unverified input; the optimum is a theorem, lean/ZPlan.lean)",
+                   "самый дешёвый порядок проверок, где следующая выбирается по ответу предыдущей (если у каждого "
+                   "непроверенного входа указана цена проверки; оптимальность — теорема, lean/ZPlan.lean)"),
+    "passport": ("the defined rows that the grounding does not settle, by component, with their kind",
+                 "определённые строки, которых обоснование не решает, по компонентам, с их видом"),
+    "passport_rows": ("every defined row: what it holds and how it came out",
+                      "каждая определённая строка: что она держит и чем кончилась"),
+    "numeric": ("the claim read on the numeric floor: values and intervals with units, a disposition, its grade, and "
+                "the next check",
+                "утверждение на числовом этаже: значения и интервалы с единицами, диспозиция, её ступень и "
+                "следующая проверка"),
+    "numeric.verdict": ("the numeric claim's value as written", "значение числового утверждения как написано"),
+    "numeric.grade": ("the numeric verdict's warranty grade", "ступень гарантии числового вердикта"),
+    "numeric.unverified": ("the unverified rows the numbers rest on", "непроверенные строки, на которых стоят числа"),
+    "numeric.comparisons": ("which comparison each internal atom nc1, nc2, … stands for",
+                            "какое сравнение стоит за каждым внутренним атомом nc1, nc2, …"),
+    "numeric.polarity": ("toward T / toward F: which way the verdict leans while it rides bounds that are unearned "
+                         "and load-bearing (so it is held at ON CREDIT, in either direction)",
+                         "toward T / toward F: куда клонится вердикт, пока он едет на незаработанных и несущих "
+                         "границах (поэтому он держится на ON CREDIT, в любую сторону)"),
+    "numeric.missing": ("for a question the table does not determine: the facts that would settle it",
+                        "для вопроса, который таблица не определяет: факты, которые его решат"),
+    "numeric.roots_left": ("roots of an asked quantity that are not lost, only waiting on an unverified row, and what "
+                           "they turn on",
+                           "корни искомой величины, которые не потеряны, а ждут непроверенной строки, и от чего они "
+                           "зависят"),
+    "numeric.implicit": ("one unknown defined implicitly: whether a solution exists and is unique in the region, and "
+                         "how that was shown",
+                         "одна неизвестная, заданная неявно: существует ли решение и единственно ли оно в области, и "
+                         "как это показано"),
+    "numeric.system": ("several unknowns solved as a system: how many solutions, whether the list is complete, and "
+                       "their certificates",
+                       "несколько неизвестных, решённых как система: сколько решений, полон ли список и их "
+                       "сертификаты"),
+    "bounds": ("a bound over the whole box, checked by the kernel: CHECKED, FAILS (with a point), NOT FOUND or "
+               "REFUSED (with the reason)",
+               "граница на весь бокс, проверенная ядром: CHECKED, FAILS (с точкой), NOT FOUND или REFUSED (с "
+               "причиной)"),
+    "epoch": ("for each expiry event: the claim read before and after it, and whether the disposition survives",
+              "для каждого события истечения: утверждение до и после него и переживает ли его диспозиция"),
+    "ledger": ("the rows as entries on documents: each claim's disposition and assurance, a bracket per ground for "
+               "what falls if that ground goes (from the book as declared to the book read strict: the blast "
+               "radius), and the assumption every bracket rests on — that distinct ground names are distinct "
+               "documents",
+               "строки как записи на документах: диспозиция и надёжность каждого утверждения, вилка на каждое "
+               "основание — что падёт, если оно уйдёт (от книги как объявлено до книги, прочитанной строго: "
+               "радиус взрыва), и допущение, на котором стоит каждая вилка, — что разные имена оснований суть "
+               "разные документы"),
+    "receipt": ("the verdict's receipt: the claim, the rows that hold it, the verdict with its grade, the epoch, "
+                "expiries, and a digest that binds them",
+                "квитанция вердикта: утверждение, строки, которые его держат, вердикт со ступенью, эпоха, сроки и "
+                "отпечаток, связывающий их"),
+    "on_stipulation": ("names that earned their status on a ground the document declared as said, not shown",
+                       "имена, заработавшие статус на основании, которое документ объявил сказанным, а не "
+                       "предъявленным"),
+    "demoted_grounds": ("rows that claimed a ground outside the admissible list and were read as unverified",
+                        "строки с основанием вне списка допустимых, прочитанные как непроверенные"),
+    "sets": ("the sets: each set's earned members and non-members, a passport for every undecided cell, and the "
+             "claims over the whole universe",
+             "множества: заработанные члены и не-члены каждого, паспорт для каждой нерешённой клетки и утверждения "
+             "обо всём универсуме"),
+    "degree": ("the claim's degree: the least and greatest probability that it is true, each end proved; with a "
+               "threshold, the disposition against it",
+               "степень утверждения: наименьшая и наибольшая вероятность, что оно истинно, каждый конец доказан; с "
+               "порогом — диспозиция относительно него"),
+}
+
+REPORT_ORDER = ["judge", "judge.why", "judge.classical_safe", "judge.credit", "judge.unredeemable",
+                "judge.search_not_proof", "judge.chance", "what_to_check", "check_plan", "passport", "passport_rows",
+                "numeric", "numeric.verdict", "numeric.grade", "numeric.unverified", "numeric.comparisons",
+                "numeric.polarity", "numeric.missing", "numeric.roots_left", "numeric.implicit", "numeric.system",
+                "bounds", "epoch", "ledger", "receipt", "on_stipulation", "demoted_grounds", "sets", "degree"]
+
+
+def render_output(lang="en"):
+    """The 'what comes back' part of the page, from the source and the tables above."""
+    h = OUT_HEAD.get(lang) or OUT_HEAD["en"]
+    parts = [f"<h2>{_esc(h[0])}</h2><p>{_esc(h[5])}</p>"]
+    order = [d for d in ztljudge.DISPOSITIONS]
+    for title, keys, table in ((h[1], order, DISP_HELP),
+                               (h[2], sorted(grades_in_source(), key=list(GRADE_HELP).index), GRADE_HELP),
+                               (h[3], sorted(passport_kinds_in_source(), key=list(PASSPORT_HELP).index),
+                                PASSPORT_HELP)):
+        parts.append(f"<h3>{_esc(title)}</h3><table>")
+        for k in keys:
+            parts.append(f"<tr><td><code>{_esc(k)}</code></td><td>{_esc(pick(table[k], lang))}</td></tr>")
+        parts.append("</table>")
+    have = report_fields_in_source()
+    parts.append(f"<h3>{_esc(h[4])}</h3><table>")
+    for k in [k for k in REPORT_ORDER if k in have]:
+        parts.append(f"<tr><td><code>{_esc(k)}</code></td><td>{_esc(pick(REPORT_HELP[k], lang))}</td></tr>")
+    parts.append("</table>")
+    return "\n".join(parts)
+
+
+def output_drift():
+    """(missing, stale, other_tree): what the source produces and the page cannot explain (RED), what the page
+    explains and the shared core no longer produces (RED), and report entries written for the other tree (a note)."""
+    missing = ((dispositions_in_source() - set(DISP_HELP)) | (grades_in_source() - set(GRADE_HELP))
+               | (passport_kinds_in_source() - set(PASSPORT_HELP))
+               | (report_fields_in_source() - set(REPORT_HELP)) | (set(REPORT_HELP) - set(REPORT_ORDER)))
+    stale = ((set(DISP_HELP) - dispositions_in_source()) | (set(GRADE_HELP) - grades_in_source())
+             | (set(PASSPORT_HELP) - passport_kinds_in_source()))
+    other = set(REPORT_HELP) - report_fields_in_source()
+    return missing, stale, other
 
 
 def page():
@@ -755,6 +1002,13 @@ def main():
         print(f"        documented but never raised: {sorted(stale)}")
         return 1
     print("  every code the validator raises is documented, and no more")
+    out_missing, out_stale, out_other = output_drift()
+    if out_missing or out_stale:
+        print(f"  RED — output undocumented: {sorted(out_missing)}")
+        print(f"        output documented but never produced: {sorted(out_stale)}")
+        return 1
+    print(f"  every disposition, grade, passport kind and report section is documented"
+          + (f" (written for the other tree, not shown here: {sorted(out_other)})" if out_other else ""))
     if "--check" in sys.argv:
         print("ZFL DOC GREEN — the page and the language agree")
         return 0

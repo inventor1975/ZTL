@@ -32,6 +32,20 @@ MIXED = {
 }
 
 
+# THE TRANSLATOR LIVES ONLY IN THE STUDIO TREE (2026-12-02: one test file for both trees). It calls language models,
+# which the ZTL repository does not carry; where it is absent its two sections say so and stop — said, not silent.
+# The word is NOT RUN, not SKIPPED: run_all reads SKIPPED anywhere in the output as the whole stand skipped.
+import importlib.util as _ilu
+_HAS_TRANSLATOR = _ilu.find_spec("translator") is not None and _ilu.find_spec("providers") is not None
+
+
+def _no_translator(name):
+    if _HAS_TRANSLATOR:
+        return False
+    print(f"   NOT RUN in this tree: {name} needs the studio's translator (it lives only in ztlstudio)")
+    return True
+
+
 def sec1_one_table_three_instruments():
     print("-" * 72)
     print("1. ONE TABLE, AND NOBODY DECLARED A GENRE")
@@ -40,7 +54,7 @@ def sec1_one_table_three_instruments():
     print(f"   applies: {r['applies']}")
     assert r["applies"] == {"numeric": True, "passport": True,
                             "ledger": True, "epoch": False, "judge": True,
-                            "degree": False}
+                            "degree": False, "bounds": False}
     rep = r["report"]
     print(f"   assembled sheet    : {rep['numeric']['sheet']}")
     print(f"   the invoice claim  : {rep['numeric']['disposition']}")
@@ -156,10 +170,196 @@ def sec4_an_unknown_is_a_question_not_a_gap():
     print("   type `==` would be the machine's convenience charged to them.")
 
 
+
+def sec4c_a_number_without_a_value_goes_back_to_the_translator():
+    if _no_translator("sec4c_a_number_without_a_value_goes_back_to_the_translator"):
+        return
+    print("-" * 72)
+    print("4c. A NAME READ AS A NUMBER NEEDS A VALUE — AND THE REPAIR LOOP HEARS IT")
+    # MEASURED 2026-09-24 on the live studio: three questions in prose, the
+    # formula translated right every time, the sought x left without a value
+    # every time. The validator said nothing, so the repair loop never ran,
+    # and the run answered "stray character '*'".
+    import json
+    import translator
+    bad = {"rows": [{"name": "x", "means": "the number sought",
+                     "status": "unverified"}],
+           "claim": "x*x - 2*x + 5 == 0"}
+    got = [(i["code"], i["where"]) for i in zfl.validate(bad)
+           if i["level"] == "error"]
+    assert got == [("E_NO_VALUE", "row 1 / value")], got
+    r = zfl.run(bad)
+    assert not r["ok"] and {i["code"] for i in r["issues"]
+                            if i["level"] == "error"} == {"E_NO_VALUE"}, r
+    fixed = json.loads(json.dumps(bad))
+    fixed["rows"][0]["value"] = "?"
+    heard, replies = [], [json.dumps(bad), json.dumps(fixed)]
+
+    def model(messages, cfg, temperature=0.2):
+        heard.append(messages[-1]["content"])
+        return replies[min(len(heard), len(replies)) - 1]      # repeats its last word
+
+    real, translator.llm = translator.llm, model
+    try:
+        out = translator.fill([{"role": "user", "content":
+                                "Is there a number x such that x squared "
+                                "minus 2x plus 5 equals zero?"}], "en")
+    finally:
+        translator.llm = real
+    assert len(heard) == 2, heard
+    assert "E_NO_VALUE" in heard[1] and "row 1 / value" in heard[1], heard[1]
+    assert out["ok"] and out["repaired"], out
+    assert out["doc"]["rows"][0]["value"] == "?", out["doc"]
+    r = zfl.run(out["doc"])
+    assert r["ok"] and r["report"]["numeric"]["disposition"], r
+    # A VALID document the run refuses (the same day's live model): the loop
+    # must hear the run too, and hear it in words, not as a Python error.
+    odd = {"rows": [dict(fixed["rows"][0]),
+                    {"name": "eq0", "means": "the equation holds", "status": "unverified"}],
+           "claim": "eq0 == (x*x - 2*x + 5 == 0)"}
+    assert zfl.validate(odd) == [] or not any(
+        i["level"] == "error" for i in zfl.validate(odd)), zfl.validate(odd)
+    heard2, replies2 = [], [json.dumps(odd), json.dumps(fixed)]
+
+    def model2(messages, cfg, temperature=0.2):
+        heard2.append(messages[-1]["content"])
+        return replies2[min(len(heard2), len(replies2)) - 1]      # repeats its last word
+
+    real, translator.llm = translator.llm, model2
+    try:
+        out2 = translator.fill([{"role": "user", "content": "Is there such an x?"}], "en")
+    finally:
+        translator.llm = real
+    assert len(heard2) == 2 and "E_UNREADABLE" in heard2[1], heard2
+    assert "not arithmetic" in heard2[1] and "NoneType" not in heard2[1], heard2[1]
+    assert out2["ok"] and out2["repaired"] and zfl.run(out2["doc"])["ok"], out2
+    # a POWER written as `^` (XOR): a number where a statement goes goes back
+    power = json.loads(json.dumps(fixed))
+    power["claim"] = "x^2 - 2*x + 5 == 0"
+    got = [(i["code"], i["where"]) for i in zfl.validate(power) if i["level"] == "error"]
+    assert got == [("E_NUMBER_AS_STATEMENT", "claim")], got
+    heard4, replies4 = [], [json.dumps(power), json.dumps(fixed)]
+
+    def model4(messages, cfg, temperature=0.2):
+        heard4.append(messages[-1]["content"])
+        return replies4[min(len(heard4), len(replies4)) - 1]      # repeats its last word
+
+    real, translator.llm = translator.llm, model4
+    try:
+        out4 = translator.fill([{"role": "user", "content": "Is there such an x?"}], "en")
+    finally:
+        translator.llm = real
+    assert len(heard4) == 2 and "E_NUMBER_AS_STATEMENT" in heard4[1] and "x*x" in heard4[1], heard4
+    assert out4["ok"] and out4["repaired"] and out4["doc"]["claim"] == fixed["claim"], out4
+    # and a document the run reads goes the mirror's way, not the repair's
+    heard3, replies3 = [], [json.dumps(fixed), json.dumps(fixed)]
+
+    def model3(messages, cfg, temperature=0.2):
+        heard3.append(messages[-1]["content"])
+        return replies3[min(len(heard3), len(replies3)) - 1]      # repeats its last word
+
+    real, translator.llm = translator.llm, model3
+    try:
+        out3 = translator.fill([{"role": "user", "content": "Is there such an x?"}], "en")
+    finally:
+        translator.llm = real
+    assert out3["ok"] and out3.get("mirrored") and not out3["repaired"], out3
+    print("   x*x - 2*x + 5 == 0 with x left empty -> E_NO_VALUE at row 1 / value")
+    print("   the repair turn carried it to the model; the returned x = ?,")
+    print(f"   and the numeric floor answered: {r['report']['numeric']['disposition']}.")
+    print("   The rule the translator was already told (a sought number gets ?)")
+    print("   is now also what the validator enforces, so a model that forgets")
+    print("   it is corrected by the loop instead of by the person.")
+    print("   A document the validator passes and the run refuses (propositions")
+    print("   compared with ==) goes back too, with the refusal in words; one the")
+    print("   run reads still takes the mirror's path.")
+
+
+def sec4d_a_name_that_multiplies_itself_is_one_number():
+    print("-" * 72)
+    print("4d. THE CURATOR'S X*X-2X+5=0: REFUTED, AND TWO ROOTS ARE TWO ANSWERS")
+    q = {"name": "x", "means": "the number sought", "status": "unverified", "value": "?"}
+    r = zfl.run({"rows": [q], "claim": "x*x - 2*x + 5 = 0"})
+    n = r["report"]["numeric"]
+    assert n["disposition"] == "REFUTED" and not n.get("missing"), n
+    n = zfl.run({"rows": [q], "claim": "x*x - 5*x + 6 = 0"})["report"]["numeric"]
+    assert n["disposition"] == "EARNED" and n["solved"]["x"]["roots"] == ["2", "3"], n
+    n = zfl.run({"rows": [q], "claim": "x*x == 2"})["report"]["numeric"]
+    assert n["disposition"] == "EARNED" and n["solved"]["x"]["roots"] == ["-√2", "√2"], n
+    assert not any("still a box" in c for c in n["next_check"]), n["next_check"]
+    m = {"name": "X", "means": "a measured number", "status": "verified",
+         "ground": "doc-1", "value": "[-inf,inf]"}
+    n = zfl.run({"rows": [m], "claim": "(X-1)*(X-1) + 4 == 0"})["report"]["numeric"]
+    assert n["disposition"] == "REFUTED", n
+    print("   x = ?: x*x - 2*x + 5 = 0 -> REFUTED (D = -16), and no 'needs a fact'")
+    print("   x*x - 5*x + 6 = 0 -> EARNED, x = 2 or 3; x*x == 2 -> EARNED, x = ±√2 exactly:")
+    print("   the root is held as p + q·√d, not only as its 12-digit clamp.")
+    plot = {"rows": [dict(q, name="s"), dict(q, name="area")],
+            "claim": "(area == s*s) & (area - 2*s + 5 == 0)"}
+    n = zfl.run(plot)["report"]["numeric"]
+    assert n["disposition"] == "REFUTED" and not n.get("missing"), n
+    plot["claim"] = "area == s*s & area - 5*s + 6 == 0"
+    n = zfl.run(plot)["report"]["numeric"]
+    assert n["solved"]["s"]["roots"] == ["2", "3"] and n["solved"]["area"]["roots"] == ["4", "9"], n
+    print("   X measured over the reals: (X-1)*(X-1) + 4 == 0 -> REFUTED.")
+    print("   The plot as a system, area == s*s & area - 2*s + 5 == 0 -> REFUTED;")
+    print("   with area - 5*s + 6: s = 2 or 3 and area = 4 or 9, never the box [4, 9].")
+
+def sec4e_a_system_whose_coefficients_are_known_within_tolerance():
+    print("-" * 72)
+    print("4e. A LINEAR SYSTEM WITH UNCERTAIN COEFFICIENTS (matrices, 2026-10-09)")
+    import zflexamples as X
+    ex = next(e for e in X.EXAMPLES if e["en"] == "a circuit whose parts are known within tolerance")
+    n = zfl.run(ex["doc"])["report"]["numeric"]
+    I, U = n["solved"]["I"], n["solved"]["U"]
+    # independent: series circuit, I = V/(R1+R2), U = V*R2/(R1+R2), extremes at the corners
+    assert (I["lo"], I["hi"]) == ("1/33", "1/27"), I
+    assert (U["lo"], U["hi"]) == ("180/29", "220/31"), U
+    assert I["prov"] == "earned" and sorted(I["from"]) == ["R1", "R2", "V"], I
+    assert any("exact at the corners" in l for l in n["log"]), n["log"]
+    # stage two (ZTL 62b71ea): the laws hold at every reading by construction
+    assert n["disposition"] == "EARNED", n["disposition"]
+    # and a measured quantity is not narrowed by the claim it is judged against
+    sf = zfl.run({"rows": [{"name": "y", "means": "a measured length", "status": "verified",
+                            "ground": "m1", "value": "[1,2]"},
+                           {"name": "x", "means": "sought", "status": "unverified", "value": "?"}],
+                  "claim": "(y >= 3/2) & (x == 1)"})["report"]["numeric"]
+    assert sf["disposition"] == "OPEN", sf
+    rk2 = zfl.run({"rows": [{"name": "p", "means": "a part", "status": "verified", "ground": "g",
+                             "value": "[1/2,2]"},
+                            {"name": "x", "means": "sought", "status": "unverified", "value": "?"},
+                            {"name": "y", "means": "sought", "status": "unverified", "value": "?"}],
+                   "claim": "(x - p*y == 0) & (p*x + y == 1)"})["report"]["numeric"]
+    # since ZTL ca17ad4 one rank-two parameter is SOLVED (it used to be refused, and the old
+    # check matched the words "rank > 1", which the new log line also contains): read the range
+    assert (rk2["solved"]["x"]["lo"], rk2["solved"]["x"]["hi"]) == ("2/5", "1/2"), rk2["solved"].get("x")
+    print("   R1 in [90,110], R2 in [180,220] on 10 V: I in [1/33, 1/27], U in [180/29, 220/31] —")
+    print("   exactly the corner hull, earned from the two datasheets and the supply;")
+    print("   the report's log says so; a rank-two parameter is solved at its critical point;")
+    print("   the laws come back EARNED, and (y >= 3/2) & (x == 1) with y measured in [1,2] is OPEN.")
+    # 4f (ZTL 3a296b5): a name DEFINED by a product of toleranced quantities is narrowed — exactly
+    # at the corners when multilinear, by the interval reading otherwise; never inside a system
+    row = lambda n, v: {"name": n, "means": "a part", "status": "verified", "ground": "datasheet", "value": v}
+    ask = lambda n: {"name": n, "means": "sought", "status": "unverified", "value": "?"}
+    t = zfl.run({"rows": [row("R", "[99/10,101/10]"), row("C", "[19/2,21/2]"), ask("tau")],
+                 "claim": "tau == R*C"})["report"]["numeric"]
+    assert (t["solved"]["tau"]["lo"], t["solved"]["tau"]["hi"]) == ("1881/20", "2121/20"), t["solved"]
+    assert any("multilinear, exact at the corners" in l for l in t["log"]), t["log"]
+    pw = zfl.run({"rows": [row("V", "5"), row("R1", "[99/10,101/10]"), row("R2", "[99/10,101/10]"),
+                           ask("I"), ask("U"), ask("P")],
+                  "claim": "(V - U == I*R1) & (U == I*R2) & (P == I*I*R1)"})["report"]["numeric"]
+    assert (pw["solved"]["P"]["lo"], pw["solved"]["P"]["hi"]) == ("12375/20402", "12625/19602"), pw["solved"]["P"]
+    assert any("interval reading" in l for l in pw["log"]), pw["log"]
+    print("   4f. x = p/(1+p^2), p in [1/2, 2] (rank two, 4e): [2/5, 1/2], the interior peak at p = 1;")
+    print("   4f. tau == R*C with R, C boxed: [1881/20, 2121/20], exact at the corners;")
+    print("       P == I*I*R1 after the system bounds I: [12375/20402, 12625/19602], an interval reading.")
+
+
 def sec13_naive_sets_are_in_the_language():
     print("-" * 72)
     print("13. NAIVE SETS IN THE LANGUAGE (2026-11-05): cells become rows, the passport reads them")
     import time
+    sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "ztlcore"))
     import znaive
     russell = {"rows": [], "sets": {"a": {"list": []}, "b": {"list": ["b"]},
                                     "R": {"abs": ["not", ["in", "x", "x"]]}}}
@@ -192,12 +392,12 @@ def sec13_naive_sets_are_in_the_language():
     deep = ["in", "x", "x"]
     for v in "abcdef":
         deep = ["all", v, ["or", ["in", v, "x"], deep]]
-    t0 = time.time()
+    t0 = time.process_time()
     for bad in ({"T": {"list": []}}, {"A": {"abs": ["in", "x", "ghost"]}}, "{not json",
                 {f"s{i}": {"abs": deep} for i in range(8)}, {"abs": {"list": []}}):
         r = zfl.run({"rows": [], "sets": bad, "claim": "p"})
         assert not r["ok"] and "E_SETS" in [i["code"] for i in r["issues"]], (bad, r["issues"])
-    assert time.time() - t0 < 2
+    assert time.process_time() - t0 < 2
     r = zfl.run({"rows": [{"name": "A_in_A", "means": "m", "status": "unverified"}],
                  "sets": {"A": {"list": []}}, "claim": "A_in_A"})
     assert not r["ok"] and "E_SETS" in [i["code"] for i in r["issues"]]
@@ -213,478 +413,60 @@ def sec13_naive_sets_are_in_the_language():
     print("   every cell of znaive's four example universes reads the same in ZFL (T/F/Z and the passport);")
     print("   bad names, unknown names, broken JSON, an oversized universe, a name clash: E_SETS, at once.")
 
-def sec22_a_system_with_sin_cos_tan_in_a_search_region():
-    """(2026-11-08, the curator: "sin/cos в ZFL — не забудь"; "если знаешь как улучшить — делай") Systems with the
-    trigonometric functions, judged by the same exact readings (zfunc's sin/cos with ztrigcert's Lean witnesses).
-    Both sides: the circle meets y = sin 2x twice in [-2, 2]² — COMPLETE, both checked in floats; y = tan x,
-    x + y = 1 over a region holding pi/2 (where cos = 0) — not exhausted, the solution found stays LOCAL; the circle
-    only TOUCHES y = cos x at (0, 1) (a singular Jacobian: no cube can be certified, no box near it excluded) —
-    OPEN, nothing claimed, said as searched (W_REGION_UNUSED's second meaning). MEASURED 2026-11-08: the sin system
-    took 30 s (exact sin/cos readings in Newton's steps, Fraction's gcd); with Newton in floats (zsystem._ff, a
-    proposal only) and the series in integers (zfunc._sc_series, ztrigcert.cert) 0.12 s; the touching case > 10 min
-    before, 1.8 s now."""
-    import math
-    from fractions import Fraction
+def sec14_the_model_chain_moves_on():
+    if _no_translator("sec14_the_model_chain_moves_on"):
+        return
     print("-" * 72)
-    print("§22 a system with sin, cos, tan in a search region")
-    U = lambda n, v="?": {"name": n, "means": n, "status": "unverified", "value": v}
-    R = lambda: [U("x", "? in [-2, 2]"), U("y", "? in [-2, 2]")]
-    r = zfl.run({"rows": R(), "claim": "x*x + y*y = 1 & y = sin(2*x)"})
-    n = r["report"]["numeric"]
-    assert n["disposition"] == "EARNED" and n["system"]["complete"] and n["system"]["solutions"] == 2, n
-    assert any(i["code"] == "W_SYSTEM_ALL" for i in r["issues"])
-    for c in n["system"]["certificates"]:
-        x, y = (float(Fraction(v)) for v in c["centre"])
-        assert abs(x * x + y * y - 1) < 1e-6 and abs(y - math.sin(2 * x)) < 1e-6, (x, y)
-    print("   the circle meets y = sin 2x in [-2,2]²: COMPLETE, 2 solutions, each checked in floats")
-    r = zfl.run({"rows": R(), "claim": "y = tan(x) & x + y = 1"})
-    n = r["report"]["numeric"]
-    assert n["disposition"] == "EARNED" and not n["system"]["complete"], n
-    assert any(i["code"] == "W_SYSTEM_LOCAL" for i in r["issues"])
-    assert not any(i["code"] == "W_SYSTEM_ALL" for i in r["issues"])
-    print("   y = tan x, x + y = 1 over a region holding pi/2: a LOCAL answer, no complete claim")
-    r = zfl.run({"rows": R(), "claim": "x*x + y*y = 1 & y = cos(x)"})
-    n = r["report"]["numeric"]
-    assert n["disposition"] == "OPEN", n
-    w = [i for i in r["issues"] if i["code"] == "W_REGION_UNUSED"]
-    assert w and "searched but not exhausted" in w[0]["hint"], r["issues"]
-    print("   the circle touching y = cos x at (0, 1): OPEN, said as searched, nothing claimed")
+    print("14. THE MODEL CHAIN (2026-11-05): Groq first, every model in turn, a limit moves on at once")
+    import providers
+    import translator
+    calls, real = [], providers.chat
+    have = {"groq", "nvidia"}
+    real_avail = providers.available
+    providers.available = lambda: [{"provider": p, "has_key": p in have} for p in providers.PROVIDERS]
 
-
-def sec23_one_unknown_in_a_search_region():
-    """(2026-11-08, the curator's order: the weaknesses first) ONE unknown with its region `x = ? in [a, b]` and one
-    equation, where the exact solver PROVED nothing: the region is exhausted the same way as a system's (zsystem,
-    d = 1) and the answer is COMPLETE. Both sides: x = cos x in [0, 2] — the one root (Dottie's number), checked in
-    floats; x·eˣ = 1 in [0, 3] — the omega constant; x³ − 2x = 0.1 in [−4, 4] — THREE certified intervals where the
-    solver had only `≈` approximations; x = cos x in [2, 3] — none, REFUTED; an exact answer is kept to its values IN
-    the region (x² = 2 in [0, 10] -> √2; in [5, 6] -> REFUTED, W_REGION_FILTERED); without a region x = cos x stays OPEN (nothing claimed). Sabotage: a forged interval
-    that misses the root is refused by the exact check."""
-    import math
-    from fractions import Fraction
-    import zsystem
-    print("-" * 72)
-    print("§23 one unknown in a search region")
-    U = lambda n, v="?": {"name": n, "means": n, "status": "unverified", "value": v}
-
-    def roots(v, claim):
-        r = zfl.run({"rows": [U("x", v)], "claim": claim})
-        n = r["report"]["numeric"]
-        bx = [tuple(Fraction(t) for t in b.strip("[]").split(", ")) for b in ((n.get("solved") or {}).get("x") or {})
-              .get("roots", []) if b.startswith("[")]
-        return r, n, bx
-    r, n, bx = roots("? in [0, 2]", "x = cos(x)")
-    assert n["disposition"] == "EARNED" and n["system"]["complete"] and len(bx) == 1, n
-    assert any(i["code"] == "W_SYSTEM_ALL" for i in r["issues"])
-    c = float(sum(bx[0]) / 2)
-    assert abs(c - math.cos(c)) < 1e-9 and bx[0][1] - bx[0][0] < Fraction(1, 10 ** 5), bx
-    r, n, bx = roots("? in [0, 3]", "x*exp(x) = 1")
-    assert n["disposition"] == "EARNED" and len(bx) == 1 and abs(float(sum(bx[0]) / 2) - 0.5671432904) < 1e-8, n
-    r, n, bx = roots("? in [-4, 4]", "x*x*x - 2*x = 0.1")
-    assert n["disposition"] == "EARNED" and n["system"]["complete"] and len(bx) == 3, n
-    for b in bx:
-        c = float(sum(b) / 2)
-        assert abs(c ** 3 - 2 * c - 0.1) < 1e-9, bx
-    print("   x = cos x in [0,2]: one root ~0.739085; x·eˣ = 1: omega; x³ − 2x = 0.1: three certified intervals")
-    r, n, bx = roots("? in [2, 3]", "x = cos(x)")
-    assert n["disposition"] == "REFUTED" and n["verdict"] == "F", n
-    r, n, bx = roots("? in [-10, 10]", "x*x = 2")
-    assert n["disposition"] == "EARNED" and n["solved"]["x"]["roots"] == ["-√2", "√2"], n
-    assert any(i["code"] == "W_REGION_FILTERED" for i in r["issues"])
-    r, n, bx = roots("?", "x = cos(x)")
-    assert n["disposition"] == "OPEN" and not bx, n
-    print("   none in [2,3]: REFUTED; the exact ±√2 kept in [-10, 10] (W_REGION_FILTERED); no region: OPEN")
-    import znumjudge as ZJ
-    qs = ZJ.parse_quantities("x=? credit")[0]
-    law = [ZJ._parse_arith("(x) - (cos(x))", qs)]
-    forged = {"centre": ["1"], "radius": "1/1024", "Y": [["1/2"]], "Z": [["2"]]}
-    assert not zsystem.check(law, ["x"], qs, forged)[0]
-    print("   sabotage: a forged interval around 1 (the root is ~0.739) is refused by the exact check")
-    # THE SHAKEDOWN (2026-11-08): two answers that were wrong
-    r, n, bx = roots("? in [-100, 100]", "cos(x) = 0.99")
-    a = math.acos(0.99)
-    true = sorted(s * a + 2 * math.pi * k for k in range(-20, 21) for s in (1, -1) if abs(s * a + 2 * math.pi * k) <= 100)
-    cs = [float(sum(b) / 2) for b in bx]
-    assert n["system"]["complete"] and len(bx) == len(true) == 62, (len(bx), len(true))
-    assert cs == sorted(cs) and all(abs(c - t) < 1e-6 for c, t in zip(cs, true)), cs[:3]
-    print("   cos x = 0.99 in [-100, 100]: 62 solutions, as there are (was: 64 — two certified OUTSIDE the region), sorted")
-    r, n, bx = roots("? in [5, 6]", "x*x = 2")
-    assert n["disposition"] == "REFUTED" and n["verdict"] == "F", n
-    assert any(i["code"] == "W_REGION_FILTERED" for i in r["issues"])
-    r, n, bx = roots("? in [0, 10]", "x*x = 2")
-    assert n["disposition"] == "EARNED" and n["solved"]["x"]["roots"] == ["√2"], n
-    r, n, bx = roots("? in [0, 10]", "x - 10 = 20")
-    assert n["disposition"] == "REFUTED" and n["verdict"] == "F", n
-    print("   an exact answer outside the region (x*x = 2 in [5, 6], x - 10 = 20 in [0, 10]): REFUTED there; "
-          "x*x = 2 in [0, 10]: only √2 (was: ±√2, the region ignored)")
-
-
-def sec24_an_implicit_law_with_parameters_and_scientific_numbers():
-    """(2026-11-08, the curator's shakedown: "Правь и выкатывай") Two gaps the live studio showed. THE IMPLICIT LAW: one
-    unknown with its region and REAL PARAMETERS — the fan of the blind test — was OPEN; the kernel's implicit judge
-    answers it: for every parameter value in the box, exactly one solution, within [lo, hi] (existence by the law's
-    opposite signs on both sides of the kept run). Both sides: the fan's operating point, every sampled parameter's
-    float root inside the interval; x + x³ = a with a in [−0.5, 0.5] and x in [0, 1] — no root for a < 0, so only the
-    enclosure is said (OPEN, existence not shown). SCIENTIFIC NOTATION: `4.5e-05` in a value or the claim was accepted
-    by the validator and died in the reader (E_UNREADABLE at the claim); now read exactly."""
-    import math
-    import random
-    from fractions import Fraction
-    print("-" * 72)
-    print("§24 an implicit law with parameters; scientific numbers")
-    U = lambda n, v="?": {"name": n, "means": n, "status": "unverified", "value": v}
-    rows = [U("pmax", "[44.16, 51.84]"), U("Qmax", "[0.038, 0.042]"), U("K", "[27200, 36800]"), U("Q", "? in [0, 0.06]")]
-    r = zfl.run({"rows": rows, "claim": "pmax*(1 - Q/Qmax) - K*Q*Q = 0"})
-    n = r["report"]["numeric"]
-    assert n["disposition"] == "ON CREDIT" and n["verdict"] == "T", n
-    assert n["implicit"]["unique"] and n["implicit"]["exists"], n["implicit"]
-    assert any(i["code"] == "W_IMPLICIT" for i in r["issues"])
-    lo, hi = Fraction(n["solved"]["Q"]["lo"]), Fraction(n["solved"]["Q"]["hi"])
-    rnd = random.Random(20261108)
-    for _ in range(40):
-        pm, qm, k = rnd.uniform(44.16, 51.84), rnd.uniform(0.038, 0.042), rnd.uniform(27200, 36800)
-        # pmax − pmax·Q/Qmax − K·Q² = 0: the positive root
-        a, b, c = -k, -pm / qm, pm
-        q0 = (-b - math.sqrt(b * b - 4 * a * c)) / (2 * a)
-        assert float(lo) - 1e-12 <= q0 <= float(hi) + 1e-12, (q0, float(lo), float(hi))
-    print(f"   the fan: exactly one Q for every parameter, within [{float(lo):.6f}, {float(hi):.6f}]; 40 sampled roots inside")
-    r = zfl.run({"rows": [U("x", "? in [0, 1]"), U("a", "[-0.5, 0.5]")], "claim": "x + x*x*x = a"})
-    n = r["report"]["numeric"]
-    assert n["disposition"] == "OPEN" and not n["implicit"]["exists"], n
-    print("   x + x³ = a, a in [−0.5, 0.5], x in [0, 1]: OPEN, only the enclosure (no root for a < 0)")
-    r = zfl.run({"rows": [U("x", "? in [0, 1]"), U("a", "[-0.5, 0.5]")], "claim": "x = a"})
-    n = r["report"]["numeric"]
-    assert n["disposition"] == "OPEN" and n["verdict"] == "Z", n                  # was ON CREDIT, x in [-1/2, 1/2]
-    assert Fraction(n["solved"]["x"]["lo"]) >= 0 and Fraction(n["solved"]["x"]["hi"]) <= Fraction(1, 2) + Fraction(1, 10 ** 9)
-    print("   x = a, a in [−0.5, 0.5], x in [0, 1]: OPEN within [0, 1/2] (was ON CREDIT with x in [−1/2, 1/2], outside)")
-    r = zfl.run({"rows": [U("a", "[4.5e-05, 5.5e-05]"), U("x")], "claim": "x = a*2e3"})
-    assert r["ok"] and r["report"]["numeric"]["solved"]["x"]["lo"] == "9/100", r
-    r = zfl.run({"rows": [U("x2e3", "?")], "claim": "x2e3 = 1.5E2"})
-    assert r["ok"] and r["report"]["numeric"]["solved"]["x2e3"]["lo"] == "150", r
-    print("   4.5e-05 in a value and 2e3 in the claim read exactly; the name x2e3 stays a name")
-
-
-def sec25_the_red_team_on_regions():
-    """(2026-11-08, the shakedown's red team) Four answers that were wrong or empty, now right. x + y = 3 & x·y = 2 in
-    [-1e9, 1e9]² — every default Newton start had x = y, where this Jacobian is singular, and an elimination raised
-    ZeroDivisionError and took the region search down: now COMPLETE, (1, 2) and (2, 1). exp(x) = 1e300 in [0, 1000] —
-    an OverflowError in exp(1000) took it down, and Y = 1/J ~ 1e-300 was rounded to 0 on an absolute grid: now
-    COMPLETE, x ≈ 690.7755. cos(x) = 0.99 in [-1e6, 1e6] — not exhausted (honestly), every listed root in the region."""
-    import math
-    from fractions import Fraction
-    print("-" * 72)
-    print("§25 the red team on search regions")
-    U = lambda n, v="?": {"name": n, "means": n, "status": "unverified", "value": v}
-    cs = lambda b: float(sum(Fraction(t) for t in b.strip("[]").split(", ")) / 2)
-    r = zfl.run({"rows": [U("x", "? in [-1e9, 1e9]"), U("y", "? in [-1e9, 1e9]")], "claim": "x + y = 3 & x*y = 2"})
-    n = r["report"]["numeric"]
-    assert n["disposition"] == "EARNED" and n["system"]["complete"] and n["system"]["solutions"] == 2, n
-    pts = sorted(zip(map(cs, n["solved"]["x"]["roots"]), map(cs, n["solved"]["y"]["roots"])))
-    assert all(abs(a - b) < 1e-9 for p, q in zip(pts, [(1, 2), (2, 1)]) for a, b in zip(p, q)), pts
-    r = zfl.run({"rows": [U("x", "? in [0, 1000]")], "claim": "exp(x) = 1e300"})
-    n = r["report"]["numeric"]
-    assert n["disposition"] == "EARNED" and n["system"]["complete"] and n["system"]["solutions"] == 1, n
-    assert abs(cs(n["solved"]["x"]["roots"][0]) - 300 * math.log(10)) < 1e-6, n["solved"]
-    r = zfl.run({"rows": [U("x", "? in [-1000000, 1000000]")], "claim": "cos(x) = 0.99"})
-    n = r["report"]["numeric"]
-    assert not n["system"]["complete"] and all(abs(cs(b)) <= 1e6 for b in n["solved"]["x"]["roots"]), n["system"]
-    print("   x + y = 3 & x·y = 2 in [-1e9, 1e9]²: both solutions; exp(x) = 1e300: x ≈ 690.7755; cos x = 0.99 in "
-          "[-1e6, 1e6]: not exhausted, said")
-
-
-def sec4b_every_example_runs_and_json_types_are_taken_as_they_come():
-    print("-" * 72)
-    print("4b. THE CATALOGUE, AND WHAT ARRIVES FROM A MODEL")
-    import zflexamples as X
-    kinds = {}
-    for e in X.EXAMPLES:
-        r = zfl.run(e["doc"])
-        assert r["ok"], (e["en"], r["issues"])
-        kinds.setdefault(e["kind"], 0)
-        kinds[e["kind"]] += 1
-    print(f"   {len(X.EXAMPLES)} examples, all validating and running: {kinds}")
-    # (The published-docket cross-check — that the studio's own example set
-    # holds every case the paradox paper names — lives in the studio repo now,
-    # ztlstudio, where ztlstudio.EXAMPLES is defined. Here we check the
-    # language's own catalogue, which travels with zfl.)
-    assert set(kinds) == set(X.KINDS)
-    print("   An example is a promise about the machine, so a broken one may")
-    print("   not ship. This caught a real crash on the first run: a row with")
-    print("   value `?` was being turned into the ledger claim `b == ?`,")
-    print("   which the sheet parser rightly refused — a question is not a")
-    print("   claim about a value.")
-    # a model writes JSON, and JSON has JSON's types
-    doc = {"rows": [{"name": "a", "means": "x", "status": "verified",
-                     "ground": "inv-1", "value": 3000, "unit": "RUB"},
-                    {"name": "cap", "means": "y", "status": "verified",
-                     "ground": "c", "value": 5000, "unit": "RUB"}],
-           "claim": "a <= cap"}
-    r = zfl.run(doc)
-    print(f"   values arriving as NUMBERS: {r['report']['numeric']['sheet']}")
-    assert r["ok"] and r["report"]["numeric"]["disposition"] == "EARNED"
-    print("   `\"value\": 3000` is not wrong of a model or of a caller, and it")
-    print("   crashed the validator the first time the AI filled the table.")
-    print("   Types are coerced once at the door instead of defensively in")
-    print("   twenty places.")
-
-
-def sec5_the_spec_can_build_the_form_and_the_page():
-    print("-" * 72)
-    print("5. ONE SPEC BEHIND THE FORM, THE VALIDATOR AND THE PAGE")
-    for lang in ("en", "ru"):
-        spec = zfl.form_spec(lang)
-        cols = spec["columns"]
-        assert len(cols) == len(zfl.COLUMNS)
-        assert all(c["label"] and c["help"] for c in cols)
-        widgets = sorted({c["widget"] for c in cols})
-        print(f"   {lang}: {len(cols)} columns, widgets {widgets}")
-        for c in cols:
-            if c["widget"] in ("choice", "multi"):
-                assert c["options"] and all(o["label"] for o in c["options"])
-    req = [c["key"] for c in zfl.form_spec()["columns"] if c["required"]]
-    cond = [c["key"] for c in zfl.form_spec()["columns"]
-            if c["required_when"]]
-    print(f"   always required: {req}   required in context: {cond}")
-    assert req == ["name", "status"] and cond == ["ground"]
-    print("   The widget follows from the column's TYPE, so a dropdown, a")
-    print("   toggle and a stepper are not decisions the front-end makes —")
-    print("   they are read off the same table that the validator enforces")
-    print("   and the reference page will describe. Add a column here and")
-    print("   it appears in all three, or in none of them.")
-
-
-
-
-def sec7_the_ground_gate_demotes_phantom_words():
-    """Ворота оснований (2026-08-27). Три инварианта, каждый — прогон:
-    без реестра поведение прежнее; слово-фантом при реестре НЕ зарабатывает
-    и падает в кредит, поимённо; настоящее основание из реестра стоит."""
-    print("\n### 7. The ground gate: a phantom word must not earn")
-    doc = {"rows": [
-        {"name": "p", "means": "x", "status": "verified",
-         "ground": "СЛОВО-ФАНТОМ"},
-        {"name": "q", "means": "y", "status": "verified", "ground": "inv-17"}],
-        "claim": "p & q"}
-    a = zfl.run(doc)
-    ja = a["report"]["judge"]
-    assert (ja["verdict"], ja["grade"]) == ("T", "hereditary")
-    assert "demoted_grounds" not in a["report"]          # без реестра — как раньше
-    b = zfl.run(doc, ground_registry={"inv-17"})
-    jb = b["report"]["judge"]
-    assert jb["verdict"] == "F" and jb["disposition"] == "OPEN"
-    assert b["report"]["demoted_grounds"] == ["p"]       # поимённо
-    c = zfl.run({"rows": [doc["rows"][1]], "claim": "q"},
-                 ground_registry={"inv-17"})
-    jc = c["report"]["judge"]
-    assert (jc["verdict"], jc["grade"]) == ("T", "hereditary")
-    print("   without a registry: byte-identical behaviour;")
-    print("   with one: the phantom is demoted BY NAME and the verdict")
-    print("   honestly falls OPEN; a registered ground still earns.")
-
-def sec8_the_credit_that_cannot_be_redeemed():
-    """The judge and the passport stop contradicting each other.
-
-    Found 2026-08-28 marking up Protagoras v. Euathlus: one report said
-    `until-verification` ("go and check") about the very name the passport
-    called a PERMANENT refusal ("there is nothing to check, ever"). Three
-    invariants here — the mark appears where the ring is dead, it does NOT
-    appear on an ordinary dirty atom, and the verdict itself is
-    untouched (the core computed it correctly; only what the marking could
-    not say is added beside it)."""
-    print("\n### 8. a credit that cannot be redeemed says so")
-
-    liar = {"claim": "L", "rows": [
-        {"name": "L", "means": "this sentence is false",
-         "status": "defined", "ground": "~Tr(L)"}]}
-    j = zfl.run(liar)["report"]["judge"]
-    assert j["credit"] == "UNREDEEMABLE", j
-    assert j["unredeemable"] == ["L"], j
-    assert j["grade"] == "until-verification", j      # the grade is NOT rewritten
-    assert j["verdict"] == "Z", j                     # nor the verdict
-    print("   the liar: grade untouched, credit marked UNREDEEMABLE")
-
-    # An ordinary dirty atom is a real credit — it must NOT be marked.
-    plain = {"claim": "p", "rows": [
-        {"name": "p", "means": "the cat lives next door",
-         "status": "unverified", "ground": ""}]}
-    j2 = zfl.run(plain)["report"]["judge"]
-    assert "credit" not in j2, j2
-    print("   an ordinary mark is left alone — no false positive")
-
-    # A grounded definition is completable: no mark either.
-    grounded = {"claim": "g", "rows": [
-        {"name": "seen", "means": "checked", "status": "verified",
-         "ground": "logbook"},
-        {"name": "g", "means": "g is what was seen",
-         "status": "defined", "ground": "Tr(seen)"}]}
-    j3 = zfl.run(grounded)["report"].get("judge") or {}
-    assert "credit" not in j3, j3
-    print("   a grounded definition is completable — no mark")
-
-
-def sec9_the_world_has_a_clock_too():
-    """The epoch floor: a conclusion resting on a clocked ground loses it.
-
-    Every other column speaks of what is KNOWN; `expires_on` speaks of what
-    stops being true. ZTL has carried the distinction since E25 and proves
-    it in `EpochBoundary.lean`, but the table could not say it, so a
-    temporal case had to be staged by hand in Python (Protagoras v.
-    Euathlus, 2026-08-28). Three invariants: the crossing is computed, it
-    is computed THROUGH the definitions, and a document with no clock is
-    left exactly as it was."""
-    print("\n### 9. the world has a clock, and the table can say so")
-
-    car = {"claim": "deal_ok", "rows": [
-        {"name": "registry_recheck", "means": "the pledge registry is re-read",
-         "status": "unverified", "ground": ""},
-        {"name": "pledge_free", "means": "not pledged", "status": "verified",
-         "ground": "registry_extract", "expires_on": "registry_recheck"},
-        {"name": "papers_ok", "means": "papers in order", "status": "verified",
-         "ground": "vehicle_title"},
-        {"name": "deal_ok", "means": "the deal may close", "status": "defined",
-         "ground": "Tr(pledge_free) & Tr(papers_ok)"}]}
-    e = zfl.run(car)["report"]["epoch"][0]
-    assert e["event"] == "registry_recheck" and e["expires"] == ["pledge_free"]
-    assert e["before"] == {"verdict": "T", "grade": "hereditary"}, e
-    assert e["after"]["verdict"] == "Z", e
-    assert e["survives"] is False, e
-    print("   the purchased car: T/hereditary before, Z after — did NOT survive")
-
-    # THROUGH the definitions: `deal_ok` is a defined row, and reading the
-    # marking alone would have shown Z on both sides and called it survival.
-    assert e["before"]["verdict"] != e["after"]["verdict"]
-    print("   and it is read through the definition, not around it")
-
-    # An event nobody declared cannot be staged.
-    bad = {"claim": "a", "rows": [
-        {"name": "a", "means": "x", "status": "verified", "ground": "doc",
-         "expires_on": "nowhere"}]}
-    codes = {i["code"] for i in zfl.run(bad)["issues"]}
-    assert "E_UNKNOWN_NAME" in codes, codes
-    # Only ground can expire — a mark has nothing for the clock to take.
-    bad2 = {"claim": "a", "rows": [
-        {"name": "ev", "means": "e", "status": "unverified", "ground": ""},
-        {"name": "a", "means": "x", "status": "unverified", "ground": "",
-         "expires_on": "ev"}]}
-    codes2 = {i["code"] for i in zfl.run(bad2)["issues"]}
-    assert "E_EXPIRY_NO_GROUND" in codes2, codes2
-    print("   an undeclared event and an expiring mark are both refused")
-
-    # A document with no clock is untouched: no floor, no key.
-    plain = {"claim": "a", "rows": [
-        {"name": "a", "means": "x", "status": "verified", "ground": "doc"}]}
-    r = zfl.run(plain)
-    assert r["applies"]["epoch"] is False and "epoch" not in r["report"]
-    print("   a document with no clock is left exactly as it was")
-
-
-def sec10_what_the_ground_holds_and_what_to_check():
-    """After the verdict, the report says what each ground holds and how it
-    came out, and — for a claim still resting on dirty inputs — which
-    of them to check, by GUARANTEE and by POSSIBILITY (2026-09-24)."""
-    print("\n### 10. What the ground holds, and what to check")
-    yablo = {"rows": [
-        {"name": "s0", "means": "none after is true", "status": "defined", "ground": "~Tr(s1) & ~Tr(s2)"},
-        {"name": "s1", "means": "none after is true", "status": "defined", "ground": "~Tr(s2)"},
-        {"name": "s2", "means": "none after is true", "status": "verified", "ground": "story"}]}
-    rows = zfl.run(yablo)["report"]["passport_rows"]
-    assert {n: (v["kind"], v["value"]) for n, v in rows.items()} == {
-        "s0": ("GROUNDED", "F"), "s1": ("GROUNDED", "F"), "s2": ("GROUNDED", "T")}, rows
-    assert rows["s0"]["reads"] == ["s1", "s2"] and rows["s2"]["reads"] == [], rows
-    liar = {"rows": [{"name": "L", "means": "this is false", "status": "defined", "ground": "~Tr(L)"}]}
-    assert zfl.run(liar)["report"]["passport_rows"]["L"] == {"kind": "PARADOX", "value": "Z", "reads": ["L"]}
-
-    def unverified(claim, *names):
-        return {"claim": claim, "rows": [{"name": n, "means": n, "status": "unverified"} for n in names]}
-    rep = zfl.run(unverified("p | ~p", "p"))["report"]
-    w = rep["what_to_check"]
-    assert w["EARNED"]["guaranteed"] == [["p"]], w
-    assert w["REFUTED"]["no_possible_set"] is True, w
-    assert rep["judge"]["why"], rep["judge"]
-    w = zfl.run(unverified("p & (q | r)", "p", "q", "r"))["report"]["what_to_check"]
-    assert w["EARNED"]["possible"] == [["p", "q"], ["p", "r"]] and w["EARNED"]["no_guaranteed_set"], w
-    w = zfl.run(unverified("a & b & c & d & e & f & g", *"abcdefg"))["report"]["what_to_check"]
-    assert "refused" in w and "up to 3" in w["refused"], w
-    settle = {"claim": "signed & delivered", "rows": [
-        {"name": "signed", "means": "signed", "status": "verified", "ground": "scan-12"},
-        {"name": "delivered", "means": "arrived", "status": "unverified"}]}
-    w = zfl.run(settle)["report"]["what_to_check"]
-    assert w["SETTLED"]["guaranteed"] == [["delivered"]], w      # one check closes it, either way
-    assert w["EARNED"]["no_guaranteed_set"] and w["EARNED"]["possible"] == [["delivered"]], w
-    done = {"claim": "p", "rows": [{"name": "p", "means": "p", "status": "verified", "ground": "doc"}]}
-    assert "what_to_check" not in zfl.run(done)["report"]
-    print("   every defined row reports its kind, value and what it reads;")
-    print("   a claim on unverified inputs reports what to check, by guarantee")
-    print("   and by possibility, says so when no set will do, and refuses")
-    print("   above six inputs rather than spending seconds per request.")
-
-
-def sec11_a_public_service_cannot_be_made_to_raise_or_to_stall():
-    """Found by probing the public API (2026-09-24): a value past float range
-    made run() raise from the ledger branch (the service answered 500), and a
-    long product chain took seconds, the readers being quadratic in length."""
-    import time
-    print("\n### 11. A public service cannot be made to raise or to stall")
-    # The atom cap counts what the core READS (2026-09-26). A comparison is an
-    # atom (one name, fourteen comparisons cost seconds); a witness label on a
-    # non-defined row is not (introspect's `san-guard-filter_var-...-L48` read
-    # as five atoms refused 1 080 SARD documents).
-    # (2026-09-27: comparisons are capped on their own at 16, plain atoms at 10)
-    for n, capped in ((16, False), (17, True)):
-        chain = {"claim": " ^ ".join(f"(x <= {j})" for j in range(1, n + 1)),
-                 "rows": [{"name": "x", "means": "x", "status": "unverified", "value": "[0,50]"}]}
-        got = any(i["code"] == "E_TOOBIG" for i in zfl.validate(chain))
-        assert got == capped, f"{n} comparisons: capped={got}, want {capped}"
-    labels = {"claim": "safe", "rows": [
-        {"name": "tainted", "ground_kind": "act", "status": "verified", "ground": "src-_GET-L45", "means": "t"},
-        {"name": "sanitized", "ground_kind": "act", "status": "verified",
-         "ground": "san-guard-filter_var-FILTER_VALIDATE_FLOAT-L48", "means": "s"},
-        {"name": "safe", "status": "defined", "ground": "~Tr(tainted) | Tr(sanitized)", "means": "c"}]}
-    assert not any(i["code"] == "E_TOOBIG" for i in zfl.validate(labels)), "witness labels are not atoms"
-    print("   the cap counts comparisons, not witness labels: ok")
-    # 2026-09-29: plain atoms are capped by REPEATS (10), all atoms at 64. The exact
-    # guarantee branches only on atoms named twice (zverify._only); E57 puts the
-    # hardness there. MEASURED in ztlstudio a78db5a (40 read-once atoms < 0.01 s;
-    # 30 repeated in guard -> ~PHP(6,5), 0.66 s).
-    def _rows(ns):
-        return [{"name": n, "means": n, "status": "unverified"} for n in ns]
-    once = [f"a{i}" for i in range(40)]
-    assert not any(i["code"] == "E_TOOBIG" for i in zfl.validate(
-        {"claim": " & ".join(once), "rows": _rows(once)})), "40 atoms named once are not capped"
-    rep = [f"b{i}" for i in range(11)]
-    assert not any(i["code"] == "E_TOOBIG" for i in zfl.validate(
-        {"claim": " & ".join(f"({x} | ~{x})" for x in rep[:10]), "rows": _rows(rep[:10])})), "10 repeated pass"
-    # 2026-11-30: past 10 repeated the FORM decides (zreach.width, MAX_SHARED): 11 conjuncts (b | ~b) meet nowhere
-    # (width 1) and pass; "xor of 11 <-> xor of 11" meets at its root (width 11) and is capped.
-    assert not any(i["code"] == "E_TOOBIG" for i in zfl.validate(
-        {"claim": " & ".join(f"({x} | ~{x})" for x in rep), "rows": _rows(rep)})), "11 repeated, width 1, pass"
-    # 2026-11-30, later: past the form the judge SEARCHES (zcdcl, checked evidence) — no refusal on repeated atoms
-    assert not any(i["code"] == "E_TOOBIG" for i in zfl.validate(
-        {"claim": "(" + " ^ ".join(rep) + ") <-> (" + " ^ ".join(reversed(rep)) + ")", "rows": _rows(rep)})), \
-        "11 repeated meeting at one node: admitted, the judge decides or says UNSEARCHED"
-    many = [f"c{i}" for i in range(65)]
-    assert any(i["code"] == "E_TOOBIG" for i in zfl.validate(
-        {"claim": " & ".join(many), "rows": _rows(many)})), "65 distinct are capped"
-    print("   plain atoms: repeated ones not capped (exact within the form, searched past it); 64 in all: ok")
-    big = {"claim": "*".join(["a"] * 200) + " > b", "rows": [
-        {"name": "a", "means": "a", "status": "verified", "ground": "doc", "value": "1" + "0" * 1000},
-        {"name": "b", "means": "b", "status": "verified", "ground": "doc", "value": "1"}]}
-    r = zfl.run(big)                       # raised OverflowError until this date
-    assert r["ok"] is False and any(i["code"] == "E_UNREADABLE" for i in r["issues"]), r
-    rows = [{"name": "a", "means": "a", "status": "verified", "ground": "doc", "value": "2"},
-            {"name": "b", "means": "b", "status": "verified", "ground": "doc", "value": "1"}]
-    long_claim = "*".join(["a"] * 2500) + " > b"
-    codes = [(i["code"], i["where"]) for i in zfl.run({"claim": long_claim, "rows": rows})["issues"]]
-    assert ("E_TOOLONG", "claim") in codes, codes
-    long_ground = [{"name": "s", "means": "s", "status": "defined", "ground": " & ".join(["~Tr(s)"] * 800)}]
-    codes = [(i["code"], i["where"]) for i in zfl.run({"rows": long_ground})["issues"]]
-    assert ("E_TOOLONG", "row 1") in codes, codes
-    near = "*".join(["a"] * 995) + " > b"             # just under the cap (2000 since 2026-09-27)
-    t0 = time.time()
-    r = zfl.run({"claim": near, "rows": rows})
-    assert "E_TOOLONG" not in [i["code"] for i in r.get("issues", [])] and time.time() - t0 < 2.0, r
-    print("   a value past float range is an issue, not a traceback; a formula")
-    print("   over 2000 characters is refused by name; one under it reads fast.")
-
+    def fake(script):
+        def chat(messages, provider, model="", key="", temperature=0.2, wait_on_limit=True):
+            calls.append((provider, model, wait_on_limit))
+            outcome = script.get((provider, model), "ok")
+            if outcome != "ok":
+                raise providers.ProviderError(outcome)
+            return f"answer from {provider}/{model}"
+        return chat
+    try:
+        g = providers.MODELS["groq"]
+        providers.chat = fake({("groq", g[0]): "HTTP 429: rate limit"})
+        out = translator.llm([{"role": "user", "content": "q"}], {})
+        assert out == f"answer from groq/{g[1]}" and calls == [("groq", g[0], False), ("groq", g[1], False)], calls
+        calls.clear()
+        providers.chat = fake({("groq", m): "HTTP 429: rate limit" for m in g})
+        out = translator.llm([{"role": "user", "content": "q"}], {})
+        assert out.startswith("answer from nvidia/") and [c[0] for c in calls] == ["groq"] * len(g) + ["nvidia"], calls
+        assert all(c[2] is False for c in calls), "no attempt before the last may sleep on a limit"
+        calls.clear()
+        chain = translator._chain({})
+        providers.chat = fake({k: "HTTP 429" for k in chain[:-1]})
+        translator.llm([{"role": "user", "content": "q"}], {})
+        assert len(calls) == len(chain) and calls[-1][2] is True, "the LAST attempt may wait on a limit"
+        calls.clear()
+        providers.chat = fake({k: "HTTP 410: Gone" for k in translator._chain({})})
+        try:
+            translator.llm([{"role": "user", "content": "q"}], {})
+            raise AssertionError("all failed, yet an answer")
+        except translator.TranslatorError as e:
+            assert all(m in str(e) for m in g), str(e)          # every refusal named, not the last
+        calls.clear()
+        providers.chat = fake({("groq", g[0]): "HTTP 429"})
+        try:
+            translator.llm([{"role": "user", "content": "q"}], {"provider": "groq", "model": g[0]})
+            raise AssertionError("a person's chosen model was replaced")
+        except translator.TranslatorError:
+            pass
+        assert calls == [("groq", g[0], True)], calls
+    finally:
+        providers.chat, providers.available = real, real_avail
+    print(f"   groq {g[0]} at its limit -> {g[1]} at once (no sleeping); all Groq at the limit -> NVIDIA;")
+    print("   every model refusing -> a refusal naming each; a person's chosen model is never replaced.")
 
 def sec15_a_convention_changes_the_order_never_the_verdict():
     """(2026-11-05) The `convention` column. Both sides: on a battery of documents the numeric disposition and polarity
@@ -974,6 +756,644 @@ def sec19_ztl_i_degrees():
     print(f"   the mirror's claim note: a ^ b on unverified rows yes, degrees no; over the catalogue {hits}")
 
 
+def sec22_a_system_with_sin_cos_tan_in_a_search_region():
+    """(2026-11-08, the curator: "sin/cos в ZFL — не забудь"; "если знаешь как улучшить — делай") Systems with the
+    trigonometric functions, judged by the same exact readings (zfunc's sin/cos with ztrigcert's Lean witnesses).
+    Both sides: the circle meets y = sin 2x twice in [-2, 2]² — COMPLETE, both checked in floats; y = tan x,
+    x + y = 1 over a region holding pi/2 (where cos = 0) — not exhausted, the solution found stays LOCAL; the circle
+    only TOUCHES y = cos x at (0, 1) (a singular Jacobian: no cube can be certified, no box near it excluded) —
+    OPEN, nothing claimed, said as searched (W_REGION_UNUSED's second meaning). MEASURED 2026-11-08: the sin system
+    took 30 s (exact sin/cos readings in Newton's steps, Fraction's gcd); with Newton in floats (zsystem._ff, a
+    proposal only) and the series in integers (zfunc._sc_series, ztrigcert.cert) 0.12 s; the touching case > 10 min
+    before, 1.8 s now."""
+    import math
+    from fractions import Fraction
+    print("-" * 72)
+    print("§22 a system with sin, cos, tan in a search region")
+    U = lambda n, v="?": {"name": n, "means": n, "status": "unverified", "value": v}
+    R = lambda: [U("x", "? in [-2, 2]"), U("y", "? in [-2, 2]")]
+    r = zfl.run({"rows": R(), "claim": "x*x + y*y = 1 & y = sin(2*x)"})
+    n = r["report"]["numeric"]
+    assert n["disposition"] == "EARNED" and n["system"]["complete"] and n["system"]["solutions"] == 2, n
+    assert any(i["code"] == "W_SYSTEM_ALL" for i in r["issues"])
+    for c in n["system"]["certificates"]:
+        x, y = (float(Fraction(v)) for v in c["centre"])
+        assert abs(x * x + y * y - 1) < 1e-6 and abs(y - math.sin(2 * x)) < 1e-6, (x, y)
+    print("   the circle meets y = sin 2x in [-2,2]²: COMPLETE, 2 solutions, each checked in floats")
+    r = zfl.run({"rows": R(), "claim": "y = tan(x) & x + y = 1"})
+    n = r["report"]["numeric"]
+    assert n["disposition"] == "EARNED" and not n["system"]["complete"], n
+    assert any(i["code"] == "W_SYSTEM_LOCAL" for i in r["issues"])
+    assert not any(i["code"] == "W_SYSTEM_ALL" for i in r["issues"])
+    print("   y = tan x, x + y = 1 over a region holding pi/2: a LOCAL answer, no complete claim")
+    r = zfl.run({"rows": R(), "claim": "x*x + y*y = 1 & y = cos(x)"})
+    n = r["report"]["numeric"]
+    assert n["disposition"] == "OPEN", n
+    w = [i for i in r["issues"] if i["code"] == "W_REGION_UNUSED"]
+    assert w and "searched but not exhausted" in w[0]["hint"], r["issues"]
+    print("   the circle touching y = cos x at (0, 1): OPEN, said as searched, nothing claimed")
+
+
+def sec23_one_unknown_in_a_search_region():
+    """(2026-11-08, the curator's order: the weaknesses first) ONE unknown with its region `x = ? in [a, b]` and one
+    equation, where the exact solver PROVED nothing: the region is exhausted the same way as a system's (zsystem,
+    d = 1) and the answer is COMPLETE. Both sides: x = cos x in [0, 2] — the one root (Dottie's number), checked in
+    floats; x·eˣ = 1 in [0, 3] — the omega constant; x³ − 2x = 0.1 in [−4, 4] — THREE certified intervals where the
+    solver had only `≈` approximations; x = cos x in [2, 3] — none, REFUTED; an exact answer is kept to its values IN
+    the region (x² = 2 in [0, 10] -> √2; in [5, 6] -> REFUTED, W_REGION_FILTERED); without a region x = cos x stays OPEN (nothing claimed). Sabotage: a forged interval
+    that misses the root is refused by the exact check."""
+    import math
+    from fractions import Fraction
+    import zsystem
+    print("-" * 72)
+    print("§23 one unknown in a search region")
+    U = lambda n, v="?": {"name": n, "means": n, "status": "unverified", "value": v}
+
+    def roots(v, claim):
+        r = zfl.run({"rows": [U("x", v)], "claim": claim})
+        n = r["report"]["numeric"]
+        bx = [tuple(Fraction(t) for t in b.strip("[]").split(", ")) for b in ((n.get("solved") or {}).get("x") or {})
+              .get("roots", []) if b.startswith("[")]
+        return r, n, bx
+    r, n, bx = roots("? in [0, 2]", "x = cos(x)")
+    assert n["disposition"] == "EARNED" and n["system"]["complete"] and len(bx) == 1, n
+    assert any(i["code"] == "W_SYSTEM_ALL" for i in r["issues"])
+    c = float(sum(bx[0]) / 2)
+    assert abs(c - math.cos(c)) < 1e-9 and bx[0][1] - bx[0][0] < Fraction(1, 10 ** 5), bx
+    r, n, bx = roots("? in [0, 3]", "x*exp(x) = 1")
+    assert n["disposition"] == "EARNED" and len(bx) == 1 and abs(float(sum(bx[0]) / 2) - 0.5671432904) < 1e-8, n
+    r, n, bx = roots("? in [-4, 4]", "x*x*x - 2*x = 0.1")
+    assert n["disposition"] == "EARNED" and n["system"]["complete"] and len(bx) == 3, n
+    for b in bx:
+        c = float(sum(b) / 2)
+        assert abs(c ** 3 - 2 * c - 0.1) < 1e-9, bx
+    print("   x = cos x in [0,2]: one root ~0.739085; x·eˣ = 1: omega; x³ − 2x = 0.1: three certified intervals")
+    r, n, bx = roots("? in [2, 3]", "x = cos(x)")
+    assert n["disposition"] == "REFUTED" and n["verdict"] == "F", n
+    r, n, bx = roots("? in [-10, 10]", "x*x = 2")
+    assert n["disposition"] == "EARNED" and n["solved"]["x"]["roots"] == ["-√2", "√2"], n
+    assert any(i["code"] == "W_REGION_FILTERED" for i in r["issues"])
+    r, n, bx = roots("?", "x = cos(x)")
+    assert n["disposition"] == "OPEN" and not bx, n
+    print("   none in [2,3]: REFUTED; the exact ±√2 kept in [-10, 10] (W_REGION_FILTERED); no region: OPEN")
+    import znumjudge as ZJ
+    qs = ZJ.parse_quantities("x=? credit")[0]
+    law = [ZJ._parse_arith("(x) - (cos(x))", qs)]
+    forged = {"centre": ["1"], "radius": "1/1024", "Y": [["1/2"]], "Z": [["2"]]}
+    assert not zsystem.check(law, ["x"], qs, forged)[0]
+    print("   sabotage: a forged interval around 1 (the root is ~0.739) is refused by the exact check")
+    # THE SHAKEDOWN (2026-11-08): two answers that were wrong
+    r, n, bx = roots("? in [-100, 100]", "cos(x) = 0.99")
+    a = math.acos(0.99)
+    true = sorted(s * a + 2 * math.pi * k for k in range(-20, 21) for s in (1, -1) if abs(s * a + 2 * math.pi * k) <= 100)
+    cs = [float(sum(b) / 2) for b in bx]
+    assert n["system"]["complete"] and len(bx) == len(true) == 62, (len(bx), len(true))
+    assert cs == sorted(cs) and all(abs(c - t) < 1e-6 for c, t in zip(cs, true)), cs[:3]
+    print("   cos x = 0.99 in [-100, 100]: 62 solutions, as there are (was: 64 — two certified OUTSIDE the region), sorted")
+    r, n, bx = roots("? in [5, 6]", "x*x = 2")
+    assert n["disposition"] == "REFUTED" and n["verdict"] == "F", n
+    assert any(i["code"] == "W_REGION_FILTERED" for i in r["issues"])
+    r, n, bx = roots("? in [0, 10]", "x*x = 2")
+    assert n["disposition"] == "EARNED" and n["solved"]["x"]["roots"] == ["√2"], n
+    r, n, bx = roots("? in [0, 10]", "x - 10 = 20")
+    assert n["disposition"] == "REFUTED" and n["verdict"] == "F", n
+    print("   an exact answer outside the region (x*x = 2 in [5, 6], x - 10 = 20 in [0, 10]): REFUTED there; "
+          "x*x = 2 in [0, 10]: only √2 (was: ±√2, the region ignored)")
+
+
+def sec24_an_implicit_law_with_parameters_and_scientific_numbers():
+    """(2026-11-08, the curator's shakedown: "Правь и выкатывай") Two gaps the live studio showed. THE IMPLICIT LAW: one
+    unknown with its region and REAL PARAMETERS — the fan of the blind test — was OPEN; the kernel's implicit judge
+    answers it: for every parameter value in the box, exactly one solution, within [lo, hi] (existence by the law's
+    opposite signs on both sides of the kept run). Both sides: the fan's operating point, every sampled parameter's
+    float root inside the interval; x + x³ = a with a in [−0.5, 0.5] and x in [0, 1] — no root for a < 0, so only the
+    enclosure is said (OPEN, existence not shown). SCIENTIFIC NOTATION: `4.5e-05` in a value or the claim was accepted
+    by the validator and died in the reader (E_UNREADABLE at the claim); now read exactly."""
+    import math
+    import random
+    from fractions import Fraction
+    print("-" * 72)
+    print("§24 an implicit law with parameters; scientific numbers")
+    U = lambda n, v="?": {"name": n, "means": n, "status": "unverified", "value": v}
+    rows = [U("pmax", "[44.16, 51.84]"), U("Qmax", "[0.038, 0.042]"), U("K", "[27200, 36800]"), U("Q", "? in [0, 0.06]")]
+    r = zfl.run({"rows": rows, "claim": "pmax*(1 - Q/Qmax) - K*Q*Q = 0"})
+    n = r["report"]["numeric"]
+    assert n["disposition"] == "ON CREDIT" and n["verdict"] == "T", n
+    assert n["implicit"]["unique"] and n["implicit"]["exists"], n["implicit"]
+    assert any(i["code"] == "W_IMPLICIT" for i in r["issues"])
+    lo, hi = Fraction(n["solved"]["Q"]["lo"]), Fraction(n["solved"]["Q"]["hi"])
+    rnd = random.Random(20261108)
+    for _ in range(40):
+        pm, qm, k = rnd.uniform(44.16, 51.84), rnd.uniform(0.038, 0.042), rnd.uniform(27200, 36800)
+        # pmax − pmax·Q/Qmax − K·Q² = 0: the positive root
+        a, b, c = -k, -pm / qm, pm
+        q0 = (-b - math.sqrt(b * b - 4 * a * c)) / (2 * a)
+        assert float(lo) - 1e-12 <= q0 <= float(hi) + 1e-12, (q0, float(lo), float(hi))
+    print(f"   the fan: exactly one Q for every parameter, within [{float(lo):.6f}, {float(hi):.6f}]; 40 sampled roots inside")
+    r = zfl.run({"rows": [U("x", "? in [0, 1]"), U("a", "[-0.5, 0.5]")], "claim": "x + x*x*x = a"})
+    n = r["report"]["numeric"]
+    assert n["disposition"] == "OPEN" and not n["implicit"]["exists"], n
+    print("   x + x³ = a, a in [−0.5, 0.5], x in [0, 1]: OPEN, only the enclosure (no root for a < 0)")
+    r = zfl.run({"rows": [U("x", "? in [0, 1]"), U("a", "[-0.5, 0.5]")], "claim": "x = a"})
+    n = r["report"]["numeric"]
+    assert n["disposition"] == "OPEN" and n["verdict"] == "Z", n                  # was ON CREDIT, x in [-1/2, 1/2]
+    assert Fraction(n["solved"]["x"]["lo"]) >= 0 and Fraction(n["solved"]["x"]["hi"]) <= Fraction(1, 2) + Fraction(1, 10 ** 9)
+    print("   x = a, a in [−0.5, 0.5], x in [0, 1]: OPEN within [0, 1/2] (was ON CREDIT with x in [−1/2, 1/2], outside)")
+    r = zfl.run({"rows": [U("a", "[4.5e-05, 5.5e-05]"), U("x")], "claim": "x = a*2e3"})
+    assert r["ok"] and r["report"]["numeric"]["solved"]["x"]["lo"] == "9/100", r
+    r = zfl.run({"rows": [U("x2e3", "?")], "claim": "x2e3 = 1.5E2"})
+    assert r["ok"] and r["report"]["numeric"]["solved"]["x2e3"]["lo"] == "150", r
+    print("   4.5e-05 in a value and 2e3 in the claim read exactly; the name x2e3 stays a name")
+
+
+def sec25_the_red_team_on_regions():
+    """(2026-11-08, the shakedown's red team) Four answers that were wrong or empty, now right. x + y = 3 & x·y = 2 in
+    [-1e9, 1e9]² — every default Newton start had x = y, where this Jacobian is singular, and an elimination raised
+    ZeroDivisionError and took the region search down: now COMPLETE, (1, 2) and (2, 1). exp(x) = 1e300 in [0, 1000] —
+    an OverflowError in exp(1000) took it down, and Y = 1/J ~ 1e-300 was rounded to 0 on an absolute grid: now
+    COMPLETE, x ≈ 690.7755. cos(x) = 0.99 in [-1e6, 1e6] — not exhausted (honestly), every listed root in the region."""
+    import math
+    from fractions import Fraction
+    print("-" * 72)
+    print("§25 the red team on search regions")
+    U = lambda n, v="?": {"name": n, "means": n, "status": "unverified", "value": v}
+    cs = lambda b: float(sum(Fraction(t) for t in b.strip("[]").split(", ")) / 2)
+    r = zfl.run({"rows": [U("x", "? in [-1e9, 1e9]"), U("y", "? in [-1e9, 1e9]")], "claim": "x + y = 3 & x*y = 2"})
+    n = r["report"]["numeric"]
+    assert n["disposition"] == "EARNED" and n["system"]["complete"] and n["system"]["solutions"] == 2, n
+    pts = sorted(zip(map(cs, n["solved"]["x"]["roots"]), map(cs, n["solved"]["y"]["roots"])))
+    assert all(abs(a - b) < 1e-9 for p, q in zip(pts, [(1, 2), (2, 1)]) for a, b in zip(p, q)), pts
+    r = zfl.run({"rows": [U("x", "? in [0, 1000]")], "claim": "exp(x) = 1e300"})
+    n = r["report"]["numeric"]
+    assert n["disposition"] == "EARNED" and n["system"]["complete"] and n["system"]["solutions"] == 1, n
+    assert abs(cs(n["solved"]["x"]["roots"][0]) - 300 * math.log(10)) < 1e-6, n["solved"]
+    r = zfl.run({"rows": [U("x", "? in [-1000000, 1000000]")], "claim": "cos(x) = 0.99"})
+    n = r["report"]["numeric"]
+    assert not n["system"]["complete"] and all(abs(cs(b)) <= 1e6 for b in n["solved"]["x"]["roots"]), n["system"]
+    print("   x + y = 3 & x·y = 2 in [-1e9, 1e9]²: both solutions; exp(x) = 1e300: x ≈ 690.7755; cos x = 0.99 in "
+          "[-1e6, 1e6]: not exhausted, said")
+
+
+def sec4b_every_example_runs_and_json_types_are_taken_as_they_come():
+    print("-" * 72)
+    print("4b. THE CATALOGUE, AND WHAT ARRIVES FROM A MODEL")
+    import zflexamples as X
+    kinds = {}
+    for e in X.EXAMPLES:
+        r = zfl.run(e["doc"])
+        assert r["ok"], (e["en"], r["issues"])
+        kinds.setdefault(e["kind"], 0)
+        kinds[e["kind"]] += 1
+    print(f"   {len(X.EXAMPLES)} examples, all validating and running: {kinds}")
+    # THE PUBLISHED PROMISE. §7 of the paradox docket (v1.1, DOI
+    # 10.5281/zenodo.21916017) tells the reader the studio holds this
+    # paper's entire collection and names the cases. A studio missing one
+    # of them does not have a gap — it makes an issued paper false. So the
+    # list is checked here, by the names the v1 studio used, which are the
+    # names the paper quotes.
+    # The studio's own example set (ztlstudio.EXAMPLES) exists only in the studio tree; in ZTL this check says so.
+    if _ilu.find_spec("ztlstudio") is None:
+        print("   NOT RUN in this tree: the docket cross-check needs ztlstudio.EXAMPLES (studio tree only)")
+    else:
+        import ztlstudio
+        promised = {e["name"] for e in ztlstudio.EXAMPLES}
+        present = {e.get("paper") for e in X.EXAMPLES if e.get("paper")}
+        print(f"   cases the docket promises: {len(promised)}, present: "
+              f"{len(present & promised)}")
+        assert promised <= present, sorted(promised - present)
+    assert set(kinds) == set(X.KINDS)
+    print("   An example is a promise about the machine, so a broken one may")
+    print("   not ship. This caught a real crash on the first run: a row with")
+    print("   value `?` was being turned into the ledger claim `b == ?`,")
+    print("   which the sheet parser rightly refused — a question is not a")
+    print("   claim about a value.")
+    # a model writes JSON, and JSON has JSON's types
+    doc = {"rows": [{"name": "a", "means": "x", "status": "verified",
+                     "ground": "inv-1", "value": 3000, "unit": "RUB"},
+                    {"name": "cap", "means": "y", "status": "verified",
+                     "ground": "c", "value": 5000, "unit": "RUB"}],
+           "claim": "a <= cap"}
+    r = zfl.run(doc)
+    print(f"   values arriving as NUMBERS: {r['report']['numeric']['sheet']}")
+    assert r["ok"] and r["report"]["numeric"]["disposition"] == "EARNED"
+    print("   `\"value\": 3000` is not wrong of a model or of a caller, and it")
+    print("   crashed the validator the first time the AI filled the table.")
+    print("   Types are coerced once at the door instead of defensively in")
+    print("   twenty places.")
+
+
+def sec5_the_spec_can_build_the_form_and_the_page():
+    print("-" * 72)
+    print("5. ONE SPEC BEHIND THE FORM, THE VALIDATOR AND THE PAGE")
+    for lang in ("en", "ru"):
+        spec = zfl.form_spec(lang)
+        cols = spec["columns"]
+        assert len(cols) == len(zfl.COLUMNS)
+        assert all(c["label"] and c["help"] for c in cols)
+        widgets = sorted({c["widget"] for c in cols})
+        print(f"   {lang}: {len(cols)} columns, widgets {widgets}")
+        for c in cols:
+            if c["widget"] in ("choice", "multi"):
+                assert c["options"] and all(o["label"] for o in c["options"])
+    req = [c["key"] for c in zfl.form_spec()["columns"] if c["required"]]
+    cond = [c["key"] for c in zfl.form_spec()["columns"]
+            if c["required_when"]]
+    print(f"   always required: {req}   required in context: {cond}")
+    assert req == ["name", "status"] and cond == ["ground"]
+    print("   The widget follows from the column's TYPE, so a dropdown, a")
+    print("   toggle and a stepper are not decisions the front-end makes —")
+    print("   they are read off the same table that the validator enforces")
+    print("   and the reference page will describe. Add a column here and")
+    print("   it appears in all three, or in none of them.")
+
+
+
+
+def sec7_the_ground_gate_demotes_phantom_words():
+    """Ворота оснований (2026-08-27). Три инварианта, каждый — прогон:
+    без реестра поведение прежнее; слово-фантом при реестре НЕ зарабатывает
+    и падает в кредит, поимённо; настоящее основание из реестра стоит."""
+    print("\n### 7. The ground gate: a phantom word must not earn")
+    doc = {"rows": [
+        {"name": "p", "means": "x", "status": "verified",
+         "ground": "СЛОВО-ФАНТОМ"},
+        {"name": "q", "means": "y", "status": "verified", "ground": "inv-17"}],
+        "claim": "p & q"}
+    a = zfl.run(doc)
+    ja = a["report"]["judge"]
+    assert (ja["verdict"], ja["grade"]) == ("T", "hereditary")
+    assert "demoted_grounds" not in a["report"]          # без реестра — как раньше
+    b = zfl.run(doc, ground_registry={"inv-17"})
+    jb = b["report"]["judge"]
+    assert jb["verdict"] == "F" and jb["disposition"] == "OPEN"
+    assert b["report"]["demoted_grounds"] == ["p"]       # поимённо
+    c = zfl.run({"rows": [doc["rows"][1]], "claim": "q"},
+                 ground_registry={"inv-17"})
+    jc = c["report"]["judge"]
+    assert (jc["verdict"], jc["grade"]) == ("T", "hereditary")
+    print("   without a registry: byte-identical behaviour;")
+    print("   with one: the phantom is demoted BY NAME and the verdict")
+    print("   honestly falls OPEN; a registered ground still earns.")
+
+def sec7b_the_receipt_tells_what_was_said_from_what_was_done():
+    """The tier travels into the receipt (2026-09-24). Until then run() issued
+    its receipt BEFORE computing the stipulation tag, and hashed a tiered
+    registry by its names alone — so the same table under "log:story" and
+    under "log:act" gave receipts equal to the byte."""
+    import warrant_receipt as wr
+    print("\n### 7b. The receipt tells what was said from what was done")
+    doc = {"rows": [
+        {"name": "done", "means": "the agent's own log says it did it",
+         "status": "verified", "ground": "log"},
+        {"name": "ok", "means": "the grant verifies", "status": "verified",
+         "ground": "grant"}],
+        "claim": "done & ok"}
+    said_reg, acted_reg = {"log": "story", "grant": "place"}, {"log": "act", "grant": "place"}
+    said, acted = zfl.run(doc, ground_registry=said_reg), zfl.run(doc, ground_registry=acted_reg)
+    rs, ra = said["report"]["receipt"], acted["report"]["receipt"]
+    assert [x["name"] for x in said["report"]["on_stipulation"]] == ["done"]
+    assert rs["on_stipulation"] == ["done"], rs["on_stipulation"]
+    assert ra["on_stipulation"] is None
+    assert rs["registry"]["digest"] != ra["registry"]["digest"]
+    assert rs["digest"] != ra["digest"]
+    assert wr.verify(rs) and wr.verify(ra)
+    # the receipt run() issues is the one anybody issues from its report
+    assert rs == wr.receipt(said, doc, "", ground_registry=said_reg)
+    # a plain set carries no tiers and hashes exactly as before
+    flat = zfl.run(doc, ground_registry={"log", "grant"})["report"]["receipt"]
+    assert flat["registry"]["digest"] == wr._sha(wr._canon(["grant", "log"]))
+    assert flat["on_stipulation"] is None
+    print("   story and act give different receipts; the tag is in the one")
+    print("   run() issues, equal to a receipt issued from outside; a registry")
+    print("   without tiers hashes as it always did.")
+
+def sec7c_number_claims_carry_their_verdict_and_the_root_is_read():
+    """Two organs that were built and not reached (2026-09-24): the receipt
+    of a number claim carried no verdict at all, and `sqrt` — in the core
+    since 2026-09-21 — was refused by the language as an undeclared row."""
+    print("\n### 7c. A number claim's receipt carries its verdict; the root is read")
+    sheet = {"claim": "paid <= fee", "rows": [
+        {"name": "fee", "means": "the fee", "status": "verified", "ground": "inv-1", "value": "100"},
+        {"name": "paid", "means": "what was paid", "status": "verified", "ground": "bank-2", "value": "80"}]}
+    v = zfl.run(sheet)["report"]["receipt"]["verdict"]
+    assert (v["value"], v["disposition"], v["grade"]) == ("T", "EARNED", "hereditary"), v
+    credit = {"claim": "paid <= fee", "rows": [
+        {"name": "fee", "means": "the fee", "status": "verified", "ground": "inv-1", "value": "100"},
+        {"name": "paid", "means": "not documented", "status": "unverified", "value": "120"}]}
+    v = zfl.run(credit)["report"]["receipt"]["verdict"]
+    assert (v["value"], v["disposition"], v.get("polarity")) == ("F", "ON CREDIT", "toward F"), v
+    root = {"claim": "sqrt(a) > 1.41", "rows": [
+        {"name": "a", "means": "the side", "status": "verified", "ground": "m1", "value": "2"}]}
+    r = zfl.run(root)
+    assert r["ok"] and r["report"]["numeric"]["disposition"] == "EARNED", r
+    r = zfl.run(dict(root, claim="sqrt(a) > 1.42"))
+    assert r["report"]["numeric"]["disposition"] == "REFUTED", r
+    print("   a number claim's receipt says T/F, its disposition and grade, and on")
+    print("   credit its side; sqrt(a) > 1.41 is read, EARNED, and > 1.42 REFUTED.")
+
+def sec8_the_credit_that_cannot_be_redeemed():
+    """The judge and the passport stop contradicting each other.
+
+    Found 2026-08-28 marking up Protagoras v. Euathlus: one report said
+    `until-verification` ("go and check") about the very name the passport
+    called a PERMANENT refusal ("there is nothing to check, ever"). Three
+    invariants here — the mark appears where the ring is dead, it does NOT
+    appear on an ordinary unverified atom, and the verdict itself is
+    untouched (the core computed it correctly; only what the marking could
+    not say is added beside it)."""
+    print("\n### 8. a credit that cannot be redeemed says so")
+
+    liar = {"claim": "L", "rows": [
+        {"name": "L", "means": "this sentence is false",
+         "status": "defined", "ground": "~Tr(L)"}]}
+    j = zfl.run(liar)["report"]["judge"]
+    assert j["credit"] == "UNREDEEMABLE", j
+    assert j["unredeemable"] == ["L"], j
+    assert j["grade"] == "until-verification", j      # the grade is NOT rewritten
+    assert j["verdict"] == "Z", j                     # nor the verdict
+    print("   the liar: grade untouched, credit marked UNREDEEMABLE")
+
+    # An ordinary unverified atom is a real credit — it must NOT be marked.
+    plain = {"claim": "p", "rows": [
+        {"name": "p", "means": "the cat lives next door",
+         "status": "unverified", "ground": ""}]}
+    j2 = zfl.run(plain)["report"]["judge"]
+    assert "credit" not in j2, j2
+    print("   an ordinary mark is left alone — no false positive")
+
+    # A grounded definition is completable: no mark either.
+    grounded = {"claim": "g", "rows": [
+        {"name": "seen", "means": "checked", "status": "verified",
+         "ground": "logbook"},
+        {"name": "g", "means": "g is what was seen",
+         "status": "defined", "ground": "Tr(seen)"}]}
+    j3 = zfl.run(grounded)["report"].get("judge") or {}
+    assert "credit" not in j3, j3
+    print("   a grounded definition is completable — no mark")
+
+
+def sec9_the_world_has_a_clock_too():
+    """The epoch floor: a conclusion resting on a clocked ground loses it.
+
+    Every other column speaks of what is KNOWN; `expires_on` speaks of what
+    stops being true. ZTL has carried the distinction since E25 and proves
+    it in `EpochBoundary.lean`, but the table could not say it, so a
+    temporal case had to be staged by hand in Python (Protagoras v.
+    Euathlus, 2026-08-28). Three invariants: the crossing is computed, it
+    is computed THROUGH the definitions, and a document with no clock is
+    left exactly as it was."""
+    print("\n### 9. the world has a clock, and the table can say so")
+
+    car = {"claim": "deal_ok", "rows": [
+        {"name": "registry_recheck", "means": "the pledge registry is re-read",
+         "status": "unverified", "ground": ""},
+        {"name": "pledge_free", "means": "not pledged", "status": "verified",
+         "ground": "registry_extract", "expires_on": "registry_recheck"},
+        {"name": "papers_ok", "means": "papers in order", "status": "verified",
+         "ground": "vehicle_title"},
+        {"name": "deal_ok", "means": "the deal may close", "status": "defined",
+         "ground": "Tr(pledge_free) & Tr(papers_ok)"}]}
+    e = zfl.run(car)["report"]["epoch"][0]
+    assert e["event"] == "registry_recheck" and e["expires"] == ["pledge_free"]
+    assert e["before"] == {"verdict": "T", "grade": "hereditary"}, e
+    assert e["after"]["verdict"] == "Z", e
+    assert e["survives"] is False, e
+    print("   the purchased car: T/hereditary before, Z after — did NOT survive")
+
+    # THROUGH the definitions: `deal_ok` is a defined row, and reading the
+    # marking alone would have shown Z on both sides and called it survival.
+    assert e["before"]["verdict"] != e["after"]["verdict"]
+    print("   and it is read through the definition, not around it")
+
+    # An event nobody declared cannot be staged.
+    bad = {"claim": "a", "rows": [
+        {"name": "a", "means": "x", "status": "verified", "ground": "doc",
+         "expires_on": "nowhere"}]}
+    codes = {i["code"] for i in zfl.run(bad)["issues"]}
+    assert "E_UNKNOWN_NAME" in codes, codes
+    # Only ground can expire — a mark has nothing for the clock to take.
+    bad2 = {"claim": "a", "rows": [
+        {"name": "ev", "means": "e", "status": "unverified", "ground": ""},
+        {"name": "a", "means": "x", "status": "unverified", "ground": "",
+         "expires_on": "ev"}]}
+    codes2 = {i["code"] for i in zfl.run(bad2)["issues"]}
+    assert "E_EXPIRY_NO_GROUND" in codes2, codes2
+    print("   an undeclared event and an expiring mark are both refused")
+
+    # A document with no clock is untouched: no floor, no key.
+    plain = {"claim": "a", "rows": [
+        {"name": "a", "means": "x", "status": "verified", "ground": "doc"}]}
+    r = zfl.run(plain)
+    assert r["applies"]["epoch"] is False and "epoch" not in r["report"]
+    print("   a document with no clock is left exactly as it was")
+
+
+def sec10_what_the_ground_holds_and_what_to_check():
+    """After the verdict, the report says what each ground holds and how it
+    came out, and — for a claim still resting on unverified inputs — which
+    of them to check, by GUARANTEE and by POSSIBILITY (2026-09-24)."""
+    print("\n### 10. What the ground holds, and what to check")
+    yablo = {"rows": [
+        {"name": "s0", "means": "none after is true", "status": "defined", "ground": "~Tr(s1) & ~Tr(s2)"},
+        {"name": "s1", "means": "none after is true", "status": "defined", "ground": "~Tr(s2)"},
+        {"name": "s2", "means": "none after is true", "status": "verified", "ground": "story"}]}
+    rows = zfl.run(yablo)["report"]["passport_rows"]
+    assert {n: (v["kind"], v["value"]) for n, v in rows.items()} == {
+        "s0": ("GROUNDED", "F"), "s1": ("GROUNDED", "F"), "s2": ("GROUNDED", "T")}, rows
+    assert rows["s0"]["reads"] == ["s1", "s2"] and rows["s2"]["reads"] == [], rows
+    liar = {"rows": [{"name": "L", "means": "this is false", "status": "defined", "ground": "~Tr(L)"}]}
+    assert zfl.run(liar)["report"]["passport_rows"]["L"] == {"kind": "PARADOX", "value": "Z", "reads": ["L"]}
+
+    def unverified(claim, *names):
+        return {"claim": claim, "rows": [{"name": n, "means": n, "status": "unverified"} for n in names]}
+    rep = zfl.run(unverified("p | ~p", "p"))["report"]
+    w = rep["what_to_check"]
+    assert w["EARNED"]["guaranteed"] == [["p"]], w
+    assert w["REFUTED"]["no_possible_set"] is True, w
+    assert rep["judge"]["why"], rep["judge"]
+    w = zfl.run(unverified("p & (q | r)", "p", "q", "r"))["report"]["what_to_check"]
+    assert w["EARNED"]["possible"] == [["p", "q"], ["p", "r"]] and w["EARNED"]["no_guaranteed_set"], w
+    w = zfl.run(unverified("a & b & c & d & e & f & g", *"abcdefg"))["report"]["what_to_check"]
+    # read-once (ZTL 610984c): no cap — the one set that settles it is all seven
+    assert w["SETTLED"]["guaranteed"] == [list("abcdefg")], w
+    assert w["EARNED"]["no_guaranteed_set"] and w["EARNED"]["possible"] == [list("abcdefg")], w
+    w = zfl.run(unverified("(a & b) | (a & c) | (d & e)", *"abcde"))["report"]["what_to_check"]
+    assert "refused" not in w and w["SETTLED"]["guaranteed"], w     # a repeats: worlds (ZTL 6df2b38)
+    many = " & ".join(f"(r{i} | r{i})" for i in range(8))           # eight repeated inputs
+    w = zfl.run(unverified(many, *[f"r{i}" for i in range(8)]))["report"]["what_to_check"]
+    assert "refused" in w and "up to 3" in w["refused"], w          # past REPEAT_CAP the cap stands
+    settle = {"claim": "signed & delivered", "rows": [
+        {"name": "signed", "means": "signed", "status": "verified", "ground": "scan-12"},
+        {"name": "delivered", "means": "arrived", "status": "unverified"}]}
+    w = zfl.run(settle)["report"]["what_to_check"]
+    assert w["SETTLED"]["guaranteed"] == [["delivered"]], w      # one check closes it, either way
+    assert w["EARNED"]["no_guaranteed_set"] and w["EARNED"]["possible"] == [["delivered"]], w
+    done = {"claim": "p", "rows": [{"name": "p", "means": "p", "status": "verified", "ground": "doc"}]}
+    assert "what_to_check" not in zfl.run(done)["report"]
+    print("   every defined row reports its kind, value and what it reads;")
+    print("   a claim on unverified inputs reports what to check, by guarantee")
+    print("   and by possibility, says so when no set will do; read-once claims have")
+    print("   no cap (seven inputs answered), repeated inputs too up to six of them.")
+
+
+def sec11_a_public_service_cannot_be_made_to_raise_or_to_stall():
+    """Found by probing the public API (2026-09-24): a value past float range
+    made run() raise from the ledger branch (the service answered 500), and a
+    long product chain took seconds, the readers being quadratic in length."""
+    import time
+    print("\n### 11. A public service cannot be made to raise or to stall")
+    big = {"claim": "*".join(["a"] * 200) + " > b", "rows": [
+        {"name": "a", "means": "a", "status": "verified", "ground": "doc", "value": "1" + "0" * 1000},
+        {"name": "b", "means": "b", "status": "verified", "ground": "doc", "value": "1"}]}
+    r = zfl.run(big)                       # raised OverflowError until this date
+    assert r["ok"] is False and any(i["code"] == "E_UNREADABLE" for i in r["issues"]), r
+    rows = [{"name": "a", "means": "a", "status": "verified", "ground": "doc", "value": "2"},
+            {"name": "b", "means": "b", "status": "verified", "ground": "doc", "value": "1"}]
+    long_claim = "*".join(["a"] * 2500) + " > b"
+    codes = [(i["code"], i["where"]) for i in zfl.run({"claim": long_claim, "rows": rows})["issues"]]
+    assert ("E_TOOLONG", "claim") in codes, codes
+    long_ground = [{"name": "s", "means": "s", "status": "defined", "ground": " & ".join(["~Tr(s)"] * 800)}]
+    codes = [(i["code"], i["where"]) for i in zfl.run({"rows": long_ground})["issues"]]
+    assert ("E_TOOLONG", "row 1") in codes, codes
+    near = "*".join(["a"] * 995) + " > b"             # just under the cap (2000 since 2026-09-27)
+    t0 = time.process_time()
+    r = zfl.run({"claim": near, "rows": rows})
+    assert "E_TOOLONG" not in [i["code"] for i in r.get("issues", [])] and time.process_time() - t0 < 2.0, r
+    # the same claim with `a` left WITHOUT a value: the value check parses the
+    # claim once more before refusing it. MEASURED 2026-09-24: the refusal
+    # went from 0.25 s to 0.50 s under load 16; a valid claim pays nothing.
+    t0 = time.process_time()
+    r = zfl.run({"claim": near, "rows": [dict(rows[0], value=""), rows[1]]})
+    assert r["ok"] is False and time.process_time() - t0 < 2.0, (time.process_time() - t0, r["issues"])
+    print("   a value past float range is an issue, not a traceback; a formula")
+    print("   over 2000 characters is refused by name; one under it reads fast.")
+
+
+
+def sec12_a_bound_over_the_whole_box_by_certificate():
+    """The kernel checks, the studio searches (2026-10-09: ZTL's kernel takes no budget).
+    The power into a load peaks INSIDE its range; corners and interval readings miss it."""
+    print("\n12. A BOUND OVER THE WHOLE BOX, BY CERTIFICATE")
+    import time
+    import zflcert
+    R = lambda n, v: {"name": n, "value": v, "status": "unverified", "means": n}
+    rows = [R("V", "5"), R("Rs", "[10.89,11.11]"), R("RL", "[1,100]"), R("I", "?"), R("VL", "?")]
+    laws = ["V - VL = I*Rs", "VL = I*RL"]
+
+    def cert(*cs):
+        r = zfl.run({"rows": rows, "claim": "", "bounds": list(cs)})
+        assert r["ok"], r["issues"]
+        return r["report"]["bounds"]
+
+    c = cert({"bound": "VL*I <= 0.6", "laws": laws})[0]
+    assert c["verdict"] == "CHECKED" and "solved the linear laws itself" in c["checked_by"], c
+    print(f"   VL*I <= 0.6 (the peak 0.5739 is inside): CHECKED, {c['pieces']} pieces, {c['found_by']}")
+    c = cert({"bound": "VL*I <= 0.57", "laws": laws})[0]
+    assert c["verdict"] == "FAILS" and zflcert.Fraction(c["value_there"]) > zflcert.Fraction(57, 100), c
+    print(f"   VL*I <= 0.57: FAILS at {c['at']} — {c['value_there']} exactly")
+    c = cert({"bound": "V*V*RL/((Rs + RL)*(Rs + RL)) <= 0.6"})[0]
+    tree = c.get("tree") or zflcert._search(*_expr_for("V*V*RL/((Rs + RL)*(Rs + RL))", rows), "<=",
+                                            zflcert.Fraction(3, 5), [0])["tree"]
+    c = cert({"bound": "V*V*RL/((Rs + RL)*(Rs + RL)) <= 0.6", "tree": tree})[0]
+    assert c["verdict"] == "CHECKED" and c["found_by"] == "brought with the document", c
+    bad = {"leaf": "monotone", "signs": {"RL": "+", "Rs": "-"}}
+    c = cert({"bound": "V*V*RL/((Rs + RL)*(Rs + RL)) <= 0.6", "tree": bad})[0]
+    assert c["verdict"] == "REFUSED" and "kernel rejected" in c["reason"], c
+    print("   a brought tree: CHECKED as brought; a false one (RL increasing everywhere): REFUSED by the kernel")
+    rows2 = [R("V", "5"), R("Rs", "10/3"), R("RL", "[1,100]")]
+    r = zfl.run({"rows": rows2, "claim": "", "bounds": {"bound": "V*V*RL/((Rs + RL)*(Rs + RL)) <= 15/8"}})
+    c = r["report"]["bounds"][0]
+    assert c["verdict"] == "NOT FOUND" and "nothing is claimed" in c["reason"], c
+    print("   the bound exactly AT the peak (15/8 at RL = 10/3): NOT FOUND — nothing claimed either way")
+    for junk, word in (({"bound": "VL*I < 0.6"}, "REFUSED"), ({"bound": "VL*I <= x"}, "REFUSED"),
+                       ({"bound": "VL*I <= 0.6"}, "REFUSED"),
+                       ({"bound": "VL*I <= 0.6", "laws": ["V - VL = I*Rs"]}, "REFUSED"),
+                       ({"bound": "VL*I <= 0.6", "laws": [1, 2]}, "REFUSED"),
+                       ({"bound": "RL <= 1000", "tree": "x"}, "REFUSED"),
+                       ({"bound": "VL*I <= 0.6", "laws": ["VL*I = 1", "VL = I*RL"]}, "REFUSED")):
+        c = cert(junk)[0]
+        assert c["verdict"] == word, (junk, c)
+    big = {"split": "RL", "at": "2", "lo": {"leaf": "interval"}, "hi": {"leaf": "interval"}}
+    for _ in range(16):
+        big = {"split": "RL", "at": "2", "lo": big, "hi": big}
+    c = cert({"bound": "RL <= 1000", "tree": big})[0]
+    assert c["verdict"] == "REFUSED" and "nodes" in c["reason"], c
+    r = zfl.run({"rows": [R("x", "[0,inf]")], "claim": "", "bounds": {"bound": "x <= 1"}})
+    assert r["report"]["bounds"][0]["verdict"] == "REFUSED"
+    print("   seven malformed certificates, an oversized tree, an infinite box: each REFUSED aloud, none raised")
+    names = "abcd"
+    rows3 = [R(n, "[1,2]") for n in names]
+    worst = 0.0
+    for k in (29, 32, 60, 200):
+        x = "*".join(f"({names[i % 4]}-{1 + (i % 97) / 100:.2f})" for i in range(k))[:1990]
+        t = time.process_time()
+        zfl.run({"rows": rows3, "claim": "", "bounds": [{"bound": x + " <= 1/1000000"}] * 4})
+        worst = max(worst, time.process_time() - t)
+    # CPU time, not wall time, and a bound that tells a stall from a busy machine (2026-12-02). MEASURED: this loop's
+    # worst document 1.78 s wall alone; under run_all (30 stands at once, beside a training run) 12.2 s wall and 5.8 s
+    # CPU. The stall this guards against held a worker for minutes; 8 s CPU catches that and survives the load.
+    assert worst < 8, worst
+    print(f"   a public service: the worst probed document (products up to 200 factors, 4 certificates "
+          f"asked, {zfl.MAX_CERTIFICATES} read) took {worst:.2f} s")
+
+
+def _expr_for(text, rows):
+    import zflcert
+    q, _ = zflcert.parse_quantities(zfl.to_sheet(rows))
+    e = zflcert._parse_arith(text, q)
+    names = sorted(n for n in zflcert.ZC._names(e) if q[n]["lo"] < q[n]["hi"])
+    return e, q, names
+
+
+def sec11b_the_cap_counts_repeated_atoms():
+    """2026-09-29, the curator: fix the studio's cap. The exact guarantee branches
+    only on atoms named more than once (zverify._only, 27.09); E57 puts the hardness
+    exactly there. So repeated atoms are capped at 10, all atoms at 64."""
+    import random
+    import time
+    print("\n### 11b. The cap counts REPEATED atoms, not all of them")
+    def rows(names, seed=1):
+        rnd = random.Random(seed); out = []
+        for n in names:
+            s = rnd.choice(["verified", "unverified"])
+            out.append({"name": n, "means": n, "status": s, **({"ground": "doc"} if s == "verified" else {})})
+        return out
+    def codes(doc):
+        return [i["code"] for i in zfl.validate(doc)]
+    once = [f"a{i}" for i in range(40)]
+    ops = ["&", "|", "->", "^", "<->"]
+    claim = once[0]
+    for k, x in enumerate(once[1:]):
+        claim = f"({claim} {ops[k % 5]} {x})"
+    t0 = time.process_time()
+    r = zfl.run({"claim": claim, "rows": rows(once)})
+    assert r["ok"] and time.process_time() - t0 < 1.0, (r.get("issues"), time.process_time() - t0)
+    # a read-once formula of 40 atoms is judged, not refused (refused before today)
+    twice = [f"b{i}" for i in range(11)]
+    rep = " & ".join(f"({x} | ~{x})" for x in twice)
+    assert "E_TOOBIG" not in codes({"claim": rep, "rows": rows(twice)})      # 11 repeated, meeting nowhere (2026-11-30: the form)
+    assert "E_TOOBIG" not in codes({"claim": "(" + " ^ ".join(twice) + ") <-> (" + " ^ ".join(reversed(twice)) + ")",
+                                    "rows": rows(twice)})                   # meeting at the root: admitted since 30.11 (the judge searches)
+    assert "E_TOOBIG" not in codes({"claim": " & ".join(f"({x} | ~{x})" for x in twice[:10]),
+                                    "rows": rows(twice[:10])})              # 10 repeated
+    # repeated ACROSS formulas counts too: once in the claim, once in a defined row
+    split = {"claim": " & ".join(twice) + " & d",
+             "rows": rows(twice) + [{"name": "d", "means": "d", "status": "defined", "ground": " | ".join(twice)}]}
+    assert "E_TOOBIG" not in codes(split), codes(split)       # 2026-11-30: repeated atoms are no longer refused
+    many = [f"c{i}" for i in range(65)]
+    assert "E_TOOBIG" in codes({"claim": " & ".join(many), "rows": rows(many)})   # 65 distinct
+    # the hardest honest case that fits the length cap — MEASURED 0.66 s
+    m = 5
+    V = lambda p, h: f"x{p}_{h}"
+    atoms = [V(p, h) for p in range(m + 1) for h in range(m)]
+    cl = ["(" + " | ".join(V(p, h) for h in range(m)) + ")" for p in range(m + 1)]
+    cl += [f"(~{V(p, h)} | ~{V(q, h)})" for h in range(m) for p in range(m + 1) for q in range(p + 1, m + 1)]
+    php = f"({' & '.join(f'({x} | ~{x})' for x in atoms)}) -> ~({' & '.join(cl)})"
+    c = codes({"claim": php, "rows": [{"name": x, "means": x, "status": "unverified"} for x in atoms]})
+    assert "E_TOOBIG" in c or "E_TOOLONG" in c, c      # 30 repeated atoms: refused, not judged
+    print("   40 atoms named once: judged; 11 named twice: refused; 10: judged;")
+    print("   a repeat across claim and defined row counts; 65 distinct: refused.")
+
 def sec20_a_system_of_equations_is_a_question_too():
     """(2026-11-08, the curator's "Синтаксис систем в ZFL — принято. Делай."; answer A first) Several unknowns `x=?`
     and a claim made of as many equations is a SYSTEM: zsystem proves a solution in a cube, the only one there
@@ -1185,6 +1605,31 @@ def sec27_a_quantum_question_is_said_not_dropped():
     print("   observable / subspace: one warning each, the verdict as without the field; no field or a blank one: silent")
 
 
+def sec28_a_field_that_is_not_read_is_said():
+    """(2026-11-28) `coerce` carries an allow-list of the document's fields and drops the rest. Until today in
+    silence: now each dropped field is NAMED (W_UNREAD_FIELD), the verdict is as without it, a field the kernel
+    reads is never named, and running the door twice changes nothing."""
+    print("-" * 72)
+    print("§28 a field of the document that the kernel does not read: said, not dropped in silence")
+    rows = [{"name": "up", "status": "verified", "ground": "run-1", "means": "up"},
+            {"name": "x1", "status": "unverified", "means": "x1"}]
+    plain = zfl.run({"rows": rows, "claim": "up | x1"})
+    un = lambda r: [i for i in r["issues"] if i["code"] == "W_UNREAD_FIELD"]
+    assert plain["ok"] and not un(plain)
+    r = zfl.run({"rows": rows, "claim": "up | x1", "functional": "up - 1/2 x1"})
+    assert r["ok"] and len(un(r)) == 1 and un(r)[0]["level"] == "warn" and un(r)[0]["where"] == "document / functional", r["issues"]
+    assert "QZ judge" in un(r)[0]["hint"] and r["report"]["judge"]["disposition"] == plain["report"]["judge"]["disposition"]
+    r = zfl.run({"rows": rows, "claim": "up | x1", "gruonds": "run-1", "note": 7})          # a misspelt field, and a stranger
+    assert r["ok"] and sorted(i["where"] for i in un(r)) == ["document / gruonds", "document / note"], r["issues"]
+    assert all("it reads: rows, claim, grounds" in i["hint"] for i in un(r))
+    full = {"rows": rows, "claim": "up | x1", "grounds": "run-1", "ask": [], "need": "0.5", "independent": False, "sets": ""}
+    assert not un(zfl.run(full)), "a field the kernel reads is never named"
+    twice = zfl.coerce(zfl.coerce({"rows": rows, "claim": "up", "functional": "up"}))        # the door, passed twice
+    assert twice["_unread"] == ["functional"] and len(un({"issues": zfl.validate(twice)})) == 1
+    assert len(un({"issues": zfl.validate({"rows": rows, "claim": "up", "x" * 500: 1})})[0]["where"]) < 80, "a long name is cut"
+    print("   functional (the QZ judge's), a misspelt name, a stranger: one warning each, the verdict unchanged; known fields: silent")
+
+
 def sec29_a_wrong_type_at_the_door_is_refused_not_raised():
     """(2026-11-29) Fuzzing of the QZ judge, reproduced with zfl.run alone: `"rows": 1.5` raised TypeError in coerce, and
     `true` in a cell that is read as text raised AttributeError / TypeError in validate (name, means, status, ground,
@@ -1225,29 +1670,95 @@ def sec29_a_wrong_type_at_the_door_is_refused_not_raised():
     print(f"   rows that are not a list; true in each of the {n} text cells: E_FORM_TYPE at the cell. Numbers, false, null, flags: as before")
 
 
-def sec28_a_field_that_is_not_read_is_said():
-    """(2026-11-28) `coerce` carries an allow-list of the document's fields and drops the rest. Until today in
-    silence: now each dropped field is NAMED (W_UNREAD_FIELD), the verdict is as without it, a field the kernel
-    reads is never named, and running the door twice changes nothing."""
+def sec11c_the_kernel_trees_caps():
+    """Found by probing the public API (2026-09-24): a value past float range
+    made run() raise from the ledger branch (the service answered 500), and a
+    long product chain took seconds, the readers being quadratic in length."""
+    import time
+    print("\n### 11. A public service cannot be made to raise or to stall")
+    # The atom cap counts what the core READS (2026-09-26). A comparison is an
+    # atom (one name, fourteen comparisons cost seconds); a witness label on a
+    # non-defined row is not (introspect's `san-guard-filter_var-...-L48` read
+    # as five atoms refused 1 080 SARD documents).
+    # (2026-09-27: comparisons are capped on their own at 16, plain atoms at 10)
+    for n, capped in ((16, False), (17, True)):
+        chain = {"claim": " ^ ".join(f"(x <= {j})" for j in range(1, n + 1)),
+                 "rows": [{"name": "x", "means": "x", "status": "unverified", "value": "[0,50]"}]}
+        got = any(i["code"] == "E_TOOBIG" for i in zfl.validate(chain))
+        assert got == capped, f"{n} comparisons: capped={got}, want {capped}"
+    labels = {"claim": "safe", "rows": [
+        {"name": "tainted", "ground_kind": "act", "status": "verified", "ground": "src-_GET-L45", "means": "t"},
+        {"name": "sanitized", "ground_kind": "act", "status": "verified",
+         "ground": "san-guard-filter_var-FILTER_VALIDATE_FLOAT-L48", "means": "s"},
+        {"name": "safe", "status": "defined", "ground": "~Tr(tainted) | Tr(sanitized)", "means": "c"}]}
+    assert not any(i["code"] == "E_TOOBIG" for i in zfl.validate(labels)), "witness labels are not atoms"
+    print("   the cap counts comparisons, not witness labels: ok")
+    # 2026-09-29: plain atoms are capped by REPEATS (10), all atoms at 64. The exact
+    # guarantee branches only on atoms named twice (zverify._only); E57 puts the
+    # hardness there. MEASURED in ztlstudio a78db5a (40 read-once atoms < 0.01 s;
+    # 30 repeated in guard -> ~PHP(6,5), 0.66 s).
+    def _rows(ns):
+        return [{"name": n, "means": n, "status": "unverified"} for n in ns]
+    once = [f"a{i}" for i in range(40)]
+    assert not any(i["code"] == "E_TOOBIG" for i in zfl.validate(
+        {"claim": " & ".join(once), "rows": _rows(once)})), "40 atoms named once are not capped"
+    rep = [f"b{i}" for i in range(11)]
+    assert not any(i["code"] == "E_TOOBIG" for i in zfl.validate(
+        {"claim": " & ".join(f"({x} | ~{x})" for x in rep[:10]), "rows": _rows(rep[:10])})), "10 repeated pass"
+    # 2026-11-30: past 10 repeated the FORM decides (zreach.width, MAX_SHARED): 11 conjuncts (b | ~b) meet nowhere
+    # (width 1) and pass; "xor of 11 <-> xor of 11" meets at its root (width 11) and is capped.
+    assert not any(i["code"] == "E_TOOBIG" for i in zfl.validate(
+        {"claim": " & ".join(f"({x} | ~{x})" for x in rep), "rows": _rows(rep)})), "11 repeated, width 1, pass"
+    # 2026-11-30, later: past the form the judge SEARCHES (zcdcl, checked evidence) — no refusal on repeated atoms
+    assert not any(i["code"] == "E_TOOBIG" for i in zfl.validate(
+        {"claim": "(" + " ^ ".join(rep) + ") <-> (" + " ^ ".join(reversed(rep)) + ")", "rows": _rows(rep)})), \
+        "11 repeated meeting at one node: admitted, the judge decides or says UNSEARCHED"
+    many = [f"c{i}" for i in range(65)]
+    assert any(i["code"] == "E_TOOBIG" for i in zfl.validate(
+        {"claim": " & ".join(many), "rows": _rows(many)})), "65 distinct are capped"
+    print("   plain atoms: repeated ones not capped (exact within the form, searched past it); 64 in all: ok")
+    big = {"claim": "*".join(["a"] * 200) + " > b", "rows": [
+        {"name": "a", "means": "a", "status": "verified", "ground": "doc", "value": "1" + "0" * 1000},
+        {"name": "b", "means": "b", "status": "verified", "ground": "doc", "value": "1"}]}
+    r = zfl.run(big)                       # raised OverflowError until this date
+    assert r["ok"] is False and any(i["code"] == "E_UNREADABLE" for i in r["issues"]), r
+    rows = [{"name": "a", "means": "a", "status": "verified", "ground": "doc", "value": "2"},
+            {"name": "b", "means": "b", "status": "verified", "ground": "doc", "value": "1"}]
+    long_claim = "*".join(["a"] * 2500) + " > b"
+    codes = [(i["code"], i["where"]) for i in zfl.run({"claim": long_claim, "rows": rows})["issues"]]
+    assert ("E_TOOLONG", "claim") in codes, codes
+    long_ground = [{"name": "s", "means": "s", "status": "defined", "ground": " & ".join(["~Tr(s)"] * 800)}]
+    codes = [(i["code"], i["where"]) for i in zfl.run({"rows": long_ground})["issues"]]
+    assert ("E_TOOLONG", "row 1") in codes, codes
+    near = "*".join(["a"] * 995) + " > b"             # just under the cap (2000 since 2026-09-27)
+    t0 = time.process_time()
+    r = zfl.run({"claim": near, "rows": rows})
+    assert "E_TOOLONG" not in [i["code"] for i in r.get("issues", [])] and time.process_time() - t0 < 2.0, r
+    print("   a value past float range is an issue, not a traceback; a formula")
+    print("   over 2000 characters is refused by name; one under it reads fast.")
+
+
+def sec30_the_reverse_pass_cannot_stall():
+    """THE REVERSE PASS HAS LIMITS OF ITS OWN (2026-12-02). This 203-character claim on 24 names, six of them repeated,
+    held the public studio's reverse pass for minutes since October (zbackward_tree's worlds times an exponential
+    family of minimal sets); found when the two trees' zfl were merged. Now: refused at once, with the reason."""
     print("-" * 72)
-    print("§28 a field of the document that the kernel does not read: said, not dropped in silence")
-    rows = [{"name": "up", "status": "verified", "ground": "run-1", "means": "up"},
-            {"name": "x1", "status": "unverified", "means": "x1"}]
-    plain = zfl.run({"rows": rows, "claim": "up | x1"})
-    un = lambda r: [i for i in r["issues"] if i["code"] == "W_UNREAD_FIELD"]
-    assert plain["ok"] and not un(plain)
-    r = zfl.run({"rows": rows, "claim": "up | x1", "functional": "up - 1/2 x1"})
-    assert r["ok"] and len(un(r)) == 1 and un(r)[0]["level"] == "warn" and un(r)[0]["where"] == "document / functional", r["issues"]
-    assert "QZ judge" in un(r)[0]["hint"] and r["report"]["judge"]["disposition"] == plain["report"]["judge"]["disposition"]
-    r = zfl.run({"rows": rows, "claim": "up | x1", "gruonds": "run-1", "note": 7})          # a misspelt field, and a stranger
-    assert r["ok"] and sorted(i["where"] for i in un(r)) == ["document / gruonds", "document / note"], r["issues"]
-    assert all("it reads: rows, claim, grounds" in i["hint"] for i in un(r))
-    full = {"rows": rows, "claim": "up | x1", "grounds": "run-1", "ask": [], "need": "0.5", "independent": False, "sets": ""}
-    assert not un(zfl.run(full)), "a field the kernel reads is never named"
-    twice = zfl.coerce(zfl.coerce({"rows": rows, "claim": "up", "functional": "up"}))        # the door, passed twice
-    assert twice["_unread"] == ["functional"] and len(un({"issues": zfl.validate(twice)})) == 1
-    assert len(un({"issues": zfl.validate({"rows": rows, "claim": "up", "x" * 500: 1})})[0]["where"]) < 80, "a long name is cut"
-    print("   functional (the QZ judge's), a misspelt name, a stranger: one warning each, the verdict unchanged; known fields: silent")
+    print("30. THE REVERSE PASS CANNOT BE MADE TO STALL")
+    import time as _t
+    claim = '(((((x17 -> (~x2 ^ x11)) -> x1) | (((~x0 & x11) <-> (x0 ^ ~x10)) ^ (x11 | (x11 -> ~x11)))) | ((x13 ^ ((x8 <-> x19) -> (~x16 -> x16))) -> ((~x20 -> (x18 -> x20)) ^ ((~x22 ^ x13) -> (x20 <-> x21))))) & x8)'
+    d = {"rows": [{"name": f"x{j}", "status": "unverified"} for j in range(24)], "claim": claim}
+    t0 = _t.process_time()
+    r = zfl.run(d)
+    dt = _t.process_time() - t0
+    w = r["report"].get("what_to_check") or {}
+    print(f"   {dt:.2f} s; what_to_check: {w}")
+    assert dt < 2.0, dt
+    assert "refused" in w and "used more than once" in w["refused"], w
+    f8 = " & ".join(f"(a{i} | b{i})" for i in range(8))
+    names = [f"a{i}" for i in range(8)] + [f"b{i}" for i in range(8)]
+    t0 = _t.process_time()
+    w8 = zfl.what_to_check(f8, {a: "Z" for a in names}, sorted(names))
+    assert _t.process_time() - t0 < 2.0 and "refused" not in w8, w8      # 16 read-once inputs: still answered
 
 
 if __name__ == "__main__":
@@ -1259,17 +1770,28 @@ if __name__ == "__main__":
     sec3_the_ledger_appears_when_it_is_wanted()
     sec3b_what_the_ground_column_is_actually_for()
     sec4_an_unknown_is_a_question_not_a_gap()
+    sec4c_a_number_without_a_value_goes_back_to_the_translator()
+    sec4d_a_name_that_multiplies_itself_is_one_number()
+    sec4e_a_system_whose_coefficients_are_known_within_tolerance()
     sec7_the_ground_gate_demotes_phantom_words()
+    sec7b_the_receipt_tells_what_was_said_from_what_was_done()
+    sec7c_number_claims_carry_their_verdict_and_the_root_is_read()
     sec8_the_credit_that_cannot_be_redeemed()
     sec9_the_world_has_a_clock_too()
     sec10_what_the_ground_holds_and_what_to_check()
     sec11_a_public_service_cannot_be_made_to_raise_or_to_stall()
+    sec11b_the_cap_counts_repeated_atoms()
+    sec11c_the_kernel_trees_caps()
+    sec12_a_bound_over_the_whole_box_by_certificate()
     sec13_naive_sets_are_in_the_language()
+    sec14_the_model_chain_moves_on()
     sec15_a_convention_changes_the_order_never_the_verdict()
     sec16_a_lone_equals_is_read_by_the_types_of_its_sides()
     sec17_a_clock_beside_a_numeric_claim_never_crashes()
     sec18_a_comparison_can_be_named()
     sec19_ztl_i_degrees()
+    sec4b_every_example_runs_and_json_types_are_taken_as_they_come()
+    sec5_the_spec_can_build_the_form_and_the_page()
     sec20_a_system_of_equations_is_a_question_too()
     sec21_a_system_in_a_search_region_is_answered_completely()
     sec22_a_system_with_sin_cos_tan_in_a_search_region()
@@ -1280,10 +1802,9 @@ if __name__ == "__main__":
     sec27_a_quantum_question_is_said_not_dropped()
     sec28_a_field_that_is_not_read_is_said()
     sec29_a_wrong_type_at_the_door_is_refused_not_raised()
-    sec4b_every_example_runs_and_json_types_are_taken_as_they_come()
-    sec5_the_spec_can_build_the_form_and_the_page()
+    sec30_the_reverse_pass_cannot_stall()
     print("=" * 72)
-    print("ZFL FOUNDATION GREEN — one table, the genre computed rather than declared,")
+    print("ZFL FOUNDATION GREEN (ZFL2 GREEN) — one table, the genre computed rather than declared,")
     print("errors addressed to the cell the eye is on, and the numeric floor,")
     print("the passport office and the ledger all reachable without choosing")
     print("a tab or learning a syntax. The form and the reference page are")

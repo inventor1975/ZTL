@@ -461,6 +461,24 @@ DOC_FIELDS = [
         # claim is a perfectly good question — it asks for passports.
     },
     {
+        # A BOUND OVER THE WHOLE BOX (2026-10-09, zflcert.py + ZTL zcertify): the studio
+        # searches a certificate within its budget, the kernel checks it exactly.
+        "key": "bounds", "type": "object", "required": False, "advanced": True,
+        "en": ("bounds over the whole box",
+               "up to two objects {\"bound\": \"expression <= number\" (or >=), \"laws\": "
+               "[linear equalities fixing the ? rows], \"tree\": optional certificate}. Interval "
+               "rows are the box. Without a tree the studio searches one; the ZTL kernel checks it "
+               "exactly. CHECKED = holds on the whole box; FAILS = a point where it is false; "
+               "NOT FOUND = nothing claimed either way; REFUSED = with the reason"),
+        "ru": ("границы на всей коробке",
+               "до двух объектов {\"bound\": \"выражение <= число\" (или >=), \"laws\": "
+               "[линейные равенства для строк ?], \"tree\": сертификат, если есть}. Строки-интервалы "
+               "задают коробку. Без дерева студия ищет его сама; ядро ZTL проверяет точно. "
+               "CHECKED — верно на всей коробке; FAILS — точка, где неверно; NOT FOUND — ничего "
+               "не утверждается; REFUSED — с причиной"),
+        "eg": ['{"bound": "VL*I <= 0.6", "laws": ["V - VL = I*Rs", "VL = I*RL"]}'],
+    },
+    {
         # NAIVE SETS (2026-11-05, ZTL znaive.py): sugar over defined rows — see expand_sets() below.
         "key": "sets", "type": "object", "required": False, "advanced": True,
         "en": ("sets",
@@ -572,7 +590,10 @@ import re
 from collections import Counter
 import sys
 
-sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))  # ZTL kernel lives beside zfl at the repo root
+_ZFL_HERE = os.path.dirname(os.path.abspath(__file__))
+# ONE FILE IN BOTH TREES (2026-12-02): in ZTL the kernel lives beside zfl at the repo root; in the studio it is vendored
+# into ztlcore/. Never the PARENT of this folder (the shadow trap: on the server it holds old kernel modules).
+sys.path.insert(0, os.path.join(_ZFL_HERE, 'ztlcore') if os.path.isdir(os.path.join(_ZFL_HERE, 'ztlcore')) else _ZFL_HERE)
 
 from ztljudge import judge, formalize                            # noqa: E402
 from znumjudge import parse_quantities, judge_sheet_claim        # noqa: E402
@@ -584,6 +605,8 @@ import znaive                                                    # noqa: E402 (n
 import zbook                                                     # noqa: E402
 import zbackward                                                 # noqa: E402
 import zplan                                                     # noqa: E402 (the plan of checks by cost, 2026-11-27)
+import zbackward_tree                                            # noqa: E402
+import zcertify                                                  # noqa: E402,F401 (zflcert's kernel)
 
 NAME_RE = re.compile(r"^[A-Za-zА-Яа-яЁё_][\w А-Яа-яЁё-]*$")
 
@@ -732,7 +755,7 @@ def expand_sets(field, own_rows, claim):
 # meant for another reader - the QZ judge's `functional` - passed without a word, as its `observable` did on rows
 # until W_QZ_FIELD. A second patch of one rule means the rule had the wrong form: not "warn of this field and that",
 # but "say every field that is not read" (W_UNREAD_FIELD). The verdict never depended on such a field and does not now.
-TOP_FIELDS = ("rows", "claim", "grounds", "ask", "need", "independent", "sets")
+TOP_FIELDS = ("rows", "claim", "grounds", "ask", "need", "independent", "sets", "bounds")
 _TOP_CARRIED = ("sets_refused", "_unread", "_type_errors")   # written by coerce itself; coerce runs more than once
 # THE CELLS THAT ARE READ AS TEXT: every column of a row that is not a yes/no flag. A truth value there is a wrong
 # TYPE (see coerce): `true` cannot be turned into text without inventing the text.
@@ -778,6 +801,30 @@ def coerce(doc):
             out["independent"] = iv                        # unreadable: E_INDEPENDENT, not a silent "no"
         else:
             out["independent"] = iv is True or (isinstance(iv, str) and iv.strip().lower() in ("true", "yes", "1"))
+    # A BOUND OVER THE WHOLE BOX, BY CERTIFICATE (zflcert.py, 2026-10-09): passes the door as
+    # it came — an object, or a list of at most MAX_CERTIFICATES of them
+    # (the key is `bounds`, not `certificate`: that word is already a KIND OF GROUND here)
+    # The degrees' two document fields pass the door here, or they are lost in it (the `grounds` lesson above)
+    if doc.get("need") not in (None, ""):
+        out["need"] = str(doc.get("need")).strip()
+    if "independent" in doc:
+        iv = doc.get("independent")
+        if isinstance(iv, str) and iv.strip().startswith("["):
+            try:
+                iv = json.loads(iv)
+            except ValueError:
+                pass                                       # left as text: E_INDEPENDENT names it below
+        if isinstance(iv, list):
+            out["independent"] = iv                        # groups, checked by validate (E_INDEPENDENT)
+        elif isinstance(iv, str) and iv.strip().lower() not in ("true", "yes", "1", "false", "no", "0", ""):
+            out["independent"] = iv                        # unreadable: E_INDEPENDENT, not a silent "no"
+        else:
+            out["independent"] = iv is True or (isinstance(iv, str) and iv.strip().lower() in ("true", "yes", "1"))
+    cert = doc.get("bounds")
+    if isinstance(cert, dict):
+        out["bounds"] = [cert]
+    elif isinstance(cert, list):
+        out["bounds"] = [c for c in cert if isinstance(c, dict)][:MAX_CERTIFICATES]
     # A WRONG TYPE AT THE DOOR IS A REFUSAL, NOT AN EXCEPTION (2026-11-29, fuzzing of the QZ judge, reproduced with
     # zfl.run alone: `"rows": 1.5` raised TypeError in the loop below, and `true` in a text cell - name, means, status,
     # ground, degree, value, unit, expires_on - stayed a truth value and raised AttributeError or TypeError at the first
@@ -840,6 +887,7 @@ def coerce(doc):
     return out
 
 
+MAX_CERTIFICATES = 2    # bounds by certificate per document; MEASURED 2026-10-09: 4 of the worst probed shape took 2.0 s, 2 take ~1 s
 MAX_ATOMS = 10          # REPEATED plain atoms (named twice or more); см. validate()
 MAX_DISTINCT_ATOMS = 64         # all plain atoms; read-once ones cost ~nothing (2026-09-29)
 MAX_COMPARISONS = 16            # distinct comparisons; measured in validate() 2026-09-27
@@ -1942,6 +1990,8 @@ def applies(doc):
         "degree": bool((doc.get("claim") or "").strip()) and (
             any((r.get("degree") or "").strip() for r in rows) or bool((doc.get("need") or "").strip())
             or bool(doc.get("independent"))),
+        # a bound over the whole box, checked by the kernel on a certificate (zflcert.py)
+        "bounds": bool(doc.get("bounds")) and bool(numeric_rows(rows)),
     }
 
 
@@ -2116,9 +2166,28 @@ def what_to_check(claim, marking, unverified, hold=()):
     phi = formalize(claim)
     atoms = _formula_atoms(phi)
     own = sorted(a for a in unverified if a in atoms)
-    if len(own) > BACKWARD_CAP:
-        return {"refused": f"{len(own)} unverified inputs; the reverse pass is computed "
-                           f"up to {BACKWARD_CAP} (it calls the whole judge up to 3·Σ C(u,k)·2^k times)"}
+    # READ-ONCE: NO CAP (ZTL 610984c, zbackward_tree). Where every unverified input
+    # occurs once in the claim, the reverse pass is read off the connectives' tables in
+    # one walk — no judge per filling, no size cut: "a & b & c & d & e & f & g" gets its
+    # one set of seven instead of a refusal. Where an input repeats, the enumeration and
+    # its cap stand.
+    # REPEATED INPUTS TOO (ZTL 6df2b38): the repeated ones are enumerated as worlds, the
+    # rest still read off the tables — the cap stands only past REPEAT_CAP repeated inputs.
+    # THE TABLES' PASS HAS ITS OWN LIMITS (2026-12-02, found when the studio's and ZTL's zfl were merged: test_form_cap's
+    # random pool hung the reverse pass, and the public studio had carried the same stall since October). "No size cap"
+    # was true of the work per answer, not of the answer: the minimal sets can be exponentially many, and repeated
+    # inputs multiply the worlds. MEASURED 2026-12-02 (what_to_check, process time): random claims of the cost stand by
+    # number of repeated inputs - 0: worst 0.01 s (258 claims), 1: 0.02 s (12), 2: 2.89 s (18), 3-6: most over 3 s;
+    # (a1|b1)&...&(an|bn): 12 inputs 0.01 s, 14 0.02 s, 16 0.10 s, 20 over 120 s; with one input repeated in every
+    # clause, 17 inputs 0.19 s. So the tables' pass runs at most READ_ONCE_REPEATED repeated inputs and READ_ONCE_INPUTS
+    # inputs; past either the enumeration and its cap stand, and the refusal says so.
+    occ = _occurrences(phi, {})
+    repeated = [a for a in own if occ.get(a, 0) > 1]
+    read_once = len(repeated) <= READ_ONCE_REPEATED and len(own) <= READ_ONCE_INPUTS
+    if len(own) > BACKWARD_CAP and not read_once:
+        return {"refused": f"{len(own)} unverified inputs, {len(repeated)} of them used more than "
+                           f"once; the reverse pass is then computed up to {BACKWARD_CAP} (it calls the "
+                           f"whole judge up to 3·Σ C(u,k)·2^k times)"}
     m = {a: v for a, v in marking.items() if a in atoms}
     out, memo = {}, {}          # the three targets share one disposition per filling
     # SETTLED is the order a person can act on first: check these, and the
@@ -2126,7 +2195,7 @@ def what_to_check(claim, marking, unverified, hold=()):
     for target, key in (("EARNED", "EARNED"), ("REFUTED", "REFUTED"),
                         (zbackward.TERMINAL, "SETTLED")):
         b = zbackward.backward(phi, m, target, by_disposition=True,
-                               cap_grounds=BACKWARD_CAP, memo=memo)
+                               cap_grounds=BACKWARD_CAP if not read_once else len(own), memo=memo)
         # AN EMPTY FAMILY IS SAID, NOT LEFT EMPTY: a bare [] reads as
         # "nothing to check", the opposite of "no set will do" (zbackward's
         # own rule, kept at the door).
@@ -2151,6 +2220,19 @@ def what_to_check(claim, marking, unverified, hold=()):
 # 4 grounds 0.01 / 0.36 s; 5: 0.04 / 1.05 s; 6: 0.12 / 2.83 s; 7: 0.40 / 7.85 s; 8: 1.39 / 22.19 s (3^n whole judges).
 # The plan is asked for only by a document that states costs, so 6 is paid by those who want it; beyond 6 it refuses.
 CHECK_PLAN_CAP = 6
+
+
+READ_ONCE_REPEATED = 1     # MEASURED 2026-12-02, see what_to_check
+READ_ONCE_INPUTS = 16      # MEASURED 2026-12-02, see what_to_check
+
+
+def _occurrences(phi, acc):
+    if isinstance(phi, str):
+        acc[phi] = acc.get(phi, 0) + 1
+        return acc
+    for x in phi[1:]:
+        _occurrences(x, acc)
+    return acc
 
 
 def parse_cost(text):
@@ -2680,7 +2762,13 @@ def run(doc, ground_registry=None):
                                  "forced": r.get("forced"),
                                  "next_check": r.get("next_check", []),
                                  "solved": solved, "claim": claim,
-                                 "sheet": sheet}
+                                 "sheet": sheet,
+                                 # THE SOLVER'S OWN WORDS (2026-10-09). Whether a
+                                 # range is exact, exact over the linear rows only,
+                                 # or why a system was not solved lived in the
+                                 # solver's log and never reached the reader; the
+                                 # page promised "the log names the condition".
+                                 "log": list(r.get("log") or [])}
             # A ROOT THAT IS NOT AN ANSWER AND IS NOT REFUTED IS SAID (2026-11-27, znumsolve.solve_claim): the answer
             # kept is the root under which the claim's value is T; a root whose value is F only because a ground is
             # dirty is not lost - the reader sees it and what it turns on, so "x = 2" is never read as "x is 2 alone"
@@ -2996,6 +3084,20 @@ def run(doc, ground_registry=None):
             issues.append(_issue("error", "E_UNREADABLE", "ledger",
                                  f"the ledger could not read these rows: "
                                  f"{exc}"))
+            return {"ok": False, "issues": issues}
+
+    if what.get("bounds"):
+        # THE KERNEL CHECKS, THE STUDIO SEARCHES (the decision of 2026-10-09: no budget in
+        # ZTL's kernel). A brought tree is only checked; without one the studio looks for
+        # one within its own budget, and says so. Same invariant as above: a refusal is a
+        # verdict in the report, never a traceback.
+        import zflcert
+        try:
+            sheet = to_sheet(rows)
+            report["bounds"] = zflcert.run_all(doc["bounds"], sheet)
+        except Exception as exc:
+            issues.append(_issue("error", "E_UNREADABLE", "bounds",
+                                 f"the bound could not be read: {exc}"))
             return {"ok": False, "issues": issues}
 
     # БИРКА НА ЗАВИСЯЩИХ. Заработавшее на объявленном не прячется среди

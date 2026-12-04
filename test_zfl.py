@@ -1331,8 +1331,10 @@ def sec12_a_bound_over_the_whole_box_by_certificate():
         worst = max(worst, time.process_time() - t)
     # CPU time, not wall time, and a bound that tells a stall from a busy machine (2026-12-02). MEASURED: this loop's
     # worst document 1.78 s wall alone; under run_all (30 stands at once, beside a training run) 12.2 s wall and 5.8 s
-    # CPU. The stall this guards against held a worker for minutes; 8 s CPU catches that and survives the load.
-    assert worst < 8, worst
+    # CPU. The stall this guards against held a worker for minutes. 2026-12-04, MEASURED on GitHub's runner (the
+    # regression workflow): 10.0 s and 10.2 s CPU on two runs, both over the 8 s set on 12-02 — the runner's CPU is
+    # slower than ours, not the code (the commits changed only Lean). 30 s CPU still catches a minutes-long stall.
+    assert worst < 30, worst
     print(f"   a public service: the worst probed document (products up to 200 factors, 4 certificates "
           f"asked, {zfl.MAX_CERTIFICATES} read) took {worst:.2f} s")
 

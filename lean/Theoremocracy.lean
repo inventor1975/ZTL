@@ -3,22 +3,21 @@
 (2026-12-04)
 
 WHY. The curator: «теоремократия. От слова теорема. Что с теоремой не спорят. Это будет краеугольным камнем нашего
-общения и общением всего мира. С теоремой не спорят.»
+общения и общением всего мира. С теоремой не спорят.» The norm is a POSTULATE of how we talk; what is proved here is
+its logical core, three propositional facts. The step from them to people is a reading, not a theorem.
 
-WHAT "NOT ARGUED WITH" MEANS, EXACTLY.
-  1. A PROVED STATEMENT HAS NO REFUTATION (`no_refutation`): a refutation of P, put beside the proof of P, gives
-     False. Whoever "refutes" a theorem from the same ground has shown that ground inconsistent — not the theorem
-     wrong.
-  2. A THEOREM A → B IS ARGUED WITH ONLY THROUGH ITS PREMISE (`argue_the_premise`): whoever denies B must deny A.
-     The argument moves from the conclusion to the premise; it does not stay on the conclusion.
-  3. THE ARGUMENT ENDS WHERE THE PREMISES ARE AGREED (`agree_on_premises`): two who both accept A — each on their
-     own ground — both get B from the same theorem.
-  4. THE THEOREM DOES NOT DECIDE ITS PREMISE (`premise_left_open`): an implication holds with its premise false
-     and with its premise true, so from A → B alone neither A nor ¬A follows. Accepting a premise is a step of
-     its own — a verification, in ZTL's words — and the theorem does not take it for anyone.
+WHAT IS PROVED.
+  1. `no_refutation`: from P follows ¬¬P — a refutation of P, put beside P, gives False. So whoever holds a
+     refutation of a proved P from their own assumptions has shown those assumptions, together with the refutation,
+     inconsistent. (Lean does not tell a proof of P from any other ground for P: the theorem is about P being held.)
+  2. `argue_the_premise`: from A → B follows ¬B → ¬A — whoever denies the conclusion must deny the premise. With
+     several premises A₁ ∧ A₂ this gives ¬(A₁ ∧ A₂): the premises TAKEN TOGETHER, not a named one of them
+     (intuitionistically ¬(A₁ ∧ A₂) does not give ¬A₁ ∨ ¬A₂).
+  3. `premise_left_open`: no general rule takes an implication to its premise, nor to the denial of its premise —
+     ¬ ∀ A B, (A → B) → A and ¬ ∀ A B, (A → B) → ¬A. On its own, A → B does not decide A; together with ¬B it does (2).
 
-So two places stay open to argument, and only two: the premises (4), and whether the formal statement says what
-its words say — the second is outside any proof and is not claimed here. Everything else is settled by the proof.
+WHAT IS NOT PROVED, AND STAYS OPEN TO ARGUMENT: the premises; whether the formal statement says what its words say;
+whether one accepts the checker and the foundation it runs on; whether the theorem applies to the case at hand.
 
 All of it is intuitionistic: no excluded middle, no choice, no propext — `#print axioms` lists none.
 The Agda twin: QZ `ZTL/Theoremocracy.agda`.
@@ -26,7 +25,7 @@ The Agda twin: QZ `ZTL/Theoremocracy.agda`.
 
 namespace Theoremocracy
 
-/-- 1. A refutation of a proved statement gives False. -/
+/-- 1. A refutation of a held statement gives False. -/
 theorem no_refutation {P : Prop} (proof : P) : ¬¬P :=
   fun refutation => refutation proof
 
@@ -34,18 +33,13 @@ theorem no_refutation {P : Prop} (proof : P) : ¬¬P :=
 theorem argue_the_premise {A B : Prop} (thm : A → B) : ¬B → ¬A :=
   fun notB a => notB (thm a)
 
-/-- 3. Two who accept the premise, each on their own ground, both get the conclusion from the same theorem. -/
-theorem agree_on_premises {A B : Prop} (thm : A → B) (first second : A) : B ∧ B :=
-  ⟨thm first, thm second⟩
-
-/-- 4. An implication holds with its premise false and with its premise true: it does not decide the premise. -/
+/-- 3. No general rule takes an implication to its premise, or to the premise's denial. -/
 theorem premise_left_open :
-    ((False → True) ∧ ¬False) ∧ ((True → True) ∧ True) :=
-  ⟨⟨fun _ => trivial, fun f => f⟩, ⟨fun _ => trivial, trivial⟩⟩
+    (¬ ∀ A B : Prop, (A → B) → A) ∧ (¬ ∀ A B : Prop, (A → B) → ¬A) :=
+  ⟨fun h => h False True (fun _ => trivial), fun h => h True True (fun _ => trivial) trivial⟩
 
 end Theoremocracy
 
 #print axioms Theoremocracy.no_refutation
 #print axioms Theoremocracy.argue_the_premise
-#print axioms Theoremocracy.agree_on_premises
 #print axioms Theoremocracy.premise_left_open

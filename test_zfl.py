@@ -546,11 +546,13 @@ def sec16_a_lone_equals_is_read_by_the_types_of_its_sides():
 
 def sec17_a_clock_beside_a_numeric_claim_never_crashes():
     """(2026-11-05) A row with a clock (expires_on) and a claim that compares numbers made the time layer raise
-    ("stray character '>'") on a document that had passed validation — a public service turning a question into an
-    internal error. Now the time layer reads statements only and says so (W_EPOCH_NUMERIC); a statement claim beside
-    a clock still gets the time layer. Both sides."""
+    ("stray character '>'") on a document that had passed validation. Then the time layer read statements only and
+    said so (W_EPOCH_NUMERIC). (2026-12-08) Now the numeric floor reads the claim across the clock: the clock's rows
+    lose their ground at the event and the numeric disposition is read on both sides. Both sides of every fork:
+    an expiring ground the claim leans on does not survive; a foreign clock survives; a statement claim still gets
+    the statement floor; nothing crashes; the old warning is gone."""
     print("-" * 72)
-    print("§17 a clock beside a numeric claim never crashes, and says what it did not read")
+    print("§17 a clock beside a numeric claim: read across the clock by the numeric floor")
     rows = [{"name": "cert", "means": "a certificate", "status": "verified", "ground": "story", "ground_kind": "certificate",
              "expires_on": "cert_end"},
             {"name": "cert_end", "means": "the end", "status": "unverified"},
@@ -559,13 +561,30 @@ def sec17_a_clock_beside_a_numeric_claim_never_crashes():
             {"name": "ok", "means": "covered", "status": "unverified"}]
     for c in ("paid >= fee", "paid >= fee & ok = (paid >= fee)"):
         r = zfl.run({"rows": rows, "claim": c})
-        assert r["ok"] and "epoch" not in r["report"], (c, r.get("issues"))
-        assert any(i["code"] == "W_EPOCH_NUMERIC" for i in r["issues"]), c
+        assert r["ok"] and r["report"]["epoch"][0]["floor"] == "numeric", (c, r.get("issues"))
+        assert not any(i["code"] == "W_EPOCH_NUMERIC" for i in r["issues"]), c
     for c in ("cert & ok", "cert -> ok"):
         r = zfl.run({"rows": rows, "claim": c})
-        assert r["ok"] and "epoch" in r["report"], c
-        assert not any(i["code"] == "W_EPOCH_NUMERIC" for i in r["issues"]), c
-    print("   numeric claim + clock: no crash, the time layer named as not reading it; statements: the time layer reads")
+        assert r["ok"] and "epoch" in r["report"] and "floor" not in r["report"]["epoch"][0], c
+    clock = [{"name": "x", "status": "verified", "ground": "meter", "value": "[2,3]", "means": "x", "expires_on": "recal"},
+             {"name": "recal", "status": "unverified", "means": "recalibration"},
+             {"name": "y", "status": "verified", "ground": "ruler", "value": "[0,1]", "means": "y"}]
+    def ep(c, rs=clock):
+        r = zfl.run({"rows": rs, "claim": c})
+        assert r["ok"], (c, r.get("issues"))
+        return r["report"]["numeric"]["disposition"], r["report"]["epoch"][0]
+    d, e = ep("x > 1")      # leans on the expiring ground: EARNED before, ON CREDIT after, does not survive
+    assert d == "EARNED" and e["before"]["disposition"] == "EARNED" and e["after"]["disposition"] == "ON CREDIT" \
+        and e["survives"] is False, e
+    d, e = ep("y < 2")      # a foreign clock: the claim does not read x, the verdict survives
+    assert d == "EARNED" and e["survives"] is True, e
+    cert = [dict(rows[0]), dict(rows[1]), {"name": "x", "status": "verified", "ground": "meter", "value": "[2,3]",
+                                          "means": "x"}]
+    d, e = ep("cert & x > 1", cert)   # a mixed claim: the expiring STATEMENT takes the numeric verdict down
+    assert d == "EARNED" and e["after"]["disposition"] == "OPEN" and e["survives"] is False, e
+    # sabotage: with the floor switched off, the old silence would be back and these asserts would fail
+    print("   numeric claim + clock: read across it (EARNED -> ON CREDIT on its own ground; a foreign clock survives;")
+    print("   a mixed claim falls with its expiring statement); statements: the statement floor, as before")
 
 
 def sec18_a_comparison_can_be_named():

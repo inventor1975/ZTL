@@ -1304,10 +1304,8 @@ def validate(doc):
                              "number. If the statement's row is a quantity, give it a value; if you meant 'the same "
                              "truth value as', compare it with a statement (p = (x > 1)); for numbers write =="))
     claim = normalise((doc.get("claim") or "").strip(), rows)
-    if claim and _COMPARES.search(claim) and any((r.get("expires_on") or "").strip() for r in rows):
-        issues.append(_issue("warn", "W_EPOCH_NUMERIC", "claim",
-                             "the time layer reads statements only: this claim compares numbers, so whether it "
-                             "survives a clock running out is not judged here — the rest of the report stands"))
+    # W_EPOCH_NUMERIC (2026-11-05 .. 2026-12-08) is retired: a numeric claim beside a clock is now read across it by
+    # the numeric floor (`epoch_numeric` in `applies`, the block after the statement epoch floor in `run`).
     if claim:
         try:
             phi = _formula(claim, {r.get("name"): r for r in rows})
@@ -1982,10 +1980,11 @@ def applies(doc):
         # over one document instead of over every formula at once.
         # ...and it reads STATEMENTS: a claim that compares numbers is not read across the clock (2026-11-05: such a
         # claim beside a clock crashed the floor — "stray character '>'" — on a document that had passed validation;
-        # an A/B of the translator found it). Not silent: validate says so (W_EPOCH_NUMERIC).
+        # an A/B of the translator found it). Then a warning (W_EPOCH_NUMERIC); since 2026-12-08 `epoch_numeric` below.
+        # ...since 2026-12-08 a claim that compares numbers is read across the clock too, by the NUMERIC floor; one
+        # key for both (the outward `applies` keeps its shape), the floor is chosen inside `run`.
         "epoch": bool((doc.get("claim") or "").strip()) and any(
-            (r.get("expires_on") or "").strip() for r in rows)
-            and not _COMPARES.search(normalise((doc.get("claim") or "").strip(), rows)),
+            (r.get("expires_on") or "").strip() for r in rows),
         "judge": bool((doc.get("claim") or "").strip()),
         "degree": bool((doc.get("claim") or "").strip()) and (
             any((r.get("degree") or "").strip() for r in rows) or bool((doc.get("need") or "").strip())
@@ -2997,7 +2996,8 @@ def run(doc, ground_registry=None):
             report["judge"]["credit"] = "UNREDEEMABLE"
             report["judge"]["unredeemable"] = touched
 
-    if what["epoch"]:
+    _numeric_claim = bool(claim) and bool(_COMPARES.search(claim))
+    if what["epoch"] and not _numeric_claim:
         # One crossing per declared event: everything held by that event's
         # clock returns to the mark AT ONCE (an event is not a sequence of
         # private misfortunes), and the claim is read on both sides of it.
@@ -3053,6 +3053,45 @@ def run(doc, ground_registry=None):
                 # grounds: only a verdict that survives EVERY crossing reads
                 # none of them (EpochBoundary).
                 "survives": b["disposition"] == a["disposition"]})
+        report["epoch"] = staged
+
+    if what["epoch"] and _numeric_claim:
+        # THE CLOCK ACROSS A NUMERIC CLAIM (2026-12-08, the curator: "time matters for the planets — cyclicity").
+        # The same crossing as the statement floor above, read by the numeric floor: at each declared event the rows
+        # held by its clock lose their ground (status unverified, ground empty — exactly what `rows_after` does
+        # there), and the claim's NUMERIC disposition is read on both sides. Nothing new is decided: the numeric
+        # floor already reads an unverified value as ON CREDIT (verified [2,3] > 1 -> EARNED, unverified -> ON CREDIT,
+        # measured 2026-12-08); this only asks it the question on both sides of the clock. Each side is a fresh `run`
+        # of the document with the clocks stripped, so the two sides are judged by the very instrument that judges
+        # the document without a clock, and the recursion has nowhere to go.
+        def _side(rs):
+            d = dict(doc, rows=[{k: v for k, v in r.items() if k != "expires_on"} for r in rs])
+            out = run(d, ground_registry=ground_registry)
+            if not out.get("ok") or "numeric" not in out.get("report", {}):
+                raise ValueError("; ".join(i.get("hint", i.get("code", "")) for i in out.get("issues", []))
+                                 or "the numeric floor gave no disposition")
+            return out["report"]["numeric"]["disposition"]
+        events = {}
+        for r in rows:
+            ev = (r.get("expires_on") or "").strip()
+            if ev:
+                events.setdefault(ev, []).append(r["name"])
+        staged = []
+        try:
+            b = _side(rows)
+            for ev in sorted(events):
+                gone = set(events[ev])
+                a = _side([dict(r, status="unverified", ground="") if r["name"] in gone else r for r in rows])
+                # the same shape as the statement floor's entries (the studio reads before.verdict / before.grade):
+                # here the "verdict" IS the numeric disposition and the grade names the floor that read it
+                staged.append({"event": ev, "expires": sorted(events[ev]), "floor": "numeric",
+                               "before": {"verdict": b, "grade": "numeric floor", "disposition": b},
+                               "after": {"verdict": a, "grade": "numeric floor", "disposition": a},
+                               "survives": b == a})
+        except Exception as exc:
+            issues.append(_issue("error", "E_UNREADABLE", "claim",
+                                 f"the epoch floor could not read this numeric claim: {exc}"))
+            return {"ok": False, "issues": issues}
         report["epoch"] = staged
 
     if what["ledger"]:

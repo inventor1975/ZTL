@@ -93,10 +93,6 @@ CODE_HELP = {
     "E_NOGROUND": ("verified, refuted or defined, with nothing backing it",
                    "проверено, опровергнуто или определено — но без основания"),
     "E_KIND": ("a kind of ground outside the list", "вид основания вне списка"),
-    "W_EPOCH_NUMERIC": ("a clock beside a claim that compares numbers: the time layer reads statements only, so the "
-                        "claim is not read across the clock",
-                        "часы рядом с утверждением, сравнивающим числа: слой времени читает только высказывания, "
-                        "поэтому утверждение через срок не прочитано"),
     "E_DEGREE": ("a degree that is not a point or interval inside [0, 1], or on a refuted, defined or valued row",
                  "степень вне [0, 1] или не число/интервал, либо на опровергнутой, определённой строке или строке-величине"),
     "W_QZ_FIELD": ("a row names a quantum question (observable / subspace): the kernel judges it by its status alone; "

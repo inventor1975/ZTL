@@ -312,6 +312,7 @@ STANDS = [
     ("test_warrant_receipt.py", ["WARRANT RECEIPT GREEN",
                                  "несёт канонические байты и отпечаток"]),
     ("test_zfl.py", ["ZFL FOUNDATION GREEN"]),
+    ("test_zfl_laws_closed.py", ["ZFL LAWS AND UNCHECKABLE GREEN — 37 checks"]),   # 2026-12-09: laws in degrees; uncheckable
     ("zfldoc.py", ["ZFL DOC GREEN",
                    "every code the validator raises is documented"]),
     # DROPPED 2026-09-13: tool/test_zfl2.py (its docket cross-check moved to the

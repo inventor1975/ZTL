@@ -115,6 +115,12 @@ CODE_HELP = {
                       "or text that is neither true nor groups",
                       "группы независимости — не список списков имён строк, утверждение в двух группах, "
                       "или текст — ни true, ни группы"),
+    "E_LAW": ("a law that is not a formula over existing rows, an equation between quantities (it belongs under bounds), "
+              "a status other than verified or unverified, or a verified law with no ground",
+              "закон — не формула над существующими строками, уравнение между величинами (его место — в bounds), "
+              "статус не verified и не unverified, или проверенный закон без основания"),
+    "E_UNCHECKABLE": ("'no check possible any more' on a statement that is not unverified",
+                      "«проверить уже нельзя» у утверждения, которое не unverified"),
     "E_COMPARE_ROW": ("a comparison row that leads back to itself, or a statement definition leaning on a comparison row",
                       "строка-сравнение, ведущая сама к себе, или определение-высказывание, опирающееся на строку-сравнение"),
     "E_TYPE_EQ": ("a statement set equal to a number with `=` — no reading makes a truth value equal to a number",
@@ -810,10 +816,12 @@ REPORT_HELP = {
                              "equivalents and the excluded middle hold for it",
                              "каждое утверждение, которое читает утверждение, проверено, поэтому для него верны "
                              "классические законы, замена равносильных и исключённое третье"),
-    "judge.credit": ("UNREDEEMABLE: the claim is on credit and rests on a row whose ground is refuted or expired, so "
-                     "no later verification can redeem it",
-                     "UNREDEEMABLE: утверждение в кредит и опирается на строку, чьё основание опровергнуто или "
-                     "истекло, поэтому никакая будущая проверка его не погасит"),
+    "judge.credit": ("UNREDEEMABLE: the claim is on credit and rests on a row no act can lift - a paradox, a ground "
+                     "refuted or expired, or a row marked 'no check possible any more' that no remaining check can get "
+                     "around - so no later verification can redeem it",
+                     "UNREDEEMABLE: утверждение в кредит и опирается на строку, которую никакой акт не снимет — "
+                     "парадокс, опровергнутое или истекшее основание или строка «проверить уже нельзя», которую не "
+                     "обойти никакой оставшейся проверкой, — поэтому никакая будущая проверка его не погасит"),
     "judge.unredeemable": ("the rows that make the claim unredeemable", "строки, из-за которых утверждение непогашаемо"),
     "judge.search_not_proof": ("rows marked verified on a search that found nothing: read as unverified, since a "
                                "search proves no 'none'",

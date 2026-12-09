@@ -416,6 +416,31 @@ COLUMNS = [
         "he": ("עלות בדיקה", "כמה עולה לבדוק את הטענה: מספר ביחידה אחת משלכם (שעות, כסף) — 3, 0.5, 1/2"),
         "eg": ["3", "0.5", "1/2"],
     },
+    {
+        # NO CHECK POSSIBLE ANY MORE (2026-12-09, the curator: "посмотри, если добавить можно, то добавь"). The kernel
+        # has long told a refusal some act could still lift from one no act can (zredeem: Z_REDEEMABLE vs
+        # Z_PERMANENT); a document could reach the second only through a PARADOX passport. An AI grounder met the
+        # gap on Girard's scapegoat: once the accused is dead, no trial can establish or clear his guilt. The row stays
+        # unverified - nothing about its truth changes - but a claim resting on it is on credit for good:
+        # judge.credit UNREDEEMABLE, and it is not sent to be checked.
+        "key": "uncheckable", "type": "bool", "required": False, "advanced": True,
+        "default": False,
+        "en": ("no check possible any more",
+               "nothing can check this any more (the witness is gone, the record destroyed): a claim resting on it is "
+               "on credit for good; only on an unverified statement"),
+        "ru": ("проверить уже нельзя",
+               "проверить это больше нечем (свидетеля нет, запись уничтожена): утверждение, которое на нём держится, — "
+               "в кредит навсегда; только для непроверенного утверждения"),
+        "de": ("keine Prüfung mehr möglich", "nichts kann dies mehr prüfen: eine Behauptung, die darauf ruht, bleibt "
+                                             "für immer auf Kredit"),
+        "fr": ("plus aucune vérification possible", "plus rien ne peut le vérifier : une affirmation qui en dépend "
+                                                    "reste à crédit pour toujours"),
+        "es": ("ya no se puede comprobar", "nada puede comprobarlo ya: una afirmación que depende de ello queda a "
+                                           "crédito para siempre"),
+        "uk": ("перевірити вже неможливо", "перевірити це більше нічим: твердження, що на ньому тримається, — у "
+                                           "кредит назавжди"),
+        "he": ("אין עוד אפשרות לבדוק", "שום דבר כבר לא יכול לבדוק זאת: טענה שנשענת על כך נשארת באשראי לתמיד"),
+    },
 ]
 
 DOC_FIELDS = [
@@ -523,6 +548,25 @@ DOC_FIELDS = [
                              "формулы — ровно в одной группе (одно, если оно независимо от всех). Без этого "
                              "допускается любая совместность"),
         "eg": ["true", "[[\"a\", \"b\"], [\"c\"]]"],
+    },
+    {
+        # ZTL degrees: LAWS (2026-12-09, the curator: "посмотри, если добавить можно, то добавь"). A formula that holds
+        # with probability 1 - the lottery's "exactly one ticket wins" - so the joint lives only where every law holds
+        # (Boole's conditions in Hailperin's linear program; zdegree.degree(laws=...)). Found by an AI grounder that
+        # could not say it: without the law "all five lose" is [0, 4/5]; with it, 0. A law has a status like a row:
+        # verified (given by the rules, a construction) or unverified (told) - and a degree resting on an unverified
+        # law is held ON CREDIT of it. Read by the degree section only; the judge's verdict does not read it.
+        "key": "laws", "type": "object", "required": False, "advanced": True,
+        "en": ("laws", "formulas that hold with probability 1 (\"exactly one ticket wins\"): the degrees are computed "
+                       "only over the worlds where every law holds. A list: [\"~(a & b)\"] or [{\"formula\": "
+                       "\"~(a & b)\", \"status\": \"verified\", \"ground\": \"rules\"}]; a law without a status "
+                       "is told (unverified), and a degree resting on it is on credit. Read by the degree section only"),
+        "ru": ("законы", "формулы, верные с вероятностью 1 («выигрывает ровно один билет»): степени считаются только "
+                         "по мирам, где выполнен каждый закон. Список: [\"~(a & b)\"] или [{\"formula\": "
+                         "\"~(a & b)\", \"status\": \"verified\", \"ground\": \"rules\"}]; закон без статуса — "
+                         "сообщённый (не проверен), и степень, которая на нём держится, — в кредит. Читает только "
+                         "раздел степеней"),
+        "eg": ["[\"~(a & b)\"]", "[{\"formula\": \"a | b\", \"status\": \"verified\", \"ground\": \"rules\"}]"],
     },
     {
         "key": "ask", "type": "multi", "required": False,
@@ -755,7 +799,7 @@ def expand_sets(field, own_rows, claim):
 # meant for another reader - the QZ judge's `functional` - passed without a word, as its `observable` did on rows
 # until W_QZ_FIELD. A second patch of one rule means the rule had the wrong form: not "warn of this field and that",
 # but "say every field that is not read" (W_UNREAD_FIELD). The verdict never depended on such a field and does not now.
-TOP_FIELDS = ("rows", "claim", "grounds", "ask", "need", "independent", "sets", "bounds")
+TOP_FIELDS = ("rows", "claim", "grounds", "ask", "need", "independent", "laws", "sets", "bounds")
 _TOP_CARRIED = ("sets_refused", "_unread", "_type_errors")   # written by coerce itself; coerce runs more than once
 # THE CELLS THAT ARE READ AS TEXT: every column of a row that is not a yes/no flag. A truth value there is a wrong
 # TYPE (see coerce): `true` cannot be turned into text without inventing the text.
@@ -820,6 +864,19 @@ def coerce(doc):
             out["independent"] = iv                        # unreadable: E_INDEPENDENT, not a silent "no"
         else:
             out["independent"] = iv is True or (isinstance(iv, str) and iv.strip().lower() in ("true", "yes", "1"))
+    if "laws" in doc:
+        lw = doc.get("laws")
+        if isinstance(lw, str) and lw.strip().startswith("["):
+            try:
+                lw = json.loads(lw)
+            except ValueError:
+                pass                                       # left as text: E_LAW names it below
+        if isinstance(lw, list):
+            out["laws"] = [{"formula": _plain_numbers(str(x))} if isinstance(x, str) else
+                           {k: str(x.get(k) or "") for k in ("formula", "status", "ground", "means")}
+                           if isinstance(x, dict) else x for x in lw]
+        elif lw not in (None, "", []):
+            out["laws"] = lw                               # unreadable: E_LAW, not a silent "no laws"
     cert = doc.get("bounds")
     if isinstance(cert, dict):
         out["bounds"] = [cert]
@@ -845,6 +902,8 @@ def coerce(doc):
         for k, v in r.items():
             if k in ("sample", "convention"):
                 row[k] = bool(v)
+            elif k == "uncheckable":
+                row[k] = v if isinstance(v, bool) else str(v).strip().lower() in ("true", "yes", "1")
             elif k in ("value", "degree") and isinstance(v, (list, tuple)) and len(v) == 2 \
                     and all(isinstance(e, (int, float, str)) and not isinstance(e, bool) for e in v):
                 # AN INTERVAL WRITTEN AS A JSON ARRAY (2026-11-05: models write [0, "inf"] as often as "[0,inf]";
@@ -1070,6 +1129,10 @@ def validate(doc):
             issues.append(_issue("error", "E_CONVENTION", f"{at} / convention",
                                  "'a convention' marks a quantity: give the row a value (an interval for what the "
                                  "convention could fix), or it changes nothing"))
+        if r.get("uncheckable") and (r.get("status") or "").strip() != "unverified":
+            issues.append(_issue("error", "E_UNCHECKABLE", f"{at} / uncheckable",
+                                 "'no check possible any more' is said of an UNVERIFIED statement: a checked one needs "
+                                 "no check, and a defined one is settled by its ground"))
         status = (r.get("status") or "").strip()
         if status not in STATUSES:
             issues.append(_issue("error", "E_STATUS", f"{at} / status",
@@ -1295,6 +1358,37 @@ def validate(doc):
     elif isinstance(_ig, str) and _ig.strip():
         issues.append(_issue("error", "E_INDEPENDENT", "independent",
                              "write true, or groups as JSON: [[\"a\", \"b\"], [\"c\"]]"))
+    # LAWS (2026-12-09): a list of propositional formulas over existing rows, each verified or unverified; numbers
+    # belong in a certificate's own `laws` (under `bounds`), not here
+    _lw = doc.get("laws")
+    if _lw not in (None, "", []):
+        if not isinstance(_lw, list):
+            issues.append(_issue("error", "E_LAW", "laws", "laws are a list: [\"~(a & b)\"] or "
+                                 "[{\"formula\": \"~(a & b)\", \"status\": \"verified\", \"ground\": \"rules\"}]"))
+        else:
+            _names = {r.get("name") for r in rows}
+            for _i, _x in enumerate(_lw):
+                at = f"laws / {_i + 1}"
+                if not isinstance(_x, dict) or not (_x.get("formula") or "").strip():
+                    issues.append(_issue("error", "E_LAW", at, "a law is a formula, or an object with a formula"))
+                    continue
+                if (_x.get("status") or "unverified") not in ("verified", "unverified"):
+                    issues.append(_issue("error", "E_LAW", at, "a law is verified (given by the rules, a "
+                                         "construction) or unverified (told)"))
+                if _x.get("status") == "verified" and not (_x.get("ground") or "").strip():
+                    issues.append(_issue("error", "E_LAW", at, "a verified law names its ground"))
+                if _COMPARES.search(_spell(_x["formula"])) or re.search(r"(?<![<>!=])=(?!=)", _x["formula"]):
+                    issues.append(_issue("error", "E_LAW", at, "a law here joins statements; an equation between "
+                                         "quantities belongs to a certificate's laws (under bounds)"))
+                    continue
+                _miss = sorted(names_in(_x["formula"]) - _names)
+                if _miss:
+                    issues.append(_issue("error", "E_LAW", at, f"no row is called {_miss}"))
+                    continue
+                try:
+                    zdegree.formalize(_spell(_x["formula"]))
+                except Exception as exc:
+                    issues.append(_issue("error", "E_LAW", at, f"not a formula: {str(exc)[:120]}"))
     _spelt = _spell((doc.get("claim") or "").strip())
     for pat, sym in _WORDS:
         _spelt = re.sub(pat, sym, _spelt)
@@ -1889,8 +1983,13 @@ def degree_report(doc, rows, claim):
         core = num["core_formula"]
         for nc, a in (num.get("numeric_atoms") or {}).items():
             degrees[nc] = {"T": "T", "F": "F"}.get(a.get("verdict"), "Z")
+    laws = [x for x in (doc.get("laws") or []) if isinstance(x, dict) and (x.get("formula") or "").strip()]
+    law_f = [_spell(x["formula"]) for x in laws]
+    if laws and doc.get("independent"):
+        return {"refused": "laws together with independence are not computed: a law that ties statements and "
+                           "independence between them generally contradict each other"}
     told, notes = [], []
-    for name in sorted(names_in(core) - set(degrees)):
+    for name in sorted((names_in(core) | {n for f in law_f for n in names_in(f)}) - set(degrees)):
         r = by.get(name)
         if r is None:
             continue
@@ -1901,8 +2000,8 @@ def degree_report(doc, rows, claim):
         else:
             degrees[name] = {"verified": "T", "refuted": "F"}.get(r.get("status"), "Z")
     try:
-        sep = zdegree.degree(core, degrees)
-        stab = zdegree.degree(core, degrees, stable=True)
+        sep = zdegree.degree(core, degrees, laws=law_f)
+        stab = zdegree.degree(core, degrees, stable=True, laws=law_f)
         groups = doc.get("independent") if isinstance(doc.get("independent"), list) else None
         if groups:
             ind = zdegree.degree_groups(core, degrees, groups)
@@ -1913,6 +2012,8 @@ def degree_report(doc, rows, claim):
     use = ind or sep
     out = {"interval": [_fmt(sep["lo"]), _fmt(sep["hi"])], "if_stable": [_fmt(stab["lo"]), _fmt(stab["hi"])],
            "events": len(sep["events"]), "proved": "each end attained by a joint and bounded by a dual (zdegree)"}
+    if laws:
+        out["laws"] = [f + ("" if x.get("status") == "verified" else " (told)") for f, x in zip(law_f, laws)]
     if ind:
         out["independent"] = [_fmt(ind["lo"]), _fmt(ind["hi"])]
         out["stipulated"] = ("independence between the groups " + " | ".join(", ".join(g) for g in groups) +
@@ -1924,11 +2025,21 @@ def degree_report(doc, rows, claim):
         wide = dict(degrees, **{name: (zdegree.ZERO, zdegree.ONE)})
         try:
             w = (zdegree.degree_groups(core, wide, groups) if groups else
-                 zdegree.degree_independent(core, wide) if ind else zdegree.degree(core, wide))
+                 zdegree.degree_independent(core, wide) if ind else zdegree.degree(core, wide, laws=law_f))
         except zdegree.DegreeError:
             continue
         if (w["lo"], w["hi"]) != (use["lo"], use["hi"]):
             bearing.append(name)
+    # ...and which told LAWS: drop each and see whether the interval moves
+    for i, x in enumerate(laws):
+        if x.get("status") == "verified":
+            continue
+        try:
+            w = zdegree.degree(core, degrees, laws=law_f[:i] + law_f[i + 1:])
+        except zdegree.DegreeError:
+            continue
+        if (w["lo"], w["hi"]) != (use["lo"], use["hi"]):
+            bearing.append(f"law {law_f[i]}")
     if bearing:
         out["rests_on_told"] = bearing
     need = (doc.get("need") or "").strip()
@@ -1944,7 +2055,7 @@ def degree_report(doc, rows, claim):
             if verdict == "OPEN":
                 cures = [f"narrow {nm}" for nm, d in sorted(degrees.items())
                          if d == "Z" or (isinstance(d, tuple) and d[0] != d[1])] + \
-                        ([] if ind else ["stipulate independence (only if it is true)"]) + \
+                        ([] if ind or laws else ["stipulate independence (only if it is true)"]) + \
                         [f"the joint inside the group {', '.join(g)} (still unknown)" for g in (groups or [])
                          if len(g) > 1]
             if verdict != "OPEN" and bearing:
@@ -1988,6 +2099,7 @@ def applies(doc):
         "judge": bool((doc.get("claim") or "").strip()),
         "degree": bool((doc.get("claim") or "").strip()) and (
             any((r.get("degree") or "").strip() for r in rows) or bool((doc.get("need") or "").strip())
+            or bool(doc.get("laws"))
             or bool(doc.get("independent"))),
         # a bound over the whole box, checked by the kernel on a certificate (zflcert.py)
         "bounds": bool(doc.get("bounds")) and bool(numeric_rows(rows)),
@@ -2155,6 +2267,7 @@ def unredeemable(comp_kind):
 # 0.8 s at 100 characters and 23 s at 4000; u = 4, 0.65 s at 1000. With the three
 # targets now sharing one memo, u = 3 stays under 0.3 s at 2000 characters. 6 -> 3.
 BACKWARD_CAP = 3
+CLOSED_CAP = 6     # 2026-12-09: inputs tried when a closed (uncheckable) input may make a claim unredeemable: 2^6 judges
 
 
 def what_to_check(claim, marking, unverified, hold=()):
@@ -2976,9 +3089,14 @@ def run(doc, ground_registry=None):
                                       else "") + f"{_chance} carry a degree between 0 and 1: chance — no document "
                                       "settles it; the probability is in the degree section, and only the observed "
                                       "outcome (the row then verified or refuted, without a degree) makes it T or F")
-        _checkable = sorted(set(r["unverified"]) - set(_chance))
-        if _chance:
-            # the core's reason names every Z input to verify; a chance row is not one to verify
+        _closed = sorted(n for n in r["unverified"] if n in _byn and _byn[n].get("uncheckable"))
+        _checkable = sorted(set(r["unverified"]) - set(_chance) - set(_closed))
+        if _closed:
+            report["judge"]["why"] = ((report["judge"].get("why") or "") + ("; " if report["judge"].get("why")
+                                      else "") + f"{_closed} can no longer be checked: what rests on them stays on "
+                                      "credit for good")
+        if _chance or _closed:
+            # the core's reason names every Z input to verify; a chance row is not one to verify, nor a closed one
             _w = report["judge"].get("why") or ""
             _w = _w.replace(f"verify {sorted(r['unverified'])} (it could still turn either way)",
                             f"verify {_checkable} (it could still turn either way)" if _checkable
@@ -2992,6 +3110,17 @@ def run(doc, ground_registry=None):
         # The grade stands as the core computed it; what the marking could
         # not say is added beside it rather than folded into it.
         touched = sorted(dead & names_in(claim))
+        # A CLOSED INPUT makes the claim unredeemable only if no check still possible can settle it: `g | h` with g
+        # closed is still earned by checking h true, `g & h` still refuted by h false. Every outcome of the checkable
+        # inputs is tried (at most CLOSED_CAP of them, 2^k judges); above the cap nothing is claimed.
+        if _closed and len(_checkable) <= CLOSED_CAP:
+            _base = resolved_marking(rows)
+            _f = inline_definitions(claim, rows) or claim
+            def _settles(vals):
+                m = dict(_base, **dict(zip(_checkable, vals)))
+                return judge(_f, m, search=ZFL_SEARCH_CONFLICTS)["disposition"].startswith(("EARNED", "REFUTED"))
+            if not any(_settles(v) for v in itertools.product(("T", "F"), repeat=len(_checkable))):
+                touched = sorted(set(touched) | set(_closed))
         if touched and r["grade"] == "until-verification":
             report["judge"]["credit"] = "UNREDEEMABLE"
             report["judge"]["unredeemable"] = touched

@@ -179,22 +179,37 @@ def as_interval(d):
     return lo, hi
 
 
-def degree(formula, degrees, dirty=None, stable=False):
+def degree(formula, degrees, dirty=None, stable=False, laws=()):
     """formula: ZTL text or tuple; degrees: {atom: 'T'|'F'|'Z'|number|(lo, hi)}; dirty: the atoms read anew at each
     occurrence (default: those of degree Z); stable=True makes every atom one event.
+    laws (2026-12-09): formulas that hold WITH PROBABILITY 1 - Boole's "conditions" in Hailperin's linear program:
+    the joint lives only on the worlds where every law holds (the lottery's "exactly one ticket wins"). A law ties
+    statements, so each of its statements is ONE event: a law over a statement read anew at each occurrence (a dirty
+    one) is refused, not guessed. Laws that no world satisfies, or that contradict the degrees, are refused by name.
     -> {"lo", "hi", "witness_lo", "witness_hi", "events", "worlds"} with both ends proved (primal = dual)"""
     phi = formalize(formula) if isinstance(formula, str) else formula
     ivs = {a: as_interval(d) for a, d in degrees.items()}
     if dirty is None:
         dirty = {a for a, d in degrees.items() if d == "Z"}
+    laws = [formalize(x) if isinstance(x, str) else x for x in (laws or ())]
+    law_atoms = sorted({a for x in laws for a in _events(x, [])})
+    if laws and not stable:
+        bad = sorted(set(law_atoms) & set(dirty))
+        if bad:
+            raise DegreeError(f"a law over {bad}, read anew at each occurrence, says nothing about one event: "
+                              f"give {bad} a degree or check it")
     psi = phi if stable else _split(phi, set(dirty), {})
-    events = sorted(set(_events(psi, [])))
+    events = sorted(set(_events(psi, [])) | set(law_atoms))
     for e in events:
         if e.split("#")[0] not in ivs:
             raise DegreeError(f"no degree for {e.split('#')[0]!r}")
     if len(events) > MAX_EVENTS:
         raise DegreeError(f"{len(events)} events: at most {MAX_EVENTS} (2^n worlds), refused by form")
     worlds = list(itertools.product((0, 1), repeat=len(events)))
+    if laws:
+        worlds = [w for w in worlds if all(_value(x, dict(zip(events, w))) for x in laws)]
+        if not worlds:
+            raise DegreeError("the laws admit no world: they contradict one another")
     truth = [_value(psi, dict(zip(events, w))) for w in worlds]
     rows = [([1] * len(worlds), "=", 1)]
     for k, e in enumerate(events):
@@ -202,7 +217,13 @@ def degree(formula, degrees, dirty=None, stable=False):
         coeff = [w[k] for w in worlds]
         rows.append((coeff, "<=", hi))
         rows.append((coeff, ">=", lo))
-    hi_val, x_hi = lp_max(truth, rows)
+    try:
+        hi_val, x_hi = lp_max(truth, rows)
+    except DegreeError:
+        if laws:
+            raise DegreeError("the degrees contradict the laws: no joint keeps every degree on the worlds where "
+                              "every law holds")
+        raise
     duals_hi = lp_max.last_duals
     neg_lo, x_lo = lp_max([-t for t in truth], rows)
     duals_lo = lp_max.last_duals
@@ -521,7 +542,50 @@ def _selftest():
     assert not _certify(truth, rows, worlds, events, ivs, val + Fr(1, 100), duals, True)
     print(f"  7. the certificate passes the true greatest end {val} and refuses it nudged by 1/100 either way")
     _selftest_groups(rng, ZF)
+    _selftest_laws()
     print("ZDEGREE GREEN — every end proved twice: a distribution that attains it, a dual that bounds it")
+
+
+def _selftest_laws():
+    """laws (2026-12-09): the lottery, against the probabilities computed by hand; a tautology changes nothing; a
+    law that excludes nothing the degrees allow changes nothing; the refusals by name; the certificate on the
+    restricted worlds (asserted inside degree())"""
+    t = {f"t{i}": Fr(4, 5) for i in range(1, 6)}
+    one = ["~(t1&t2&t3&t4&t5)"] + [f"(t{i}|t{j})" for i in range(1, 6) for j in range(i + 1, 6)]
+    # exactly one winner, P(ticket i wins) = 1/5 each: the joint is FORCED (5 worlds, 5 unknowns, 5 marginals + sum)
+    for f, want in (("t1", (Fr(4, 5), Fr(4, 5))), ("t1&t2&t3&t4&t5", (ZERO, ZERO)), ("t1&t2", (Fr(3, 5), Fr(3, 5))),
+                    ("~t1|~t2", (Fr(2, 5), Fr(2, 5))), ("t1|t2", (ONE, ONE))):
+        r = degree(f, t, laws=one)
+        assert (r["lo"], r["hi"]) == want, (f, r["lo"], r["hi"])
+    assert (degree("t1&t2&t3&t4&t5", t)["lo"], degree("t1&t2&t3&t4&t5", t)["hi"]) == (ZERO, Fr(4, 5))
+    # a tautology as a law: nothing moves (40 formulas over three statements at interval degrees)
+    rng = random.Random(1209)
+    ops = ["and", "or", "imp", "xor", "xnor"]
+    def rf(dep):
+        if dep == 0 or rng.random() < 0.3:
+            return rng.choice("abc")
+        return ("not", rf(dep - 1)) if rng.random() < 0.2 else (rng.choice(ops), rf(dep - 1), rf(dep - 1))
+    for _ in range(40):
+        f = rf(3)
+        degs = {a: (Fr(rng.randint(0, 4), 10), Fr(rng.randint(5, 10), 10)) for a in "abc"}
+        a, b = degree(f, degs), degree(f, degs, laws=["a|~a"])
+        assert (a["lo"], a["hi"]) == (b["lo"], b["hi"])
+    # a law can only narrow: with "a -> b" the interval lies inside the free one (40 more)
+    for _ in range(40):
+        f = rf(3)
+        degs = {"a": (Fr(1, 10), Fr(4, 10)), "b": (Fr(6, 10), Fr(9, 10)), "c": (ZERO, ONE)}
+        a, b = degree(f, degs, stable=True), degree(f, degs, stable=True, laws=["a -> b"])
+        assert a["lo"] <= b["lo"] <= b["hi"] <= a["hi"]
+    for laws, degs, word in ((["t1", "~t1"], t, "admit no world"), (["~t1"], t, "contradict the laws"),
+                             (["z"], {"z": "Z"}, "read anew")):
+        try:
+            degree("t1" if "t1" in degs else "z", degs, laws=laws)
+            raise AssertionError(f"not refused: {laws}")
+        except DegreeError as exc:
+            assert word in str(exc), exc
+    print("  9. laws (probability 1): the lottery's 'exactly one wins' gives all-lose 0, two-lose 3/5 (by hand); "
+          "a tautology changes nothing (40); a law only narrows (40); contradictory laws, laws against the degrees, "
+          "a law over a dirty statement: refused by name")
 
 
 def _random_vertex(events, ivs, rng):

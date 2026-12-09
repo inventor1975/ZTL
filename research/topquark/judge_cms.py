@@ -8,8 +8,8 @@
 #
 # The QM premise, its own row 'kap': the spin is not measured, it is inferred from decay angles through the spin
 # analysing power kappa. CMS fit with kappa = 1 (LO theory; NLO gives 0.966 for the down-type quark), so a published
-# coefficient is kappa * (true coefficient). Quantum mechanics bounds |kappa| <= 1; the row says kap in [0.01, 1], ground
-# PREMISE-... (see KAP below for why it is entered as verified and how the premise is carried).
+# coefficient is kappa * (true coefficient). Quantum mechanics bounds |kappa| <= 1; the row says kap in [0.01, 1] and is
+# UNVERIFIED - every verdict is ON CREDIT of it (see KAP below).
 #
 # Two error readings, both declared, both in the claim:
 #  linear  = d +- K*(stat + syst): no independence between stat and syst assumed (ZTL: independence only when declared)
@@ -26,12 +26,14 @@ sys.path.insert(0, str(ROOT))
 import zfl
 
 RAW = "/media/vitaly/HDD_6000GB/Projects/topquark/raw"
-KAP = {"name": "kap", "status": "verified", "ground": "PREMISE-QM-decay-theory-analysing-power-bound",
+KAP = {"name": "kap", "status": "unverified", "ground": "QM-decay-theory-analysing-power-bound",
        "value": "[0.01,1]", "means": "spin analysing power product; published = kap * true"}
-KAP_LO = dict(KAP, value="1", ground="PREMISE-CMS-LO-assumption", means="spin analysing power product as CMS assumed (LO)")
-# The kap row is entered as VERIFIED with a ground that names it a PREMISE, and every verdict below is 'given the
-# premise' (out["premise"]). Entered as unverified, ZFL reads the row ON CREDIT in BOTH directions - it then also hid
-# refutations that hold for every kap in (0,1] (2026-12-09, first run: D = -0.01 came out 'ON CREDIT' for D < -1/3).
+KAP_LO = dict(KAP, value="1", ground="CMS-LO-theory-value", means="spin analysing power product as CMS assumed (LO)")
+# The premise is NOT verified (|kappa| <= 1 and its sign are QM theory; CMS took kappa = 1 from LO theory, not measured),
+# so ZFL's verdict on every claim is ON CREDIT - that IS the verdict. 'if_paid' re-runs the same document with the
+# credit paid (kap marked verified) only to show which way the claim would go; it is never the verdict.
+# (2026-12-09: I first entered kap as verified 'to see the direction' - the curator: a declaration cannot whitewash.)
+PAID = lambda r: dict(r, status="verified")
 
 def fx(x):
     t = f"{x:.12f}".rstrip("0"); return t + "0" if t.endswith(".") else t
@@ -90,10 +92,11 @@ def judge_proxy(tag, sym, v):
         quad = lambda K: f"3*(d - {K}*sqrt(st*st + sy*sy))/kap > 1"
     out = {"item": tag, "proxy": sym, "value": d, "stat": st, "syst": sy}
     for K in (3, 5):
-        out[f"K{K}_linear"] = judge(base + [KAP], lin(K))
-        out[f"K{K}_quad"] = judge(base + [KAP], quad(K))
-    out["Kmax_linear"] = kmax(lambda K: base + [KAP], lin)
-    out["Kmax_quad"] = kmax(lambda K: base + [KAP], quad)
+        out[f"K{K}_verdict"] = judge(base + [KAP], lin(K))
+        out[f"K{K}_linear_if_paid"] = judge(base + [PAID(KAP)], lin(K))
+        out[f"K{K}_quad_if_paid"] = judge(base + [PAID(KAP)], quad(K))
+    out["Kmax_linear_if_paid"] = kmax(lambda K: base + [PAID(KAP)], lin)
+    out["Kmax_quad_if_paid"] = kmax(lambda K: base + [PAID(KAP)], quad)
     return out
 
 def matrix_bins(f):
@@ -133,25 +136,26 @@ def judge_matrix(where, b):
     }
     out = {"bin": where}
     for name, c in claims.items():
-        out[f"{name}_K3"] = judge(matrix_rows(b, 3) + [KAP], c(3))
-        out[f"{name}_Kmax"] = kmax(lambda K: matrix_rows(b, K) + [KAP], c)
+        out[f"{name}_K3_verdict"] = judge(matrix_rows(b, 3) + [KAP], c(3))
+        out[f"{name}_K3_if_paid"] = judge(matrix_rows(b, 3) + [PAID(KAP)], c(3))
+        out[f"{name}_Kmax_if_paid"] = kmax(lambda K: matrix_rows(b, K) + [PAID(KAP)], c)
     # Bell: Ky Fan lower bound over the 3 axis pairs, by columns and by rows (C^T C and C C^T share eigenvalues)
     pairs = [("r", "n"), ("r", "k"), ("n", "k")]
     lows = [f"(({src[a]}) + ({src[b2]}))/(kap*kap) > 1" for src in (col, row) for a, b2 in pairs]
     best = None
     for c in lows:
-        k = kmax(lambda K: matrix_rows(b, K) + [KAP], lambda K, c=c: c)
+        k = kmax(lambda K: matrix_rows(b, K) + [PAID(KAP)], lambda K, c=c: c)
         if k is not None and (best is None or k > best): best = k
-    out["bell_violation_Kmax"] = best
-    out["bell_violation_K3"] = "EARNED" if best is not None and best >= 3 else "not at K=3"
+    out["bell_violation_Kmax_if_paid"] = best
     # no violation: only with kappa fixed at the LO value (with kap free in (0,1] it can never hold - smaller kappa
     # inflates every true coefficient)
-    out["bell_impossible_K3_kapLO"] = judge(matrix_rows(b, 3) + [KAP_LO], f"({allsq})/(kap*kap) <= 1")
-    out["bell_impossible_K3_kapfree"] = judge(matrix_rows(b, 3) + [KAP], f"({allsq})/(kap*kap) <= 1")
+    out["bell_impossible_K3_verdict"] = judge(matrix_rows(b, 3) + [KAP], f"({allsq})/(kap*kap) <= 1")
+    out["bell_impossible_K3_if_paid_kapLO"] = judge(matrix_rows(b, 3) + [PAID(KAP_LO)], f"({allsq})/(kap*kap) <= 1")
+    out["bell_impossible_K3_if_paid_kapfree"] = judge(matrix_rows(b, 3) + [PAID(KAP)], f"({allsq})/(kap*kap) <= 1")
     return out
 
 def main():
-    res = {"premise": "QM: spin inferred from decay angles, |kappa| <= 1 (kapLO: kappa = 1 exactly, as CMS assumed)", "proxy": [], "matrix": []}
+    res = {"premise": "UNVERIFIED, so every verdict is ON CREDIT: spin inferred from decay angles through QM, |kappa| <= 1 (kapLO: kappa = 1, CMS LO theory value)", "proxy": [], "matrix": []}
     for tag, sym, v in proxy_items():
         res["proxy"].append(judge_proxy(tag, sym, v))
     for f, tag in [("Results_for_full_matrix_inclusive_from_m_tt_.yaml", "inclusive"),

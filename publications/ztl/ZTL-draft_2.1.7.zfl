@@ -1,0 +1,11 @@
+{
+ "zfl_sidecar": 1,
+ "file": "ZTL-draft_2.1.7.md",
+ "sha256": "ed659bb87bc6ff3891d07906f9a3f0388036ac132340557e94cc6d2adac63ef6",
+ "decision": {
+  "status": "waived",
+  "why": "Deposit edit only (curator's 'да' 2026-12-01 22:12 on preparing 2.1.7 for deposit): the header now carries the reserved version DOI 10.5281/zenodo.24729956 instead of 'DRAFT … not yet deposited'; the version note dated 2026-12-01 and extended by one paragraph on the judge change of 2026-11-30 (zcdcl search past the form, UNSEARCHED — already stated in §19 of this text) and the pre-deposit checks (run_all ALL GREEN 270 stands + Lean; axiom audit 6,018/296), both measured in this session. The body was reviewed by four referee rounds (06227a1) and is unchanged; link check (СВЕРКА-ССЫЛОК) green after the edit: 68 modules, 191 names, 0 discrepancies.",
+  "at": "2026-12-01T20:20:41+00:00",
+  "operator": "undeclared"
+ }
+}

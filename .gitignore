@@ -69,3 +69,7 @@ inventory/tau_airline/db_*.json
 tool/
 Corpora/
 lean/gen/
+
+# local run logs; temp dirs of inventory/zgrade_bridge.py left by killed runs
+.runlogs/
+lean/zgrade_*/

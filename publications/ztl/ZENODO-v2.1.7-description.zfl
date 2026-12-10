@@ -1,0 +1,11 @@
+{
+ "zfl_sidecar": 1,
+ "file": "ZENODO-v2.1.7-description.md",
+ "sha256": "6909248fa9bc73b6f300e2abbcd3c06783115c0aa956ce3a1525cc9894261de8",
+ "decision": {
+  "status": "waived",
+  "why": "One review round by a fresh Sonnet reader (18 findings). Fixed: 'as a theorem' (not 'one theorem'); 'no classical law lost' (removed THEOREMS are not lost laws); what changes vs the unchanged dispositions (grounding of self-referential sentences); the search sentence (formulas refused by form before); the 611-question check dated after the removal; the empty axiom list spelled out (no propext/Quot.sound/choice, no sorry). Not taken (stop rule; these are the paper's settled framings, four referee rounds on the draft, 06227a1): what 'stronger' means and its domain, F as 'not forced T', the matrix-vs-judge split, 'corrections'. Every theorem name grepped in ZTL/lean this session; 6,018/296 from axiom_audit.py today; 48,384, 611 and the removed list are the draft's own statements.",
+  "at": "2026-12-01T20:16:32+00:00",
+  "operator": "undeclared"
+ }
+}

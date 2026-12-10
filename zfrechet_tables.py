@@ -22,7 +22,8 @@ from fractions import Fraction as Fr
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import ztl                                                     # noqa: E402
 
-SITE = "/media/vitaly/SSD_1000GB/Projects/ztljudge-site/docs/ztl/tables.md"
+SITE = os.environ.get("ZTL_SITE_TABLES", os.path.join(os.path.dirname(os.path.abspath(__file__)), os.pardir,
+                                                  "ztljudge-site", "docs", "ztl", "tables.md"))  # the site's checkout beside this one
 FILE = os.path.expanduser("~/Dropbox/Epic World/ZTL/ZTL-ALL-TABLES-16plus2.txt")
 V = ("T", "F", "Z")
 DEG = {"T": (Fr(1), Fr(1)), "F": (Fr(0), Fr(0)), "Z": (Fr(0), Fr(1))}

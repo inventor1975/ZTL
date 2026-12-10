@@ -13,7 +13,7 @@ ALLOW = ("ti.com", "analog.com", "onsemi.com", "microchip.com", "st.com", "nxp.c
          "hepdata.net", "arxiv.org", "doi.org", "nist.gov", "esa.int", "gea.esac.esa.int", "exoplanetarchive.ipac.caltech.edu",
          "ipac.caltech.edu", "cds.unistra.fr", "iopscience.iop.org", "aanda.org", "academic.oup.com", "nature.com",
          "pdg.lbl.gov", "iau.org", "bipm.org", "aps.org", "journals.aps.org")
-CACHE = os.environ.get("CITE_CACHE", "/media/vitaly/HDD_6000GB/Projects/ground_cite/cache")
+CACHE = os.environ.get("CITE_CACHE", os.path.expanduser("~/.cache/ground_cite"))
 
 def allowed(url):
     h = urllib.parse.urlparse(url).hostname or ""

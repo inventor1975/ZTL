@@ -13,12 +13,13 @@
 # ALL arithmetic of the laws is in the ZFL claim (numeric floor, interval-sound); Python only parses the table into rows.
 #               (If a < Rs+Rp the bound is > P/2 anyway and no real T14 exceeds it, so no special case is needed.)
 # Every measured number enters as a 2-sigma interval ("verified" rows); a missing error -> the rule is not applied (OPEN).
-import csv, json, re, sys, pathlib
+import csv, json, os, re, sys, pathlib
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[2]))  # the ZTL root
 import zfl
 
-SRC = "/media/vitaly/HDD_6000GB/Projects/exoplanets/data/toi_2026-12-08.csv"
-OUT = "/media/vitaly/HDD_6000GB/Projects/exoplanets/stage_a_verdicts.jsonl"
+BASE = os.environ.get("EXOPLANETS_BASE", os.path.expanduser("~/exoplanets"))  # the data folder, outside the repository
+SRC = f"{BASE}/data/toi_2026-12-08.csv"
+OUT = f"{BASE}/stage_a_verdicts.jsonl"
 RMAX, LD, K = 28.0, 1.4, 2.0
 R_E_PER_R_SUN, R_SUN_PER_AU = 109.08, 215.03
 PHYS = ["TOI", "Period (days)", "Duration (hours)", "Duration (hours) err", "Depth (ppm)", "Depth (ppm) err",

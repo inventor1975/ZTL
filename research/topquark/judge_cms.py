@@ -20,12 +20,13 @@
 # (Ky Fan): for two coordinate axes a, b the sum of the squared column (or row) norms of C; upper bound: the sum of all
 # squares. MEASURED 2026-12-09: our quadrature Kmax for Dtilde m>800 |cos|<0.4 = 6.1, the paper's 6.1 sigma - the
 # reading reproduces the published significance. 'Kmax' = the largest K (step 0.1) at which ZFL still EARNS the claim - the ZTL analogue of a significance.
-import json, pathlib, sys, yaml
+import json, os, pathlib, sys, yaml
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT))
 import zfl
 
-RAW = "/media/vitaly/HDD_6000GB/Projects/topquark/raw"
+BASE = os.environ.get("TOPQUARK_BASE", os.path.expanduser("~/topquark"))  # the data folder, outside the repository
+RAW = f"{BASE}/raw"
 KAP = {"name": "kap", "status": "unverified", "ground": "QM-decay-theory-analysing-power-bound",
        "value": "[0.01,1]", "means": "spin analysing power product; published = kap * true"}
 KAP_LO = dict(KAP, value="1", ground="CMS-LO-theory-value", means="spin analysing power product as CMS assumed (LO)")
@@ -163,7 +164,7 @@ def main():
                    ("ins2829523_Results_for_full_matrix_m_tt__differential_for_cos_0_4.yaml", "m(tt), |cos|<0.4")]:
         for where, b in matrix_bins(f).items():
             if "Crr" in b: res["matrix"].append(dict(judge_matrix(where, b), table=tag))
-    out = "/media/vitaly/HDD_6000GB/Projects/topquark/verdicts.json"
+    out = f"{BASE}/verdicts.json"
     json.dump(res, open(out, "w"), indent=1)
     sys.path.insert(0, str(ROOT / "research" / "exoplanets")); from judge_stamp import stamp; stamp(out)
     for p in res["proxy"]: print(json.dumps(p))

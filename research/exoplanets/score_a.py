@@ -1,8 +1,9 @@
 # Scores stage_a verdicts against the TFOPWG dispositions (read ONLY here, after the judge has written its file).
 # Planets = CP (confirmed) + KP (known planet); FP = astrophysical false positive; FA = false alarm; PC/APC = undecided.
-import csv, json, collections
-SRC = "/media/vitaly/HDD_6000GB/Projects/exoplanets/data/toi_2026-12-08.csv"
-V = {j["toi"]: j["rules"] for j in map(json.loads, open("/media/vitaly/HDD_6000GB/Projects/exoplanets/stage_a_verdicts.jsonl"))}
+import csv, json, collections, os
+BASE = os.environ.get("EXOPLANETS_BASE", os.path.expanduser("~/exoplanets"))  # the data folder, outside the repository
+SRC = f"{BASE}/data/toi_2026-12-08.csv"
+V = {j["toi"]: j["rules"] for j in map(json.loads, open(f"{BASE}/stage_a_verdicts.jsonl"))}
 bad_v = collections.Counter(v for r in V.values() for v in r.values())
 assert set(bad_v) <= {"EARNED", "REFUTED", "OPEN"}, f"unexpected dispositions: {bad_v}"
 print("dispositions:", dict(bad_v))

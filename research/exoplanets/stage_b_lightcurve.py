@@ -23,7 +23,7 @@ sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[2]))  # the ZTL 
 import zfl
 warnings.filterwarnings("ignore")
 
-BASE = "/media/vitaly/HDD_6000GB/Projects/exoplanets"
+BASE = os.environ.get("EXOPLANETS_BASE", os.path.expanduser("~/exoplanets"))  # the data folder, outside the repository
 SRC, CACHE = f"{BASE}/data/toi_2026-12-08.csv", f"{BASE}/data/lc"
 RMAX, R_E_PER_R_SUN, R_SUN_PER_AU, K = 28.0, 109.08, 215.03, 3.0
 PHYS = ["TIC ID", "TOI", "Epoch (BJD)", "Period (days)", "Duration (hours)", "Depth (ppm)",

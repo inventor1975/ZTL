@@ -871,7 +871,9 @@ def main():
     # old 300 s limit and the workflow died on a timeout, not on a result.
     # Green on the author's machine is exactly the assurance this project
     # refuses to grant itself, so the runner sets the width.
-    workers = max(2, min(30, os.cpu_count() or 4, len(STANDS)))
+    # ZTL_JOBS caps the pool (2026-12-13: under a lease the suite gets ~3 GB; 30 stands at a time took more and the
+    # cap stopped the run at stand 38 - MEASURED). Default unchanged.
+    workers = max(2, min(int(os.environ.get("ZTL_JOBS", "30")), os.cpu_count() or 4, len(STANDS)))
     # Warm the Lean build ONCE before the pool. Several stands shell out to
     # `lake build` themselves (bridge.py compares 141 answers against the
     # kernel; inventory/paper_claims.py counts the #print axioms lines), and

@@ -36,6 +36,9 @@ WHAT IS NOT IN THIS FILE: (a) the tie to the judge's own representation - subspa
 basis, this lattice keeps it as its projection; that the two agree is measured (rep_probe.py), not proved;
 (b) amplitudes with a square root of two (no such field built), and complex amplitudes (the judge carries C^n as
 R^2n; nothing here singles out the projections that respect the complex structure); (c) an Agda twin.
+[2026-12-13, Logik2: (b) and (c) are closed elsewhere — square roots by QZ19 (the field tower F(√d), instances
+QZ19Q3, QZ19Q5; Sqrt2), complex amplitudes by QZ17 (the lattice of projections commuting with "times i") and
+QZ17N ("times i" for C^n of every n); the Agda twin is QZ's Q/GS.agda. This header is kept as written.]
 
 PRIOR WORK: the projection lattice of a finite-dimensional space is textbook (Birkhoff-von Neumann 1936); nothing
 here is new mathematics. Ours: it is built on the kernel's own field, with no axiom, and feeds the kernel's layers.

@@ -1,175 +1,111 @@
+import ZTL
+import ZRead
+import QZ3
 /-!
-# QZ, theorem 1 — a strict verdict is the lattice's verdict too (MO2). Written with AI, 2026-11-27.
+# QZ, theorem 1 — on MO2, the smallest quantum lattice: what the lattice knows beyond the kernel's strict verdict,
+and where it refutes what the kernel earns only IF STABLE. Zero axioms.
 
-Bare Lean 4, no imports.   lean research/qz/QZ1.lean
+    lake build QZ1
 
-MO2 is the smallest quantum (orthomodular, non-distributive) lattice: ⊥, ⊤ and two contexts {a, a'}, {b, b'}.
-A formula over the atoms a, b is read twice:
+REWRITTEN 2026-12-13 on ZTL's own reading. Version 1 (2026-11-27) computed the strict verdict with strong Kleene
+(`ke`), a stand-in from before the pure branch; the curator's word of 2026-11-22 ("only ZTL") removed Kleene from the
+kernel, and on 2026-12-13 he caught that the stand-in had been read as ZTL itself (ZTL's table is not Kleene's: there
+¬Z = F, every compound is T or F, `V.evalF_classical`). Now every verdict below is the kernel's own: `earnedR` /
+`refutedR` (the dirty reading `V.rd`, each occurrence of an unchecked atom read on its own) and `stableT` (one value
+per atom, every cleaning), all from `ZRead.lean`. QZ2 (the Kleene version for every lattice) is deleted: its statement
+for the kernel's own reading is `QZ3.earned_sound` / `QZ3.refuted_sound`.
 
-  * in the LATTICE: ¬ ∧ ∨ are orthocomplement, meet, join; in a state `s` the formula is true when `s ≤ x`
-    and false when `s ≤ x'`;
-  * by STRICT three-valued evaluation (strong Kleene): an atom is T, F or U (not established), and a compound is
-    T or F only when that is forced whatever the U's turn out to be. MEASURED 2026-11-27 on the 1208 judgements of
-    `research/qz/mo2_probe.py`: strict T is exactly the judge's EARNED (302 of 302) and strict F exactly its REFUTED
-    (302 of 302); every other disposition reads U. The general identity is ZTL's own matter (`lean/ZDirty.lean`
-    there), not imported and not re-proved here.
+MO2 is `QZ3.mo2`: ⊥, ⊤ and two contexts {a, a'}, {b, b'} (questions that cannot be asked together). The run: a was
+asked and answered yes (atom 0 marked T, its element a), b was not asked (atom 1 marked Z, its element b); the state
+is a.
 
-THEOREM (`strict_sound`). Let the established atoms agree with the state (an atom marked T lies above the state,
-an atom marked F has its complement above the state). Then for EVERY formula: strict T gives lattice-true, strict
-F gives lattice-false. No condition on which contexts the formula mixes.
-
-The converse is false (`converse_fails`): the lattice decides `a ∧ b` (it is ⊥) while the strict reading leaves it
-open — the lattice knows that the two contexts exclude each other, the three-valued reading does not.
-
-Boundary: proved for MO2 only. The proof uses nothing but the seven order facts below, so the same argument is
-expected for any ortholattice; that is argued, not proved here. The enumeration behind it: `research/qz/mo2_probe.py`.
+  * `strict_sound`  — on MO2, EARNED lies above the state and REFUTED has its negation above it (QZ3 on `QZ3.mo2`).
+  * `converse_fails` — the lattice refutes `a ∧ b` (its value is ⊥), the kernel neither earns nor refutes it: the
+    lattice knows that the two contexts exclude each other, the reading of the unchecked b does not.
+  * `stable_is_not_lattice` — `¬b ∨ (a ∧ b)` holds in every cleaning (IF STABLE) and is not EARNED; its lattice value
+    is b', which the state a neither lies under nor excludes.
+  * `stable_refuted_by_lattice` — `((a ∧ b) ∨ ¬b) ∧ a` holds in every cleaning and is not EARNED, yet its lattice
+    value is ⊥: in the state a it is false. IF STABLE names the condition under which it would hold (one value of b
+    for every occurrence); the lattice denies the condition.
 -/
 
 namespace QZ1
+open V
 
-inductive Q | bot | top | a | a' | b | b'
-  deriving DecidableEq
+/-- the run: a answered yes, b not asked -/
+def mk : Nat → V
+  | 0 => T
+  | _ + 1 => Z
+/-- the elements: atom 0 is a, every other atom is b -/
+def val : Nat → QZ3.Q
+  | 0 => .a
+  | _ + 1 => .b
 
-open Q
+def A : Fm := .atom 0
+def B : Fm := .atom 1
 
-def neg : Q → Q
-  | bot => top | top => bot | a => a' | a' => a | b => b' | b' => b
+/-- the run agrees with the state a -/
+theorem run_a_yes : QZ3.Agrees QZ3.mo2 .a mk val := by
+  intro n
+  cases n with
+  | zero => exact ⟨fun _ => (by decide : QZ3.qle .a .a), fun h => V.noConfusion h⟩
+  | succ m => exact ⟨fun h => V.noConfusion h, fun h => V.noConfusion h⟩
 
-/-- Meet: equal → itself; ⊥ absorbs; ⊤ is unit; two distinct middle elements → ⊥. (If-chains on purpose: a `match`
-with overlapping patterns drags `propext` into every `decide` that touches it.) -/
-def meet (x y : Q) : Q :=
-  if x = y then x
-  else if x = bot ∨ y = bot then bot
-  else if x = top then y
-  else if y = top then x
-  else bot
+/-- on MO2, the kernel's strict verdicts are the lattice's (QZ3 on `QZ3.mo2`) -/
+theorem strict_sound (s : QZ3.Q) (v : Nat → V) (w : Nat → QZ3.Q) (h : QZ3.Agrees QZ3.mo2 s v w) (φ : Fm) :
+    (earnedR v φ → QZ3.mo2.le s (QZ3.qe QZ3.mo2 w φ)) ∧
+    (refutedR v φ → QZ3.mo2.le s (QZ3.mo2.neg (QZ3.qe QZ3.mo2 w φ))) :=
+  ⟨QZ3.earned_sound QZ3.mo2 s v w h φ, QZ3.refuted_sound QZ3.mo2 s v w h φ⟩
 
-def join (x y : Q) : Q := neg (meet (neg x) (neg y))
+/-- in a cleaning of the run, a is true -/
+theorem a_clean (c : Nat → Bool) (hc : cleans mk c) : c 0 = true := by
+  have h := hc 0
+  revert h
+  show [true].contains (c 0) = true → c 0 = true
+  generalize c 0 = x
+  cases x <;> decide
 
-def leq (x y : Q) : Bool := meet x y == x
-
-/-- Enumeration of the six elements is decidable — every `decide` below lives on this. -/
-instance (p : Q → Prop) [DecidablePred p] : Decidable (∀ x : Q, p x) :=
-  decidable_of_iff (p bot ∧ p top ∧ p a ∧ p a' ∧ p b ∧ p b')
-    ⟨fun ⟨h0,h1,h2,h3,h4,h5⟩ x => by cases x <;> assumption,
-     fun h => ⟨h bot, h top, h a, h a', h b, h b'⟩⟩
-
-/-! ### the seven order facts (each: 216 cases, checked by the kernel) -/
-
-theorem meet_glb : ∀ s x y, leq s x = true → leq s y = true → leq s (meet x y) = true := by decide
-theorem neg_meet_l : ∀ s x y, leq s (neg x) = true → leq s (neg (meet x y)) = true := by decide
-theorem neg_meet_r : ∀ s x y, leq s (neg y) = true → leq s (neg (meet x y)) = true := by decide
-theorem join_ub_l : ∀ s x y, leq s x = true → leq s (join x y) = true := by decide
-theorem join_ub_r : ∀ s x y, leq s y = true → leq s (join x y) = true := by decide
-theorem neg_join : ∀ s x y, leq s (neg x) = true → leq s (neg y) = true → leq s (neg (join x y)) = true := by decide
-theorem neg_neg : ∀ s x, leq s x = true → leq s (neg (neg x)) = true := by decide
-
-/-! ### the strict three-valued reading -/
-
-inductive K | T | F | U
-  deriving DecidableEq
-
-open K
-
-instance (p : K → Prop) [DecidablePred p] : Decidable (∀ x : K, p x) :=
-  decidable_of_iff (p T ∧ p F ∧ p U)
-    ⟨fun ⟨h0,h1,h2⟩ x => by cases x <;> assumption, fun h => ⟨h T, h F, h U⟩⟩
-
-def kneg : K → K
-  | T => F | F => T | U => U
-def kand (p q : K) : K := if p = F ∨ q = F then F else if p = T ∧ q = T then T else U
-def kor (p q : K) : K := if p = T ∨ q = T then T else if p = F ∧ q = F then F else U
-
-theorem kneg_T : ∀ p, kneg p = T → p = F := by decide
-theorem kneg_F : ∀ p, kneg p = F → p = T := by decide
-theorem kand_T : ∀ p q, kand p q = T → p = T ∧ q = T := by decide
-theorem kand_F : ∀ p q, kand p q = F → p = F ∨ q = F := by decide
-theorem kor_T : ∀ p q, kor p q = T → p = T ∨ q = T := by decide
-theorem kor_F : ∀ p q, kor p q = F → p = F ∧ q = F := by decide
-
-/-! ### formulas -/
-
-inductive Fm
-  | A | B
-  | not (f : Fm)
-  | and (f g : Fm)
-  | or (f g : Fm)
-
-/-- the lattice reading -/
-def qe : Fm → Q
-  | .A => a | .B => b
-  | .not f => neg (qe f)
-  | .and f g => meet (qe f) (qe g)
-  | .or f g => join (qe f) (qe g)
-
-/-- the strict reading, from what is established about the two atoms -/
-def ke (ka kb : K) : Fm → K
-  | .A => ka | .B => kb
-  | .not f => kneg (ke ka kb f)
-  | .and f g => kand (ke ka kb f) (ke ka kb g)
-  | .or f g => kor (ke ka kb f) (ke ka kb g)
-
-/-- what is established agrees with the state -/
-def Agrees (s : Q) (k : K) (x : Q) : Prop :=
-  (k = T → leq s x = true) ∧ (k = F → leq s (neg x) = true)
-
-/-- **QZ 1.** A strict verdict is the lattice's verdict, for every formula. -/
-theorem strict_sound (s : Q) (ka kb : K) (ha : Agrees s ka a) (hb : Agrees s kb b) :
-    ∀ f : Fm, Agrees s (ke ka kb f) (qe f) := by
-  intro f
-  induction f with
-  | A => exact ha
-  | B => exact hb
-  | not f ih =>
-    constructor
-    · intro h; exact ih.2 (kneg_T _ h)
-    · intro h; exact neg_neg _ _ (ih.1 (kneg_F _ h))
-  | and f g ihf ihg =>
-    constructor
-    · intro h
-      have := kand_T _ _ h
-      exact meet_glb _ _ _ (ihf.1 this.1) (ihg.1 this.2)
-    · intro h
-      cases kand_F _ _ h with
-      | inl h1 => exact neg_meet_l _ _ _ (ihf.2 h1)
-      | inr h2 => exact neg_meet_r _ _ _ (ihg.2 h2)
-  | or f g ihf ihg =>
-    constructor
-    · intro h
-      cases kor_T _ _ h with
-      | inl h1 => exact join_ub_l _ _ _ (ihf.1 h1)
-      | inr h2 => exact join_ub_r _ _ _ (ihg.1 h2)
-    · intro h
-      have := kor_F _ _ h
-      exact neg_join _ _ _ (ihf.2 this.1) (ihg.2 this.2)
-
-/-- The run "a was asked and answered yes, b was not asked": the premise of the theorem holds. -/
-theorem run_a_yes : Agrees a T a ∧ Agrees a U b :=
-  ⟨⟨fun _ => by decide, fun h => K.noConfusion h⟩, ⟨fun h => K.noConfusion h, fun h => K.noConfusion h⟩⟩
-
-/-- **The converse fails.** In that run the lattice refutes `a ∧ b` (its value is ⊥), the strict reading leaves it
-open. -/
+/-- **The converse fails.** The lattice refutes `a ∧ b` in the state a; the kernel neither earns nor refutes it. -/
 theorem converse_fails :
-    leq a (neg (qe (.and .A .B))) = true ∧ ke T U (.and .A .B) = U := by decide
+    QZ3.qle .a (QZ3.qneg (QZ3.qe QZ3.mo2 val (.conj A B))) ∧
+    ¬ earnedR mk (.conj A B) ∧ ¬ refutedR mk (.conj A B) := by
+  refine ⟨by decide, ?_, ?_⟩
+  · show ¬ ((rd mk (.conj A B)).2 = false); decide
+  · show ¬ ((rd mk (.conj A B)).1 = false); decide
 
-/-- **Where "true on every stable reading" is not the lattice's truth.** `¬b ∨ (a ∧ b)` with a answered yes is true
-whether b is taken as T or as F, yet its lattice value is b', which the state a neither lies under nor excludes. -/
+/-- **Where "true in every cleaning" is not the lattice's truth.** -/
 theorem stable_is_not_lattice :
-    ke T T (.or (.not .B) (.and .A .B)) = T ∧ ke T F (.or (.not .B) (.and .A .B)) = T ∧
-    qe (.or (.not .B) (.and .A .B)) = b' ∧ leq a b' = false ∧ leq a (neg b') = false := by decide
+    stableT mk (.disj (.neg B) (.conj A B)) ∧ ¬ earnedR mk (.disj (.neg B) (.conj A B)) ∧
+    QZ3.qe QZ3.mo2 val (.disj (.neg B) (.conj A B)) = .b' ∧
+    ¬ QZ3.qle .a .b' ∧ ¬ QZ3.qle .a (QZ3.qneg .b') := by
+  refine ⟨?_, ?_, by decide, by decide, by decide⟩
+  · intro c hc
+    have h0 := a_clean c hc
+    show (!(c 1) || (c 0 && c 1)) = true
+    rw [h0]
+    generalize c 1 = y
+    cases y <;> rfl
+  · show ¬ ((rd mk (.disj (.neg B) (.conj A B))).2 = false); decide
 
-/-- **The lattice can REFUTE what every stable reading earns.** `((a ∧ b) ∨ ¬b) ∧ a` with a answered yes is true
-whether b is taken as T or as F, and the strict reading leaves it open - yet its lattice value is ⊥: in the state a
-it is false. The judge's "EARNED IF STABLE" names the condition under which it would hold; the lattice denies the
-condition. (Found by `research/qz/depth3_probe.py`: 4576 such cases among 729640 at depth 3, none at depth 2.) -/
+/-- **The lattice can REFUTE what every cleaning makes true.** -/
 theorem stable_refuted_by_lattice :
-    let f : Fm := .and (.or (.and .A .B) (.not .B)) .A
-    ke T T f = T ∧ ke T F f = T ∧ ke T U f = U ∧ qe f = bot ∧ leq a (neg (qe f)) = true := by decide
+    stableT mk (.conj (.disj (.conj A B) (.neg B)) A) ∧ ¬ earnedR mk (.conj (.disj (.conj A B) (.neg B)) A) ∧
+    QZ3.qe QZ3.mo2 val (.conj (.disj (.conj A B) (.neg B)) A) = .bot ∧
+    QZ3.qle .a (QZ3.qneg (QZ3.qe QZ3.mo2 val (.conj (.disj (.conj A B) (.neg B)) A))) := by
+  refine ⟨?_, ?_, by decide, by decide⟩
+  · intro c hc
+    have h0 := a_clean c hc
+    show (((c 0 && c 1) || !(c 1)) && c 0) = true
+    rw [h0]
+    generalize c 1 = y
+    cases y <;> rfl
+  · show ¬ ((rd mk (.conj (.disj (.conj A B) (.neg B)) A)).2 = false); decide
 
 end QZ1
 
+#print axioms QZ1.run_a_yes
 #print axioms QZ1.strict_sound
+#print axioms QZ1.a_clean
 #print axioms QZ1.converse_fails
 #print axioms QZ1.stable_is_not_lattice
-#print axioms QZ1.run_a_yes
 #print axioms QZ1.stable_refuted_by_lattice

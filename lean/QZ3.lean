@@ -5,8 +5,9 @@ import ZRead
 
     LEAN_PATH=<ZTL>/lean/.lake/build/lib/lean lean research/qz/QZ3.lean         (imports the public kernel, edits nothing in it)
 
-`QZ2.lean` proved "a strict verdict holds in every lattice with an order-reversing negation" for the strong Kleene
-reading, and the tie to the ZTL judge was a measurement. Since the pure branch (2026-11-22) the kernel does not use a
+A first version of this theorem (QZ2, 2026-11-27) was stated for the strong Kleene reading, a stand-in whose tie to
+the judge was only measured; QZ2 was deleted on 2026-12-13 (the curator: Kleene is not ZTL), and QZ1 was rewritten on
+the kernel's own reading. Since the pure branch (2026-11-22) the kernel does not use a
 Kleene register at all: EARNED and REFUTED are DEFINED by the dirty reading `V.rd` (`ZRead.lean`: `earnedR`,
 `refutedR` — no reading of the occurrences makes the formula false, resp. true). This file proves the theorem for
 exactly those definitions, over the kernel's own formula type `V.Fm` with all its connectives.

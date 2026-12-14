@@ -21,8 +21,11 @@ direction gives the same theorem). Nothing is assumed about the numbers but a pr
     carousel_instance k = 4, ω = i over the Gaussian integers: the carousel's four configurations rest on
                       Σ iʲ |c_j⟩ with the phase i (order 4: `QZCarousel.i_period4`)
 
-WHAT IT DOES NOT SAY: that a primitive k-th root exists in our arithmetic for every k (−1 and i are; k = 3 needs √−3, a field
-like those of QZ19 — not done); that a quantum resting state makes the paradox TRUE (it is a state, not a truth
+    loop3_instance    k = 3, ω over the Eisenstein integers ℤ[ω] (ω² = −1 − ω); loop6_instance: k = 6, 1 + ω;
+                      orb6_cycle: the odd negation cycle A := ¬B, B := ¬C, C := ¬A really has a 6-orbit
+
+WHAT IT DOES NOT SAY: that a primitive k-th root exists in our arithmetic for EVERY k (done for k = 2, 3, 4, 6;
+k = 5 needs ℤ[ζ₅]); that a quantum resting state makes the paradox TRUE (it is a state, not a truth
 value; ZLiar's "never true" stands). `phase_is_root` takes associativity, unit and cancellation as PREMISES:
 Lean's own Int lemmas carry `propext`, so the instance is the phase group {1, i, −1, −i}, checked by enumeration.
 -/
@@ -227,6 +230,48 @@ theorem p4_three_loop (c x : P4) (rest : List P4) (hl : rest.length = 2)
   rw [hl] at e
   exact cube_root_one c e
 
+/-! ## k = 3 and k = 6 over the Eisenstein integers a + bω, ω² = −1 − ω (2026-12-14, the curator's "2.")
+The odd cycle of negations A := ¬B, B := ¬C, C := ¬A has no fixed point; its 8 configurations split into an
+orbit of length 2 (000 ↔ 111) and an orbit of length 6; the double step turns the 6-orbit into two loops of
+length 3. The Eisenstein integers carry a primitive cube root ω (ℤ and the Gaussian integers do not; not proved here). -/
+
+abbrev E := Int × Int
+/-- (a + bω)(c + dω) = (ac − bd) + (ad + bc − bd)ω -/
+def emul (z w : E) : E := (z.1 * w.1 - z.2 * w.2, z.1 * w.2 + z.2 * w.1 - z.2 * w.2)
+def eone : E := (1, 0)
+def ew : E := (0, 1)
+/-- 1 + ω = −ω², a primitive 6th root of 1 -/
+def ez6 : E := (1, 1)
+
+theorem w_primitive3 : pw emul eone ew 3 = eone ∧ pw emul eone ew 1 ≠ eone ∧ pw emul eone ew 2 ≠ eone := by decide
+theorem z6_primitive6 : pw emul eone ez6 6 = eone ∧ pw emul eone ez6 1 ≠ eone ∧ pw emul eone ez6 2 ≠ eone ∧
+    pw emul eone ez6 3 ≠ eone := by decide
+
+/-- **a loop of length 3 rests on 1·|c₀⟩ + ω|c₁⟩ + ω²|c₂⟩ with the phase ω** -/
+theorem loop3_instance :
+    rot (geo emul eone ew 0 3) = (geo emul eone ew 0 3).map (emul ew) ∧
+    geo emul eone ew 0 3 = [(1, 0), (0, 1), (-1, -1)] :=
+  ⟨loop_rests emul eone ew 2 (by decide), by decide⟩
+
+/-- a loop of length 6 rests with the phase 1 + ω -/
+theorem loop6_instance :
+    rot (geo emul eone ez6 0 6) = (geo emul eone ez6 0 6).map (emul ez6) :=
+  loop_rests emul eone ez6 5 (by decide)
+
+/-- the odd cycle of negations -/
+def step3 (p : Bool × Bool × Bool) : Bool × Bool × Bool := (!p.2.1, !p.2.2, !p.1)
+
+theorem odd_no_fixed : ∀ a b c : Bool, step3 (a, b, c) ≠ (a, b, c) := by decide
+
+/-- its orbit of length 6: the step moves each configuration to the next, cyclically -/
+def orb6 : List (Bool × Bool × Bool) :=
+  [(false, false, true), (true, false, true), (true, false, false),
+   (true, true, false), (false, true, false), (false, true, true)]
+theorem orb6_cycle : orb6.map step3 = rot orb6 := by decide
+/-- the double step: two loops of length 3 -/
+theorem orb6_double : (orb6.map step3).map step3 = rot (rot orb6) := by decide
+theorem orb6_no_shorter : rot orb6 ≠ orb6 ∧ rot (rot orb6) ≠ orb6 ∧ rot (rot (rot orb6)) ≠ orb6 := by decide
+
 end QZLoop
 
 #print axioms QZLoop.map_geo
@@ -253,3 +298,11 @@ end QZLoop
 #print axioms QZLoop.p4_cancel
 #print axioms QZLoop.cube_root_one
 #print axioms QZLoop.p4_three_loop
+#print axioms QZLoop.w_primitive3
+#print axioms QZLoop.z6_primitive6
+#print axioms QZLoop.loop3_instance
+#print axioms QZLoop.loop6_instance
+#print axioms QZLoop.odd_no_fixed
+#print axioms QZLoop.orb6_cycle
+#print axioms QZLoop.orb6_double
+#print axioms QZLoop.orb6_no_shorter

@@ -12,15 +12,19 @@ direction gives the same theorem). Nothing is assumed about the numbers but a pr
     loop_rests        for ANY ω with ω^k = 1 the superposition Σ ω^j |c_j⟩ rests: rot v = ω·v
                       — the state stands, the phase advances by ω each step
     loop_rests_one    ω = 1 (with 1·1 = 1): the even superposition rests outright
+    phase_is_root     the converse: if a loop of length k rests on v with ANY phase c (rot v = c·v), then
+                      c^k·v = v — in an arithmetic with an associative product, a two-sided unit and
+                      cancellation, c^k = 1. The period of the loop IS a period of the phase, both ways.
+    p4_three_loop     instance on the phases {1, i, −1, −i}: a loop of length 3 can rest there only with phase 1
     classical_moves   (over ℤ) no classical configuration rests: rot moves |c₀⟩ for every length k ≥ 2
     liar_instance     k = 2, ω = −1 over ℤ: QZLiar's |−⟩
     carousel_instance k = 4, ω = i over the Gaussian integers: the carousel's four configurations rest on
                       Σ iʲ |c_j⟩ with the phase i (order 4: `QZCarousel.i_period4`)
 
-WHAT IT DOES NOT SAY: that every eigen-phase of the loop is a k-th root of unity (true in linear algebra, not proved
-here); that a primitive k-th root exists in our arithmetic for every k (−1 and i are; k = 3 needs √−3, a field
+WHAT IT DOES NOT SAY: that a primitive k-th root exists in our arithmetic for every k (−1 and i are; k = 3 needs √−3, a field
 like those of QZ19 — not done); that a quantum resting state makes the paradox TRUE (it is a state, not a truth
-value; ZLiar's "never true" stands).
+value; ZLiar's "never true" stands). `phase_is_root` takes associativity, unit and cancellation as PREMISES:
+Lean's own Int lemmas carry `propext`, so the instance is the phase group {1, i, −1, −i}, checked by enumeration.
 -/
 
 namespace QZLoop
@@ -99,6 +103,130 @@ theorem carousel_instance :
     geo QZCarousel.gmul QZCarousel.g1 QZCarousel.gi 0 4 = [(1, 0), (0, 1), (-1, 0), (0, -1)] :=
   ⟨loop_rests QZCarousel.gmul QZCarousel.g1 QZCarousel.gi 3 (by decide), by decide⟩
 
+/-! ## The converse: every resting phase is a k-th root of unity (2026-12-14, the curator's "1.") -/
+
+section
+variable {α : Type}
+
+def iterL (f : List α → List α) : Nat → List α → List α
+  | 0, l     => l
+  | n + 1, l => iterL f n (f l)
+
+theorem app_nil : ∀ l : List α, l ++ [] = l
+  | []     => rfl
+  | a :: l => congrArg (a :: ·) (app_nil l)
+
+theorem app_assoc : ∀ l1 l2 l3 : List α, (l1 ++ l2) ++ l3 = l1 ++ (l2 ++ l3)
+  | [], _, _      => rfl
+  | a :: l1, l2, l3 => congrArg (a :: ·) (app_assoc l1 l2 l3)
+
+/-- rotating a prefix of length m all the way round moves it behind the rest -/
+theorem rot_shift : ∀ (l1 l2 : List α), iterL rot l1.length (l1 ++ l2) = l2 ++ l1
+  | [], l2      => (app_nil l2).symm
+  | a :: l1, l2 => by
+      show iterL rot l1.length ((l1 ++ l2) ++ [a]) = l2 ++ (a :: l1)
+      rw [app_assoc, rot_shift l1 (l2 ++ [a]), app_assoc]; rfl
+
+/-- k steps of a loop of length k are nothing -/
+theorem rot_full (l : List α) : iterL rot l.length l = l := by
+  have e := rot_shift l []
+  rw [app_nil] at e; exact e
+
+theorem map_app (h : α → α) : ∀ l1 l2 : List α, (l1 ++ l2).map h = l1.map h ++ l2.map h
+  | [], _       => rfl
+  | a :: l1, l2 => congrArg (h a :: ·) (map_app h l1 l2)
+
+theorem map_rot (h : α → α) : ∀ l : List α, rot (l.map h) = (rot l).map h
+  | []     => rfl
+  | a :: l => (map_app h l [a]).symm
+
+theorem map_congr' {h h' : α → α} (e : ∀ x, h x = h' x) : ∀ l : List α, l.map h = l.map h'
+  | []     => rfl
+  | a :: l => by show h a :: l.map h = h' a :: l.map h'; rw [e a, map_congr' e l]
+
+theorem map_map' (h h' : α → α) : ∀ l : List α, (l.map h').map h = l.map (fun x => h (h' x))
+  | []     => rfl
+  | a :: l => congrArg (h (h' a) :: ·) (map_map' h h' l)
+
+/-- two step maps that commute and agree on w agree on all their iterates from w -/
+theorem iter_eq (f g : List α → List α) (comm : ∀ w, f (g w) = g (f w)) :
+    ∀ n w, f w = g w → iterL f n w = iterL g n w
+  | 0, _, _     => rfl
+  | n + 1, w, hw => by
+      show iterL f n (f w) = iterL g n (g w)
+      rw [hw]
+      exact iter_eq f g comm n (g w) (by rw [comm, hw])
+
+variable (mul : α → α → α) (one : α)
+
+def pwR (c : α) : Nat → α
+  | 0     => one
+  | n + 1 => mul (pwR c n) c
+
+theorem iter_scale (hone : ∀ x, mul one x = x) (hassoc : ∀ a b x, mul a (mul b x) = mul (mul a b) x) (c : α) :
+    ∀ n (l : List α), iterL (List.map (mul c)) n l = l.map (mul (pwR mul one c n))
+  | 0, l     => by show l = l.map (mul one); rw [map_congr' hone l]; exact (map_id' l).symm
+  | n + 1, l => by
+      show iterL (List.map (mul c)) n (l.map (mul c)) = l.map (mul (mul (pwR mul one c n) c))
+      rw [iter_scale hone hassoc c n, map_map']
+      exact map_congr' (fun x => hassoc _ _ x) l
+where
+  map_id' : ∀ l : List α, l.map (fun x => x) = l
+    | []     => rfl
+    | a :: l => congrArg (a :: ·) (map_id' l)
+
+/-- **every resting phase of a loop of length k satisfies c^k·v = v** -/
+theorem phase_is_root (hone : ∀ x, mul one x = x) (hassoc : ∀ a b x, mul a (mul b x) = mul (mul a b) x)
+    (c : α) (v : List α) (h : rot v = v.map (mul c)) : v.map (mul (pwR mul one c v.length)) = v := by
+  have e := iter_eq rot (List.map (mul c)) (fun w => map_rot (mul c) w) v.length v h
+  rw [rot_full, iter_scale mul one hone hassoc] at e
+  exact e.symm
+
+/-- with cancellation on a nonzero entry: c^k = 1 -/
+theorem phase_is_root_cancel (hone : ∀ x, mul one x = x) (hassoc : ∀ a b x, mul a (mul b x) = mul (mul a b) x)
+    (c x : α) (rest : List α) (hcancel : ∀ p, mul p x = x → p = one)
+    (h : rot (x :: rest) = (x :: rest).map (mul c)) : pwR mul one c (rest.length + 1) = one := by
+  have e := phase_is_root mul one hone hassoc c (x :: rest) h
+  exact hcancel _ (congrArg (fun l => l.headD x) e)
+end
+
+/-- the four phases 1, i, −1, −i -/
+inductive P4 where
+  | one | i | m | mi
+deriving DecidableEq
+
+def p4mul : P4 → P4 → P4
+  | .one, b => b
+  | .i, .one => .i
+  | .i, .i => .m
+  | .i, .m => .mi
+  | .i, .mi => .one
+  | .m, .one => .m
+  | .m, .i => .mi
+  | .m, .m => .one
+  | .m, .mi => .i
+  | .mi, .one => .mi
+  | .mi, .i => .one
+  | .mi, .m => .i
+  | .mi, .mi => .m
+
+instance : (p : P4 → Prop) → [DecidablePred p] → Decidable (∀ x : P4, p x) := fun p _ =>
+  decidable_of_iff (p .one ∧ p .i ∧ p .m ∧ p .mi)
+    ⟨fun ⟨a, b, c, d⟩ x => by cases x <;> assumption, fun h => ⟨h _, h _, h _, h _⟩⟩
+
+theorem p4_one : ∀ x, p4mul .one x = x := by decide
+theorem p4_assoc : ∀ a b x, p4mul a (p4mul b x) = p4mul (p4mul a b) x := by decide
+theorem p4_cancel : ∀ x p, p4mul p x = x → p = .one := by decide
+
+theorem cube_root_one : ∀ c : P4, pwR p4mul P4.one c (2 + 1) = P4.one → c = P4.one := by decide
+
+/-- **a loop of length 3 rests on these phases only with the phase 1** (i, −1, −i are not cube roots of 1) -/
+theorem p4_three_loop (c x : P4) (rest : List P4) (hl : rest.length = 2)
+    (h : rot (x :: rest) = (x :: rest).map (p4mul c)) : c = .one := by
+  have e := phase_is_root_cancel p4mul P4.one p4_one p4_assoc c x rest (fun p hp => p4_cancel x p hp) h
+  rw [hl] at e
+  exact cube_root_one c e
+
 end QZLoop
 
 #print axioms QZLoop.map_geo
@@ -108,3 +236,20 @@ end QZLoop
 #print axioms QZLoop.classical_moves
 #print axioms QZLoop.liar_instance
 #print axioms QZLoop.carousel_instance
+#print axioms QZLoop.app_nil
+#print axioms QZLoop.app_assoc
+#print axioms QZLoop.rot_shift
+#print axioms QZLoop.rot_full
+#print axioms QZLoop.map_app
+#print axioms QZLoop.map_rot
+#print axioms QZLoop.map_congr'
+#print axioms QZLoop.map_map'
+#print axioms QZLoop.iter_eq
+#print axioms QZLoop.iter_scale
+#print axioms QZLoop.phase_is_root
+#print axioms QZLoop.phase_is_root_cancel
+#print axioms QZLoop.p4_one
+#print axioms QZLoop.p4_assoc
+#print axioms QZLoop.p4_cancel
+#print axioms QZLoop.cube_root_one
+#print axioms QZLoop.p4_three_loop

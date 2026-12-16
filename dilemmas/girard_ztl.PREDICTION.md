@@ -188,3 +188,15 @@ Queue item 4 (производные). VR's derivative is `F.Antideriv g δ` (Re
 - Not claimed: the product rule and the chain rule (they need bounds on |f|, |g| with sign cases, and the chain rule
   a map into [0,1] — a separate step); pointwise constancy of g with zero derivative at an interior x
   (needs Newton–Leibniz on [0,x]).
+
+## Addendum 19, 2026-12-17 ~01:40 — Newton–Leibniz on [0,x] and on [a,b]; zero derivative ⇒ constant, frozen before code
+Queue item 4, continued (the gap named in addendum 18).
+- P1 (clipped chord). On a box [a, a + ε_d] with mesh ε_{d+n} ≤ ε_{δ k}, the clipped sum left of x is within
+  `ε_k·W` of `g(a + W) − g(a)`, W = the clipped weight (`W x a d`) — the error is proportional to W, so it adds up.
+  Proof by the tree: if the right cell is empty (x ≤ a'), W = W_left; else the left cell is full (W_left = ε_{d+1}).
+- P2 (Newton–Leibniz on [0,x]). `F.Antideriv g δ`, x ∈ [0,1] rational ⇒ `∫₀^x f ≈ g x − g 0` (rEq).
+- P3 (on [a,b]). `∫ₐᵇ f ≈ g b − g a` for a, b ∈ [0,1].
+- P4 (zero derivative ⇒ constant). `(constF 0).Antideriv g δ` ⇒ `g x ≈ g 0` for every rational x ∈ [0,1] — as
+  reals (rEq of rofQ). Not as `qEq` of rationals: VR/Numbers has no Archimedean lemma (∀k q ≤ ε_k ⇒ q ≤ 0) — not
+  claimed here.
+- Not claimed: real x; the product and chain rules (still open from addendum 18).

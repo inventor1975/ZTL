@@ -65,3 +65,12 @@ Found first: ℚ(i) exists (VRClassical/Continuum/GaussianRational: GaussE on []
 - Z1. CExpr = pairs of RExpr; identity componentwise rEq; + − × respect it; commutative ring laws; i·i ≈ −1. All [].
 - Z2. Inverse with the act in hand: a PosWitness for |z|² = re²+im² gives cinv z with z·cinv z ≈ 1 (via rinvPos).
 - Z3. No order on ℂ is attempted (classical algebra, not operationality).
+
+## Addendum 6, 2026-12-16 ~18:30 — the zero test on VR's reals is an omniscience principle, frozen before Lean
+Found first: only comments («Markov line») in Spectrum/DoingNotBeing; no theorem. Construction: a branch α ↦ the real x_α
+whose n-th approximation is ε_j for the first j ≤ n with α j = true, else 0 (the top row of the square: x_α ≈ 0 iff α is
+all zeros).
+- O1. x_α ≈ 0 ↔ ∀ n, α n = false; x_α > 0 → ∃ n, α n = true (the witness is found by bounded search). All [].
+- O2. A zero test (∀ x, x ≈ 0 ∨ ¬ x ≈ 0) gives WLPO for every branch. A sign test (∀ x, 0 < x ∨ x ≤ 0) gives LPO.
+- O3. Not claimed: that VR refutes these tests (it cannot, being consistent with classical logic); only that they cost
+  exactly the decision of an infinite Boolean row — the same OPEN as ZTL's A ∨ ¬A at Z.

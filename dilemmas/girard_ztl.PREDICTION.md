@@ -39,3 +39,13 @@ predecessor F). Contrast: N15 — ω by DESCRIPTION (Dedekind, "in every inducti
 - H5. An object NOT made by acts (a self-loop, step c = c, c ≠ start): its membership is Z — UNDERDETERMINED
       (the truth-teller cell), not PARADOX. Dirt lives exactly where acts do not reach.
 Expected Lean traps: none from Nat (own inductive carrier); all on [].
+
+## Addendum 3, 2026-12-16 ~17:20 — the continuum by acts (curator «Делай»), frozen before Lean
+Setting: VR/Continuum/ByActs.lean. N20 generalised to a principle with MANY steps (start + step d, d a digit); instance:
+the tree of binary records on finite act-trees (start e, step d t = pair t (bit d)).
+- C1. Free + well-founded many-step principle: every object clean (general theorem).
+- C2. Every act-tree is decided as a record or not; members are EXACTLY the encodings of finite lists (iff).
+- C3. Every finite stage of every branch (row of the curator's square) is a member — made by acts.
+- C4. Together with branches_not_enumerable and no_node_surjection: the rows cannot be numbered, not even by records.
+Boundary stated in advance: Lean cannot say "this branch has no rule" inside — the "most rows have no rule" claim is the
+counting (diagonal), not a theorem about a particular row. All on [].

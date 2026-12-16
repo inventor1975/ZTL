@@ -91,3 +91,11 @@ A function is an act: f on rationals with rational values, and its modulus ω on
 - V1. f(0) ≤ 0 ≤ f(1) ⇒ a real c ∈ [0,1] with f(c) ≈ 0 — EXACT, by bisection: the sign of f at a rational is decidable.
 - V2. Example (non-vacuity): f x = x − 1/2.
 - V3. Not claimed: the same for f whose values at rationals are reals (sign test there = LPO, RealsOmniscience) — OPEN here.
+
+## Addendum 9, 2026-12-16 ~19:30 — the maximum of every uniformly continuous act on [0,1], frozen before code
+Found first: no qmax / supremum in VR or ZTL lean. Same act as addendum 8 (UCFun). M_n = max of f over the dyadic tree of
+depth n on [0,1] (a finite max of rationals — decidable).
+- X1. (M_n) is Cauchy with modulus ω: a real S = max f.
+- X2. S is an upper bound: f(x) ≤ S for every real x ∈ [0,1].
+- X3. S is approached: for every k a rational p ∈ [0,1] with S ≤ f(p) + ε_k (so S is the least upper bound).
+- X4. Not claimed: a point c with f(c) = S exactly (constructively that is an omniscience question) — OPEN here.

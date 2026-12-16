@@ -83,3 +83,11 @@ within w_n/8 and keep the right quarter if q ≤ a_n + w_n/2, else the left quar
 - U2. y is APART from every x_n (positive rational gap w_n/8 — rlt, not just ≠); hence ¬ y ≈ x_n.
 - U3. Agda: for every sequence of RExpr (the modulus is already data there). Lean: for sequences given with moduli
   (the act in hand); without them — OPEN, not claimed either way (argued: needs the moduli as one function = choice).
+
+## Addendum 8, 2026-12-16 ~19:20 — intermediate value theorem for every uniformly continuous act, frozen before code
+Found first: ZRoot/ZRootVR prove it for dyadic polynomials and the grammar; nothing for a general function.
+A function is an act: f on rationals with rational values, and its modulus ω on [0,1] in hand
+(x, y ∈ [0,1], |x − y| ≤ ε_{ω k} ⇒ |f x − f y| ≤ ε_k). f extends to reals in [0,1] (n ↦ f(x_n)).
+- V1. f(0) ≤ 0 ≤ f(1) ⇒ a real c ∈ [0,1] with f(c) ≈ 0 — EXACT, by bisection: the sign of f at a rational is decidable.
+- V2. Example (non-vacuity): f x = x − 1/2.
+- V3. Not claimed: the same for f whose values at rationals are reals (sign test there = LPO, RealsOmniscience) — OPEN here.

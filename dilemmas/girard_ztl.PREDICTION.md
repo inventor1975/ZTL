@@ -74,3 +74,12 @@ all zeros).
 - O2. A zero test (∀ x, x ≈ 0 ∨ ¬ x ≈ 0) gives WLPO for every branch. A sign test (∀ x, 0 < x ∨ x ≤ 0) gives LPO.
 - O3. Not claimed: that VR refutes these tests (it cannot, being consistent with classical logic); only that they cost
   exactly the decision of an infinite Boolean row — the same OPEN as ZTL's A ∨ ¬A at Z.
+
+## Addendum 7, 2026-12-16 ~18:20 — the reals are not enumerable (curator «Да»), frozen before Lean/Agda
+Found first: branches_not_enumerable (Continuum) exists for Boolean rows; nothing for RExpr. Construction: nested
+intervals [a_n, a_n + w_n] ⊂ [0,1], w_n = ε_{ix n} (ix n = 2n, quartering); at step n read x_n's approximation q to
+within w_n/8 and keep the right quarter if q ≤ a_n + w_n/2, else the left quarter — one rational comparison, an act.
+- U1. y = lim a_n is a real (modulus N := k), in [0,1].
+- U2. y is APART from every x_n (positive rational gap w_n/8 — rlt, not just ≠); hence ¬ y ≈ x_n.
+- U3. Agda: for every sequence of RExpr (the modulus is already data there). Lean: for sequences given with moduli
+  (the act in hand); without them — OPEN, not claimed either way (argued: needs the moduli as one function = choice).

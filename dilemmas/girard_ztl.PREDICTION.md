@@ -164,3 +164,15 @@ with max f ≤ f(p) + ε_k) — not rebuilt. Next on the curator's 23:21 «за�
   a rational comparison).
 - B3 (non-vacuity). f(x) = 1 − x/2 ... any explicit act: its fixed point is 2/3 (checked against the constructed c).
 - Not claimed: the same for f with REAL values at rationals (there the IVT is LLPO), dimension ≥ 2 (Sperner — later).
+
+## Addendum 17, 2026-12-17 ~00:10 — the integral over [a,b] as a real, frozen before code
+The curator's 23:21 «закрываем дыры», queue item 5 (∫ₐᵇ). Found first: per-sum bands exist (RealsFTC `diff_band`, needs
+the bound on `[a − ε_n, b]`), FTC in the small exists; the integral over [a,b] as a REAL with a global band does not.
+- I1. `between F a b := ∫₀^b f − ∫₀^a f` (a real, for rationals a, b).
+- I2 (additivity). `∫ₐᵇ + ∫_b^c ≈ ∫ₐᶜ` (rEq), for any rationals a, b, c — pure ring identity on the sums.
+- I3 (the band, for the reals). a ≤ b in [0,1], `lo ≤ f(p) ≤ hi` for every rational p ∈ [a,b] (only there) ⇒
+  `lo·(b − a) ≤ ∫ₐᵇ f ≤ hi·(b − a)` (rle) — EXACT, no ε in the statement: the cells left of a cost `ε_j·(b − a) ≤ ε_j`
+  by the modulus, absorbed by `rle`.
+- I4 (non-vacuity). The constant c: `∫ₐᵇ c ≈ c·(b − a)`.
+- Not claimed: real endpoints a, b; ∫ₐᵇ for b < a as an oriented integral beyond I2's identity; additivity in f
+  over [a,b] (follows from RealsIntegralLaws only for [0,1]).

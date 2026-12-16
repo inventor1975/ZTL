@@ -26,3 +26,16 @@ Derived on paper for VR/SetsNaive (all closed terms; "Paradox" = decided in NO c
       and "∅ ∈ W" is impossible because WF(∅) quantifies over Y = {x : R ∈ R}, whose memberships are Russell's cell,
       undecided in every consistent fixed point. The unbounded quantifier imports Russell's dirt (the N7 leak).
       This REVERSES G1 for the infinite universe.
+
+## Addendum 2, 2026-12-16 ~17:05 — "a principle of ACTS taken whole is clean" (curator «Делай»), frozen before Lean
+Setting (VR/SetsNaive N20, Generation): a carrier of objects; a principle = start + step; membership in the generated
+totality G is evaluated on ZTL ground (least fixed point of the jump: T = start or step of a T; F = not start and every
+predecessor F). Contrast: N15 — ω by DESCRIPTION (Dedekind, "in every inductive set") has no earned member at all.
+- H1. Any principle: consistent (no object both T and F).
+- H2. FREE principle (step never hits start, step injective) over objects each MADE BY FINITELY MANY ACTS (well-founded):
+      EVERY object is clean — earned T or earned F. Proved in general, instance: finite act-trees, G = numerals.
+- H3. Clean values are ABSOLUTE: the same in every consistent fixed point — the totality is one object, not a choice.
+- H4. One act on the whole: induction over G (start + step closed ⇒ all of G).
+- H5. An object NOT made by acts (a self-loop, step c = c, c ≠ start): its membership is Z — UNDERDETERMINED
+      (the truth-teller cell), not PARADOX. Dirt lives exactly where acts do not reach.
+Expected Lean traps: none from Nat (own inductive carrier); all on [].

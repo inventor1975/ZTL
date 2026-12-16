@@ -624,6 +624,12 @@ STANDS = [
         "PREDICTION CHECK: 1 miss(es):",
         "   arithmetic/order facts checked: 187; disagreements between the encodings: 0",
         "   all four together: F REFUTED IF STABLE, checks ['A', 'E', 'S']"]),
+    ("dilemmas/continuum.py", [
+        "CONTINUUM DONE",
+        "   lists 66066; the diagonal found in its own list 0 times",
+        "   'CH', universe undeclared: F OPEN, checks ['u']",
+        "   'ZFC decides neither' under the laws: T ON CREDIT, checks ['con', 'pc', 'pn']",
+        "   realist 'CH in V': stamp Z_PERMANENT; ceiling frozen = True (earned futures 0/1)"]),
     ("dilemmas/theseus.py", [
         "ok  step 0: material T (ledger)       structural T (witness re-checked)",
         "ok  step 1: material F (culprit n0)   structural T (witness re-checked)"]),

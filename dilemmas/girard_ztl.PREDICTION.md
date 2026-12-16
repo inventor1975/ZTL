@@ -99,3 +99,11 @@ depth n on [0,1] (a finite max of rationals — decidable).
 - X2. S is an upper bound: f(x) ≤ S for every real x ∈ [0,1].
 - X3. S is approached: for every k a rational p ∈ [0,1] with S ≤ f(p) + ε_k (so S is the least upper bound).
 - X4. Not claimed: a point c with f(c) = S exactly (constructively that is an omniscience question) — OPEN here.
+
+## Addendum 10, 2026-12-16 ~19:49 — the integral of every uniformly continuous act on [0,1], frozen before code
+Found first: no riemann / integral / qsum in VR lean. Same act (UCFun). R_n = left Riemann sum of f over the dyadic grid
+of depth n (2ⁿ cells of width ε_n), built as a tree: R(a,d,0) = f(a)·ε_d, R(a,d,n+1) = R(left half) + R(right half).
+- I1. (R_n) is Cauchy with modulus ω: a real ∫f.
+- I2. Bounds: if lo ≤ f(p) ≤ hi for every rational p ∈ [0,1], then lo ≤ R_n ≤ hi for every n (so lo ≤ ∫f ≤ hi).
+- I3. Non-vacuity: the constant act c has every R_n equal to c.
+- Not claimed here: linearity, additivity over intervals, the fundamental theorem — OPEN.

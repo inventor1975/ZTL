@@ -15,3 +15,14 @@ WF(x) := not exists y ( x ∈ y and forall z ( z ∈ y -> exists w ( w ∈ z and
 - G2. WF(loop) and WF(V) REFUTED (non-well-founded sets decided F).
 - G3. W ∈ W (Mirimanoff's question) quarantined: Z, passport PARADOX.
 - G4. No explosion: every cell outside the W∈W component keeps its value (e, a, b in W EARNED; loop, V not in W).
+
+## Addendum, 2026-12-16 ~16:40 — the INFINITE universe (VR/SetsNaive, Lean), frozen before the Lean file
+The finite runs (16:00–16:21) gave W ∈ W as PARADOX with witness {W}, UNDERDETERMINED with C = {x : x ∉ W} only.
+Derived on paper for VR/SetsNaive (all closed terms; "Paradox" = decided in NO consistent fixed point):
+- G5. Paradox (W ∈ W). T is impossible: the witness y0 = S = {z : z ∈ z} contains W, and every member of S meets S.
+      F is impossible: a witness Y for W gives some w ∈ W ∩ Y, and Y is a witness against w too.
+      So the finite UNDERDETERMINED was an artifact: the 6-name universe lacked S.
+- G6. Paradox (∅ ∈ W) as well — the concept is NOT alive on the naive layer: "∅ ∉ W" is impossible (∅ has no member),
+      and "∅ ∈ W" is impossible because WF(∅) quantifies over Y = {x : R ∈ R}, whose memberships are Russell's cell,
+      undecided in every consistent fixed point. The unbounded quantifier imports Russell's dirt (the N7 leak).
+      This REVERSES G1 for the infinite universe.

@@ -144,3 +144,13 @@ Found first: RealsFTC (addendum 13) has only the base point x. Same acts, same c
   (f(y) − ε_k)·(y − x) ≤ S_n(y) − S_n(x) ≤ (f(y) + ε_k)·(y − x).
 - L2 (the reals). The same for ∫₀^y f − ∫₀^x f (rle). With D3: the derivative of ∫₀^t f is f(t) from both sides.
 - Not claimed: Newton–Leibniz for a given antiderivative — OPEN here.
+
+## Addendum 15, 2026-12-16 ~21:30 — Newton–Leibniz, frozen before code
+Found first: no antiderivative / Newton–Leibniz in VR lean (grep antideriv|newton|leibniz|primitive: none). Same acts.
+An antiderivative of f is an act g : ℚ → ℚ with a uniform modulus δ (the operational, Bishop-style derivative):
+for every k and 0 ≤ x ≤ y ≤ 1 with y − x ≤ ε_{δ k}: (f(x) − ε_k)(y − x) ≤ g(y) − g(x) ≤ (f(x) + ε_k)(y − x).
+- N1. Such g respects equality on [0,1] (u = v ⇒ g(u) = g(v)) — from the hypothesis itself, no extra assumption.
+- N2. Every dyadic Riemann sum with mesh ≤ ε_{δ k} is within ε_k of g(1) − g(0).
+- N3 (Newton–Leibniz). ∫₀¹ f = g(1) − g(0) (rEq).
+- N4 (non-vacuity). f(x) = x is a UCFun, g(x) = x²/2 is its antiderivative with δ k = k, so ∫₀¹ x dx = 1/2.
+- Not claimed: ∫ₐᵇ for a general interval, g given only as a real-valued act, ∫₀^x f = g(x) − g(0) for every x.

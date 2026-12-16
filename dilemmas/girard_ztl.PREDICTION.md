@@ -125,3 +125,15 @@ the fundamental theorem without a partition-independence lemma).
 - U2. ∫₀^1 f = ∫f (rEq) and ∫₀^0 f = 0.
 - U3. Bounds: lo ≤ f ≤ hi on [0,1] and 0 ≤ x ≤ 1 ⇒ lo·x ≤ ∫₀^x f ≤ hi·x (every sum); the constant c gives c·x.
 - Not claimed: additivity in x, the fundamental theorem — next, OPEN here.
+
+## Addendum 13, 2026-12-16 ~21:15 — the fundamental theorem of calculus, frozen before code
+Found first: no fundamental theorem / derivative in VR lean (grep fundamental|ftc|deriv: only comments). Same acts,
+the clipped global grid of addendum 12; S_n(x) = the n-th clipped sum of ∫₀^x f.
+- D1 (difference band). 0 ≤ x ≤ y ≤ 1, and lo ≤ f(p) ≤ hi for every p ∈ [0,1] with x − ε_n ≤ p ≤ y ⇒
+  lo·(y − x) ≤ S_n(y) − S_n(x) ≤ hi·(y − x). Only the cells meeting [x,y] count; no partition-independence lemma.
+- D2 (FTC, every sum). y − x ≤ ε_{ω k + 1} and n ≥ ω k + 1 ⇒
+  (f(x) − ε_k)·(y − x) ≤ S_n(y) − S_n(x) ≤ (f(x) + ε_k)·(y − x).
+- D3 (FTC, the reals). Under D2's hypotheses: f(x)(y−x) − ε_k(y−x) ≤ ∫₀^y f − ∫₀^x f ≤ f(x)(y−x) + ε_k(y−x) (rle).
+  So (∫₀^y − ∫₀^x)/(y − x) → f(x) as y ↓ x, with the explicit rate ω — the derivative of ∫₀^x f is f.
+- Not claimed: the base point y (y ↑ x from the left), Newton–Leibniz ∫₀^1 g' = g(1) − g(0) for a given
+  antiderivative g — OPEN here.

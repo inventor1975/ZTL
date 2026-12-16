@@ -137,3 +137,10 @@ the clipped global grid of addendum 12; S_n(x) = the n-th clipped sum of ∫₀^
   So (∫₀^y − ∫₀^x)/(y − x) → f(x) as y ↓ x, with the explicit rate ω — the derivative of ∫₀^x f is f.
 - Not claimed: the base point y (y ↑ x from the left), Newton–Leibniz ∫₀^1 g' = g(1) − g(0) for a given
   antiderivative g — OPEN here.
+
+## Addendum 14, 2026-12-16 ~21:16 — the fundamental theorem from the left (base point y), frozen before code
+Found first: RealsFTC (addendum 13) has only the base point x. Same acts, same clipped grid, D1 reused.
+- L1 (every sum). 0 ≤ x ≤ y ≤ 1, y − x ≤ ε_{ω k + 1}, n ≥ ω k + 1 ⇒
+  (f(y) − ε_k)·(y − x) ≤ S_n(y) − S_n(x) ≤ (f(y) + ε_k)·(y − x).
+- L2 (the reals). The same for ∫₀^y f − ∫₀^x f (rle). With D3: the derivative of ∫₀^t f is f(t) from both sides.
+- Not claimed: Newton–Leibniz for a given antiderivative — OPEN here.

@@ -635,6 +635,12 @@ STANDS = [
         "PREDICTION CHECK: 0 miss(es)",
         "   Lucas's conclusion, kc dirty: T ON CREDIT; killing completions 3, kc in them: ['F']",
         "   kc: Z_PERMANENT; Lucas–Penrose package ceiling frozen = True (earned futures 0/1)"]),
+    ("dilemmas/grue.py", [
+        "GRUE DONE",
+        "PREDICTION CHECK: 0 miss(es)",
+        "   worlds consistent with the evidence 8; 'all green' holds in 1, 'all grue' in 1",
+        "   clean markings: 0 disagreements over 24; colour dirty: 7 over 12",
+        "   flip the date, sample fixed: green detector changes 0/2, grue detector 2/2"]),
     ("dilemmas/theseus.py", [
         "ok  step 0: material T (ledger)       structural T (witness re-checked)",
         "ok  step 1: material F (culprit n0)   structural T (witness re-checked)"]),

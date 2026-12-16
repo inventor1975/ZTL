@@ -619,6 +619,11 @@ STANDS = [
     ("dilemmas/indistinguishable.py", [
         "INDISTINGUISHABLE: all measurements hold.",
         "ok  n=3 k=2: labelled (on credit) 8, EARNED distinct 4, Bose-Einstein C(n+k-1,n) = 4"]),
+    ("dilemmas/benacerraf.py", [
+        "BENACERRAF DONE",
+        "PREDICTION CHECK: 1 miss(es):",
+        "   arithmetic/order facts checked: 187; disagreements between the encodings: 0",
+        "   all four together: F REFUTED IF STABLE, checks ['A', 'E', 'S']"]),
     ("dilemmas/theseus.py", [
         "ok  step 0: material T (ledger)       structural T (witness re-checked)",
         "ok  step 1: material F (culprit n0)   structural T (witness re-checked)"]),

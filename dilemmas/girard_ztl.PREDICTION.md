@@ -176,3 +176,15 @@ the bound on `[a − ε_n, b]`), FTC in the small exists; the integral over [a,b
 - I4 (non-vacuity). The constant c: `∫ₐᵇ c ≈ c·(b − a)`.
 - Not claimed: real endpoints a, b; ∫ₐᵇ for b < a as an oriented integral beyond I2's identity; additivity in f
   over [a,b] (follows from RealsIntegralLaws only for [0,1]).
+
+## Addendum 18, 2026-12-17 ~00:45 — derivative rules (sum, negation, linear, increment), frozen before code
+Queue item 4 (производные). VR's derivative is `F.Antideriv g δ` (RealsNewtonLeibniz): uniformly,
+`(f x − ε_k)(y − x) ≤ g y − g x ≤ (f x + ε_k)(y − x)` for `x ≤ y` in [0,1], `y − x ≤ ε_{δ k}`.
+- D1 (sum). `F.Antideriv g δ₁`, `G.Antideriv h δ₂` ⇒ `(F.add G).Antideriv (g + h)` with `δ k = δ₁(k+1) + δ₂(k+1)`.
+- D2 (negation). `F.Antideriv g δ` ⇒ `F.neg.Antideriv (−g) δ`.
+- D3 (linear). `(constF c).Antideriv (x ↦ c·x)` with `δ = id`.
+- D4 (the increment is unique). Two antiderivatives of the same f have the same increment over [0,1]:
+  `g₁ 1 − g₁ 0 ≈ g₂ 1 − g₂ 0` (as reals), via Newton–Leibniz.
+- Not claimed: the product rule and the chain rule (they need bounds on |f|, |g| with sign cases, and the chain rule
+  a map into [0,1] — a separate step); pointwise constancy of g with zero derivative at an interior x
+  (needs Newton–Leibniz on [0,x]).

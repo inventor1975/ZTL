@@ -630,6 +630,11 @@ STANDS = [
         "   'CH', universe undeclared: F OPEN, checks ['u']",
         "   'ZFC decides neither' under the laws: T ON CREDIT, checks ['con', 'pc', 'pn']",
         "   realist 'CH in V': stamp Z_PERMANENT; ceiling frozen = True (earned futures 0/1)"]),
+    ("dilemmas/lucas_penrose.py", [
+        "LUCAS-PENROSE DONE",
+        "PREDICTION CHECK: 0 miss(es)",
+        "   Lucas's conclusion, kc dirty: T ON CREDIT; killing completions 3, kc in them: ['F']",
+        "   kc: Z_PERMANENT; Lucas–Penrose package ceiling frozen = True (earned futures 0/1)"]),
     ("dilemmas/theseus.py", [
         "ok  step 0: material T (ledger)       structural T (witness re-checked)",
         "ok  step 1: material F (culprit n0)   structural T (witness re-checked)"]),

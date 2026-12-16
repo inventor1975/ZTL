@@ -116,3 +116,12 @@ Found first: no sum / negation of UCFun acts and no integral laws in VR lean. Sa
   in particular ∫₀¹ = ∫₀^{1/2} + ∫_{1/2}^1.
 - L4. Monotone: f ≤ g at every rational of [0,1] ⇒ ∫f ≤ ∫g (rle).
 - Not claimed: scalar multiples by an arbitrary rational (the modulus needs a bound on |c|), the fundamental theorem — OPEN.
+
+## Addendum 12, 2026-12-16 ~20:36 — the integral over [0,x], frozen before code
+Found first: no integral up to a variable bound in VR lean. Same acts; the SAME global dyadic grid on [0,1], each cell
+clipped at x (weight = clip(x − a, 0, ε_d)), so that ∫₀^y − ∫₀^x is a sum over the cells meeting [x,y] (the way to
+the fundamental theorem without a partition-independence lemma).
+- U1. For every rational x the clipped sums are Cauchy with modulus ω: a real ∫₀^x f.
+- U2. ∫₀^1 f = ∫f (rEq) and ∫₀^0 f = 0.
+- U3. Bounds: lo ≤ f ≤ hi on [0,1] and 0 ≤ x ≤ 1 ⇒ lo·x ≤ ∫₀^x f ≤ hi·x (every sum); the constant c gives c·x.
+- Not claimed: additivity in x, the fundamental theorem — next, OPEN here.

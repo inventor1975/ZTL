@@ -107,3 +107,12 @@ of depth n (2ⁿ cells of width ε_n), built as a tree: R(a,d,0) = f(a)·ε_d, R
 - I2. Bounds: if lo ≤ f(p) ≤ hi for every rational p ∈ [0,1], then lo ≤ R_n ≤ hi for every n (so lo ≤ ∫f ≤ hi).
 - I3. Non-vacuity: the constant act c has every R_n equal to c.
 - Not claimed here: linearity, additivity over intervals, the fundamental theorem — OPEN.
+
+## Addendum 11, 2026-12-16 ~20:22 — the integral's laws, frozen before code
+Found first: no sum / negation of UCFun acts and no integral laws in VR lean. Same acts, same Riemann trees.
+- L1. Sum: the sum of two acts is an act (modulus ω_F(k+1) + ω_G(k+1)), and ∫(f+g) = ∫f + ∫g (as reals, rEq).
+- L2. Negation: ∫(−f) = −∫f.
+- L3. Halves: the integral over a dyadic box is a real, and ∫ over [a, a+ε_d] = ∫ over its left half + ∫ over its right half;
+  in particular ∫₀¹ = ∫₀^{1/2} + ∫_{1/2}^1.
+- L4. Monotone: f ≤ g at every rational of [0,1] ⇒ ∫f ≤ ∫g (rle).
+- Not claimed: scalar multiples by an arbitrary rational (the modulus needs a bound on |c|), the fundamental theorem — OPEN.

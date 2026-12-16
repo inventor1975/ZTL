@@ -59,3 +59,9 @@ Found BEFORE building: division exists (RealsOp.rinvPos, ZTL ZRealCF.rinv), nest
 - K3. Design point, stated in advance: with moduli only as Prop-∃ (RExpr.cauchy is ∀k ∃N) the limit cannot be DEFINED
       without choice — the act (the modulus) must be in hand. Not a theorem here; a remark.
 All on [], no omega (Lean trap): ε-monotonicity by induction on ≤.
+
+## Addendum 5, 2026-12-16 ~18:00 — ℂ over VR's operational reals (curator «Делай, что можешь»), frozen before Lean
+Found first: ℚ(i) exists (VRClassical/Continuum/GaussianRational: GaussE on [], GaussQ bridge). Missing: ℂ over RExpr.
+- Z1. CExpr = pairs of RExpr; identity componentwise rEq; + − × respect it; commutative ring laws; i·i ≈ −1. All [].
+- Z2. Inverse with the act in hand: a PosWitness for |z|² = re²+im² gives cinv z with z·cinv z ≈ 1 (via rinvPos).
+- Z3. No order on ℂ is attempted (classical algebra, not operationality).

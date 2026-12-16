@@ -154,3 +154,13 @@ for every k and 0 ≤ x ≤ y ≤ 1 with y − x ≤ ε_{δ k}: (f(x) − ε_k)(
 - N3 (Newton–Leibniz). ∫₀¹ f = g(1) − g(0) (rEq).
 - N4 (non-vacuity). f(x) = x is a UCFun, g(x) = x²/2 is its antiderivative with δ k = k, so ∫₀¹ x dx = 1/2.
 - Not claimed: ∫ₐᵇ for a general interval, g given only as a real-valued act, ∫₀^x f = g(x) − g(0) for every x.
+
+## Addendum 16, 2026-12-16 ~23:30 — Brouwer's fixed point on [0,1], frozen before code
+Found first: the ε-maximum is ALREADY proved (RealsMax `sup_approached`, `max_exists`: for every k a rational p ∈ [0,1]
+with max f ≤ f(p) + ε_k) — not rebuilt. Next on the curator's 23:21 «закрываем дыры»: Brouwer in dimension one.
+- B1. For a UCFun F, h(x) = x − f(x) is a UCFun with modulus k ↦ (k + 1) + ω(k + 1).
+- B2 (Brouwer 1D, exact). If f maps the rationals of [0,1] into [0,1], there is a real c ∈ [0,1] with f(c) = c (rEq),
+  from the IVT applied to h — EXACT, because f's values at rationals are rationals (the sign of h at a rational is
+  a rational comparison).
+- B3 (non-vacuity). f(x) = 1 − x/2 ... any explicit act: its fixed point is 2/3 (checked against the constructed c).
+- Not claimed: the same for f with REAL values at rationals (there the IVT is LLPO), dimension ≥ 2 (Sperner — later).

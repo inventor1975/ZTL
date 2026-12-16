@@ -49,3 +49,13 @@ the tree of binary records on finite act-trees (start e, step d t = pair t (bit 
 - C4. Together with branches_not_enumerable and no_node_surjection: the rows cannot be numbered, not even by records.
 Boundary stated in advance: Lean cannot say "this branch has no rule" inside — the "most rows have no rule" claim is the
 counting (diagonal), not a theorem about a particular row. All on [].
+
+## Addendum 4, 2026-12-16 ~17:50 — Cauchy completeness of VR's reals (curator «Делай»), frozen before Lean
+Found BEFORE building: division exists (RealsOp.rinvPos, ZTL ZRealCF.rinv), nested-interval completeness exists
+(ZTL ZRootVR.vr_complete). Missing: the limit of a Cauchy SEQUENCE OF REALS. Plan: VR/Numbers/RealsComplete.lean.
+- K1. A sequence of reals given WITH its moduli as data (inner μ i k for each real, outer ν k, ν monotone) has a limit
+      L: an RExpr (L.seq n = x_{ν(n+2)} at μ(ν(n+2), n+2)), and every x_i with i ≥ ν(k+2) is eventually ε_k-close to L.
+- K2. The limit is unique up to rEq.
+- K3. Design point, stated in advance: with moduli only as Prop-∃ (RExpr.cauchy is ∀k ∃N) the limit cannot be DEFINED
+      without choice — the act (the modulus) must be in hand. Not a theorem here; a remark.
+All on [], no omega (Lean trap): ε-monotonicity by induction on ≤.

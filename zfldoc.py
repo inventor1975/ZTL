@@ -864,6 +864,16 @@ REPORT_HELP = {
                          "how that was shown",
                          "одна неизвестная, заданная неявно: существует ли решение и единственно ли оно в области, и "
                          "как это показано"),
+    "numeric.joint": ("open comparisons that share quantities, read together: the ways they cannot fall for any value "
+                      "in the box, each struck out by a checked certificate (its rows and multipliers), the ways left, "
+                      "and the bounds the verdict rides",
+                      "открытые сравнения с общими величинами, прочитанные вместе: расклады, невозможные ни при каком "
+                      "значении в ящике, каждый вычеркнут проверенным сертификатом (строки и множители), оставшиеся "
+                      "расклады и границы, на которых стоит вердикт"),
+    "numeric.joint_note": ("said when every way of the shared comparisons is struck out: the box itself is "
+                           "contradictory, and nothing is concluded from it",
+                           "говорится, когда вычеркнуты все расклады общих сравнений: противоречив сам ящик, и из него "
+                           "ничего не выводится"),
     "numeric.system": ("several unknowns solved as a system: how many solutions, whether the list is complete, and "
                        "their certificates",
                        "несколько неизвестных, решённых как система: сколько решений, полон ли список и их "
@@ -904,8 +914,8 @@ REPORT_HELP = {
 REPORT_ORDER = ["judge", "judge.why", "judge.classical_safe", "judge.credit", "judge.unredeemable",
                 "judge.search_not_proof", "judge.chance", "what_to_check", "check_plan", "passport", "passport_rows",
                 "numeric", "numeric.verdict", "numeric.grade", "numeric.unverified", "numeric.comparisons",
-                "numeric.polarity", "numeric.missing", "numeric.roots_left", "numeric.implicit", "numeric.system",
-                "bounds", "epoch", "ledger", "receipt", "on_stipulation", "demoted_grounds", "sets", "degree"]
+                "numeric.polarity", "numeric.missing", "numeric.roots_left", "numeric.joint", "numeric.joint_note", "numeric.implicit",
+                "numeric.system", "bounds", "epoch", "ledger", "receipt", "on_stipulation", "demoted_grounds", "sets", "degree"]
 
 
 def render_output(lang="en"):

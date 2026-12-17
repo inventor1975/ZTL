@@ -99,6 +99,7 @@ STANDS = [
     ("test_guard_split.py", ["СТОРОЖ ЗЕЛЁНЫЙ — 8 проверок"]),
     ("test_zfl_inline_definitions.py", ["INLINE DEFINITIONS GREEN — 25 checks"]),   # 2026-11-24: a defined row does not identify occurrences
     ("test_znum_gap.py", ["STRICT BOUND GREEN — "]),   # 2026-11-24: a strict bound is a witnessed gap (zgap.py)
+    ("test_znumjoint.py", ["ZNUMJOINT: all "]),   # 2026-12-17: comparisons sharing quantities read together (Penrose triangle)
     ("test_floor_limit.py", ["FLOOR LIMIT GREEN — "]),   # 2026-11-24: a floor limit is a mark with its reason, never E
     ("test_intwords.py", ["INTWORDS GREEN — "]),   # 2026-11-24: idiv mod dvd fact choose, the twin of VR/Numbers/Division.lean
     ("test_zlogexact.py", ["LOGEXACT GREEN — "]),   # 2026-11-24: exact logarithms of rationals at pinned points

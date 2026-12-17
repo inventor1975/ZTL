@@ -2889,6 +2889,12 @@ def run(doc, ground_registry=None):
             _left = {n_: ts_ for n_, ts_ in _left.items() if ts_}
             if _left:
                 report["numeric"]["roots_left"] = _left
+            # COMPARISONS READ TOGETHER (2026-12-17, znumjoint): a joint verdict carries its certificates - the ways
+            # struck out and the multipliers that strike them - so the reader can check it; a contradictory box is said.
+            if r.get("joint"):
+                report["numeric"]["joint"] = r["joint"]
+            if r.get("joint_note"):
+                report["numeric"]["joint_note"] = r["joint_note"]
             # THE ANSWER TRAVELS WITH ITS DISPOSITION. The numeric floor has
             # always known the two-valued answer (the core's verdict under
             # it) and, on credit, the side it leans to; this report kept

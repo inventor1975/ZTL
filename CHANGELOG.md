@@ -2,6 +2,25 @@
 
 Changes to what a client of `ztljudge` receives. Announced here before anything is retired.
 
+## 2026-12-17 — comparisons that share quantities are read together (numeric floor)
+
+- `(dA < dB) & (dB < dC) & (dC < dA)` over verified boxes was `OPEN` with "it could still turn either way", though no
+  value makes it true: every comparison was read as an atom of its own. Now open linear comparisons that share a
+  quantity are read together (`znumjoint.py`): a way they cannot fall for any value in the box is struck out only by a
+  Farkas certificate the checker accepts (exact fractions; a strict sign: `0 < 0`, proved in `lean/ZLPStrict.lean`,
+  zero axioms, Agda twin `ZTL/ZLPStrict.agda`); where the core gives one forced disposition on every way left, that is
+  the claim's. The Penrose triangle and `(dA < dB) & (dB < dA)` are `REFUTED`; `dA < dB` alone is `OPEN` as before.
+  The report's `numeric.joint` carries the ways struck out and their multipliers; a contradictory box is said in
+  `numeric.joint_note`. A verdict that rides the box's bounds, or a quantity pinned to a point, rides their provenance
+  (`ON CREDIT` + `document` where they are unearned).
+- Said aloud, a consequence accepted (Logik1's decision on the curator's word, 2026-12-17): the joint reading rests on
+  "a quantity HAS one value in its box". So the excluded middle by the VALUE of a quantity holds on the numeric floor:
+  `(dA < dB) | (dB <= dA)` is `EARNED` even on credit quantities, since no bound is used to strike its impossible ways
+  (precedent: `(x<x)|(x<=x)` was already `EARNED`). On the level of atoms nothing changes: the disposition of `A | ~A`
+  with a dirty atom `A` stays `OPEN`.
+- Not read together (as before): typed lattices (`int`, `decimalK`, `fracM`), `sample`, `convention`, products of two
+  open quantities; at most 6 comparisons and 4000 elimination rows.
+
 ## 2026-11-22 … 2026-11-30 — the pure branch (preprint v2.1.7)
 
 - The output field `lazy` is renamed `forced` (`N` for "not forced"): `EARNED` / `REFUTED` are the forced T / F — every

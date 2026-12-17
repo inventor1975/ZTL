@@ -476,6 +476,9 @@ def extract_comparisons(formula, quantities, parse=True):
 
 
 # ----------------------------------------------------------------- judging
+import znumjoint   # comparisons that share quantities, read together (2026-12-17)
+
+
 def judge_sheet_claim(formula, quantities, marks, fixed=None):
     """Judge one mixed claim. Numeric floor supplies comparison atoms;
     the unchanged core judges the formula; the provenance axis caps the
@@ -524,6 +527,19 @@ def judge_sheet_claim(formula, quantities, marks, fixed=None):
         if v == "Z" and isinstance(why, str) and why.startswith("FLOOR LIMIT: "):
             numeric[name]["floor_limit"] = why[len("FLOOR LIMIT: "):]
     core = judge(core_formula, marking)
+    # COMPARISONS THAT SHARE QUANTITIES ARE READ TOGETHER (2026-12-17, znumjoint; Logic2's Penrose triangle of 12-13:
+    # `(dA < dB) & (dB < dC) & (dC < dA)` is false for every value, each comparison alone is Z, and the claim came out
+    # OPEN "it could still turn either way"). Ways the open comparisons cannot fall for any value in the box are struck
+    # out by a checked certificate; where the core gives ONE forced disposition on every way left, that is the claim's.
+    # Nothing else moves: an atom's own verdict stays Z, and a claim the joint reading does not force is as before.
+    joint, joint_note = None, None
+    if core["disposition"] in ("OPEN", "EARNED IF STABLE", "REFUTED IF STABLE") and not fixed:
+        joint = znumjoint.joint(natoms, quantities, marking,
+                                lambda way: judge(core_formula, dict(marking, **way))["disposition"])
+        if joint and joint["disposition"] is None:
+            joint_note, joint = joint["note"], None            # every way struck out: said, and no verdict from it
+        if joint and joint["disposition"] == core["disposition"]:
+            joint = None
     # A DIVISOR 0 IN EVERY READING (2026-11-05; ZTL 2.1 §25 on the numeric floor): the atom's value stays Z — no
     # verdict changes — but where the claim's outcome RESTS on it (pinning the atom to T or F would change the
     # disposition), no "measure" order is issued that is known to be unfillable: the claim is E, with the order named.
@@ -599,6 +615,12 @@ def judge_sheet_claim(formula, quantities, marks, fixed=None):
                              for q in numeric[n]["pedigree"]
                              if _bears(n, q)})
     disposition, polarity = core["disposition"], None
+    if joint:
+        # the verdict is the joint reading's; it rides the bounds its certificates used, and nothing else of the box
+        disposition = joint["disposition"]
+        bearing_credit = sorted(set(bearing_credit) | {q for q in joint["bounds_used"]
+                                                       if quantities[q].get("prov") != "earned"})
+        credit_quantities = sorted(set(credit_quantities) | set(bearing_credit))
     # the cap covers the IF STABLE verdicts too (2026-10-31): the judge gained
     # them on 2026-10-29 and this line still read only the plain two, so
     # `x <= 10 & (ok -> ok)` with x on credit came out EARNED IF STABLE while
@@ -619,7 +641,7 @@ def judge_sheet_claim(formula, quantities, marks, fixed=None):
     # (nc == 0)` with nc = 0 on credit was told "measure p" — a forced verdict
     # is hereditary, resolving p cannot move it; only documenting nc lifts the
     # cap). The test is the CORE disposition, before the cap.
-    if core["disposition"] in ("OPEN", "EARNED IF STABLE", "REFUTED IF STABLE"):
+    if core["disposition"] in ("OPEN", "EARNED IF STABLE", "REFUTED IF STABLE") and not joint:
         for n in natoms:
             if numeric[n]["verdict"] == "Z" and n in core["unverified"]:
                 for q in _measurable(n):
@@ -654,6 +676,12 @@ def judge_sheet_claim(formula, quantities, marks, fixed=None):
                         f"contest type {q}:"
                         f"{typename(quantities[q]['discrete'])}")
 
+    if joint:
+        # a joint verdict rides the bounds its certificates used: where those are unearned, the cure is a document
+        for q in joint["bounds_used"]:
+            if quantities[q].get("prov") != "earned":
+                next_check.append(f"document {q}")
+
     # the second register, carried through to the sheet: the core reports
     # it over the extracted atoms (nc1, nc2 ...), so translate those back
     # into the comparisons a reader of the sheet actually wrote
@@ -669,10 +697,16 @@ def judge_sheet_claim(formula, quantities, marks, fixed=None):
         disposition, polarity = "E", None
         next_check = ([f"repair the claim: {numeric[n]['comparison']}: {numeric[n]['no_subject']}" for n in no_subject]
                       + [c for c in next_check if not any(c.split(" ", 1)[-1] in numeric[n]["used"] for n in no_subject)])
+    if joint:
+        # the two-valued answer travels with the disposition: on every way left the claim has ONE value
+        _t = "T" if joint["disposition"].startswith("EARNED") else "F"
+        core = dict(core, verdict=_t, forced=_t, pending=[], joint_numeric=True)
     return {"formula": formula, "core_formula": core_formula.strip(),
             "numeric_atoms": numeric, "core": core,
             "forced": core["forced"],
             "pending": [_say(a) for a in core["pending"]],
+            **({"joint": joint} if joint else {}),
+            **({"joint_note": joint_note} if joint_note else {}),
             "disposition": disposition, "polarity": polarity,
             "credit_quantities": credit_quantities,
             "bearing_credit": bearing_credit,

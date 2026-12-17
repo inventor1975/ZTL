@@ -247,3 +247,16 @@ Same raw predicate as addendum 21: `HasDeriv p g δ` — for x ≤ y in [0,1], y
   compile, but only because this proof uses it; the stated reason («nothing else bounds |Q.f (g y) − Q.f (g x)|») is
   false — a uniform derivative already makes Q.f uniformly continuous (a < b < c with equal steps: two increments
   give |Q.f b − Q.f a| ≤ 4ε), so Q's own modulus is a convenience, not a necessity.
+
+## Addendum 23, 2026-12-17 ~12:35 — exp′ = exp on [0,1], as reals, frozen before code
+Found first: ZTL already has exp on VR's continuum (ZExp `rexp`, laws in ZRealExp, addition law ZExpAdd1–5, ln) and
+the exact per-index slope `E_slope`: `(b − a)(E(a) − t_n(R)) ≤ E(b) − E(a) ≤ (b − a)·E(b)`; it does NOT have exp's
+derivative in VR's sense. VR's `HasDeriv` is for rational-valued acts and exp of a rational is a real, so the statement
+is the real one, in the form of VR's FTC (RealsFTC): `rle` between reals, rational x ≤ y in [0,1].
+- X1 (exp′ = exp). `∃ B, ∀ k, x ≤ y in [0,1], y − x ≤ ε_{k+B}`:
+  `(exp x − ε_k)(y − x) ≤ exp y − exp x ≤ (exp x + ε_k)(y − x)` (rle), `2^B` above the partial sums of e.
+  The lower bound holds at every step size (from E_slope once t_n(1) ≤ ε_k); only the upper one uses the step.
+- Not claimed: negative arguments or [−R, R] (the same proof with R, not done here); exp as a UCFun; exp′ = exp for
+  `rexpR` of a real argument.
+- Expected sabotage: (a) the modulus `δ k = k` (no B) must fail — near x = 1 the second-order term e·(y−x)²/2 is
+  above ε_k·(y−x) when y − x = ε_k; (b) the derivative 1 in place of exp x must be refused.

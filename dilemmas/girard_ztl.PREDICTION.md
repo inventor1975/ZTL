@@ -407,3 +407,9 @@ CoverGen because local_ and ref_mono pull opposite ways, and BarSound.lean puts 
 - Expected sabotage, kinds named: (a) PROOF — dropping the meet case's comparison (taking always the first prefix)
   is refused (it is not below the second); (b) CLAIM FALSE — with the old local_ back, soundness is false:
   counterexample, the root ◁ an empty-membered family (S3), and no branch meets it.
+- Outcome of addendum 31 (recorded after the code, 2026-12-17 ~15:00): S1, S2 hold on the empty axiom list
+  (VR Continuum/BarFree.lean, 48bd37d; Agda twin QZ 95e133e, first try): IsBar B → every branch meets B, no
+  hypothesis. S3 stands as said (argued: root ◁ an empty-membered family under the old rule, BarInduction with
+  Q := False ⇒ False); Cover.lean and BarSound.lean now carry the note. Sabotage (a), PROOF: not run separately (the
+  meet case needs the longer segment; the shorter is not below the other) — said. Sabotage (b), CLAIM FALSE: argued by
+  S3's counterexample, not compiled.

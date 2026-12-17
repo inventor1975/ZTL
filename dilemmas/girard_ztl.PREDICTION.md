@@ -264,3 +264,17 @@ is the real one, in the form of VR's FTC (RealsFTC): `rle` between reals, ration
   (ZTL lean/ZExpDeriv.lean; Agda twin QZ a7ea962), with δ k = k + B; the lower bound indeed needs no step condition.
   Sabotage (a) HIT: δ k = k is refused (no certificate for exp y ≤ exp x + ε_k) — a refusal, not a disproof; the
   disproof is the arithmetic above. Sabotage (b) HIT: the derivative 1 in place of exp x is refused.
+
+## Addendum 24, 2026-12-17 ~12:45 — metric spaces on [], step 1 (Bishop's definition, ℚ and VR's reals), frozen before code
+The curator's «Да» (12:39) on the shape. Found first: VR has formal (point-free) topology (Topology/: Tychonoff, Compact,
+Continuous) and no metric; ZTL has ZBanach on finite-dimensional boxes; no absolute value in VR (only QOF's, another
+field). VR's equality of points is a witness, so the metric space's equality is DEFINED by the distance.
+- M1 (definition). A carrier X, `d : X → X → ℝ_VR` with `d x x ≈ 0`, `d x y ≈ d y x`, `d x z ≤ d x y + d y z` (rle).
+  Equality of points: `x ≈ y :⇔ d x y ≈ 0`. Derived, not assumed: `0 ≤ d x y`; `≈` is an equivalence; `d` respects `≈`.
+- M2 (absolute value). `|q| = max(q, −q)` on ℚ (a decision, no LEM); `|a + b| ≤ |a| + |b|`, `|−a| ≈ |a|`,
+  `||a| − |b|| ≤ |a − b|`; hence `|x|` of a VR real (termwise, Cauchy with the same modulus).
+- M3 (ℚ). `d x y = |x − y|` is a metric; its equality is exactly `qEq` (via Archimedes, RealsArch).
+- M4 (VR's reals). `d x y = |x − y|` is a metric; its equality is exactly `rEq`.
+- Not claimed in step 1: [0,1] and products, Cauchy sequences / completeness, uniform continuity, Banach (steps 2–3).
+- Expected sabotage: (a) without `d x y ≈ d y x` the equality is not provably symmetric (the derived nonnegativity
+  uses it too); (b) `|q| = q` (no max) breaks the triangle inequality's proof (fails at a linear step for negative q).

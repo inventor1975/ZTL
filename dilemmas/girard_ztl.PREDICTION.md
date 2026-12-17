@@ -365,3 +365,8 @@ witness m, c ≤ 1 − ε_m, and p = 2^m.
 - F5 (Banach for c < 1). complete M, `Lip f c`, 0 ≤ c ≤ 1 − ε_m ⇒ a fixed point, unique — banach_gen with p = 2^m.
 - Not claimed: the best p; c given only as "not ≥ 1" without a witness m (that is LPO-flavoured, not operational).
 - Expected sabotage: (a) p = 2^m − 1 must fail at F3 (n·x < 1); (b) F2 without x ≤ 1 must fail (1 − x² < 0).
+- Outcome of addendum 29 (recorded after the code, 2026-12-17 ~14:30): F1–F5 hold on the empty axiom list
+  (VR RealsBanachLt.lean, 4273104; Agda twin QZ 59a0543). Sabotage (a) MISS in substance: with the exponent 2^m − 1
+  THIS proof is refused (Bernoulli gives 2 − ε_m), but the claim stays true for small m by direct count
+  ((1 − ε_m)^(2^m − 1)·2 = 1, 54/64, ≈0.78 for m = 1, 2, 3) — the prediction confused a failing proof with a false
+  claim. Sabotage (b): argued (F2 needs x ≤ 1; here x = ε_m, internal).

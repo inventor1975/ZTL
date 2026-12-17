@@ -299,3 +299,7 @@ Cauchy modulus as a Prop. So ℝ_VR's metric completeness is stated for sequence
   (that would need choice); completeness of ℚ (false — √2).
 - Expected sabotage: (a) dropping the shift (outer modulus ν k, not ν (k+1)) in S3 must fail; (b) in S2's key lemma,
   dropping `0 ≤ a` must fail (only `a ≤ 0` follows).
+- Outcome of addendum 25 (recorded after the code, 2026-12-17 ~13:10): S1–S4 hold on the empty axiom list
+  (VR RealsMetricLim.lean, 842bfac; Agda twin QZ acde1a8). Sabotage (a) HIT, measured: without the shift (ν k) the
+  RCauchySeq is refused (rle leaves ε_k + ε_{k+1}). Sabotage (b): argued, not compiled — without 0 ≤ a the key lemma
+  is false (a = −1).

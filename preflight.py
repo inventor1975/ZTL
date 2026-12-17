@@ -59,6 +59,7 @@ def main():
     ok &= step("inventory/axiom_audit.py", [sys.executable, "inventory/axiom_audit.py"])
     # CI runs Python 3.11; this machine 3.12 — f-string forms only 3.12 parses (2026-11-05: remote red, local green)
     ok &= step("inventory/py311_fstrings.py (CI's Python 3.11)", [sys.executable, "inventory/py311_fstrings.py"])
+    ok &= step("inventory/entry.py --check (ENTRY.md: every reference resolves, page fresh)", [sys.executable, "inventory/entry.py", "--check"])
     print("PREFLIGHT GREEN — now ONE full run_all.py" if ok else "PREFLIGHT RED — fix before the full run")
     return 0 if ok else 1
 

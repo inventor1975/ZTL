@@ -42,3 +42,7 @@ jobs:
       # target builds.
       - name: per-theorem axiom audit
         run: python3 inventory/axiom_audit.py
+      # ENTRY.md names its results by Lean theorem; a rename or a stale page fails here.
+      # Only this repository is present in CI: VR and QZ references are listed as "not checked here".
+      - name: entry page references
+        run: python3 inventory/entry.py --check

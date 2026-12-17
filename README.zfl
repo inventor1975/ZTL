@@ -1,11 +1,11 @@
 {
  "zfl_sidecar": 1,
  "file": "README.md",
- "sha256": "90e38e94ea38c98e273874ad2b8263a08773aa084956ef59c7dc51b5cd6d520d",
+ "sha256": "99fb0f72080f07fd01272d46f1e5de6009d4319f2fa4a59324a7464cdaf1f6d5",
  "decision": {
   "status": "waived",
-  "why": "Adds one line: links to the ZTL blueprint (live, rebuilt today, 68 nodes) and to ztljudge.com; no new claim.",
-  "at": "2026-10-30T12:45:43+00:00",
+  "why": "Adds one line: a link to ENTRY.md and entry.json (the entry page, reviewed on its own by the gate); no new claim in README.",
+  "at": "2026-12-17T20:21:46+00:00",
   "operator": "undeclared"
  }
 }

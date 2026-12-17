@@ -2,6 +2,8 @@
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.21318981.svg)](https://doi.org/10.5281/zenodo.21318981)
 
+**Start here: [ENTRY.md](ENTRY.md)** — ZTL, VR and QZ on one page: what each is, the headline results with the Lean theorem each rests on, what is not claimed, how to check it yourself (machine-readable copy: [entry.json](entry.json)).
+
 **Try it without installing anything: [studio.ztljudge.com](https://studio.ztljudge.com)** — the judge, running, on your own sentence.
 
 📐 **Blueprint (browsable, with dependency graph): https://inventor1975.github.io/ZTL/** — each statement of the core tied to its Lean theorem. The readable account: **[ztljudge.com](https://ztljudge.com)**.

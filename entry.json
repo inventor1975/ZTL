@@ -1,0 +1,391 @@
+{
+ "title": "START HERE — ZTL, VR and QZ on one page",
+ "preface": "Three bodies of work by one author (Vitaly Reznik, written with AI): a logic (ZTL), mathematics built from arithmetic upwards (VR), and quantum statements read by the ZTL kernel (QZ). This page is for a reader who arrives cold — a person or a machine. It is a selection of headline results, not the inventory (the inventory is ZTL-theorems.txt and VR/Numbers/STATEMENTS.md). Every row names the Lean theorems it rests on, with their files; the tools also mentioned (the judge, scripts, tables) are engineering — a judge verdict carries a theorem's weight only once it has been exported to Lean and checked there. The page is regenerated from a registry and re-checked against the sources: a row cannot survive the loss or renaming of the theorem it names. Whether the words of a row say what the theorem says is NOT checked by a script — that is the reader's check, and the link beside each name is there for it.",
+ "layer_order": [
+  "ZTL",
+  "QZ",
+  "VR"
+ ],
+ "layers": {
+  "ZTL": {
+   "name": "ZTL — Zero-Trust Logic",
+   "what": "A logic built on one principle: truth is never granted on credit. It has three values, T, F and Z, but every connective returns only T or F: Z can be an input, never the verdict of a compound (¬Z = F, so ¬¬Z = T). Z (\"zero-trust\", truth not earned) marks a dirty input — one whose owner may change it between two reads, so each occurrence is read on its own. Default deny, carried from security into truth tables. Pedigree, in the README's own words: functionally a fragment of the external layer of Bochvar's B3 (1938); the README also states what it counts as new and why. Its Lean core is checked on the empty axiom list (see section 2 for what that means and how it is enforced). A judge built on it (the studio) reads claims and answers with a verdict; the judge is untrusted engineering, but its verdicts can be turned into Lean theorems that the kernel re-decides (tools/zgrade2lean.py → lean/ZGrade.lean; bounds: tools/zbound2lean.py).",
+   "where": "github.com/inventor1975/ZTL (this repository) — README.md, ZTL-TABLES.txt, CLASSIC-VS-ZTL.md, KNOWN-LIMITS.md, ZTL-theorems.txt; the judge at studio.ztljudge.com; DOI 10.5281/zenodo.21318981."
+  },
+  "QZ": {
+   "name": "QZ — quantum statements over the ZTL kernel",
+   "what": "Statements of quantum mechanics proved inside the same kernel: the Born weight over any ordered field, Kochen–Specker contextuality, CHSH and Fine's theorem, evolution between measurements, Peres' entanglement criterion — and certificates that let a judge's quantum verdict be re-checked as Lean facts on integers. The mathematics is mostly known physics and is credited to its authors; what is claimed is a proof in this kernel on the empty axiom list, and how the kernel's own verdicts read it.",
+   "where": "the Lean modules (QZ1–QZ31, QZCtx*, ZFine*, CHSH, KochenSpecker) are in this repository's lean/. All Agda twins named on this page are in github.com/inventor1975/QZ (some under VR.* module names, where the twin belongs to the number layer), which is exported from a working tree by an allow-list, so a new twin is public only after the next export."
+  },
+  "VR": {
+   "name": "VR — mathematics from arithmetic upwards, without axioms",
+   "what": "Arithmetic, numbers (integers, rationals, reals), sets, forms, topology and the continuum in Lean 4. A real-valued function is an \"act\": given by what it does on rationals, with a modulus of uniform continuity (`UCFun`). The core library `VR` carries no axiom: VR/Guard.lean fails the build if any constant of the `VR.*` modules — the ones it imports, with everything they depend on — uses propext, Quot.sound, Classical.choice or sorry. The classical register is a separate library, `VRClassical`, outside the guard; no row of this page rests on it.",
+   "where": "github.com/inventor1975/VRCycle — README.md, VR-LOGIC.md (what is established, what is open), VR/Numbers/STATEMENTS.md (every statement of the numbers layer); ten preprints on Zenodo (concept DOIs in its README)."
+  }
+ },
+ "relations": [
+  "ZTL's Lean library is self-contained: it imports nothing from VRCycle and nothing classical. The QZ statements are proved in it (lean/ of this repository).",
+  "Lean is the practical side (the judge, its certificates, the stands); Agda (the QZ repository) is the theoretical home, where modules get twins. The pairing is the file Crosswalk.tsv in the QZ repository (Lean name ↔ Agda name ↔ status); the scripts check that a twin's NAME is there, not that its statement matches — that is the reader's check.",
+  "\"Empty axiom list\" means one checkable thing: Lean's `#print axioms` on the theorem reports \"does not depend on any axioms\" — no propext, no Quot.sound, no Classical.choice, and no sorry (an unfinished proof shows up there as sorryAx). It is enforced: in this repository CI runs inventory/axiom_audit.py on every push, which prints every theorem and exits with an error on any other answer or on a module no build target reaches; in VRCycle, VR/Guard.lean fails the build. No proof relies on native_decide, so compiled code is not trusted; what is trusted is Lean's kernel and the toolchain that elaborates the proofs. \"Empty axiom list\" is Lean's own report, not a claim of a foundation without rules.",
+  "For the newest results, the claims and the sabotages expected to break them were frozen in dilemmas/girard_ztl.PREDICTION.md before the code, and the outcome written after, misses included; a row marked \"Predicted before the code\" names its addendum there. Rows without that mark were not done this way."
+ ],
+ "results": [
+  {
+   "id": "ztl-core",
+   "layer": "ZTL",
+   "title": "The core: no contradiction, and double negation needs a ground",
+   "says": "for every value p, Z included, ¬(p ∧ ¬p) = T; but ¬¬p = p fails at Z (¬Z = F, so ¬¬Z = T ≠ Z) — the law holds only on clean values.",
+   "lean": [
+    {
+     "repo": "ZTL",
+     "file": "lean/ZTL.lean",
+     "name": "V.no_contradiction"
+    },
+    {
+     "repo": "ZTL",
+     "file": "lean/ZTL.lean",
+     "name": "V.double_neg_needs_ground"
+    }
+   ],
+   "agda": [
+    "ZTL.Values.no-contradiction",
+    "ZTL.Values.double-neg-needs-ground"
+   ],
+   "not_claimed": "anything about the other classical laws here: which survive is computed law by law by the script audit.py (a computation, not a Lean theorem) and tabulated in CLASSIC-VS-ZTL.md."
+  },
+  {
+   "id": "ztl-tableau",
+   "layer": "ZTL",
+   "title": "A tableau engine with a soundness-and-completeness certificate",
+   "says": "for formulas in ¬, ∧, ∨, read in ZTL's own three-valued semantics (Z included), the signed tableau closes exactly when the branch has no satisfying valuation; hence the engine says ⊢ exactly when every valuation that makes the premises T makes the conclusion T.",
+   "lean": [
+    {
+     "repo": "ZTL",
+     "file": "lean/TableauCert.lean",
+     "name": "closes_iff"
+    },
+    {
+     "repo": "ZTL",
+     "file": "lean/TableauCert.lean",
+     "name": "tproves_iff"
+    }
+   ],
+   "agda": [
+    "ZTL.TableauCert.closes-iff",
+    "ZTL.TableauCert.tproves-iff"
+   ],
+   "not_claimed": "efficiency; the implication connective (other engines cover it)."
+  },
+  {
+   "id": "ztl-passport",
+   "layer": "ZTL",
+   "title": "The algebraic passport: deduction theorem, interpolation, cut, self-extensionality",
+   "says": "a definable implication with a two-way deduction theorem; Craig interpolation for ZTL entailment; cut admissibility in the semantic sense (adding a cut does not change what is derivable); and ZTL is not self-extensional (proved: equivalent formulas are not always interchangeable).",
+   "lean": [
+    {
+     "repo": "ZTL",
+     "file": "lean/ZAlgebra.lean",
+     "name": "V.ddt_E"
+    },
+    {
+     "repo": "ZTL",
+     "file": "lean/ZComplete.lean",
+     "name": "V.Cpl.ztl_interpolation"
+    },
+    {
+     "repo": "ZTL",
+     "file": "lean/ZSequent.lean",
+     "name": "cut_admissible"
+    },
+    {
+     "repo": "ZTL",
+     "file": "lean/ZAlgebra.lean",
+     "name": "V.not_selfextensional"
+    }
+   ],
+   "agda": [
+    "ZTL.ZAlgebra.ddt-E",
+    "ZTL.ZComplete.ztl-interpolation",
+    "ZTL.ZSequent.cut-admissible",
+    "ZTL.ZAlgebra.not-selfextensional"
+   ],
+   "not_claimed": "syntactic cut elimination (a procedure removing cuts from proofs)."
+  },
+  {
+   "id": "ztl-theoremocracy",
+   "layer": "ZTL",
+   "title": "Theoremocracy: a theorem is not argued with, its premises are",
+   "says": "three propositional facts: a proof of P leaves no refutation of P; if A → B is proved, whoever denies B must deny A; and a proved A → B settles neither A nor ¬A — the premise stays open. Reading these as a rule for people is a policy, not a theorem.",
+   "lean": [
+    {
+     "repo": "ZTL",
+     "file": "lean/Theoremocracy.lean",
+     "name": "Theoremocracy.no_refutation"
+    },
+    {
+     "repo": "ZTL",
+     "file": "lean/Theoremocracy.lean",
+     "name": "Theoremocracy.argue_the_premise"
+    },
+    {
+     "repo": "ZTL",
+     "file": "lean/Theoremocracy.lean",
+     "name": "Theoremocracy.premise_left_open"
+    }
+   ],
+   "agda": [
+    "ZTL.Theoremocracy.no-refutation",
+    "ZTL.Theoremocracy.argue-the-premise",
+    "ZTL.Theoremocracy.premise-left-open"
+   ],
+   "not_claimed": "that a reasoning, a measurement or an open verdict carries a theorem's weight."
+  },
+  {
+   "id": "ztl-verdicts",
+   "layer": "ZTL",
+   "title": "Judge verdicts as theorems",
+   "says": "the judge's grade is a function inside Lean, and its two positive grades are proved to mean what they say: \"hereditary\" — the value stays the same under every refinement of the dirty atoms; \"sound\" — it stays the same under every refinement to clean values, and not under all. tools/zgrade2lean.py writes each recorded verdict of the Python judge as a Lean theorem `grade m φ = .hereditary ∧ evalF m φ = .T`, proved by `decide +kernel`, so a disagreement between the Python judge and the Lean definitions fails the file.",
+   "lean": [
+    {
+     "repo": "ZTL",
+     "file": "lean/ZGrade.lean",
+     "name": "ZGrade.grade_hereditary"
+    },
+    {
+     "repo": "ZTL",
+     "file": "lean/ZGrade.lean",
+     "name": "ZGrade.grade_sound"
+    }
+   ],
+   "agda": [
+    "ZTL.ZGrade.grade-hereditary",
+    "ZTL.ZGrade.grade-sound"
+   ],
+   "not_claimed": "that every verdict the studio has ever given was exported; only exported verdicts carry this weight."
+  },
+  {
+   "id": "qz-born",
+   "layer": "QZ",
+   "title": "The Born weight is a probability",
+   "says": "over any ordered field: for P symmetric with P·P = P, ψᵀPψ is a sum of squares, hence ≥ 0; and the Born weight is additive and normalised — a probability — on every algebra of symmetric projections.",
+   "lean": [
+    {
+     "repo": "ZTL",
+     "file": "lean/QZ8.lean",
+     "name": "QZ8.born_nonneg"
+    },
+    {
+     "repo": "ZTL",
+     "file": "lean/QZ8.lean",
+     "name": "QZ8.born_prob"
+    }
+   ],
+   "agda": [
+    "Q.Born.born-nonneg",
+    "Q.Born.WithL.born-prob"
+   ],
+   "not_claimed": "Gleason's theorem (that every such probability is a Born weight)."
+  },
+  {
+   "id": "qz-ks",
+   "layer": "QZ",
+   "title": "Kochen–Specker, read by the kernel",
+   "says": "the 18-vector set of Cabello, Estebaranz and García-Alcaine has no 0/1 colouring (proved, not assumed); with every atom dirty, the kernel's verdict REFUTED IF STABLE holds (refuted if each atom is read the same way at every occurrence) while its strict REFUTED does not (when each occurrence may be read on its own, nothing is refuted).",
+   "lean": [
+    {
+     "repo": "ZTL",
+     "file": "lean/QZCtx.lean",
+     "name": "QZCtx.ks18_uncolourable"
+    },
+    {
+     "repo": "ZTL",
+     "file": "lean/QZCtx.lean",
+     "name": "QZCtx.ks18_refuted_if_stable"
+    },
+    {
+     "repo": "ZTL",
+     "file": "lean/QZCtx.lean",
+     "name": "QZCtx.ctx_not_refuted"
+    }
+   ],
+   "agda": [
+    "Q.CtxKS18.ks18-uncolourable",
+    "Q.CtxKS18.ks18-refuted-if-stable",
+    "Q.Ctx.Dirty.ctx-not-refuted"
+   ],
+   "not_claimed": "novelty of the set; that the kernel's reading is the physically right one — it is an interpretation, stated as such."
+  },
+  {
+   "id": "qz-chsh-fine",
+   "layer": "QZ",
+   "title": "CHSH and Fine's theorem",
+   "says": "a deterministic classical strategy wins the CHSH game in at most 3 of its 4 cases; a box of correlators is a mixture of stable readings exactly when the eight CHSH inequalities hold; with marginals, a no-signalling box is such a mixture exactly when its sixteen probabilities are ≥ 0 and the eight CHSH inequalities hold.",
+   "lean": [
+    {
+     "repo": "ZTL",
+     "file": "lean/CHSH.lean",
+     "name": "CHSH.wins_le"
+    },
+    {
+     "repo": "ZTL",
+     "file": "lean/ZFine.lean",
+     "name": "ZFine.local_iff_chsh"
+    },
+    {
+     "repo": "ZTL",
+     "file": "lean/ZFineFull.lean",
+     "name": "ZFineFull.fine_full"
+    }
+   ],
+   "agda": [
+    "ZTL.CHSH.wins≤3'",
+    "Q.ZFine.Fine.local-iff-chsh",
+    "Q.ZFineFull.Full.fine-full"
+   ],
+   "not_claimed": "novelty — the mathematics is Fine's (1982); the 3/4 bound for randomised strategies as a separate theorem; Tsirelson's bound for every state and measurement."
+  },
+  {
+   "id": "qz-evolution",
+   "layer": "QZ",
+   "title": "Evolution between measurements (the docstring calls it Heisenberg = Schrödinger)",
+   "says": "for a real orthogonal step W (W·Wᵀ = 1): the weight of a record of measurements Xs, then W, then measurements Ys, equals the weight of Xs followed by Ys pulled back through W — for records of any length.",
+   "lean": [
+    {
+     "repo": "ZTL",
+     "file": "lean/QZ30.lean",
+     "name": "QZ30.weight_evolve"
+    }
+   ],
+   "agda": [
+    "Q.QZ30.weight-evolve"
+   ],
+   "not_claimed": "unitary (complex) evolution as such — the complex case only through its real 2n-dimensional representation.",
+   "prediction": "addendum 34"
+  },
+  {
+   "id": "qz-peres",
+   "layer": "QZ",
+   "title": "Peres' necessary condition for two qubits",
+   "says": "a separable state Σ p_m·(a_m a_m†) ⊗ (b_m b_m†) with every p_m ≥ 0 has a partial transpose whose form is ≥ 0 at every vector v — that is Peres' necessary condition; the form is linear in the state; and |Φ+⟩⟨Φ+| fails it (its form at the unnormalised vector |01⟩ − |10⟩ is −2), so it is entangled.",
+   "lean": [
+    {
+     "repo": "ZTL",
+     "file": "lean/QZ31.lean",
+     "name": "QZ31.peres"
+    },
+    {
+     "repo": "ZTL",
+     "file": "lean/QZ31.lean",
+     "name": "QZ31.form_add"
+    },
+    {
+     "repo": "ZTL",
+     "file": "lean/QZ31.lean",
+     "name": "QZ31.form_smul"
+    },
+    {
+     "repo": "ZTL",
+     "file": "lean/QZ31.lean",
+     "name": "QZ31.bell_entangled"
+    }
+   ],
+   "agda": [
+    "Q.QZ31.peres",
+    "Q.QZ31.form-add",
+    "Q.QZ31.form-smul",
+    "Q.QZ31.bell-entangled"
+   ],
+   "not_claimed": "the converse (for 2×2 and 2×3 a positive partial transpose does imply separability — Horodecki 1996 — but that direction is not proved here); any method for finding a witnessing v.",
+   "prediction": "addendum 36"
+  },
+  {
+   "id": "qz-quantile",
+   "layer": "QZ",
+   "title": "An exponential bound checked on natural numbers",
+   "says": "the partial sum S_N(x) = Σ_{k<N} x^k/k! at x = n/d, carried exactly as natural numbers s, q with s/q = S_N(x), is below exp(x); so the integer check q·D ≤ s·M proves D/M ≤ exp(x), i.e. exp(−x) ≤ M/D (Lean writes d+1 and M+1 to keep denominators positive). The judge's statistical certificates (in the QZ repository) cite this theorem for their arithmetic step.",
+   "lean": [
+    {
+     "repo": "ZTL",
+     "file": "lean/ZExpNatCert.lean",
+     "name": "ZExpNatCert.quantile_sound"
+    }
+   ],
+   "agda": [
+    "VR.Numbers.ZExpNatCert.quantile-sound"
+   ],
+   "not_claimed": "the statistical certificate as a whole — its probability inequality stays a premise. (The Agda twin sits under VR.Numbers because exp lives in the number layer.)",
+   "prediction": "addendum 35"
+  },
+  {
+   "id": "vr-max",
+   "layer": "VR",
+   "title": "A supremum for every uniformly continuous act on [0,1]",
+   "says": "there is a real S with f(x) ≤ S at every real x of [0,1], approached within any ε by values of f at rationals.",
+   "lean": [
+    {
+     "repo": "VR",
+     "file": "VR/Numbers/RealsMax.lean",
+     "name": "VR.Numbers.max_exists"
+    }
+   ],
+   "agda": [
+    "VR.Numbers.RealsMax.max-exists"
+   ],
+   "not_claimed": "attainment (f(c) = S at some c) — OPEN."
+  },
+  {
+   "id": "vr-brouwer",
+   "layer": "VR",
+   "title": "A fixed point on [0,1] (one-dimensional Brouwer)",
+   "says": "a uniformly continuous act mapping the rationals of [0,1] into [0,1] has a real c in [0,1] with f(c) = c as reals (equality of reals, `rEq`, not an approximation).",
+   "lean": [
+    {
+     "repo": "VR",
+     "file": "VR/Numbers/RealsBrouwer.lean",
+     "name": "VR.Numbers.UCFun.brouwer"
+    }
+   ],
+   "agda": [
+    "VR.Numbers.RealsBrouwer.brouwer"
+   ],
+   "not_claimed": "Brouwer's theorem in more than one dimension (in one dimension it is close to the intermediate value theorem)."
+  },
+  {
+   "id": "vr-integral-band",
+   "layer": "VR",
+   "title": "The integral between rationals of [0,1], and its bounds",
+   "says": "for a uniformly continuous act f and rationals a ≤ b in [0,1], ∫ₐᵇ f is a real, and if lo ≤ f ≤ hi at the rationals of [a,b], then lo·(b − a) ≤ ∫ₐᵇ f ≤ hi·(b − a).",
+   "lean": [
+    {
+     "repo": "VR",
+     "file": "VR/Numbers/RealsBetween.lean",
+     "name": "VR.Numbers.UCFun.between_band"
+    }
+   ],
+   "agda": [
+    "VR.Numbers.RealsBetween.BT.between-band"
+   ],
+   "not_claimed": "the fundamental theorem of calculus in general."
+  }
+ ],
+ "recheck": [
+  "Toolchain: Lean 4.29.1 (pinned by lean-toolchain in both Lean repositories); Agda 2.9.0 with the standard library 2.4.1 for QZ.",
+  "ZTL: `python3 ztl.py` (the tables and the anchor axioms; plain Python 3); `cd lean && lake build`, then `python3 inventory/axiom_audit.py` (every theorem on the empty axiom list); `python3 run_all.py` (every stand).",
+  "VR: in VRCycle, `lake build VR` — VR/Guard.lean is part of it and fails the build on any axiom in VR.*.",
+  "QZ: in the QZ repository, `bash tools/guard.sh` — every file checked under --safe --without-K --exact-split, no postulate.",
+  "This page: `python3 inventory/entry.py --check` — every name resolves to its declaration, every ZTL module named is a build target (so the audit sees it), every Agda name is in Crosswalk.tsv, and the page is not stale. Repositories not present are listed by name as not checked; `--strict` refuses them."
+ ],
+ "not_claimed": [
+  "Novelty of known mathematics. Fine's theorem, Peres' criterion, Brouwer's fixed point, Kochen–Specker are their authors'; what is claimed is a proof inside this kernel on the empty axiom list, and the kernel's reading of it.",
+  "That ZTL is stronger or weaker than classical logic in general. The comparison is computed law by law in CLASSIC-VS-ZTL.md.",
+  "That a judge verdict is a theorem by itself. A verdict becomes one only when exported to Lean (tools/zgrade2lean.py, tools/zbound2lean.py) and decided by the kernel; until then it is a reading.",
+  "Completeness of this page. It is a selection; the inventories named in the preface are complete for their repositories.",
+  "Trust beyond the checkers: the results rest on Lean 4's kernel (and the toolchain that elaborates and builds them), on Agda's checker for the twins, and on each statement saying what its words say — the last is yours to check."
+ ],
+ "next": [
+  "ZTL: README.md; ZTL-TABLES.txt (all tables, generated from ztl.py); CLASSIC-VS-ZTL.md; KNOWN-LIMITS.md (ceilings and gaps); ZTL-theorems.txt; the blueprint inventor1975.github.io/ZTL; the judge at studio.ztljudge.com.",
+  "VR: VR-LOGIC.md (established vs open), VR/Numbers/STATEMENTS.md, the blueprint inventor1975.github.io/VRCycle.",
+  "QZ: README.md and THEOREMS-WORDFIRST.md in the QZ repository; Crosswalk.tsv for every Lean ↔ Agda pair."
+ ],
+ "growth": "One result = one row of inventory/entry_registry.json: id, layer, title, what it says in words, the Lean objects it rests on (repository, file, full name), the Agda twins, what is not claimed, and the prediction addendum if there was one. Then run `python3 inventory/entry.py`. The check refuses a row whose theorem is gone or renamed, a module no audit sees, or an Agda name missing from the crosswalk; the words of a new row still need a reader."
+}

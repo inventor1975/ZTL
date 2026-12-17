@@ -413,3 +413,21 @@ CoverGen because local_ and ref_mono pull opposite ways, and BarSound.lean puts 
   Q := False ⇒ False); Cover.lean and BarSound.lean now carry the note. Sabotage (a), PROOF: not run separately (the
   meet case needs the longer segment; the shorter is not below the other) — said. Sabotage (b), CLAIM FALSE: argued by
   S3's counterexample, not compiled.
+
+## Addendum 32, 2026-12-17 ~14:35 — 5b: a uniformly continuous map is a continuous map of ball topologies, frozen before code
+After the locality repair the ball topology is non-degenerate. VR-Topology's ContinuousMap T₁ → T₂ is a relator
+rel : T₂.S → T₁.S → Prop with respects_le and preserves_cov (the pre-image of every GENERATED cover is a cover).
+- C1. rel (y, j) (x, k) :⇔ ∃ m, every z with d(x, z) ≤ ε_k has d(f z, y) + ε_m ≤ ε_j — "f maps the closed ball a
+  into b with room ε_m".
+- C2. respects_le with b' = b: a' ≤ a ⇒ the ball a' lies in the ball a (triangle inequality).
+- C3. preserves_cov by induction on the derivation in N (five rules): mem (direct); trans (two inductive hypotheses);
+  ref_mono (rel is monotone in the target ball); basic-radius and basic-roundness and meet — the source ball is first
+  refined to radius ε_{ω(·)} by cov_localize + cov_radius, then the image ball (f of the centre, a small radius) is
+  inside the target with room.
+- C4. ucContinuous : UC f ω ⇒ ContinuousMap (ballTop M) (ballTop N).
+- Not claimed: formal points; the operational layer (OpContinuous); the converse (continuous ⇒ UC needs compactness).
+- Expected sabotage, kinds named: (a) PROOF — without the refinement step, the meet case is refused (an arbitrary
+  ball of the meet cover may be too large for ω); (b) CLAIM FALSE — with rel lacking the room ε_m (d(f z, y) ≤ ε_j),
+  roundness is not preserved: counterexample f = id on ℚ, b = (0, 1), a = (0, 1) — every point of a maps into b, but no
+  ball strictly inside b contains the boundary points' images with room, so the pre-image of the roundness cover
+  need not cover a.

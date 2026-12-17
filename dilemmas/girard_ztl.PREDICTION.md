@@ -260,3 +260,7 @@ is the real one, in the form of VR's FTC (RealsFTC): `rle` between reals, ration
   `rexpR` of a real argument.
 - Expected sabotage: (a) the modulus `δ k = k` (no B) must fail — near x = 1 the second-order term e·(y−x)²/2 is
   above ε_k·(y−x) when y − x = ε_k; (b) the derivative 1 in place of exp x must be refused.
+- Outcome of addendum 23 (recorded after the code, 2026-12-17 ~12:35): X1 holds on the empty axiom list
+  (ZTL lean/ZExpDeriv.lean; Agda twin QZ a7ea962), with δ k = k + B; the lower bound indeed needs no step condition.
+  Sabotage (a) HIT: δ k = k is refused (no certificate for exp y ≤ exp x + ε_k) — a refusal, not a disproof; the
+  disproof is the arithmetic above. Sabotage (b) HIT: the derivative 1 in place of exp x is refused.

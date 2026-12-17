@@ -318,3 +318,8 @@ explicit (`k`) inside an ∃ — so the limit can be given its modulus as data w
 - Not claimed: a general constant c < 1 (only ½); products and Lipschitz maps; that ℝ_VR (Prop moduli) is Complete.
 - Expected sabotage: (a) the Cauchy modulus ν k = k + E + 1 (one short) must fail (4εᵥ·2^E is then 2ε_k);
   (b) contraction by 1 (d(f x, f y) ≤ d(x, y)) must fail — the fixed-point estimate loses its halving.
+- Outcome of addendum 26 (recorded after the code, 2026-12-17 ~13:35): B1–B4 hold on the empty axiom list
+  (VR RealsBanach.lean, ee1b9b2; Agda twin QZ 9d43474). The limit's modulus `k` was indeed extractable (lim_hmod, the
+  same proof with the witness named). Sabotage (a) HIT, measured: ν k = k + 1 + E is refused. Sabotage (b): argued,
+  not compiled — contraction by 1 is false (x ↦ x + 1 keeps distances, no fixed point). Said in the twin: in the Agda
+  library RExpr's modulus is already a Σ, so there ℝ_VR itself would be Complete; RMod mirrors the Lean layer.

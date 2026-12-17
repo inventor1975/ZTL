@@ -498,3 +498,24 @@ sum is below exp" without a Lean link to ZExp. Claims, each on the empty axiom l
   M+1, so non-zero denominators are carried by form). H2 needed no good index, as predicted.
   On the way: the first full run_all OOMed silently at 7 GB (exit 0, oom-kill only in the journal); rerun at 12 GB,
   2 jobs: ALL GREEN 276 stands + Lean (766 s).
+
+## Addendum 36, 2026-12-17 ~19:50 — QZ: Peres' criterion for two qubits, frozen before code
+
+Logik1's qz_wcert certifies the witness arithmetic and says in words "NOT a theorem here: Peres' criterion (separable
+⇒ F ≥ 0)". This addendum predicts the theorem, over ANY ordered field of the kernel (`ZNet.OF`), complex numbers as
+pairs, a two-qubit operator as its entries ⟨ik|ρ|jl⟩, i, k, j, l ∈ {0, 1}, the partial transpose on the second qubit
+`pt ρ (i,k)(j,l) = ρ (i,l)(j,k)`, the form `F(v, ρ) = Σ conj(v_ik)·ρ(ik, jl)·v_jl`. Claims, each on the empty axiom list:
+- P1 (`form_pt_prod`): for a product of pure states ρ = (a a†) ⊗ (b b†), `F(v, pt ρ) = conj(W)·W` with
+  `W = Σ conj(a_j)·b_l·v_jl` — a complex equality, so its real part is |W|² ≥ 0 and its imaginary part is 0.
+- P2 (`form_add`, `form_smul`): F(v, pt ·) is additive in ρ and takes a real factor out — so the witness is LINEAR in
+  the published coefficients (the weights w_P = (1/4)·F(v, pt P) of entangle.py are exactly this linearity).
+- P3 (`peres`): for a separable ρ = Σ p_m·(a_m a_m†) ⊗ (b_m b_m†) with every p_m ≥ 0, `0 ≤ Re F(v, pt ρ)` for EVERY v.
+- P4 (`bell_value`): for 2·|Φ+⟩⟨Φ+| (entries 1 at (00,00), (00,11), (11,00), (11,11)) and v = |01⟩ − |10⟩,
+  `F(v, pt ρ) = −2` — so with one ≠ zero, |Φ+⟩ is NOT a separable state (P3's contrapositive, `bell_entangled`).
+- Not claimed: that the search for v is good; mixed-state separability in general (no converse: PPT ⇏ separable
+  beyond 2×3); anything about the probability rule.
+- Expected sabotage, kinds named: (a) CLAIM FALSE — forget the transpose (F of ρ itself): P4 becomes "−2" for a value
+  that is 0 (computed: only the entries (01,01), (01,10), (10,01), (10,10) of 2ρ meet v, and all four are 0).
+  (b) STILL TRUE — transpose the FIRST qubit instead: P3 holds as well (the full transpose of a positive form is
+  positive), predicted TRUE, not a falsity. (c) CLAIM FALSE — drop p_m ≥ 0: one product with p = −1 and v = a ⊗ conj(b)
+  gives −|a|⁴|b|⁴ < 0.

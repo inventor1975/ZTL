@@ -323,3 +323,15 @@ explicit (`k`) inside an ∃ — so the limit can be given its modulus as data w
   same proof with the witness named). Sabotage (a) HIT, measured: ν k = k + 1 + E is refused. Sabotage (b): argued,
   not compiled — contraction by 1 is false (x ↦ x + 1 keeps distances, no fixed point). Said in the twin: in the Agda
   library RExpr's modulus is already a Σ, so there ℝ_VR itself would be Complete; RMod mirrors the Lean layer.
+
+## Addendum 27, 2026-12-17 ~13:25 — metric spaces on [], step 4 (products, Lipschitz maps), frozen before code
+Found first: no max of two VR reals (only `qmx` on rationals, RealsMax); no Lipschitz notion between metric spaces.
+- P1. `rmx x y` (termwise `qmx`), Cauchy with the common modulus: `|max(a,b) − max(a',b')| ≤ e` when `|a − a'| ≤ e`
+  and `|b − b'| ≤ e`; `rmx` respects equality.
+- P2 (product). `M × N` with `d = max(d_M, d_N)` is a metric space; its equality is exactly "equal in both
+  components"; the projections are UC with ω = id.
+- P3 (Lipschitz). `Lip f c :⇔ d(f x, f y) ≤ c·d(x, y)` (rle, c a rational ≥ 0); Lipschitz ⇒ UC with ω k = k + B,
+  `c ≤ 2^B`; compositions multiply constants.
+- Not claimed: a general contraction constant c < 1 in Banach; the sum metric; infinite products.
+- Expected sabotage: (a) ω k = k (no B) in P3 must fail for c > 1; (b) the product with d = d_M + d_N in place of max
+  would ALSO be a metric (prediction: the laws go through; only the constants of P2's UC claim change) — tested.

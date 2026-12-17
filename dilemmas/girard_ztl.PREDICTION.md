@@ -303,3 +303,18 @@ Cauchy modulus as a Prop. So ℝ_VR's metric completeness is stated for sequence
   (VR RealsMetricLim.lean, 842bfac; Agda twin QZ acde1a8). Sabotage (a) HIT, measured: without the shift (ν k) the
   RCauchySeq is refused (rle leaves ε_k + ε_{k+1}). Sabotage (b): argued, not compiled — without 0 ≤ a the key lemma
   is false (a = −1).
+
+## Addendum 26, 2026-12-17 ~13:05 — metric spaces on [], step 3 (reals with their modulus as data; completeness; Banach), frozen before code
+The curator chose (12:57, «идем твоим курсом») path 2: a second layer of reals that CARRY their Cauchy modulus as data,
+so that completeness is the full statement and Banach has an instance. Found first: `RCauchySeq.lim`'s own modulus is
+explicit (`k`) inside an ∃ — so the limit can be given its modulus as data without rebuilding it.
+- B1. `RMod`: a sequence of rationals with a modulus μ as DATA; `toR` forgets it; `rModMetric` (the distance of rMetric).
+  Every rational is an RMod (μ = 0).
+- B2. `Complete M :⇔` every sequence with a monotone modulus ν (data) and `d(s i, s j) ≤ ε_k` for i, j ≥ ν k has a limit.
+  `rModMetric` is Complete: the terms' moduli are at hand, `reals_complete` gives the limit, its modulus is `k`.
+- B3. Contraction by ½: `d(f x, f y) ≤ ½·d(x, y)` (rle). Iterates: `d(xₙ, xₙ₊₁) ≤ εₙ·2^E` and `d(xₙ, xₙ₊ₘ) ≤ 2εₙ·2^E`
+  (`2^E` above `d(x₀, x₁)`); Cauchy with ν k = k + E + 2.
+- B4 (Banach). M Complete, f a contraction by ½ ⇒ a fixed point `f L ≈ L`, unique up to the space's equality.
+- Not claimed: a general constant c < 1 (only ½); products and Lipschitz maps; that ℝ_VR (Prop moduli) is Complete.
+- Expected sabotage: (a) the Cauchy modulus ν k = k + E + 1 (one short) must fail (4εᵥ·2^E is then 2ε_k);
+  (b) contraction by 1 (d(f x, f y) ≤ d(x, y)) must fail — the fixed-point estimate loses its halving.

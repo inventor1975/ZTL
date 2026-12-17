@@ -338,3 +338,14 @@ Found first: no max of two VR reals (only `qmx` on rationals, RealsMax); no Lips
 - Outcome of addendum 27 (recorded after the code, 2026-12-17 ~13:50): P1–P3 hold on the empty axiom list
   (VR RealsMetricProd.lean, c195194; Agda twin QZ d5d2190, first try). Sabotage (a): argued, not compiled (f x = 2x,
   ω = id). Sabotage (b): measured, AS PREDICTED — the sum metric d_M + d_N is also a metric on [] (scratch check).
+
+## Addendum 28, 2026-12-17 ~13:55 — Banach with a general constant, frozen before code
+Found first: `banach` (RealsBanach) is for a contraction by ½ only; `Lip` and `Lip.comp` (RealsMetricProd) exist.
+- G1. `fiter f p` (p-fold iterate); `Lip f c` ⇒ `Lip (fiter f p) (c^p)` (compositions multiply); `fiter f p (f x) = f (fiter f p x)`.
+- G2. `0 ≤ q`, `q + q ≤ 1` and `d(g x, g y) ≤ q·d(x, y)` ⇒ `g` is a contraction by ½ (the additive form of RealsBanach).
+- G3 (Banach, general). M complete, `Lip f c`, `c ≥ 0`, and a p (DATA) with `c^p + c^p ≤ 1` ⇒ a fixed point `f L ≈ L`,
+  unique: `fiter f p` has one (G2 + banach); `f L` is another fixed point of it (G1 and f respects equality, being
+  Lipschitz ⇒ UC), so `f L ≈ L`; a fixed point of f is one of `fiter f p`, so uniqueness carries over.
+- Not claimed: FINDING p from c < 1 (an Archimedean search, a separate statement); c ≥ 1.
+- Expected sabotage: (a) `c^p ≤ 1` in place of `c^p + c^p ≤ 1` must fail at G2; (b) without f respecting equality the
+  step "f L is a fixed point of fiter f p" must fail (prediction: it is needed only there).

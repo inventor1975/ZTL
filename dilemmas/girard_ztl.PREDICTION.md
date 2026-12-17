@@ -519,3 +519,12 @@ pairs, a two-qubit operator as its entries ⟨ik|ρ|jl⟩, i, k, j, l ∈ {0, 1}
   (b) STILL TRUE — transpose the FIRST qubit instead: P3 holds as well (the full transpose of a positive form is
   positive), predicted TRUE, not a falsity. (c) CLAIM FALSE — drop p_m ≥ 0: one product with p = −1 and v = a ⊗ conj(b)
   gives −|a|⁴|b|⁴ < 0.
+- Outcome of addendum 36 (recorded after the code, 2026-12-17 ~20:07): P1–P4 and `bell_entangled` hold on the empty
+  axiom list (ZTL lean/QZ31.lean: form_pt_prod, form_add, form_smul, peres, bell_value, bell_entangled; Agda twin QZ
+  Q/QZ31.agda, guard GREEN; a corrupted twin with the Bell value −1 is refused, UnequalTerms). Sabotage (a), CLAIM
+  FALSE: confirmed — without the transpose the Bell form is 0 (proved), "−2" is refused by the normaliser. (b) STILL
+  TRUE, as predicted: with the first qubit transposed one term is again conj(y')·y', y'_jl = a_j·conj(b_l)·v_jl
+  (proved). (c) CLAIM FALSE: weight −1 on |00⟩⟨00| with v = |00⟩ gives the form −1 (proved).
+  On the way: the one-shot normaliser call on the sixteen-term identity of P1 hits the maximum recursion depth; split
+  into one term + the double sum, both check in seconds. run_all at 12 GB OOMed on its own cap (lean killed inside the
+  heavy scope, the app untouched); at 18 GB, 2 jobs: ALL GREEN 276 stands + Lean (1053 s).

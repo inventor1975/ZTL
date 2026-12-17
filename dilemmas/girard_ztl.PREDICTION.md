@@ -210,3 +210,15 @@ Found missing in addendum 19 (VR/Numbers had no `∀k q ≤ ε_k ⇒ q ≤ 0`).
 - A3. `rofQ a ≈ rofQ b` (rEq) ⇒ `a = b` (qEq): the rationals embed faithfully.
 - A4. `g' = 0` ⇒ `g x = g 0` as RATIONALS (qEq), for rational x ∈ [0,1] — lifts addendum 19's P4.
 - Not claimed: anything new about reals; the product and chain rules (still open).
+
+## Addendum 21, 2026-12-17 ~04:45 — the product rule for VR's derivative, frozen before code
+VR's derivative `F.Antideriv g δ` needs a UCFun only for its values; the product's derivative `f·h + g·f₂` is
+not yet packaged as a UCFun, so the rule is stated for the raw predicate `HasDeriv p g δ` (Antideriv = HasDeriv F.f, rfl).
+- R1. `|u| ≤ c`, `|w| ≤ C` ⇒ `|u·w| ≤ c·C` — by cases on the DECIDABLE sign of `w` (no LEM).
+- R2. Every UCFun is bounded on [0,1]: `∃ C ≥ 0, ∀ x ∈ [0,1], |f x| ≤ C` (from the tree maxima of f and −f).
+- R3. An antiderivative is bounded on [0,1]: `|g p − g a| ≤ (C+1)·ε_d` on every dyadic box (induction down the tree),
+  hence `|g x| ≤ |g 0| + C + 1`.
+- R4. Product rule: `g' = f`, `h' = f₂` ⇒ `(g·h)' = f·h + g·f₂` as HasDeriv, with an explicit modulus
+  `δ k = δ₁ j + δ₂ j + j`, `j = k + B + 2`, `2^B` above the bounds.
+- Not claimed: that `f·h + g·f₂` is a UCFun (so no integration by parts yet); the chain rule (still open).
+- Expected sabotage: dropping the `+2` in j (three error terms against one ε_k) must fail at a linear step.

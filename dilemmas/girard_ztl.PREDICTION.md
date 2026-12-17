@@ -335,3 +335,6 @@ Found first: no max of two VR reals (only `qmx` on rationals, RealsMax); no Lips
 - Not claimed: a general contraction constant c < 1 in Banach; the sum metric; infinite products.
 - Expected sabotage: (a) ω k = k (no B) in P3 must fail for c > 1; (b) the product with d = d_M + d_N in place of max
   would ALSO be a metric (prediction: the laws go through; only the constants of P2's UC claim change) — tested.
+- Outcome of addendum 27 (recorded after the code, 2026-12-17 ~13:50): P1–P3 hold on the empty axiom list
+  (VR RealsMetricProd.lean, c195194; Agda twin QZ d5d2190, first try). Sabotage (a): argued, not compiled (f x = 2x,
+  ω = id). Sabotage (b): measured, AS PREDICTED — the sum metric d_M + d_N is also a metric on [] (scratch check).

@@ -471,3 +471,9 @@ What is missing is the weight identity the judge's _evolution relies on.
   refused without it (said, not a falsity). (b) CLAIM FALSE — pulling back with W·X·Wᵀ in place of Wᵀ·X·W: counterexample
   W = the rotation (3/5 4/5; −4/5 3/5), X = the projection onto (1,0), ψ = (1,0): the two records' weights are 9/25 and
   9/25 — equal by accident on this X; with X onto (3,4)/5 they are 1 and 49/625 (the judge's own numbers today).
+- Outcome of addendum 34 (recorded after the code, 2026-12-17 ~16:45): H1–H3 hold on the empty axiom list (ZTL
+  lean/QZ30.lean; Agda twin QZ Q/QZ30.agda, qz-private 5af9879). Half of stage (b) was already QZ17.good_cj.
+  Sabotage (a) as said: a PROOF matter (the kernel needs W·Wᵀ = 1 as its own witness). Sabotage (b), CLAIM FALSE: stands
+  by its numbers (the wrong pull-back W·X·Wᵀ gives 1 where the right one gives 49/625 on the rotation), argued.
+  Found on the way: the full run_all OOMed silently at 5 GB under heavy (exit 0 from the wrapper, 'oom-kill' only in
+  the journal); rerun at 7 GB, 2 jobs: ALL GREEN 276 stands + Lean.

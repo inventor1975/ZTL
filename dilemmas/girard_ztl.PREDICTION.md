@@ -225,3 +225,19 @@ not yet packaged as a UCFun, so the rule is stated for the raw predicate `HasDer
 - Outcome of addendum 21 (recorded after the code, 2026-12-17 ~05:15): R1–R4 hold on the empty axiom list
   (VR RealsProduct.lean). The wrong formula `f·h + h·f₂` is refused (no certificate). The predicted sabotage was a
   MISS: dropping the `+2` still compiles — the three error terms share one bound `2^B`, so the `+2` is slack.
+
+## Addendum 22, 2026-12-17 ~12:15 — the chain rule for VR's derivative, frozen before code
+Found first: no chain rule / composition in VR lean (grep chain|comp in VR/Numbers/Reals*.lean: only reals_complete).
+Same raw predicate as addendum 21: `HasDeriv p g δ` — for x ≤ y in [0,1], y − x ≤ ε_{δ k}:
+`(p x − ε_k)(y − x) ≤ g y − g x ≤ (p x + ε_k)(y − x)`.
+- C1 (g is Lipschitz). `HasDeriv P.f g δ` with P a UCFun, `|P.f| ≤ C` on [0,1] ⇒ `|g y − g x| ≤ (C + 1)(y − x)`
+  whenever `y − x ≤ ε_{δ 0}` (the k = 0 instance; ε_0 = 1).
+- C2 (chain rule). P, Q UCFuns; `HasDeriv P.f g δ₁`, `HasDeriv Q.f h δ₂`; g maps the rationals of [0,1] into [0,1] ⇒
+  `HasDeriv (x ↦ Q.f (g x) · P.f x) (x ↦ h (g x)) δ` with an explicit modulus
+  `δ k = δ₁ j + (δ₂ j + (Q.ω j + B))`, `j = k + 2 + B`, `2^B` above `|P.f| + 1` and `|Q.f|`.
+  By cases on the DECIDABLE order of g x and g y (no LEM): if g x ≤ g y, h's derivative at g x; if g y < g x, h's
+  derivative at g y and then Q's modulus to move Q.f (g y) to Q.f (g x) — the decreasing case is why Q must be a UCFun.
+- Not claimed: that `Q.f ∘ g · P.f` is a UCFun; g with values outside [0,1] (h is defined only there); the inverse
+  function rule.
+- Expected sabotage: (a) the wrong formula `Q.f x · P.f x` (no composition) must be refused at a linear step;
+  (b) dropping `Q.ω j` from δ must fail — in the decreasing case nothing else bounds `|Q.f (g y) − Q.f (g x)|`.

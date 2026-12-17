@@ -431,3 +431,7 @@ rel : T₂.S → T₁.S → Prop with respects_le and preserves_cov (the pre-ima
   roundness is not preserved: counterexample f = id on ℚ, b = (0, 1), a = (0, 1) — every point of a maps into b, but no
   ball strictly inside b contains the boundary points' images with room, so the pre-image of the roundness cover
   need not cover a.
+- Outcome of addendum 32 (recorded after the code, 2026-12-17 ~15:20): C1–C4 hold on the empty axiom list
+  (VR RealsMetricCont.lean, see the VR log; Agda twin QZ). Sabotage (a), PROOF: said, not run separately (the meet
+  case needs the refinement to radius ε_{ω(·)}). Sabotage (b), CLAIM: argued at the level of points (f = id on ℚ), not
+  proved as a formal non-derivability — said so in the file.

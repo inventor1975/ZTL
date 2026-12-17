@@ -349,3 +349,8 @@ Found first: `banach` (RealsBanach) is for a contraction by ½ only; `Lip` and `
 - Not claimed: FINDING p from c < 1 (an Archimedean search, a separate statement); c ≥ 1.
 - Expected sabotage: (a) `c^p ≤ 1` in place of `c^p + c^p ≤ 1` must fail at G2; (b) without f respecting equality the
   step "f L is a fixed point of fiter f p" must fail (prediction: it is needed only there).
+- Outcome of addendum 28 (recorded after the code, 2026-12-17 ~14:10): G1–G3 hold on the empty axiom list
+  (VR RealsBanachGen.lean, e0d8676; Agda twin QZ 651e167). Sabotage (a) HIT, measured: c^p ≤ 1 is refused in G2.
+  Sabotage (b) MISS in its detail: f's respect of equality is needed twice — for f L being a fixed point of the iterate
+  AND for carrying uniqueness over — not "only there". Found on the way: rat_linarith does not derive q·ε ≥ 0 from
+  q, ε ≥ 0; the product had to be supplied.

@@ -222,3 +222,6 @@ not yet packaged as a UCFun, so the rule is stated for the raw predicate `HasDer
   `δ k = δ₁ j + δ₂ j + j`, `j = k + B + 2`, `2^B` above the bounds.
 - Not claimed: that `f·h + g·f₂` is a UCFun (so no integration by parts yet); the chain rule (still open).
 - Expected sabotage: dropping the `+2` in j (three error terms against one ε_k) must fail at a linear step.
+- Outcome of addendum 21 (recorded after the code, 2026-12-17 ~05:15): R1–R4 hold on the empty axiom list
+  (VR RealsProduct.lean). The wrong formula `f·h + h·f₂` is refused (no certificate). The predicted sabotage was a
+  MISS: dropping the `+2` still compiles — the three error terms share one bound `2^B`, so the `+2` is slack.

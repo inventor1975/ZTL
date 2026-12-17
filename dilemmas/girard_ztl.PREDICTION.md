@@ -354,3 +354,14 @@ Found first: `banach` (RealsBanach) is for a contraction by ½ only; `Lip` and `
   Sabotage (b) MISS in its detail: f's respect of equality is needed twice — for f L being a fixed point of the iterate
   AND for carrying uniqueness over — not "only there". Found on the way: rat_linarith does not derive q·ε ≥ 0 from
   q, ε ≥ 0; the product had to be supplied.
+
+## Addendum 29, 2026-12-17 ~14:15 — finding p from c < 1 (Bernoulli), frozen before code
+Found first: `banach_gen` (RealsBanachGen) takes p with c^p + c^p ≤ 1 as data. Here p is found: "c < 1" comes with its
+witness m, c ≤ 1 − ε_m, and p = 2^m.
+- F1 (Bernoulli). x ≥ 0 ⇒ (1 + x)^n ≥ 1 + n·x.
+- F2. 0 ≤ x ≤ 1 ⇒ (1 − x)^n·(1 + x)^n ≤ 1 (it is (1 − x²)^n, each factor in [0,1]).
+- F3. With x = ε_m and n = 2^m: n·x = 1, so (1 − ε_m)^n ≤ ½ — from F1, F2 (multiply out, no division).
+- F4. 0 ≤ c ≤ 1 − ε_m ⇒ c^n ≤ (1 − ε_m)^n (powers are monotone on [0, ∞)); so c^p + c^p ≤ 1 with p = 2^m.
+- F5 (Banach for c < 1). complete M, `Lip f c`, 0 ≤ c ≤ 1 − ε_m ⇒ a fixed point, unique — banach_gen with p = 2^m.
+- Not claimed: the best p; c given only as "not ≥ 1" without a witness m (that is LPO-flavoured, not operational).
+- Expected sabotage: (a) p = 2^m − 1 must fail at F3 (n·x < 1); (b) F2 without x ≤ 1 must fail (1 − x² < 0).

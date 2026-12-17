@@ -241,3 +241,9 @@ Same raw predicate as addendum 21: `HasDeriv p g δ` — for x ≤ y in [0,1], y
   function rule.
 - Expected sabotage: (a) the wrong formula `Q.f x · P.f x` (no composition) must be refused at a linear step;
   (b) dropping `Q.ω j` from δ must fail — in the decreasing case nothing else bounds `|Q.f (g y) − Q.f (g x)|`.
+- Outcome of addendum 22 (recorded after the code, 2026-12-17 ~12:20): C1, C2 hold on the empty axiom list
+  (VR RealsChain.lean, c85bce1; Agda twin QZ 82d0434), with the frozen modulus. Sabotage (a) HIT: `Q.f x · P.f x`
+  is refused at the last linear step (no certificate). Sabotage (b) MISS in substance: dropping `Q.ω j` does fail to
+  compile, but only because this proof uses it; the stated reason («nothing else bounds |Q.f (g y) − Q.f (g x)|») is
+  false — a uniform derivative already makes Q.f uniformly continuous (a < b < c with equal steps: two increments
+  give |Q.f b − Q.f a| ≤ 4ε), so Q's own modulus is a convenience, not a necessity.

@@ -200,3 +200,13 @@ Queue item 4, continued (the gap named in addendum 18).
   reals (rEq of rofQ). Not as `qEq` of rationals: VR/Numbers has no Archimedean lemma (∀k q ≤ ε_k ⇒ q ≤ 0) — not
   claimed here.
 - Not claimed: real x; the product and chain rules (still open from addendum 18).
+
+## Addendum 20, 2026-12-17 ~03:40 — the Archimedean lemma for VR's rationals, frozen before code
+Found missing in addendum 19 (VR/Numbers had no `∀k q ≤ ε_k ⇒ q ≤ 0`).
+- A1 (Archimedes). `∀ k, q ≤ ε_k` ⇒ `q ≤ 0`, for every pre-rational q — by cases on the DECIDABLE `num ≤ 0`
+  (no LEM): otherwise `1 ≤ num`, the denominator is ≤ 2^B (`intExpr_bound`), and `q ≤ ε_{B+1}` gives
+  `2^{B+1} ≤ num·2^{B+1} ≤ den ≤ 2^B` — impossible.
+- A2. `∀ k, |a − b| ≤ ε_k` ⇒ `a = b` (qEq).
+- A3. `rofQ a ≈ rofQ b` (rEq) ⇒ `a = b` (qEq): the rationals embed faithfully.
+- A4. `g' = 0` ⇒ `g x = g 0` as RATIONALS (qEq), for rational x ∈ [0,1] — lifts addendum 19's P4.
+- Not claimed: anything new about reals; the product and chain rules (still open).

@@ -283,3 +283,19 @@ field). VR's equality of points is a witness, so the metric space's equality is 
   Sabotage (a): argued, NOT compiled — the quasi-metric d(x,y) = max(y − x, 0) has d x x = 0 and the triangle, yet
   d(0,1) = 0 while d(1,0) = 1. Sabotage (b): MISS in its reason — with |q| = q (d x y = x − y) the triangle inequality
   still holds (an identity); what is refused is symmetry (measured: `x − y ≈ y − x`, normal forms differ).
+
+## Addendum 25, 2026-12-17 ~13:00 — metric spaces on [], step 2 (subspace, Cauchy, limits, completeness of ℝ_VR, uniform continuity), frozen before code
+Found first: `reals_complete` (RealsComplete) asks each term's inner modulus as DATA (`μ`), since a VR real carries its
+Cauchy modulus as a Prop. So ℝ_VR's metric completeness is stated for sequences that come with their terms' moduli.
+- S1 (subspace). Any predicate P on a metric space gives a metric space on `{x // P x}` with the same distance; [0,1] in ℚ.
+- S2 (limits). `IsLim s L :⇔ ∀k ∃I ∀i ≥ I, d(s i, L) ≤ ε_k`; `IsCauchy` likewise. A limit is unique up to the space's
+  equality; a convergent sequence is Cauchy. Key lemma: `0 ≤ a` and `a ≤ ε_k` for every k ⇒ `a ≈ 0`.
+- S3 (ℝ_VR complete). A sequence of VR reals with its terms' moduli (data), monotone outer modulus ν and
+  `d(s i, s j) ≤ ε_k` for i, j ≥ ν k has a limit in rMetric — through `reals_complete`, the outer modulus shifted by one
+  (`ε_{k+1} + ε_{k+1} = ε_k` absorbs rle's slack).
+- S4 (uniform continuity). `UC f ω :⇔ d x y ≤ ε_{ω k} ⇒ d(f x, f y) ≤ ε_k`; compositions are UC (ω_f ∘ ω_g); a UC map
+  respects equality (extensional — not assumed); UC maps Cauchy sequences to Cauchy sequences.
+- Not claimed in step 2: products, Lipschitz maps, Banach (step 3); completeness of ℝ_VR without the inner moduli
+  (that would need choice); completeness of ℚ (false — √2).
+- Expected sabotage: (a) dropping the shift (outer modulus ν k, not ν (k+1)) in S3 must fail; (b) in S2's key lemma,
+  dropping `0 ≤ a` must fail (only `a ≤ 0` follows).

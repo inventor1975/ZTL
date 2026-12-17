@@ -455,3 +455,19 @@ Found first: no notion of formal point in VR/Topology or VR/Continuum (searched;
   (VR RealsMetricPoints.lean; Agda twin QZ, both pushed). The non-degeneracy theorem is the positive check of the
   locality repair. Sabotage (a), CLAIM FALSE: stands by its counterexample (argued, not compiled). Sabotage (b), PROOF:
   said. Found on the way (Agda, measured): `with` on recursive results ran out of 8 GB; projections check in 1 s.
+
+## Addendum 34, 2026-12-17 ~16:35 — QZ: evolution between moments, Heisenberg = Schrödinger (stage 2(b) of the certificates), frozen before code
+Found first: half of stage (b) is ALREADY a theorem — QZ17.good_cj (2026-11-28): the conjugate v·P·u of a symmetric
+projection, with u·v = 1, uᵀ = v, vᵀ = u, is a symmetric projection; with u = W, v = Wᵀ that is "WᵀPW is a projector".
+What is missing is the weight identity the judge's _evolution relies on.
+- H1. ⟨M u, v⟩ = ⟨u, Mᵀ v⟩ for any matrix (the symmetric case is QZ12.ip_mv_sym).
+- H2. With W·Wᵀ = 1 and Wᵀ·W = 1: carrying a state through the pulled-back questions WᵀXW is Wᵀ applied to carrying
+  W·ψ through the questions themselves.
+- H3. THE WEIGHT: the record Xs, then the step W, then Ys (Schrödinger: the state goes through W) has the same weight as
+  the record Xs, then Ys pulled back (WᵀYW for every later Y) — for any lengths.
+- Not claimed: several steps at once (they compose, one at a time); complex numbers beyond the real 2n-representation.
+- Expected sabotage, kinds named: (a) CLAIM FALSE — with only Wᵀ·W = 1 (not W·Wᵀ = 1) dropped… no: over a finite square
+  matrix the two are equivalent classically, so dropping one is a PROOF matter — the kernel proof that uses W·Wᵀ = 1 is
+  refused without it (said, not a falsity). (b) CLAIM FALSE — pulling back with W·X·Wᵀ in place of Wᵀ·X·W: counterexample
+  W = the rotation (3/5 4/5; −4/5 3/5), X = the projection onto (1,0), ψ = (1,0): the two records' weights are 9/25 and
+  9/25 — equal by accident on this X; with X onto (3,4)/5 they are 1 and 49/625 (the judge's own numbers today).

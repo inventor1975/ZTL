@@ -451,3 +451,7 @@ Found first: no notion of formal point in VR/Topology or VR/Continuum (searched;
   x = ½ lies in the closed ball a = (0, 1) (radius ½), the roundness cover of a holds, yet no ball strictly inside a
   contains ½ (d(0, y_c) + ε_c + ε_m ≤ ½ and d(y_c, ½) ≤ ε_c give ½ ≤ ½ − ε_m). (b) PROOF — up-closure is refused
   without the triangle inequality (said).
+- Outcome of addendum 33 (recorded after the code, 2026-12-17 ~15:40): P1–P3 hold on the empty axiom list
+  (VR RealsMetricPoints.lean; Agda twin QZ, both pushed). The non-degeneracy theorem is the positive check of the
+  locality repair. Sabotage (a), CLAIM FALSE: stands by its counterexample (argued, not compiled). Sabotage (b), PROOF:
+  said. Found on the way (Agda, measured): `with` on recursive results ran out of 8 GB; projections check in 1 s.

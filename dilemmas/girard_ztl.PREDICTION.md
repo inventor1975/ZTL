@@ -477,3 +477,24 @@ What is missing is the weight identity the judge's _evolution relies on.
   by its numbers (the wrong pull-back W·X·Wᵀ gives 1 where the right one gives 49/625 on the rotation), argued.
   Found on the way: the full run_all OOMed silently at 5 GB under heavy (exit 0 from the wrapper, 'oom-kill' only in
   the journal); rerun at 7 GB, 2 jobs: ALL GREEN 276 stands + Lean.
+
+## Addendum 35, 2026-12-17 ~17:35 — QZ: the quantile's partial sum, checked on naturals, is below exp, frozen before code
+
+Logik1's qz_icert checks `δ·S_N(x) ≥ 1` on naturals (`ivexp n d N = (s, a, q)`, `x = n/d`), and cites "the partial
+sum is below exp" without a Lean link to ZExp. Claims, each on the empty axiom list:
+- H1 (`ivexp_inv`): for `d > 0`, `S(n/d, k)·q = s` and `tm(n/d, k)·q = a` as pre-rationals, with `q > 0`, at every `k`.
+- H2 (`S_le_rexp`): for `x ≥ 0`, `rofQ (S x N) ≤ rexp x` at every `N` — no good index needed (the sums only grow).
+- H3 (`quantile_sound`): `q·D ≤ s·M` on naturals (`M > 0`) gives `rofQ (D/M) ≤ rexp (n/d)`, i.e. `exp(−x) ≤ M/D = δ`.
+- Not claimed: anything probabilistic (the Gaussian tail inequality stays a premise); negative arguments.
+- Expected sabotage, kinds named: (a) CLAIM FALSE — the step of ivexp with `a·n` replaced by `a·(n+1)` (the next term
+  too large): at `n/d = 1, N = 3` it gives `S = 1 + 2 + 2 = 5 > e`, so "S_N ≤ exp" fails — a falsity, not a proof matter.
+  (b) PROOF matter — dropping `d > 0`: with `d = 0` the code's `x = n·(1/0)` is `0` in VR's `qinv'`, while ivexp's
+  triple is degenerate (`q = 0`); the invariant's proof needs `qnat d ≠ 0`; the claim with `q = 0` reads `0 = s`, true
+  by accident at `k ≤ 1`, so this one is said as a proof matter, not a falsity.
+- Outcome of addendum 35 (recorded after the code, 2026-12-17 ~18:50): H1–H3 hold on the empty axiom list (ZTL
+  lean/ZExpNatCert.lean: ivexp_inv, S_le_rexp, quantile_sound; Agda twin QZ VR/Numbers/ZExpNatCert.agda, guard
+  GREEN, the invariant split into ivexp-q / ivexp-a / ivexp-s). Sabotage (a), CLAIM FALSE: confirmed by its number —
+  the step with a·(n+1) gives S_3(1) = 5 > e (computed). Sabotage (b): as said, a PROOF matter (the code takes d+1 and
+  M+1, so non-zero denominators are carried by form). H2 needed no good index, as predicted.
+  On the way: the first full run_all OOMed silently at 7 GB (exit 0, oom-kill only in the journal); rerun at 12 GB,
+  2 jobs: ALL GREEN 276 stands + Lean (766 s).

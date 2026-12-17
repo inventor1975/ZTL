@@ -278,3 +278,8 @@ field). VR's equality of points is a witness, so the metric space's equality is 
 - Not claimed in step 1: [0,1] and products, Cauchy sequences / completeness, uniform continuity, Banach (steps 2–3).
 - Expected sabotage: (a) without `d x y ≈ d y x` the equality is not provably symmetric (the derived nonnegativity
   uses it too); (b) `|q| = q` (no max) breaks the triangle inequality's proof (fails at a linear step for negative q).
+- Outcome of addendum 24 (recorded after the code, 2026-12-17 ~12:55): M1–M4 hold on the empty axiom list
+  (VR RealsMetric.lean, 55ea42b; Agda twin QZ 56d7208); nonnegativity, the equivalence and respect are derived.
+  Sabotage (a): argued, NOT compiled — the quasi-metric d(x,y) = max(y − x, 0) has d x x = 0 and the triangle, yet
+  d(0,1) = 0 while d(1,0) = 1. Sabotage (b): MISS in its reason — with |q| = q (d x y = x − y) the triangle inequality
+  still holds (an identity); what is refused is symmetry (measured: `x − y ≈ y − x`, normal forms differ).

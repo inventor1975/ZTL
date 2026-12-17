@@ -435,3 +435,19 @@ rel : T₂.S → T₁.S → Prop with respects_le and preserves_cov (the pre-ima
   (VR RealsMetricCont.lean, see the VR log; Agda twin QZ). Sabotage (a), PROOF: said, not run separately (the meet
   case needs the refinement to radius ε_{ω(·)}). Sabotage (b), CLAIM: argued at the level of points (f = id on ℚ), not
   proved as a formal non-derivability — said so in the file.
+
+## Addendum 33, 2026-12-17 ~14:40 — formal points: every point of a metric space is a formal point of its ball topology, frozen before code
+Found first: no notion of formal point in VR/Topology or VR/Continuum (searched; beacon: ContinuousMap found there).
+- P1. `IsPoint T α`: inhabited; up-closed (a ∈ α, a ≤ b ⇒ b ∈ α); down-directed (a, b ∈ α ⇒ some c ∈ α below both);
+  splits covers (a ∈ α, a ◁ U ⇒ some u ∈ U ∩ α) — for any formal topology.
+- P2. For x in a metric space M: `ptOf x (y, k) :⇔ ∃ m, d(y, x) + ε_m ≤ ε_k` (x strictly inside the ball) is a point of
+  ballTop M; splitting by induction on the five rules (roundness: the ball (x, m+1) is strictly inside; radius: (x, J);
+  meet: down-directedness).
+- P3 (non-degeneracy, the positive side of today's repair). In ballTop qMetric every cover of the ball (0, ½) has a
+  member: the old collapse (a cover with no member) is impossible now.
+- Not claimed: that every formal point comes from a point (that is completeness of the space — for RMod, later);
+  points of the binary spread.
+- Expected sabotage, kinds named: (a) CLAIM FALSE — with the non-strict ptOf (d(y, x) ≤ ε_k, no room) splitting fails:
+  x = ½ lies in the closed ball a = (0, 1) (radius ½), the roundness cover of a holds, yet no ball strictly inside a
+  contains ½ (d(0, y_c) + ε_c + ε_m ≤ ½ and d(y_c, ½) ≤ ε_c give ½ ≤ ½ − ε_m). (b) PROOF — up-closure is refused
+  without the triangle inequality (said).

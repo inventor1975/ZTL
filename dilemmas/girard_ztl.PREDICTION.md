@@ -690,3 +690,13 @@ Sabotages, with their KIND:
   y = ε_n, |4·ε_n| > ε_n, so the modulus field is false.
 - (b) in P1 drop the +1, ω k = F.ω (k+BG) + G.ω (k+BF): PROOF FAILS at the last step (ε_k + ε_k ≤ ε_k is false),
   but the CLAIM is not refuted by this — e.g. F = x, G = 1 still satisfies it; no counterexample is predicted.
+- Outcome of addendum 42 (recorded after the code, 2026-12-18 ~18:30): P1–P4 hold on the empty axiom list
+  (VR/Numbers/RealsProductUC.lean, VR 3e0a4f9: pow2_succ_ge, qeps_le_one, UCFun.mul, ofDeriv, prodDeriv, prodDeriv_f,
+  prodDeriv_antideriv, split_of_sum, integration_by_parts, integration_by_parts_split; `#print axioms` empty for each;
+  Guard GREEN, 4817 constants; lake build VR VRClassical GREEN). In ofDeriv the bound C + 1 ≤ 2^(B+1) for C = 2^B
+  needed a small lemma (pow2_succ_ge). Agda twin QZ 9b03b06, guard GREEN; one Agda trap met: the derivative's modulus
+  had to be written out, since pow2 is not injective and the modulus could not be inferred. Sabotage (b), PROOF FAILS
+  exactly where predicted: dropping the +1 leaves the last linear step without a certificate ("no certificate",
+  goal |Δ(f·g)| ≤ ε_k), and no counterexample was claimed. Sabotage (a), CLAIM FALSE: the modulus field for g = 4x
+  with ω n = n is refuted in Lean at n = 0, x = 0, y = 1 (the same refutation as addendum 41's (a)); that g = 4x meets
+  the hypotheses (HasDeriv 4 (4x) with any δ, C = 4, C + 1 ≤ 2^3) is checked by hand, not in Lean.

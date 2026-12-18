@@ -839,3 +839,12 @@ Not claimed: the SMALLEST B; bounds for real multipliers.
 Sabotages, with their KIND:
 - (a) K1 with B = O_inv a (ignoring b): CLAIM FALSE — e = 0 − 5 gives B = 0 and −1 ≤ −5 fails.
 - (b) K2 without den ≥ 1 (one_le_den): PROOF FAILS (no certificate for num·1 ≤ 2^B·den), the CLAIM is not touched.
+- Outcome of addendum 48 (recorded after the code, 2026-12-18 ~22:52): K1–K4 hold on the empty axiom list (VR 23988b1:
+  ibits/intExpr_bits, qbits/qexpr_bits in RealsOp; ucfC/ucfC_spec in RealsProduct; RealsBits: ucf_pow2, smulQ,
+  integral_smulQ, mulB, mulB_f; intExpr_bound, qexpr_bound, ucf_bound are now corollaries; Guard GREEN, 4856
+  constants; lake build VR VRClassical GREEN). NOT at the first attempt: qexpr_bits first had no certificate because
+  the hypothesis said pow2 (ibits q.num) and the goal pow2 (qbits q) — two names for one term are two atoms for
+  rat/int_linarith; fixed by stating the hypothesis in the goal's name. Agda twin QZ (RealsBits, RealsOp, RealsProduct),
+  guard GREEN, at the first attempt. Sabotage (a), CLAIM FALSE, refuted in Lean exactly on the frozen instance
+  (a = 0, b = 5: ¬ −2^(O_inv 0) ≤ 0 − 5, by vleB and decide). Sabotage (b), PROOF FAILS where predicted: without
+  one_le_den the upper half of qexpr_bits has no certificate.

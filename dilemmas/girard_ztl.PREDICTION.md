@@ -594,3 +594,23 @@ violations over 13 rows × 3000 pairs; argmax ε_{j+4} at 7/16, 9/16, 11/32, 21/
   (ε_{t+3} for ε_{t+4}) is refused in Lean (no certificate) and in the Agda twin (QZ VR/Numbers/RealsAttain.agda,
   6218599, guard GREEN; UnequalTerms). Sabotages (a), (b), (c) were ARGUED, not run: no code for them exists. An
   earlier oral claim of this session, that one cluster at 1/2 already gives LLPO, was wrong — it is sabotage (a).
+
+## Addendum 39, 2026-12-18 ~14:01 — VR: the one-row and the two-row LLPO are the same principle, frozen before code
+
+Addendum 38's outcome names a gap: LLPO is proved in its two-row form (α, β not both with a 1 ⟹ α all 0 or β all 0),
+the frozen text spoke of one row with at most one 1 (its even places all 0 or its odd places all 0), and the
+equivalence was not proved. Claims, on the empty axiom list (added to VR/Numbers/RealsAttain.lean, section 7):
+- P1 (`llpo_of_llpo1`): one-row ⟹ two-row. Interleave α, β (α n at n+n, β n at n+n+1) and keep only the FIRST 1 (a
+  finite search below each place); that row has at most one 1; its first 1 at an even place is a 1 of α, at an odd
+  place a 1 of β, and the two rows cannot both have one.
+- P2 (`llpo1_of_llpo`): two-row ⟹ one-row, by the even and odd places of the row (two 1s at m+m and n+n+1 would be
+  two different places).
+- Hence the bound of addendum 38 holds in the one-row form as frozen (`llpo1_of_attain`).
+Not claimed: anything beyond the two forms of LLPO; that LLPO fails in VR.
+Sabotages, with their KIND (the lesson of 17.12: a failing PROOF is not a false CLAIM):
+- (a) interleave without "keep the first 1": PROOF FAILS, claim stays true — the row has two 1s whenever α has two, so
+  the hypothesis "at most one 1" cannot be supplied; P1 itself is unaffected.
+- (b) drop "at most one 1" from the one-row form: CLAIM FALSE — the row 1,1,0,0,… has a 1 at place 0 and at place 1,
+  so neither all even nor all odd places are 0; a refutation by evaluation, in every model.
+- (c) in P2, drop "at most one 1" but keep the two-row hypothesis derived from it: CONSTRUCTION FAILS — the
+  disjointness of the even and odd rows is exactly what "at most one 1" gives, nothing else supplies it.

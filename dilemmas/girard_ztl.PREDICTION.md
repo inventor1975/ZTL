@@ -742,3 +742,11 @@ Sabotages, with their KIND:
 - (a) F1 without the factor (y − x): (F(x) − ε_k) ≤ ∫₀ʸ f − ∫₀ˣ f: CLAIM FALSE — F = 1, x = y = 0, k = 1 give
   1/2 ≤ 0.
 - (b) F1 with the witness N = 0 instead of ω k: PROOF FAILS (ftc_seq needs n ≥ ω k), the CLAIM is not touched.
+- Outcome of addendum 44 (recorded after the code, 2026-12-18 ~19:35): F1 and F2 hold on the empty axiom list
+  (VR/Numbers/RealsUpToR.lean, VR b6a741f: ftcR, ftcR_left; Guard GREEN, 4828 constants; lake build VR VRClassical
+  GREEN). As predicted, each is the rational band ftc_seq / ftc_seq_left read term by term, with witness ω k
+  (ω k + 1). One snag, the same as in 43: the rational band speaks of (F.upTo y_n).seq n, restated (change) as
+  F.I y_n 0 0 n for the linear solver. Agda twin QZ (UR.ftcR, UR.ftcR-left), guard GREEN; the gap lemma needed its
+  arguments written out (unsolved metas otherwise). Sabotage (b), PROOF FAILS where predicted: with N = 0 the call to
+  ftc_seq is ill-typed (it needs n ≥ ω k). Sabotage (a), CLAIM FALSE, refuted in Lean: F = 1, x = y = 0, k = 1 give
+  1 − ε_1 ≤ 0 + ε_2 eventually, i.e. 1/2 ≤ 1/4 (rat_linarith reaches 1 ≤ 0 against qone_pos).

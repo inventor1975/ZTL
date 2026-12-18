@@ -181,9 +181,11 @@ printed — which is the argument for sweeps over asserts in one line.
 
 ## Gaps — unfinished, with a known shape
 
-**Three built cases are placed nowhere.** `dilemmas/lifeline.py`,
-`ought_can.py`, `closure.py` run green in the suite and appear in no paper. Not
-a defect, but they are findings sitting in a drawer.
+**Three built cases are placed in drafts, not yet published.** `dilemmas/lifeline.py`
+and `ought_can.py` are written into the Paradox Docket's v1.3 working draft (§4.8 and
+§5.1), `closure.py` into the Gettier Case File's v1.2 working draft (§6), 2026-12-18.
+They reach a reader only when the curator publishes those versions; until then they
+are drafts, not claims of a published paper.
 
 **The docket borrows a term it did not earn.** §5 of the paradox docket calls
 Moore and the surprise exam instances of "the epoch boundary of §§21-23".

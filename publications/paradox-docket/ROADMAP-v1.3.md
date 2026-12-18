@@ -42,6 +42,8 @@ theorems. Status: LEAN = theorems exist (named), STAND = only an executable stan
 | Burali-Forti | STAND | `dilemmas/burali_forti.py` |
 | A theory's consistency polynomial (ground) | LEAN (finite face) | `lean/ZDiophantine.lean`, `dilemmas/diophantine.py` |
 | Lottery: degrees and a declared threshold (§5) | STAND | `dilemmas/lottery.py` §5 (2026-11-05) |
+| The earthly god: identity through fission (§4.8, 2026-12-18) | STAND | `dilemmas/lifeline.py` |
+| Ought implies can: three kinds of impossible duty (§5.1, 2026-12-18) | STAND | `dilemmas/ought_can.py` |
 
 Each case also gets a literature check (a Sonnet fork) before its paragraph is rewritten: what is known, what the
 theorems add, the first objection to answer.

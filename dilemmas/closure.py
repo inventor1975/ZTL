@@ -217,7 +217,7 @@ if __name__ == "__main__":
     print("closure step never fires; the premise everyone grants for free")
     print("— hands and vat are incompatible — is true vacuously and")
     print("transmits nothing. The abominable conjunction is therefore not")
-    print("unwritable but DEFAULT, in exactly one ledger of nine. No act")
+    print("unwritable but DEFAULT, in exactly one ledger of eight. No act")
     print("in the repertoire settles either claim, so the felt asymmetry")
     print("is not evidential: what separates the hands from the vat is a")
     print("stipulation nobody wrote down. Enter it and closure is intact;")

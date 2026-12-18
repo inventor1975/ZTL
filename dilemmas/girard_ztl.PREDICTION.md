@@ -816,3 +816,11 @@ Sabotages, with their KIND:
   ftc_seq_left needs); the CLAIM itself may still be true — not decided here.
 - (b) F4 with base value F(x) − 2 in place of F(y): CLAIM FALSE — F = 1, x = 0, y = ε_{ω 1 + 2} (constant reals),
   k = 1: the lower band (−1 − 1/2)·d ≤ d holds, so take the upper: d ≤ (−1 + 1/2)·d is false for d > 0.
+- Outcome of addendum 47 (recorded after the code, 2026-12-18 ~21:35): F4 holds on the empty axiom list
+  (VR/Numbers/RealsUpToR.lean, VR 9ce9ff1: ftcR_left_real, ftcR_left_real_step; small_case now shared by F3 and F4 —
+  F3's proof refactored, not copied; Guard GREEN, 4843 constants; lake build VR VRClassical GREEN), at the first attempt.
+  Agda twin QZ a54d803 (UR.small-case, UR.ftcR-left-real), guard GREEN, at the first attempt. Sabotage (a), PROOF FAILS
+  where predicted: from y − x ≤ ε_{ω k + 1} the step to y_n − x_n ≤ ε_{ω k + 1} has no certificate (whether the
+  weaker-hypothesis claim is true stays undecided, as frozen). Sabotage (b), CLAIM FALSE, refuted in Lean — with one
+  change from the frozen instance: k = 0 and y = ε_2 = ε_{ω 0 + 2} instead of k = 1, y = ε_{ω 1 + 2}, so that the base
+  value 1 − 2 + ε_0 is 0 and no product of two ε is needed; the upper band then reads ε_2 ≤ 0, false.

@@ -642,3 +642,20 @@ Sabotages, with their KIND:
   "first cell of F+G = F's alone" is refused in Lean (csr_ring: normal forms differ) and in Agda (UnequalTerms).
   Sabotage (a) was ARGUED, not run (VR has no act c·F, so "2·∫G" is not even stated in VR — that is also why scalar
   multiples stay not claimed).
+
+## Addendum 41, 2026-12-18 ~17:31 — VR: a rational multiple of an act, and the integral law for it, frozen before code
+
+Addenda 11, 17 and 40 leave scalar multiples c·F not claimed: VR has no act c·F. Claims, on the empty axiom list (a new
+module VR/Numbers/RealsIntegralSmul.lean), for an act F and a rational c given WITH a bound |c| ≤ 2^B (B and its proof
+are data — the act needs them, since the modulus must absorb c):
+- S1 (`smul`): c·F is an act, with modulus ω k = F.ω (k + B); the step is 2^B·ε_{k+B} = ε_k (qpow2_mul_eps).
+- S2 (`R_smul`): every Riemann sum of c·F equals c times the sum of F, exactly, by induction on the refinement — and
+  this step does NOT use the bound (stated on the raw sums, the bound appears only to build the act).
+- S3 (`integral_smul`, `upTo_smul`, `between_smul`): ∫₀¹(c·F) ≈ c·∫₀¹F, ∫₀ˣ(c·F) ≈ c·∫₀ˣF, ∫ₐᵇ(c·F) ≈ c·∫ₐᵇF,
+  with c·(real) as rmul (rofQ c).
+Not claimed: a real multiplier; finding B from c (it is supplied); real endpoints.
+Sabotages, with their KIND:
+- (a) modulus ω k = F.ω k (no shift by B): CLAIM FALSE — F = identity, ω k = k, c = 4, x = 0, y = ε_k gives
+  |c·(f x − f y)| = 4·ε_k > ε_k; the structure's field is then a false statement.
+- (b) keep ω k = F.ω (k + B) but invoke F's modulus at k instead of k + B in the proof: PROOF FAILS (the bound
+  2^B·ε_k does not close to ε_k), while S1 itself stays true.

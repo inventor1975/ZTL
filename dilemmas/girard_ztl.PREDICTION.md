@@ -528,3 +528,24 @@ pairs, a two-qubit operator as its entries ⟨ik|ρ|jl⟩, i, k, j, l ∈ {0, 1}
   On the way: the one-shot normaliser call on the sixteen-term identity of P1 hits the maximum recursion depth; split
   into one term + the double sum, both check in seconds. run_all at 12 GB OOMed on its own cap (lean killed inside the
   heavy scope, the app untouched); at 18 GB, 2 jobs: ALL GREEN 276 stands + Lean (1053 s).
+
+## Addendum 37, 2026-12-18 ~12:32 — QZ: the probability on the stabilizer path, frozen before code
+
+QZ/FINDINGS.md (30.11) leaves open "no certificate of a probability on the stabilizer path", and QZ29 says why: its
+steps prove only `trc (k·e) ≠ 0`, while the probability is the exact count `trc (k·e) = trc k / 2^m` on the rows that
+agree and 0 on the others. This addendum predicts the exact steps, over ANY ordered field of the kernel, with QZ29's
+objects (k the projection of what is known, e a claim's member so far, z the member of a Pauli string G with
+`z + z = 1 + G`, `pm e z` their product). Claims, each on the empty axiom list (new module QZ32):
+- P1 (`start_eq`): trc (k·⊤) = trc k.
+- P2 (`half_eq`): D·D = 1, D commutes with k and with e, D anticommutes with G  ⟹
+  trc (k·(e∧z)) + trc (k·(e∧z)) = trc (k·e)   — an independent question halves the weight exactly.
+- P3 (`keep_eq`): (k·e)·G = k·e  ⟹  trc (k·(e∧z)) = trc (k·e)   — a question already settled "+" keeps it.
+- P4 (`zero_eq`): (k·e)·G = −(k·e)  ⟹  trc (k·(e∧z)) = 0   — a question settled "−" kills the row.
+- P5 (`chain_eq`): along a certificate built from P1–P3 with h halving steps, 2^h · trc (k·e) = trc k (2^h written as
+  h doublings); a chain with one P4 step ends at 0. So the Born weight of a row is trc (k·e) / trc k = 1/2^h or 0.
+- Not claimed: the sum over rows (the claim's total probability as a sum of row weights) — the writer adds the rows;
+  that the rows partition the identity; anything about non-stabilizer states.
+- Expected sabotage, kinds named: (a) CLAIM FALSE — drop "D commutes with k": one qubit, k = |0⟩⟨0|, G = Z, D = X;
+  then z = |0⟩⟨0|, trc (k·z) = 1 = trc k, so "2·1 = 1" fails. (b) CLAIM FALSE — P3 with the sign flipped
+  ((k·e)·G = −(k·e) but claim "keeps"): k = |0⟩⟨0|, G = −Z gives trc (k·z) = 0 ≠ 1. (c) STILL TRUE — weaken P2's two
+  commutations to one, "D commutes with k·e": predicted to hold (it is all the halving uses).

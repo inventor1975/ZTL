@@ -803,3 +803,16 @@ Sabotages, with their KIND:
   Agda twin QZ afa628c (nl-upTo-seq is a projection there: the witness is data), guard GREEN, at the first attempt.
   Sabotage (b), PROOF FAILS where predicted: with the modulus k + B the step ε_{k+B} ≤ ε_{δ 0} is ill-typed. Sabotage
   (a), CLAIM FALSE, refuted in Lean: F = 1 with the antiderivative g q = q + 1 (proved) and x = 0 give 0 ≈ 1.
+
+## Addendum 47, 2026-12-18 ~21:30 — VR: the LEFT form of the fundamental theorem at real points, hypotheses on the reals
+
+Addendum 45 gives F3 with base point x. Claim, on the empty axiom list (appended to VR/Numbers/RealsUpToR.lean):
+- F4 (`ftcR_left_real`): x ≤ y and y − x ≤ ε_{ω k + 2} as reals give (F(y) − ε_k)(y − x) ≤ ∫₀ʸ f − ∫₀ˣ f ≤
+  (F(y) + ε_k)(y − x). Plan: the case y_n < x_n of F3 does not use which point the value is taken at, only |value| ≤ C;
+  it becomes one lemma (`small_case`) shared by F3 and F4 (F3's proof refactored, not copied); the case x_n ≤ y_n is
+  ftc_seq_left with y_n − x_n ≤ ε_{ω k + 1} (from ε_{ω k + 2} twice).
+Sabotages, with their KIND:
+- (a) F4 with y − x ≤ ε_{ω k + 1} only: PROOF FAILS (eventually y_n − x_n ≤ ε_{ω k}, not the ε_{ω k + 1} that
+  ftc_seq_left needs); the CLAIM itself may still be true — not decided here.
+- (b) F4 with base value F(x) − 2 in place of F(y): CLAIM FALSE — F = 1, x = 0, y = ε_{ω 1 + 2} (constant reals),
+  k = 1: the lower band (−1 − 1/2)·d ≤ d holds, so take the upper: d ≤ (−1 + 1/2)·d is false for d > 0.

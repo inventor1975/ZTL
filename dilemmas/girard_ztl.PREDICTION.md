@@ -659,3 +659,13 @@ Sabotages, with their KIND:
   |c·(f x − f y)| = 4·ε_k > ε_k; the structure's field is then a false statement.
 - (b) keep ω k = F.ω (k + B) but invoke F's modulus at k instead of k + B in the proof: PROOF FAILS (the bound
   2^B·ε_k does not close to ε_k), while S1 itself stays true.
+- Outcome of addendum 41 (recorded after the code, 2026-12-18 ~17:45): S1–S3 hold on the empty axiom list
+  (VR/Numbers/RealsIntegralSmul.lean, VR 641485b: smul, R_scale, I_scale, smul_f, integral_smul, upTo_smul,
+  between_smul; `#print axioms` empty for each; VR/Guard.lean GREEN, 4805 constants; lake build VR VRClassical GREEN),
+  first attempt. S2 as predicted: R_scale is stated for ANY act G with G.f x ≈ c·F.f x and takes no bound. Agda twin
+  QZ 247f933, first attempt, guard GREEN. Sabotage (a), CLAIM FALSE, RUN not argued: in Lean the field "for all x, y
+  in [0,1] within ε_0, 4·x and 4·y are within ε_0" is refuted at x = 0, y = 1 (rat_linarith reaches 1 ≤ 0 against
+  qone_pos) — the identity act with c = 4 and unshifted modulus. Sabotage (b), PROOF FAILS as predicted, but at a
+  different PLACE: it breaks before the bound — F's modulus at k cannot even be fed the hypothesis, because h is
+  within ε_{F.ω (k+B)} and a UCFun modulus carries no monotonicity, so ε_{F.ω (k+B)} ≤ ε_{F.ω k} is not available.
+  S1 itself stands proved.

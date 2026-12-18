@@ -718,3 +718,12 @@ Sabotages, with their KIND:
 - (a) R4 without its hypothesis (any two reals x, y give equal ∫₀ˣ, ∫₀ʸ): CLAIM FALSE — F = 1, x = 0, y = 1 give 0 and 1.
 - (b) in R3 take the x-modulus at k + B instead of k + 1 + B: PROOF FAILS (the two halves sum to ε_k + ε_k, not ε_k),
   and the CLAIM is not touched (R3 is a construction; a looser modulus only breaks this proof).
+- Outcome of addendum 43 (recorded after the code, 2026-12-18 ~18:36): R1–R6 hold on the empty axiom list
+  (VR/Numbers/RealsUpToR.lean, VR 82e9acf: I_lip, bound_eps, upToR, upToR_respects, upToR_rat, betweenR, betweenR_add;
+  upTo_cauchy moved out of upTo's definition in RealsIntegralUpTo; `#print axioms` empty for each; Guard GREEN, 4826
+  constants; lake build VR VRClassical GREEN). As predicted, no bound had to be supplied: ucf_bound and qexpr_bound
+  are opened inside the Cauchy proof. One snag, not foreseen: diff_band speaks of (F.upTo y).seq n, which the
+  linear solver treats as a different atom from F.I y 0 0 n until restated (change). Agda twin QZ 67a02d2, guard
+  GREEN; a negative control (a copy with a wrong term) is rejected. Sabotage (b), PROOF FAILS where predicted: with
+  the x-modulus at k + B the last linear step has no certificate. Sabotage (a), CLAIM FALSE, refuted in Lean: for
+  F = 1, x = 0, y = 1 the two integrals differ (rat_linarith reaches 1 ≤ 0 against qone_pos).

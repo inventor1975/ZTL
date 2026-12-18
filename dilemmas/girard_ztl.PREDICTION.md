@@ -636,3 +636,9 @@ Sabotages, with their KIND:
 - (a) claim ∫₀ˣ(F+G) ≈ ∫₀ˣF + 2·∫₀ˣG: CLAIM FALSE — F = 0, G = 1, x = 1 gives 1 against 2.
 - (b) in P1's base step, drop G's term (claim the first cell of F+G equals F's alone): PROOF FAILS at that step, and
   the step itself is false (G = 1 at the cell); P1 is untouched.
+- Outcome of addendum 40 (recorded after the code, 2026-12-18 ~15:36): P1–P3 hold on the empty axiom list (VR/Numbers/RealsBetween.lean,
+  I5, VR 554a3d8: I_add, I_neg, upTo_add, upTo_neg, between_fadd, between_neg; `#print axioms` empty for each). Agda
+  twin QZ 28fe190 (same file), guard GREEN. Sabotage (b), PROOF FAILS and the step is false, as predicted: the ring step
+  "first cell of F+G = F's alone" is refused in Lean (csr_ring: normal forms differ) and in Agda (UnequalTerms).
+  Sabotage (a) was ARGUED, not run (VR has no act c·F, so "2·∫G" is not even stated in VR — that is also why scalar
+  multiples stay not claimed).

@@ -794,3 +794,12 @@ Sabotages, with their KIND:
 - (a) G3 without the term g(0) (∫₀ˣ f ≈ g(x)): CLAIM FALSE — F = 1, g q = q + 1 (an antiderivative), x = 0: 0 ≈ 1.
 - (b) G2 with the x-modulus at k + B (dropping δ 0): PROOF FAILS (the antiderivative's band needs y − x ≤ ε_{δ 0}),
   the CLAIM is not touched.
+- Outcome of addendum 46 (recorded after the code, 2026-12-18 ~20:56): G0–G5 hold on the empty axiom list
+  (VR/Numbers/RealsNLUpToR.lean, VR 4da4729: lip_of_band, g_lip, gR, nl_upToR, nl_betweenR, gR_rat; nl_upTo_seq moved
+  out of nl_upTo in RealsNLUpTo; Guard GREEN, 4840 constants; lake build VR VRClassical GREEN). As predicted, G3 needed
+  no Lipschitz step: nl_upTo_seq is uniform in the rational point, so ∫₀ˣ f ≈ g(x) − g(0) is G0 read along the
+  diagonal; G1 is used only for gR's Cauchy condition (modulus at k + B + δ 0, the same number as predicted, summands
+  reordered). One snag: rat_linarith needs qsub unfolded in EVERY hypothesis, products included, or the atoms differ.
+  Agda twin QZ afa628c (nl-upTo-seq is a projection there: the witness is data), guard GREEN, at the first attempt.
+  Sabotage (b), PROOF FAILS where predicted: with the modulus k + B the step ε_{k+B} ≤ ε_{δ 0} is ill-typed. Sabotage
+  (a), CLAIM FALSE, refuted in Lean: F = 1 with the antiderivative g q = q + 1 (proved) and x = 0 give 0 ≈ 1.

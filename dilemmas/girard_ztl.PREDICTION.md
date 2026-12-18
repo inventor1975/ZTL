@@ -614,3 +614,10 @@ Sabotages, with their KIND (the lesson of 17.12: a failing PROOF is not a false 
   so neither all even nor all odd places are 0; a refutation by evaluation, in every model.
 - (c) in P2, drop "at most one 1" but keep the two-row hypothesis derived from it: CONSTRUCTION FAILS — the
   disjointness of the even and odd rows is exactly what "at most one 1" gives, nothing else supplies it.
+- Outcome of addendum 39 (recorded after the code, 2026-12-18 ~14:07): P1 and P2 hold on the empty axiom list, and with them
+  addendum 38's bound in its frozen one-row form (VR/Numbers/RealsAttain.lean §7, VR 610648d: llpo_of_llpo1,
+  llpo1_of_llpo, llpo1_of_attain; `#print axioms` empty for each). Agda twin QZ 9e707ba, guard GREEN (there the odd
+  place is suc (n + n): Prelude's + recurses on its first argument). Sabotage (a), PROOF FAILS, as predicted: with the
+  plain interleaving the hypothesis "at most one 1" cannot be supplied — refused in Lean (type mismatch) and in Agda
+  (UnequalTerms); P1 itself is untouched. (b) CLAIM FALSE, as predicted: the row 1,1,0,0,… refutes the unconditional
+  form, proved on the empty axiom list (scratch, by evaluation at place 0 of both sides). (c) was ARGUED, not run.

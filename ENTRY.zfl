@@ -1,11 +1,11 @@
 {
  "zfl_sidecar": 1,
  "file": "ENTRY.md",
- "sha256": "958421cdc9d5dd386dd6dd3bb3e5360db0a3f65fc1ad88847132d6dafcf83733",
+ "sha256": "03fef76c5a52c7ec0ee521ab1244d3040e6b8381bacd51b39ce757d95be4a3e1",
  "decision": {
   "status": "waived",
-  "why": "Reviewed twice by fork readers (tasks 77698c80f50e, ea2237ef6906; 24 findings each). These bytes = the second version plus fixes for round-2 findings: ¬Z=F/¬¬Z=T, trust base wording, Agda twin location, Peres linearity theorems and unnormalised v, three titles, certificate citation. Rejected with reason: max_exists is at every real x (misread); Theoremocracy/grade rows kept with their not-claimed lines; process and selection points already stated on the page. No third round, by the rule: decide after two.",
-  "at": "2026-12-17T20:23:30+00:00",
+  "why": "One row added (qz-stabilizer-probability) in the registry's template; its words restate QZ32's Lean statements (half/keep/zero steps, 2^h·trc(k·e) = trc k) and its not-claimed line; the rest of the page is the reviewed v1 unchanged.",
+  "at": "2026-12-18T10:36:59+00:00",
   "operator": "undeclared"
  }
 }

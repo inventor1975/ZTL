@@ -95,6 +95,13 @@ Each row names the machine-checked object it rests on. "Not claimed" is part of 
 - Not claimed: the converse (for 2×2 and 2×3 a positive partial transpose does imply separability — Horodecki 1996 — but that direction is not proved here); any method for finding a witnessing v.
 - Predicted before the code: addendum 36
 
+**The probability on the stabilizer path** — for a stabilizer document (k the projection of what is known) the trace of k·e changes exactly along a claim's questions: a question independent of what is known halves it, one already settled "+" keeps it, one settled "−" makes it 0; so a certificate with h halving steps proves 2^h · trc(k·e) = trc k, and the Born weight of that row is 1/2^h (or 0).
+
+- Lean: `QZ32.half_eq` ([ZTL lean/QZ32.lean](https://github.com/inventor1975/ZTL/blob/main/lean/QZ32.lean)); `QZ32.zero_eq` ([ZTL lean/QZ32.lean](https://github.com/inventor1975/ZTL/blob/main/lean/QZ32.lean)); `QZ32.chain_eq` ([ZTL lean/QZ32.lean](https://github.com/inventor1975/ZTL/blob/main/lean/QZ32.lean)); `QZ32.dead_eq` ([ZTL lean/QZ32.lean](https://github.com/inventor1975/ZTL/blob/main/lean/QZ32.lean))
+- Agda twin: `Q.QZ32.Q32.half-eq`, `Q.QZ32.Q32.zero-eq`, `Q.QZ32.Q32.chain-eq`, `Q.QZ32.Q32.dead-eq`
+- Not claimed: the claim's total probability as a sum over rows (the writer adds the row weights); that the rows partition the identity; states that are not stabilizer documents.
+- Predicted before the code: addendum 37
+
 **An exponential bound checked on natural numbers** — the partial sum S_N(x) = Σ_{k<N} x^k/k! at x = n/d, carried exactly as natural numbers s, q with s/q = S_N(x), is below exp(x); so the integer check q·D ≤ s·M proves D/M ≤ exp(x), i.e. exp(−x) ≤ M/D (Lean writes d+1 and M+1 to keep denominators positive). The judge's statistical certificates (in the QZ repository) cite this theorem for their arithmetic step.
 
 - Lean: `ZExpNatCert.quantile_sound` ([ZTL lean/ZExpNatCert.lean](https://github.com/inventor1975/ZTL/blob/main/lean/ZExpNatCert.lean))

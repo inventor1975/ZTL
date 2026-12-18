@@ -549,3 +549,10 @@ objects (k the projection of what is known, e a claim's member so far, z the mem
   then z = |0⟩⟨0|, trc (k·z) = 1 = trc k, so "2·1 = 1" fails. (b) CLAIM FALSE — P3 with the sign flipped
   ((k·e)·G = −(k·e) but claim "keeps"): k = |0⟩⟨0|, G = −Z gives trc (k·z) = 0 ≠ 1. (c) STILL TRUE — weaken P2's two
   commutations to one, "D commutes with k·e": predicted to hold (it is all the halving uses).
+- Outcome of addendum 37 (recorded after the code, 2026-12-18 ~12:36): P1–P5 hold on the empty axiom list (ZTL
+  lean/QZ32.lean: start_eq, half_eq, keep_eq, zero_eq, chain_eq, dead_eq; the dead rows as their own certificate
+  `Dead`). Agda twin QZ Q/QZ32.agda, guard GREEN; a corrupted twin (doubling replaced by identity) is refused,
+  UnequalTerms. Sabotage (a), CLAIM FALSE: confirmed by exact rationals — k = |0⟩⟨0|, G = Z, D = X: D·D = 1, D
+  anticommutes with G, D does NOT commute with k, and 2·trc (k·z) = 2 ≠ 1 = trc k. (b) CLAIM FALSE: k·(−Z) = −k and
+  trc (k·z) = 0 ≠ 1. (c) STILL TRUE, as predicted: with the single hypothesis "D commutes with k·e" the halving is
+  proved on the empty axiom list (half_eq_weak, scratch). The counterexamples are computed outside Lean (Fractions).

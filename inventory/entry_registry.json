@@ -299,6 +299,42 @@
    "prediction": "addendum 36"
   },
   {
+   "id": "qz-stabilizer-probability",
+   "layer": "QZ",
+   "title": "The probability on the stabilizer path",
+   "says": "for a stabilizer document (k the projection of what is known) the trace of k·e changes exactly along a claim's questions: a question independent of what is known halves it, one already settled \"+\" keeps it, one settled \"−\" makes it 0; so a certificate with h halving steps proves 2^h · trc(k·e) = trc k, and the Born weight of that row is 1/2^h (or 0).",
+   "lean": [
+    {
+     "repo": "ZTL",
+     "file": "lean/QZ32.lean",
+     "name": "QZ32.half_eq"
+    },
+    {
+     "repo": "ZTL",
+     "file": "lean/QZ32.lean",
+     "name": "QZ32.zero_eq"
+    },
+    {
+     "repo": "ZTL",
+     "file": "lean/QZ32.lean",
+     "name": "QZ32.chain_eq"
+    },
+    {
+     "repo": "ZTL",
+     "file": "lean/QZ32.lean",
+     "name": "QZ32.dead_eq"
+    }
+   ],
+   "agda": [
+    "Q.QZ32.Q32.half-eq",
+    "Q.QZ32.Q32.zero-eq",
+    "Q.QZ32.Q32.chain-eq",
+    "Q.QZ32.Q32.dead-eq"
+   ],
+   "not_claimed": "the claim's total probability as a sum over rows (the writer adds the row weights); that the rows partition the identity; states that are not stabilizer documents.",
+   "prediction": "addendum 37"
+  },
+  {
    "id": "qz-quantile",
    "layer": "QZ",
    "title": "An exponential bound checked on natural numbers",

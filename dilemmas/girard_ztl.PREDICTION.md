@@ -776,3 +776,21 @@ Sabotages, with their KIND:
   indices must be written (pow2 is not injective). Sabotage (b), PROOF FAILS where predicted: with CE, e' ≤ ε_j and
   no 4·ε_{j+2} = ε_j the last linear step has no certificate. Sabotage (a), CLAIM FALSE, refuted in Lean: F = 1,
   x = 1, y = 0, k = 1 give 1/2 ≤ 1/8 at ε_3 (rat_linarith reaches 1 ≤ 0 against qone_pos).
+
+## Addendum 46, 2026-12-18 ~20:50 — VR: Newton–Leibniz at REAL points, frozen before code
+
+Addendum 19 proves ∫₀^x f ≈ g x − g 0 and ∫ₐᵇ f ≈ g b − g a for an antiderivative g (F.Antideriv g δ) at RATIONAL
+points. Claims, on the empty axiom list (a new module VR/Numbers/RealsNLUpToR.lean), for reals with terms in [0,1]:
+- G0 (`nl_upTo_seq`): the depth-n form of nl_upTo, uniform in the rational x: n ≥ δ k ⇒ |I_x(n) − (g x − g 0)| ≤ ε_k
+  (moved out of nl_upTo, not copied).
+- G1 (`g_lip`): x, y in [0,1], |x − y| ≤ d ≤ ε_{δ 0}, |f| ≤ C on [0,1] ⇒ |g x − g y| ≤ (C + 1)·d (Antideriv at k = 0,
+  both orders).
+- G2 (`gR`): n ↦ g(x_n) is a real for a real x — the bound is opened inside the Prop Cauchy condition, the x-modulus
+  taken at δ 0 + k + B.
+- G3 (`nl_upToR`): ∫₀ˣ f ≈ g(x) − g(0) as reals, from G0 term by term (no Lipschitz step needed: G0 is uniform).
+- G4 (`nl_betweenR`): ∫ₐᵇ f ≈ g(b) − g(a) for real a, b. G5 (`gR_rat`): at a rational q, g(q).
+Not claimed: g given only on reals; endpoints outside [0,1].
+Sabotages, with their KIND:
+- (a) G3 without the term g(0) (∫₀ˣ f ≈ g(x)): CLAIM FALSE — F = 1, g q = q + 1 (an antiderivative), x = 0: 0 ≈ 1.
+- (b) G2 with the x-modulus at k + B (dropping δ 0): PROOF FAILS (the antiderivative's band needs y − x ≤ ε_{δ 0}),
+  the CLAIM is not touched.

@@ -621,3 +621,18 @@ Sabotages, with their KIND (the lesson of 17.12: a failing PROOF is not a false 
   plain interleaving the hypothesis "at most one 1" cannot be supplied — refused in Lean (type mismatch) and in Agda
   (UnequalTerms); P1 itself is untouched. (b) CLAIM FALSE, as predicted: the row 1,1,0,0,… refutes the unconditional
   form, proved on the empty axiom list (scratch, by evaluation at place 0 of both sides). (c) was ARGUED, not run.
+
+## Addendum 40, 2026-12-18 ~15:31 — VR: the integral over [0,x] and over [a,b] is additive in the act, frozen before code
+
+RealsIntegralLaws proves `∫₀¹(f+g) = ∫₀¹f + ∫₀¹g` and `∫₀¹(−f) = −∫₀¹f`; RealsBetween (addendum 17) leaves "additivity in f
+over [a,b]" not claimed, and RealsIntegralUpTo has no such law for ∫₀ˣ. Claims, on the empty axiom list (added to
+VR/Numbers/RealsBetween.lean), for acts F, G and any rationals x, a, b:
+- P1 (`upTo_add`): ∫₀ˣ(F+G) ≈ ∫₀ˣF + ∫₀ˣG, term by term of the sequences (each term an exact rational equality,
+  by induction on the refinement, as R_add does for [0,1]).
+- P2 (`upTo_neg`): ∫₀ˣ(−F) ≈ −∫₀ˣF, the same way.
+- P3 (`between_fadd`, `between_neg`): ∫ₐᵇ(F+G) ≈ ∫ₐᵇF + ∫ₐᵇG and ∫ₐᵇ(−F) ≈ −∫ₐᵇF, from P1, P2 by rearranging.
+Not claimed: scalar multiples c·F (no UCFun of c·F is built in VR yet); real endpoints.
+Sabotages, with their KIND:
+- (a) claim ∫₀ˣ(F+G) ≈ ∫₀ˣF + 2·∫₀ˣG: CLAIM FALSE — F = 0, G = 1, x = 1 gives 1 against 2.
+- (b) in P1's base step, drop G's term (claim the first cell of F+G equals F's alone): PROOF FAILS at that step, and
+  the step itself is false (G = 1 at the cell); P1 is untouched.

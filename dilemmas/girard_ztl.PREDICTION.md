@@ -766,3 +766,13 @@ Sabotages, with their KIND:
 - (a) F3 without x ≤ y: CLAIM FALSE — F = 1, x = 1, y = 0, k = 1: the lower band is (1 − ε_1)·(0 − 1) = −1/2 ≤ −1, false.
 - (b) in the case y_n < x_n, the index j + B instead of j + 2 + B: PROOF FAILS (C·ε + (C+1)·ε reaches 2·ε_j + ε_{j+B},
   not ≤ ε_j), the CLAIM is not touched.
+- Outcome of addendum 45 (recorded after the code, 2026-12-18 ~20:40): F3 holds on the empty axiom list
+  (VR/Numbers/RealsUpToR.lean, VR a58ebb5: ftcR_real, with ftcR_real_step and the linear lemmas gap_lo, gap_hi;
+  Guard GREEN, 4832 constants; lake build VR VRClassical GREEN). The proof went as planned: C ≤ 2^B opened inside the
+  Prop; x_n ≤ y_n by ftc_seq, y_n < x_n by I_lip and qmul_abs_bound, at most 3·ε_{j+2} ≤ ε_j. Not foreseen: rat_linarith
+  exceeds the default recursion depth on the final linear step (even as a stand-alone lemma with nine atoms), so
+  gap_lo / gap_hi carry maxRecDepth 8000; omega was avoided (it brings propext). Agda twin QZ 6c4c2f3 (UR.ftcR-real),
+  guard GREEN; two snags: a primed name in a certificate template breaks vrgen's tokenizer, and rc-qeps-anti's implicit
+  indices must be written (pow2 is not injective). Sabotage (b), PROOF FAILS where predicted: with CE, e' ≤ ε_j and
+  no 4·ε_{j+2} = ε_j the last linear step has no certificate. Sabotage (a), CLAIM FALSE, refuted in Lean: F = 1,
+  x = 1, y = 0, k = 1 give 1/2 ≤ 1/8 at ε_3 (rat_linarith reaches 1 ≤ 0 against qone_pos).

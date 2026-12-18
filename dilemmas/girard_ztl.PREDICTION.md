@@ -582,3 +582,15 @@ Sabotages, with their KIND:
   j ≥ 1 (width ε_{j+3}), and squeezing it in breaks the modulus: two points ε_{j+4} apart differ by 1/16.
 Model run before the code (exact fractions, 20 000 rationals): fuel sufficiency 0 violations; Lipschitz 0
 violations over 13 rows × 3000 pairs; argmax ε_{j+4} at 7/16, 9/16, 11/32, 21/32, … on the predicted sides.
+- Outcome of addendum 38 (recorded after the code, 2026-12-18 ~13:59): P1 and P4 hold on the empty axiom list, with
+  two deviations of FORM from the frozen text, named here. (i) LLPO is proved in its TWO-ROW form — rows α, β that do
+  not both contain a 1 ⟹ α is all 0 or β is all 0 — with α feeding the cluster at 1/4 and β its mirror, instead of the
+  odd and even places of one row with at most one 1. The two forms are interchangeable by interleaving; that
+  equivalence is NOT proved in the module. (ii) P2 is proved as a lower bound (the act is at least ε_{t+4} at the
+  peak), not as an equality — the bound is all P4 uses; P3 is proved at margin 1/64 instead of 1/32 (clu_near_half:
+  at x ≥ 1/2 − 1/64 the cluster is at most 1/64, and 0 when band 0 is empty), and as rational bounds that no_dom
+  turns into the real contradiction. Lean: VR/Numbers/RealsAttain.lean (VR dc9a303) — hump (P1), peak_l/peak_r (P2),
+  clu_near_half (P3), llpo_of_dominate and llpo_of_attain (P4); `#print axioms` empty for each. A corrupted peak
+  (ε_{t+3} for ε_{t+4}) is refused in Lean (no certificate) and in the Agda twin (QZ VR/Numbers/RealsAttain.agda,
+  6218599, guard GREEN; UnequalTerms). Sabotages (a), (b), (c) were ARGUED, not run: no code for them exists. An
+  earlier oral claim of this session, that one cluster at 1/2 already gives LLPO, was wrong — it is sabotage (a).

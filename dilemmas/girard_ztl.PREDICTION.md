@@ -556,3 +556,29 @@ objects (k the projection of what is known, e a claim's member so far, z the mem
   anticommutes with G, D does NOT commute with k, and 2·trc (k·z) = 2 ≠ 1 = trc k. (b) CLAIM FALSE: k·(−Z) = −k and
   trc (k·z) = 0 ≠ 1. (c) STILL TRUE, as predicted: with the single hypothesis "D commutes with k·e" the halving is
   proved on the empty axiom list (half_eq_weak, scratch). The counterexamples are computed outside Lean (Fractions).
+
+## Addendum 38, 2026-12-18 ~13:07 — VR: attaining the maximum costs LLPO, frozen before code
+
+VR's RealsMax (addendum 9) proves the supremum S of every uniformly continuous act on [0,1] and leaves "a point c
+with f(c) = S" OPEN. The classical lower bound (f(x) = a·x with a real a of unknown sign) does not transfer: VR's
+acts take RATIONAL values at rationals. This addendum predicts the bound for VR's own class. For a Boolean row a,
+the act f_a: tents of slope 1 on the bands [1/4 + ε_{j+3}, 1/4 + ε_{j+2}] (height ε_{j+4}) for a(2j) = true, and the
+mirror image x ↦ 1 − x of the same for a(2j+1) = true; at a rational x only the bands j < fuel(x) (den ≤ 2^fuel) can
+touch x, so f_a(x) is a finite maximum of rationals. Claims, each on the empty axiom list (new module RealsAttain):
+- P1 (the act): for every row a, f_a is a UCFun with modulus ω k = k (1-Lipschitz on all rationals).
+- P2 (the peak): a(2j) = true → f_a at 1/4 + 3·ε_{j+4} is ε_{j+4}; a(2j+1) = true → the same at its mirror point.
+- P3 (the side): a with at most one 1, a(2j+1) = true, and a real c with c ≤ 17/32 eventually: f_a(c) < ε_{j+4}
+  as reals (and the mirror statement for even indices and c ≥ 15/32).
+- P4 (the bound): if every UCFun has a real c ∈ [0,1] above all its rational values (in particular if f(c) = S), then
+  LLPO: for every row with at most one 1, all odd entries are 0 or all even entries are 0.
+Not claimed: the converse (LLPO → attainment); that VR refutes attainment (it cannot: VR is consistent with
+classical logic, where attainment holds); WKL or any stronger principle.
+Sabotages, with their KIND:
+- (a) one cluster (all humps at 1/4, no mirror): CLAIM FALSE for that family — its maximum point is computable
+  (stay at 1/4 while the row is 0, jump to the first hump's peak, within ε_{j+2}), so no omniscience follows from it.
+- (b) drop "at most one 1" from LLPO: CLAIM FALSE — classically attainment holds and the row 1,1,0,0,… has a 1 at
+  an odd and at an even place, so the implication is refuted in the classical model.
+- (c) keep slope 1 but fix every height at 1/16: CONSTRUCTION FAILS — a tent of height 1/16 does not fit band j for
+  j ≥ 1 (width ε_{j+3}), and squeezing it in breaks the modulus: two points ε_{j+4} apart differ by 1/16.
+Model run before the code (exact fractions, 20 000 rationals): fuel sufficiency 0 violations; Lipschitz 0
+violations over 13 rows × 3000 pairs; argmax ε_{j+4} at 7/16, 9/16, 11/32, 21/32, … on the predicted sides.

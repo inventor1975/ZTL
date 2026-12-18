@@ -824,3 +824,18 @@ Sabotages, with their KIND:
   weaker-hypothesis claim is true stays undecided, as frozen). Sabotage (b), CLAIM FALSE, refuted in Lean — with one
   change from the frozen instance: k = 0 and y = ε_2 = ε_{ω 0 + 2} instead of k = 1, y = ε_{ω 1 + 2}, so that the base
   value 1 − 2 + ε_0 is 0 and no product of two ε is needed; the upper band then reads ε_2 ≤ 0, false.
+
+## Addendum 48, 2026-12-18 ~22:31 — VR: the bound 2^B FOUND, not supplied, frozen before code
+
+Addenda 41 and 42 take |c| ≤ 2^B and |f| ≤ 2^B as data supplied by the caller, because qexpr_bound and ucf_bound
+are ∃ in Prop (Lean; in Agda they are Σ, data, already). Claims, on the empty axiom list:
+- K1 (`ibits`, `intExpr_bits`, RealsOp): for an integer a − b (a, b naturals of VR) the number B = O_inv(a + b) is
+  computed, and −2^B ≤ a − b ≤ 2^B; intExpr_bound becomes a corollary (not a second proof).
+- K2 (`qbits`, `qexpr_bits`): the same for a pre-rational, from its numerator (den ≥ 1); qexpr_bound a corollary.
+- K3 (`ucfC`, `ucfC_spec`, RealsProduct): the C of ucf_bound as a definition; ucf_bound a corollary.
+- K4 users: `smulQ c F` (c·F with B = qbits c) and `integral_smulQ`, no B supplied; `mulB F G` (F·G with the bounds
+  qbits (ucfC F + …) found), no bounds supplied.
+Not claimed: the SMALLEST B; bounds for real multipliers.
+Sabotages, with their KIND:
+- (a) K1 with B = O_inv a (ignoring b): CLAIM FALSE — e = 0 − 5 gives B = 0 and −1 ≤ −5 fails.
+- (b) K2 without den ≥ 1 (one_le_den): PROOF FAILS (no certificate for num·1 ≤ 2^B·den), the CLAIM is not touched.

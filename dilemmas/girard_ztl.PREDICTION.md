@@ -669,3 +669,24 @@ Sabotages, with their KIND:
   different PLACE: it breaks before the bound — F's modulus at k cannot even be fed the hypothesis, because h is
   within ε_{F.ω (k+B)} and a UCFun modulus carries no monotonicity, so ε_{F.ω (k+B)} ≤ ε_{F.ω k} is not available.
   S1 itself stands proved.
+
+## Addendum 42, 2026-12-18 ~18:22 — VR: the product's derivative f·h + g·f₂ as an act, and integration by parts, frozen before code
+
+Addendum 21 (RealsProduct) leaves "f·h + g·f₂ is a UCFun (so no integration by parts)" not claimed. The obstacle
+is data: VR proves every act bounded (ucf_bound) and every antiderivative bounded (antideriv_bounded) only as an
+EXISTENCE in Prop, and a modulus is data — so the bounds must be supplied, as in addendum 41. Claims, on the empty
+axiom list (a new module VR/Numbers/RealsProductUC.lean):
+- P1 (`mul`): the product of two acts bounded by 2^BF and 2^BG on [0,1] (bounds as data) is an act, with modulus
+  ω k = F.ω (k+1+BG) + G.ω (k+1+BF): |Δ(f·g)| ≤ |Δf|·2^BG + 2^BF·|Δg| ≤ ε_{k+1} + ε_{k+1} = ε_k.
+- P2 (`ofDeriv`): a raw g with HasDeriv p g δ, |p| ≤ C on [0,1] and C+1 ≤ 2^B, is an act with values g and modulus
+  ω n = δ 0 + (n + B) (local Lipschitz bound hasDeriv_lip, then lip_small; both orders of x, y by qle_total, no LEM).
+- P3 (`prodDeriv`, `prodDeriv_antideriv`): with one B bounding F, F₂, g, h, the function f·h + g·f₂ is an act, and
+  it is the derivative of g·h in VR's own sense (Antideriv), from product_rule.
+- P4 (`integration_by_parts`): ∫₀¹(f·h + g·f₂) ≈ g(1)h(1) − g(0)h(0); and in split form
+  ∫₀¹ f·h ≈ (g(1)h(1) − g(0)h(0)) − ∫₀¹ g·f₂ (integral_add).
+Not claimed: the bounds found rather than supplied (they exist only in Prop); real multipliers; [a,b] endpoints.
+Sabotages, with their KIND:
+- (a) in P2 drop B, ω n = δ 0 + n: CLAIM FALSE — g x = 4x, p = 4, C = 4, B = 3, δ = 0: |g 0 − g 1|... at x = 0,
+  y = ε_n, |4·ε_n| > ε_n, so the modulus field is false.
+- (b) in P1 drop the +1, ω k = F.ω (k+BG) + G.ω (k+BF): PROOF FAILS at the last step (ε_k + ε_k ≤ ε_k is false),
+  but the CLAIM is not refuted by this — e.g. F = x, G = 1 still satisfies it; no counterexample is predicted.

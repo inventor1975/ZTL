@@ -700,3 +700,21 @@ Sabotages, with their KIND:
   goal |Δ(f·g)| ≤ ε_k), and no counterexample was claimed. Sabotage (a), CLAIM FALSE: the modulus field for g = 4x
   with ω n = n is refuted in Lean at n = 0, x = 0, y = 1 (the same refutation as addendum 41's (a)); that g = 4x meets
   the hypotheses (HasDeriv 4 (4x) with any δ, C = 4, C + 1 ≤ 2^3) is checked by hand, not in Lean.
+
+## Addendum 43, 2026-12-18 ~18:31 — VR: the integral up to a REAL endpoint, frozen before code
+
+Addenda 12, 17 and 40 leave real endpoints not claimed: ∫₀ˣ and ∫ₐᵇ exist for rational x, a, b only. Claims, on the
+empty axiom list (a new module VR/Numbers/RealsUpToR.lean), for an act F and a real x whose terms lie in [0,1]:
+- R1 (`upTo_cauchy`): the modulus of ∫₀^q is F.ω k UNIFORMLY in the rational q (extracted as a lemma from upTo).
+- R2 (`I_lip`): at every depth n, |I_x − I_y| ≤ C·d whenever |x − y| ≤ d and −C ≤ f ≤ C on [0,1] (diff_band, both
+  orders by qle_total).
+- R3 (`upToR`): the diagonal n ↦ I_{x_n}(n) is a real, ∫₀ˣ f. Unlike addenda 41–42 the bound needs NOT be supplied:
+  the Cauchy condition is a Prop, so ucf_bound's existence can be opened inside it.
+- R4 (`upToR_respects`): equal reals give equal integrals — ∫₀ˣ is a function of the real x, not of its presentation.
+- R5 (`upToR_rat`): at a rational q it is ∫₀^q (term by term). R6 (`betweenR`, `betweenR_add`): ∫ₐᵇ = ∫₀ᵇ − ∫₀ᵃ for
+  real a, b, additive in the endpoints.
+Not claimed: endpoints whose terms leave [0,1] (each term must be in [0,1]); FTC / Newton–Leibniz at real points.
+Sabotages, with their KIND:
+- (a) R4 without its hypothesis (any two reals x, y give equal ∫₀ˣ, ∫₀ʸ): CLAIM FALSE — F = 1, x = 0, y = 1 give 0 and 1.
+- (b) in R3 take the x-modulus at k + B instead of k + 1 + B: PROOF FAILS (the two halves sum to ε_k + ε_k, not ε_k),
+  and the CLAIM is not touched (R3 is a construction; a looser modulus only breaks this proof).

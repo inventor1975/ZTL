@@ -727,3 +727,18 @@ Sabotages, with their KIND:
   GREEN; a negative control (a copy with a wrong term) is rejected. Sabotage (b), PROOF FAILS where predicted: with
   the x-modulus at k + B the last linear step has no certificate. Sabotage (a), CLAIM FALSE, refuted in Lean: for
   F = 1, x = 0, y = 1 the two integrals differ (rat_linarith reaches 1 ≤ 0 against qone_pos).
+
+## Addendum 44, 2026-12-18 ~19:31 — VR: the fundamental theorem at REAL points, frozen before code
+
+Addendum 43 leaves FTC at real points not claimed. Claims, on the empty axiom list (appended to
+VR/Numbers/RealsUpToR.lean), for an act F, reals x, y whose terms lie in [0,1], and k:
+- F1 (`ftcR`): if for every n, x_n ≤ y_n and y_n − x_n ≤ ε_{ω k} (a hypothesis on the REPRESENTATIVES), then
+  (F(x) − ε_k)·(y − x) ≤ ∫₀ʸ f − ∫₀ˣ f ≤ (F(x) + ε_k)·(y − x) as reals (rle, rmul, F(x) = onR), from ftc_seq term by
+  term at depth n ≥ ω k: the real band is the rational band read along the diagonal.
+- F2 (`ftcR_left`): the same with the base point y (F(y), y_n − x_n ≤ ε_{ω k + 1}), from ftc_seq_left.
+Not claimed: hypotheses stated on the reals (x ≤ y and |y − x| ≤ δ as rle) instead of on representatives; Newton–
+Leibniz at real points.
+Sabotages, with their KIND:
+- (a) F1 without the factor (y − x): (F(x) − ε_k) ≤ ∫₀ʸ f − ∫₀ˣ f: CLAIM FALSE — F = 1, x = y = 0, k = 1 give
+  1/2 ≤ 0.
+- (b) F1 with the witness N = 0 instead of ω k: PROOF FAILS (ftc_seq needs n ≥ ω k), the CLAIM is not touched.

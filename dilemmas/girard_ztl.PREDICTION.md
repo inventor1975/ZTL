@@ -750,3 +750,19 @@ Sabotages, with their KIND:
   arguments written out (unsolved metas otherwise). Sabotage (b), PROOF FAILS where predicted: with N = 0 the call to
   ftc_seq is ill-typed (it needs n ≥ ω k). Sabotage (a), CLAIM FALSE, refuted in Lean: F = 1, x = y = 0, k = 1 give
   1 − ε_1 ≤ 0 + ε_2 eventually, i.e. 1/2 ≤ 1/4 (rat_linarith reaches 1 ≤ 0 against qone_pos).
+
+## Addendum 45, 2026-12-18 ~20:31 — VR: the fundamental theorem at real points, hypotheses on the REALS, frozen before code
+
+Addendum 44 states F1 with hypotheses on the representatives (x_n ≤ y_n and y_n − x_n ≤ ε_{ω k} for every n). Claim,
+on the empty axiom list (appended to VR/Numbers/RealsUpToR.lean):
+- F3 (`ftcR_real`): for an act F, reals x, y with terms in [0,1], and k: if x ≤ y and y − x ≤ ε_{ω k + 1} AS REALS
+  (rle), the same band as F1 holds as reals. Proof plan: per target ε_j, open the bound C ≤ 2^B (ucf_bound,
+  qexpr_bound; the conclusion rle is a Prop); take n past the witnesses of x ≤ y at ε_{j+2+B} and of y − x at
+  ε_{ω k + 1} (so y_n − x_n ≤ ε_{ω k}); then by cases on the decidable order of the terms: x_n ≤ y_n — the rational
+  band (ftc_seq); y_n < x_n — both sides are small: |I(x_n) − I(y_n)| ≤ C·ε_{j+2+B} (I_lip) and the product is at most
+  (C + 1)·ε_{j+2+B} (qmul_abs_bound), together at most 3·ε_{j+2} ≤ ε_j.
+Not claimed: the left form (base point y) on the reals; Newton–Leibniz at real points.
+Sabotages, with their KIND:
+- (a) F3 without x ≤ y: CLAIM FALSE — F = 1, x = 1, y = 0, k = 1: the lower band is (1 − ε_1)·(0 − 1) = −1/2 ≤ −1, false.
+- (b) in the case y_n < x_n, the index j + B instead of j + 2 + B: PROOF FAILS (C·ε + (C+1)·ε reaches 2·ε_j + ε_{j+B},
+  not ≤ ε_j), the CLAIM is not touched.

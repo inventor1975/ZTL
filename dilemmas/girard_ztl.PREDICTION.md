@@ -1064,3 +1064,20 @@ Sabotages, with their KIND:
   refuted by evaluation with an indicator g.
 - (c) drop "x_c = N → label ≥ c" for c = n only (the top): CLAIM FALSE for n = 1 (N = 1, labels 0, 0) — no simplex
   is fully labelled; by evaluation.
+- Outcome of addendum 53, STAGES N1–N3 (recorded after the code, 2026-12-19 18:48): all three hold on the empty axiom list
+  (VR 03a409b, VR/Numbers/SpernerN.lean: group, pick_cov, parity, prism_formula, boundary, G_cell, side_at, side_of,
+  Bd_face, odd_full, spernerN; VR/Numbers/RealsBrouwerN.lean: labF_pos, box_closeL, boundaryN, near, afpN_near,
+  brouwerN — 17 #print axioms, all []; Guard 5554 constants; lake build VR VRClassical GREEN). One theorem for all n,
+  shape as frozen: N1 by counting (cnt, a range sum, own cancellation; no case table); N2 by prisms, chains compared by
+  xor-sums over every test g, the grid's boundary face by face, cells = n+1 corners of one unit box; the search is a
+  plain first-match over the list (findCell), N3 takes the first label-0 vertex of the found cell. Attempts: N1 five
+  compile rounds, N2 seven, N3 four. Trouble NOT the one expected: no heartbeat trap this time; instead core
+  Nat.succ_ne_zero carries propext (MEASURED, a lemma about c+1+d ≠ 0 inherited it; replaced by Nat.noConfusion), and
+  one rw [Nat.zero_add] silently missed while the label function was still an implicit hole (fixed by naming it).
+  Sabotages (a), (b), (c): CLAIM FALSE as predicted, all three refuted by evaluation (scratch, not in the library,
+  sha256 da81a9e6b8ed8eeb…): (a) cov true, facet xor false; (b) with one simplex per prism the indicator of the bottom
+  edge gives false vs true, the real prism gives true = true; (c) n = 1, N = 1, labels 0, 0: the xor is false. Live
+  search (sha256 e5009741fc325bb2…), the map x ↦ 1 − x on Nat grids: n = 3, N = 6 (1296 cells) and n = 4, N = 4 (6144
+  cells) each return the centre cell with labels 0..n in 1.5 s. Boundary, MEASURED: the same search through the VR
+  rationals (unary integers) overflows the interpreter's stack (deep recursion in VR.vadd) already at n = 2, N = 4 —
+  "computed" holds in the definitional sense (no choice, a total function), not as a practical evaluator. N4 (Agda) open.

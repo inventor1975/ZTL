@@ -1027,3 +1027,40 @@ Sabotages, with their KIND:
   six-way case split, run on the FOUND indices (find3I … = a search), exhausted the per-declaration heartbeat budget
   (whnf tried to compute the search while matching); stating the case split for FREE indices (pick_near) and
   substituting the found ones afterwards made it cheap (19 s whole file). No sabotage was frozen for S2.
+
+## Addendum 53, 2026-12-19 18:29 — VR: Brouwer in EVERY dimension n, approximately, by Sperner in nD (the curator, 18:24: «Общий n-мерный Брауэр … берись»)
+
+Frozen before code. Over several sittings; each stage gets its outcome line here.
+Shape. An nD act is n rational component functions of a rational point (a list of n coordinates) with one modulus
+of uniform continuity on [0,1]^n. If it maps the rational points of the cube into the cube, then for every n and k a
+RATIONAL point p of the cube with |f_c(p) − p_c| ≤ ε_k for every c < n is COMPUTED (a finite search, no ∃ from LEM).
+One theorem for all n (induction on n), not one file per dimension.
+- N1 (per-simplex parity, Bool + Nat counts): a list of n+2 labels, each ≤ n+1: "covers 0..n+1" = xor over the
+  n+2 facets (drop one entry) of "covers 0..n". Proof by counting: with cnt_t ≥ 1 for t ≤ n and Σ cnt = n+2, every
+  cnt_t ∈ {1,2} for t ≤ n and cnt_{n+1} ∈ {0,1}; a facet covers iff the dropped value has cnt ≥ 2 or is n+1; grouped
+  by value the xor is odd(cnt_{n+1}).
+- N2 (combinatorics of the grid, no permutations): the triangulation is built RECURSIVELY by prisms — a simplex
+  τ = [w0..wm] of the (n−1)-grid and a layer k give the m+1 simplices (k,w0)..(k,wp),(k+1,wp)..(k+1,wm). Chains are
+  lists of simplices, compared by "every xor-sum agrees" (∀ g). Prism formula: ∂P_k τ ~ τ×k + τ×(k+1) + P_k(∂τ)
+  (induction on τ). Grid G_0 = one point, G_{n+1} = ⋃_k P_k(G_n); then ∂G_{n+1} ~ G_n×0 + G_n×N + ⋃_k P_k(B_n) =: B_{n+1}
+  (layers telescope), every simplex of B_n on one face x_c ∈ {0, N}. Boundary conditions (head coordinate ↔ label n):
+  x_c = 0 → label ≠ c, x_c = N → label ≥ c, labels ≤ n. Then the bottom is the (n−1)D instance (induction), the top
+  has no label 0, every side face misses a label ≤ n: the xor over G_n of "fully labelled" is TRUE; a list search
+  returns a fully labelled simplex, whose vertices lie in one unit box.
+- N3 (analysis): shrink as in 2D/3D; label = n − (first position with d' < 0), else 0; in the found simplex the
+  label-0 vertex has 0 ≤ d'_c ≤ η for every c; brouwerN.
+- N4: Agda twins of all three.
+Not claimed: an exact fixed point (doп.50: already 2D costs LLPO); a bound on the search (G_n has N^n·n! simplices);
+that the prism triangulation IS Kuhn's (only what the proof needs: the boundary formula and unit-box locality); f
+with real values.
+Expected trouble: Nat arithmetic on [] (MEASURED 19.12: core Nat.add_left_cancel, Nat.add_right_cancel,
+Nat.le_of_add_le_add_left carry propext → own cancellation; no omega); the counting lemma is the longest piece; the
+heartbeat trap of addendum 52 on found objects (state for free variables, substitute last); in Agda, explicit
+arguments and no variable named like a constructor.
+Sabotages, with their KIND:
+- (a) N1 without the length condition: CLAIM FALSE — labels [0,1,1] (n = 0): they cover 0..1, but the facets
+  [1,1], [0,1], [0,1] give false ⊕ true ⊕ true = false; to be refuted in Lean by evaluation.
+- (b) one simplex per prism (only p = 0): CLAIM FALSE — the prism formula fails already for an edge τ = [a,b]; to be
+  refuted by evaluation with an indicator g.
+- (c) drop "x_c = N → label ≥ c" for c = n only (the top): CLAIM FALSE for n = 1 (N = 1, labels 0, 0) — no simplex
+  is fully labelled; by evaluation.

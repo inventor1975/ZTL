@@ -1019,3 +1019,11 @@ Sabotages, with their KIND:
   predicted, refuted in Lean on [] by evaluation (scratch, not in the library, sha256 905d7e8891b8d51d…): with the top
   copied from the bottom all other conditions hold and the parity is false, no tetrahedron full. Sabotage (a) NOT RUN —
   recorded as argued (PROOF FAILS kind; nothing to evaluate).
+- Outcome of addendum 52, STAGE S2 (recorded after the code, 2026-12-19 17:12): S2 holds on the empty axiom list
+  (VR 90df145, VR/Numbers/RealsBrouwer3.lean: boundary3, osc3, tet_near, pick_near, afp3_near, brouwer3 — 8 #print
+  axioms, all []; Guard 5268 constants; lake build VR VRClassical GREEN). Shape as frozen: shrink with δ = ε_{k+2}
+  (written f − δf + δ/2, the same map), the four labels exactly as frozen, |f_i − x_i| ≤ ε_k at the computed rational
+  point afp3 k, grid exponent (k+3) + ω(k+3) as in 2D. Attempts: four. The trouble was NOT the one expected: the
+  six-way case split, run on the FOUND indices (find3I … = a search), exhausted the per-declaration heartbeat budget
+  (whnf tried to compute the search while matching); stating the case split for FREE indices (pick_near) and
+  substituting the found ones afterwards made it cheap (19 s whole file). No sabotage was frozen for S2.

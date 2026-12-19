@@ -848,3 +848,27 @@ Sabotages, with their KIND:
   guard GREEN, at the first attempt. Sabotage (a), CLAIM FALSE, refuted in Lean exactly on the frozen instance
   (a = 0, b = 5: ¬ −2^(O_inv 0) ≤ 0 − 5, by vleB and decide). Sabotage (b), PROOF FAILS where predicted: without
   one_le_den the upper half of qexpr_bits has no certificate.
+
+## Addendum 49, 2026-12-19 ~08:47 — VR: Brouwer on the SQUARE, approximately, by Sperner (the curator's «да», 08:45)
+
+Frozen before code. Over several sittings; each stage gets its outcome line here.
+Shape. A 2D act is two rational functions f1, f2 of a rational point (x, y) with one modulus of uniform continuity on
+[0,1]². If f maps the rational points of the square into the square, then for every k a RATIONAL point (p, q) of the
+square with |f1(p,q) − p| ≤ ε_k and |f2(p,q) − q| ≤ ε_k is COMPUTED (a finite search, not an ∃ from LEM).
+- S1 (combinatorics, Bool only): on the grid 0..n × 0..n, each cell cut by its diagonal into a lower and an upper
+  triangle, labels in {0,1,2} with: bottom row in {0,1}, L(0,0) = 0, L(n,0) = 1; left column in {0,2}; right column in
+  {1,2}; top row = 2. Then the xor over all triangles of "fully labelled" is TRUE (each triangle's xor of its {0,1}-doors
+  is "fully labelled"; diagonals cancel; inner edges cancel by telescoping; only the bottom row's doors survive, whose
+  xor is L(0,0) xor L(n,0)), and a search returns a fully labelled triangle.
+- S2 (analysis): shrink f to f' = (1 − δ)f + δ·(½,½) with δ = ε_{k+2}, so that d' = f' − id points strictly inward on
+  the boundary; label 0 if d'1 ≥ 0 ∧ d'2 ≥ 0, 1 if d'1 < 0 ∧ d'2 ≥ 0, 2 if d'2 < 0; the boundary conditions of S1 hold;
+  in a fully labelled triangle of mesh ε_m (m from the modulus) each component of d' changes sign, so |d'| is small at
+  its vertices, and |f − id| ≤ |f' − id| + δ.
+- S3: the Agda twin.
+Not claimed: an EXACT fixed point as a real (in 2D it is not expected without an omniscience principle — the 1D proof
+used the order of the line); dimension ≥ 3; f with real values.
+Sabotages, with their KIND:
+- (a) S2 without the shrink (f itself): PROOF FAILS — on the top row d2 = 0 is possible, so labels 0, 1 appear there and
+  the "top row = 2" condition of S1 is not available; the CLAIM (approximate Brouwer) is untouched.
+- (b) S1 without the top-row condition: CLAIM FALSE — n = 1, L(0,0) = 0, L(1,0) = 1, L(0,1) = 0, L(1,1) = 1: lower
+  {0,1,1}, upper {0,0,1}, no fully labelled triangle; to be refuted in Lean by evaluation.

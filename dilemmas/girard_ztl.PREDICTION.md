@@ -976,3 +976,37 @@ Sabotages, with their KIND:
   predicted, refuted in Lean on [] (scratch, not in the library, sha256 4d38f2671289547f…): the act stepF (0 on x ≤ 1,
   1 beyond) along the real wobR (1 ± ε_n alternately) — f1 at dbl N and dbl N + 1 is 1 and 0, not within ε_1.
   Sabotage (b) NOT RUN: recorded as argued (the only route to |y² − ½| goes through the y-equation), not measured.
+
+## Addendum 52, 2026-12-19 16:54 — VR: Brouwer on the CUBE, approximately, by Sperner in 3D (the curator, 16:53: «Да делай все своим темпом»)
+
+Frozen before code. Over several sittings; each stage gets its outcome line here.
+Shape. A 3D act is three rational functions f1, f2, f3 of a rational point (x, y, z) with one modulus of uniform
+continuity on [0,1]³. If f maps the rational points of the cube into the cube, then for every k a RATIONAL point p of
+the cube with |f_i(p) − p_i| ≤ ε_k for i = 1, 2, 3 is COMPUTED (a finite search, not an ∃ from LEM).
+- S1 (combinatorics, Bool only; new module VR/Numbers/Sperner3.lean, reusing Sperner.lean for the bottom face):
+  grid 0..n³; each cube cut into the 6 Kuhn (Freudenthal) tetrahedra v, v+e_a, v+e_a+e_b, v+(1,1,1) over the orders
+  (a, b, c) of the axes — they sit around the main diagonal, consecutive ones share a face containing it, and every
+  square face is cut by its (0,0)→(1,1) diagonal, the same for both cubes that share it. Labels 0..3.
+  * tetra parity: "fully labelled" (0,1,2,3) = xor over its 4 faces of "face labelled exactly 0,1,2";
+  * per cube: the 6 internal faces cancel in a cycle; the cube's value = xor over its 6 square faces of the square's
+    two triangles; * over the grid: square faces cancel by telescoping in x, y, z (a triple xor-Fubini);
+  * boundary (from d' pointing strictly inward): x=0 → no 1; x=n → no 0; y=0 → no 2; y=n → no 0, 1; z=0 → no 3;
+    z=n → only 3. Then every face but the bottom contributes nothing, and the bottom (z = 0) IS the 2D Sperner instance
+    of addendum 49 (same diagonals), whose xor is TRUE (Sperner.odd_full). So the xor over all tetrahedra is TRUE and a
+    search returns a fully labelled one.
+- S2 (analysis; new RealsBrouwer3.lean, shaped as RealsBrouwer2): shrink f' = (1 − δ)f + δ·(½,½,½), δ = ε_{k+2};
+  label 0 if d'1, d'2, d'3 ≥ 0; 1 if d'1 < 0 ∧ d'2, d'3 ≥ 0; 2 if d'2 < 0 ∧ d'3 ≥ 0; 3 if d'3 < 0. In a fully labelled
+  tetrahedron of mesh ε_m every component of d' takes both signs, so it is small at its vertices; |f − id| ≤ |f' − id| + δ.
+- S3: the Agda twins of both modules.
+Not claimed: an exact fixed point (addendum 50: already 2D exact costs LLPO); dimension ≥ 4 or general n (the
+induction over dimension is not attempted: one dimension more, written out); triangulations other than Kuhn's.
+Expected trouble: the cube identity's size (Bool cases grow as 2^vars — the plan keeps each identity ≤ ~12 variables
+by cancelling the 6 internal faces as a cycle); labels written as full tables (a wildcard over an overlap brings
+propext — measured 19.12); the triple xor-Fubini; in Agda, explicit arguments everywhere (lessons of 49).
+Sabotages, with their KIND:
+- (a) cut neighbouring cubes with OPPOSITE face diagonals (Kuhn on even i, its mirror on odd i): the telescoping step
+  "a square face counts the same from both of its cubes" is not available — PROOF FAILS; the claim (a fully labelled
+  tetrahedron exists) is untouched (Sperner holds for every triangulation).
+- (b) S1 without the top condition (z=n → only 3): CLAIM FALSE — n = 1, bottom (0,0,0)=0, (1,0,0)=1, (0,1,0)=2,
+  (1,1,0)=2 and the top copied from the bottom: every other boundary condition holds, the label 3 never occurs, so no
+  tetrahedron is fully labelled; to be refuted in Lean by evaluation.

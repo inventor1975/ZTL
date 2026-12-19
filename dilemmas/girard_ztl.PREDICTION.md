@@ -890,3 +890,36 @@ Sabotages, with their KIND:
   sent the conversion into the canonical rationals (a 30-minute timeout) — all arguments explicit and a cell lemma
   over variables I, J: the module checks in about a second. Sabotage (a), PROOF FAILS where predicted: without the
   shrink, f ≤ 1 and x ≈ 1 do not give f − x < 0 (no certificate for 1 ≤ 0); the claim untouched.
+
+## Addendum 50, 2026-12-19 ~14:05 — VR: the EXACT fixed point on the square costs LLPO (the curator, 13:55: «То, что нам лучше. Нас не останавливают трудности.»)
+
+Frozen before code. Over several sittings; each stage gets its outcome line here.
+Why this one. In 1D VR has the exact fixed point free (RealsBrouwer: the sign of a rational is decidable, bisection);
+classically (real values at rationals) already 1D costs LLPO. Addendum 49 gave the square approximately. The question
+is whether VR's split is by DIMENSION: 2D exact costs an omniscience principle.
+Shape. P_fix: every 2D act F (UCFun2) mapping the rational points of the square into the square has a real point
+c = (c1, c2) (regular sequences, approximants in the square) whose approximants' displacement tends to 0:
+∀k ∃N ∀n ≥ N, |f1(c_n) − c1_n| ≤ ε_k ∧ |f2(c_n) − c2_n| ≤ ε_k. THEOREM: P_fix → LLPO (two-row form of RealsAttain).
+(An exact fixed point F(c) = c implies this displacement form; so the hypothesis is the weaker one and the theorem the
+stronger. The extension onR of 2D acts is not built here.)
+Construction for two rows α, β: s(y) = y² − ½; g_t(s) = max(0, min(ε_{t+2} − s, ε_{t+2} + s));
+A_α(y) = max over t < 2·fuel(y) + 2 of [α t]·g_t(s(y)); f1 = x − A_α(y)·x + A_β(y)·(1 − x); f2 = y − s(y)/4.
+The fixed line is y = 1/√2: NO rational point on it, and quantitatively none near it — that is what keeps the max finite.
+- S1 (arithmetic): for every rational y, |y² − ½| ≥ ε_{2·fuel(y)+1}: √2 is irrational (2p² ≠ q² for q ≠ 0, by descent),
+  integers are discrete, den ≤ 2^fuel. New brick: VR has no irrationality of √2 (searched VR/, QZ/VR, QZ/Q).
+- S2 (the act): terms t ≥ 2·fuel(y) + 2 vanish at y (by S1), so A is a finite max; one modulus for (f1, f2); the act maps
+  the square into the square (f1 = x(1 − A_α − A_β) + A_β with A ≤ ¼; f2 ∈ [⅛, ⅞]).
+- S3 (the cost): from P_fix for this act: decide c1_n ≤ ½ at one late n; if then β fired at t, α never fires, A_α = 0,
+  y-fixedness gives |s| ≤ 4ε_k, so g_t ≥ ε_{t+3} and f1 − x ≥ ε_{t+3}·(3/8) > ε_k at late approximants — contradiction;
+  symmetric for c1_n > ½ and α. So one row is all zeros: LLPO.
+- S4: the Agda twin.
+Not claimed: the converse (LLPO → exact 2D fixed points); that VR refutes P_fix (it cannot: classical models);
+dimension ≥ 3; the equivalence of the displacement form with F(c) = c (not formalized).
+Expected trouble: S1's descent (Nat/V arithmetic without propext — omega, simp and Nat.mul_assoc are known carriers);
+S2's modulus (y² is 2-Lipschitz on [0,1], products with x).
+Sabotages, with their KIND:
+- (a) the fixed line RATIONAL (f2 = y − (y − ½)/4, terms g_t(y − ½)): the S2 vanishing lemma "g_t = 0 at y for
+  t ≥ 2·fuel(y) + 2" is FALSE at y = ½ (every term equals ε_{t+2} > 0) — CLAIM FALSE (of that lemma), to be refuted in
+  Lean at the concrete t; the theorem P_fix → LLPO untouched.
+- (b) f2 = y − 4·s(y) (slope 4 for ¼): "maps the square into the square" is FALSE — CLAIM FALSE, f2(0,0) = 2, by
+  evaluation in Lean.

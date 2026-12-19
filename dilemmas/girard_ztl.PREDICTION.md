@@ -880,3 +880,13 @@ Sabotages, with their KIND:
   bx-true needed its second argument split), guard GREEN. Sabotage (b), CLAIM FALSE, refuted in Lean exactly on the
   frozen instance (n = 1, L(0,·) = 0, L(1,·) = 1: no triangle is fully labelled; the refutation file itself carries
   propext — a scratch negation, not part of the library). Sabotage (a) belongs to S2, open.
+- Outcome of addendum 49, STAGES S2 + S3 (recorded after the code, 2026-12-19 ~09:55): approximate Brouwer on the
+  square holds on the empty axiom list (VR 0f0689b, VR/Numbers/RealsBrouwer2.lean: UCFun2, boundary, osc, tri_near,
+  afp_near, unshrink, brouwer2 — afp k COMPUTED by the Sperner search; Guard GREEN, 5012 constants; lake build VR
+  VRClassical GREEN). Not at the first attempt: (1) a missing import (qeps_le_one), (2) the final rat_linarith
+  exceeded the recursion depth — split into the lemma unshrink with six atoms. Shape exactly as frozen (shrink
+  ε_{k+2}, labels by the signs of d', label-0 vertex, |f − id| ≤ |d'| + ε_{s+1}). Agda twin QZ 90eaa36, guard GREEN,
+  after: clashing names from an open import; untyped tuples in where-blocks (memory cap); implicit '_' arguments that
+  sent the conversion into the canonical rationals (a 30-minute timeout) — all arguments explicit and a cell lemma
+  over variables I, J: the module checks in about a second. Sabotage (a), PROOF FAILS where predicted: without the
+  shrink, f ≤ 1 and x ≈ 1 do not give f − x < 0 (no certificate for 1 ≤ 0); the claim untouched.

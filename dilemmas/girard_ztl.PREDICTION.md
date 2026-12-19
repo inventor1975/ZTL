@@ -968,3 +968,11 @@ Sabotages, with their KIND:
   c1_n = 1 + (−1)^n·ε_n (a real, equal to 1); f1(c1_n) alternates 0, 1 — not Cauchy at k = 1. To be refuted in Lean.
 - (b) R4 with only the x-equation (drop rEq on2 c2): the proof FAILS at sq_small (no bound on |y² − ½|) — PROOF FAILS;
   no claim about the truth of the weakened statement.
+- Outcome of addendum 51 (recorded after the code, 2026-12-19 15:01): holds on the empty axiom list, all stages at the
+  first attempt. VR 15c3630 (RealsFix2 §5 — appended, the file stays readable: UCFun2.on1/on2, on_respects,
+  isFix2_iff_fixR, fixR_respects, PFixR, llpo_of_fixR; 6 new #print axioms, all []; Guard 5107 constants; lake build VR
+  VRClassical GREEN). Agda QZ 169c2d4 (isFix2-to-fixR / fixR-to-isFix2 as the two directions; 10 Crosswalk rows;
+  tools/guard.sh GREEN). Shape exactly as frozen; the "expected trouble" did not appear. Sabotage (a) CLAIM FALSE as
+  predicted, refuted in Lean on [] (scratch, not in the library, sha256 4d38f2671289547f…): the act stepF (0 on x ≤ 1,
+  1 beyond) along the real wobR (1 ± ε_n alternately) — f1 at dbl N and dbl N + 1 is 1 and 0, not within ε_1.
+  Sabotage (b) NOT RUN: recorded as argued (the only route to |y² − ½| goes through the y-equation), not measured.

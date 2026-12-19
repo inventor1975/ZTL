@@ -935,3 +935,10 @@ Sabotages, with their KIND:
   sha256 fa1eb81e5e173ce7…): (a) the rational line — at y = ½ the tent of every place is ε_{t+2} > 0; (b) slope 4 —
   f2(0) = 2. Measured on the way: rat_linarith on a hypothesis holding the irreducible gt runs without end; chaining
   through qle_trans first and clearing it ends in a second.
+- Outcome of addendum 50, STAGE S4 (recorded after the code, 2026-12-19 14:53): the Agda twin holds (QZ 4451e8f,
+  VR/Numbers/RealsFix2.agda from tools/gen/RealsFix2.agda.in: sq2-descent, sq-half-gap, fixAct, fixAct-maps, cost-right,
+  cost-left, llpo-of-fix2 : PFix2 → LLPO; --safe --without-K --exact-split; Everything.agda; 67 Crosswalk rows, five
+  Lean-only / inlined; tools/guard.sh GREEN). Shape as in Lean. Measured on the way: untyped where-bindings with
+  intLe-of-intEq _ _ left unsolved constraints (fixed by typed bindings with explicit arguments); rc-qeps-anti needs its
+  implicit indices given where the target is a successor of a variable (inversion of vmul hit depth 50); four linear
+  certificates were first written with an inequality in the wrong direction, each refused by HiGHS before Agda saw it.

@@ -872,3 +872,11 @@ Sabotages, with their KIND:
   the "top row = 2" condition of S1 is not available; the CLAIM (approximate Brouwer) is untouched.
 - (b) S1 without the top-row condition: CLAIM FALSE — n = 1, L(0,0) = 0, L(1,0) = 1, L(0,1) = 0, L(1,1) = 1: lower
   {0,1,1}, upper {0,0,1}, no fully labelled triangle; to be refuted in Lean by evaluation.
+- Outcome of addendum 49, STAGE S1 (recorded after the code, 2026-12-19 ~08:53): S1 holds on the empty axiom list
+  (VR a309d96, VR/Numbers/Sperner.lean: tri_parity, cell_eq, total, odd_full, sperner with findI/findJ computed;
+  Guard GREEN, 4943 constants; lake build VR VRClassical GREEN). Not at the first attempt in the axiom sense: the
+  first version compiled but carried propext — MEASURED source: definitions by cases with a wildcard `_` over
+  overlapping patterns (door, full, is1); with every table written out, []. Agda twin QZ 276ad0c (second attempt:
+  bx-true needed its second argument split), guard GREEN. Sabotage (b), CLAIM FALSE, refuted in Lean exactly on the
+  frozen instance (n = 1, L(0,·) = 0, L(1,·) = 1: no triangle is fully labelled; the refutation file itself carries
+  propext — a scratch negation, not part of the library). Sabotage (a) belongs to S2, open.

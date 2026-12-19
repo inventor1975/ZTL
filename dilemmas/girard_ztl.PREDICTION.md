@@ -1010,3 +1010,12 @@ Sabotages, with their KIND:
 - (b) S1 without the top condition (z=n → only 3): CLAIM FALSE — n = 1, bottom (0,0,0)=0, (1,0,0)=1, (0,1,0)=2,
   (1,1,0)=2 and the top copied from the bottom: every other boundary condition holds, the label 3 never occurs, so no
   tetrahedron is fully labelled; to be refuted in Lean by evaluation.
+- Outcome of addendum 52, STAGE S1 (recorded after the code, 2026-12-19 17:03): S1 holds on the empty axiom list
+  (VR 666932f, VR/Numbers/Sperner3.lean: tetra_parity, cube_eq, total3, bot_boundary, odd_full3, sperner3 — 7 #print
+  axioms, all []; Guard 5203 constants; lake build VR VRClassical GREEN). Shape as frozen; the bottom face is literally
+  Sperner's square grid (bot L = cv ∘ L(·,·,0)), odd_full reused. Attempts: two — the first had one rewrite landing on
+  the wrong sum in total3 (fixed by explicit arguments). The cube identity, MEASURED: cancelling the six inner faces
+  as a cycle kept every Bool identity at ≤ 12 variables (4096 cases: 20 s, 0.84 GB). Sabotage (b) CLAIM FALSE as
+  predicted, refuted in Lean on [] by evaluation (scratch, not in the library, sha256 905d7e8891b8d51d…): with the top
+  copied from the bottom all other conditions hold and the parity is false, no tetrahedron full. Sabotage (a) NOT RUN —
+  recorded as argued (PROOF FAILS kind; nothing to evaluate).

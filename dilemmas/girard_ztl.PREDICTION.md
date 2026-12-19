@@ -942,3 +942,29 @@ Sabotages, with their KIND:
   intLe-of-intEq _ _ left unsolved constraints (fixed by typed bindings with explicit arguments); rc-qeps-anti needs its
   implicit indices given where the target is a successor of a variable (inversion of vmul hit depth 50); four linear
   certificates were first written with an inequality in the wrong direction, each refused by HiGHS before Agda saw it.
+
+## Addendum 51, 2026-12-19 14:55 — VR: 2D acts on REAL points, and the cost of addendum 50 for the equation F(c) = c (by the hourly trigger «закрываем дыры»)
+
+Frozen before code. The hole: addendum 50 proved the cost for the DISPLACEMENT form and wrote "the equivalence with
+F(c) = c — not formalized". A reader takes "exact fixed point" to mean F(c) = c as reals; the theorem must say that.
+Shape (VR/Numbers/RealsFix2.lean, appended, or a new RealsFix2R.lean if the file grows past reading):
+- R1 (the extension): for F : UCFun2 and reals c1, c2 with approximants in the unit interval, on1 F c1 c2 hu and
+  on2 F c1 c2 hu are reals: seq n = f1 (c1_n, c2_n) (resp. f2), Cauchy at k from the moduli of c1, c2 at ω k (one N
+  for both: their sum). Same shape as UCFun.onR in 1D.
+- R2 (well-defined on reals): c1 ≈ c1', c2 ≈ c2' (rEq), all approximants in the unit interval ⟹ on1 c ≈ on1 c' and
+  on2 c ≈ on2 c'. So "F(c) = c" is a property of the real point, not of the chosen sequences.
+- R3 (the equivalence): IsFix2 F c1 c2 ⟺ ∃ hu, rEq (on1 F c1 c2 hu) c1 ∧ rEq (on2 F c1 c2 hu) c2. Near-definitional
+  (both say: eventually within ε_k, componentwise; the only work is one N for two components).
+- R4 (the cost for the equation): PFixR — every act mapping the square into the square has a real point with
+  F(c) = c as reals — implies LLPO; via R3 and llpo_of_fix2.
+- R5: the Agda twin.
+Not claimed: the converse (still the fan theorem's territory, not VR's); dimension ≥ 3; real points with approximants
+OUTSIDE the square (the act's modulus speaks only inside).
+Expected trouble: none of substance; the dependent unit hypothesis inside ∃ (Lean: ∃ hu : …, Prop — fine on []);
+in Agda Σ over a function type.
+Sabotages, with their KIND:
+- (a) R1 without the unit hypothesis: "f1 along ANY real pair is a real" is FALSE — CLAIM FALSE. Witness: the act
+  f1 x y = 0 if x ≤ 1, 1 otherwise (a legal UCFun2: its modulus speaks only for x in [0,1], where f1 = 0), f2 = 0;
+  c1_n = 1 + (−1)^n·ε_n (a real, equal to 1); f1(c1_n) alternates 0, 1 — not Cauchy at k = 1. To be refuted in Lean.
+- (b) R4 with only the x-equation (drop rEq on2 c2): the proof FAILS at sq_small (no bound on |y² − ½|) — PROOF FAILS;
+  no claim about the truth of the weakened statement.

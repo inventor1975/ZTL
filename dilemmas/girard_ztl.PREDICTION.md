@@ -1081,3 +1081,10 @@ Sabotages, with their KIND:
   cells) each return the centre cell with labels 0..n in 1.5 s. Boundary, MEASURED: the same search through the VR
   rationals (unary integers) overflows the interpreter's stack (deep recursion in VR.vadd) already at n = 2, N = 4 —
   "computed" holds in the definitional sense (no choice, a total function), not as a practical evaluator. N4 (Agda) open.
+- Outcome of addendum 53, STAGE N4 (recorded after the code, 2026-12-19 18:57): the Agda twins hold (QZ baee418, pushed:
+  VR/Numbers/SpernerN.agda hand-written; VR/Numbers/RealsBrouwerN.agda from tools/gen/RealsBrouwerN.agda.in, two
+  Farkas certificates; Everything.agda, 140 Crosswalk rows, every target resolved; tools/guard.sh GREEN, --safe
+  --without-K --exact-split). Differences of form, not of content: c + 1 + d is written suc (c + d) (Agda's + recurses
+  on the left); add_rcancel becomes a left cancellation; labF shifts the test instead of carrying a start index.
+  Attempts: SpernerN three check rounds, RealsBrouwerN four; the one Agda trap met was with-abstraction rewriting the
+  types of earlier hypotheses (h : neg 0 ≡ false became true ≡ false in the branch) — used directly.

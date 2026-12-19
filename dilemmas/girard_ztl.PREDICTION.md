@@ -923,3 +923,15 @@ Sabotages, with their KIND:
   Lean at the concrete t; the theorem P_fix → LLPO untouched.
 - (b) f2 = y − 4·s(y) (slope 4 for ¼): "maps the square into the square" is FALSE — CLAIM FALSE, f2(0,0) = 2, by
   evaluation in Lean.
+- Outcome of addendum 50, STAGES S1–S3 (recorded after the code, 2026-12-19 ~14:31): the theorem holds on the empty axiom
+  list (VR 7f55ca8, VR/Numbers/RealsFix2.lean: sq2_descent, sq_half_gap, fixAct, fixAct_maps, cost_right, cost_left,
+  llpo_of_fix2 — 16 public theorems on []; Guard GREEN, 5093 constants; lake build VR VRClassical GREEN). Shape exactly as
+  frozen. Attempts: S1 at the first (the descent on VRObj with vr_ring; no Nat lemma, no propext); S2 at the third
+  (qmx had to be made locally irreducible again — whnf timeouts; the modulus's long sums overflowed rat_linarith and
+  were split into close_sub_add / close_mono); S3 at the first. A FALSE statement in the freeze, corrected: "VR has no
+  irrationality of √2 (searched VR/, QZ/VR, QZ/Q)" — QZ HAD it (research/qz/Sqrt2.lean and Q/Sqrt2.agda, 2026-11-28,
+  over the canonical rationals); the search pattern missed it ("sqrt" was searched in VR only). VR's copy on VRObj is
+  still new to VR. Sabotages, both CLAIM FALSE as predicted, refuted in Lean on [] (scratch file, not in the library,
+  sha256 fa1eb81e5e173ce7…): (a) the rational line — at y = ½ the tent of every place is ε_{t+2} > 0; (b) slope 4 —
+  f2(0) = 2. Measured on the way: rat_linarith on a hypothesis holding the irreducible gt runs without end; chaining
+  through qle_trans first and clearing it ends in a second.

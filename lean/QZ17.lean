@@ -35,8 +35,9 @@ projections are closed under everything the lattice of QZ12 does:
                  (1, 0) is a projection that does not commute: not a complex subspace
 
 So everything proved for real projections holds for the complex subspaces the judge uses for Y and for complex
-amplitudes. Not here: a general construction of "times i" for every n (it is given by its four laws; for n = 2 it is
-written out and checked); Hermitian forms as such (the weight is the real ψᵀPψ, which for a projection commuting
+amplitudes. The construction for every n is in QZ17N (2026-12-15; here "times i" is given by its laws, and for
+n = 2 it is written out and checked; the laws used do not include u² = −1, so the results hold for any such u). Not
+here: Hermitian forms as such (the weight is the real ψᵀPψ, which for a projection commuting
 with "times i" is the complex ⟨ψ, Pψ⟩).
 -/
 

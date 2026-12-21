@@ -642,6 +642,12 @@ STANDS = [
         "   worlds consistent with the evidence 8; 'all green' holds in 1, 'all grue' in 1",
         "   clean markings: 0 disagreements over 24; colour dirty: 7 over 12",
         "   flip the date, sample fixed: green detector changes 0/2, grue detector 2/2"]),
+    ("dilemmas/voting.py", [
+        "VOTING DONE",
+        "PREDICTION CHECK: 1 miss(es):",
+        "   'the majority is right each time': REFUTED IF STABLE",
+        "   three trusts and an order: REFUTED IF STABLE",
+        "   k impossible sentences, at most r rejections each: possible iff k*r >= n; 0 exceptions in 81"]),
     ("dilemmas/theseus.py", [
         "ok  step 0: material T (ledger)       structural T (witness re-checked)",
         "ok  step 1: material F (culprit n0)   structural T (witness re-checked)"]),

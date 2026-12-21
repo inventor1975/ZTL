@@ -49,6 +49,7 @@ each on a run; the closing statement; the aphorism if one was earned).
 | Burali-Forti — the set of all ordinals is missing from every universe V_k; the naive definition a PARADOX loop | `burali_forti.py` | measured 2026-11-06 |
 | Diophantine equations — a root is shown (Pell 61, smallest x = 1 766 319 049), an absence is proved (x² = 3y + 2); a theory's consistency polynomial is OPEN on its own ground | `diophantine.py` | measured 2026-11-06 |
 | the quantum stones made runnable (emulator qemu.py) | `quantum.py` | demos |
+| voting paradoxes — the doctrinal paradox and Condorcet's cycle as one shape | `voting.py`, `lean/ZQuota.lean` | measured 2026-12-22; prediction frozen first, 1 miss (V1d) |
 
 *AI participation: designed and written in a dialogue between the curator
 (Vitaly Reznik) and Claude (Anthropic); all fork decisions are the curator's.*

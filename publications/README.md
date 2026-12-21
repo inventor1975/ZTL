@@ -8,7 +8,7 @@ cycle's publications live in the same layout in
 
 | folder | work | latest published |
 |---|---|---|
-| `ztl/` | ZTL — Zero-Trust Logic (preprint) | v2.1.3, [10.5281/zenodo.23648237](https://doi.org/10.5281/zenodo.23648237); concept [21318981](https://doi.org/10.5281/zenodo.21318981) |
+| `ztl/` | ZTL — Zero-Trust Logic (preprint) | v2.1.7, [10.5281/zenodo.24729956](https://doi.org/10.5281/zenodo.24729956); concept [21318981](https://doi.org/10.5281/zenodo.21318981) |
 | `paradox-docket/` | The Paradox Docket | v1.1, [10.5281/zenodo.21916017](https://doi.org/10.5281/zenodo.21916017) |
 | `gettier/` | The Gettier Case File | v1.0, [10.5281/zenodo.21877469](https://doi.org/10.5281/zenodo.21877469) |
 | `pssl/` | A Paradoxical, Self-Referential System of Logics (PSSL) | v1.1.0, [10.5281/zenodo.21455696](https://doi.org/10.5281/zenodo.21455696) |

@@ -62,7 +62,8 @@ JOBS = {"fan": (*FAN, "ZBridgeFan"),
         "min": (ABP, "min(a*q, 10) + b*q - p", "q", ["-4", "4"], "ZBridgeMin")}
 for i in expect:
     JOBS[f"rand{i}"] = (laws[i][0], laws[i][1], "q", ["-4", "4"], f"ZBridgeRand{i}")
-with ThreadPoolExecutor(max_workers=max(2, min(12, (os.cpu_count() or 4) // 2))) as pool:
+# ZTL_JOBS caps this pool too: 12 `lean` at once passed a 3 GB cap and stopped the whole suite (MEASURED 2026-12-22).
+with ThreadPoolExecutor(max_workers=max(2, min(12, int(os.environ.get("ZTL_JOBS", "12")), (os.cpu_count() or 4) // 2))) as pool:
     import time as _time
     _T = {}
 

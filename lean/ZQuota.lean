@@ -17,7 +17,8 @@ Proved here, for any number of voters and sentences, on the empty axiom list:
    Bell inequality of Abramsky and Hardy: an electorate IS a joint table, so no electorate passes that bound; a Bell
    pair does (QZ `calib/voting_qz.py`: 2 + √2 against 3).
 4. `coalition` — a rule on ballots that preserves "and", keeps the all-yes ballot and refuses the all-no one is
-   "yes iff everyone in C says yes", for a non-empty coalition C.
+   "yes iff everyone in C says yes", for a non-empty coalition C. `issue_by_issue`: the same from three separate rules
+   for `p`, `q` and "both" that never contradict one another; that the rules coincide is derived.
 
 Not new mathematics: List and Pettit 2002, Dietrich and List 2007 (quota rules), Abramsky and Hardy 2012; item 4 is the
 finite case of "a filter is principal". Prediction frozen first: `dilemmas/voting.PREDICTION.md` (2dc32e4).
@@ -368,6 +369,35 @@ theorem coalition (n : Nat) (f : List Bool → Bool)
       rw [covers_nobody C _ h, hF] at h1
       exact Bool.noConfusion h1
 
+theorem and_true_right (a : Bool) : (a && true) = a := by cases a <;> rfl
+
+theorem meet_allT_right : ∀ b : List Bool, meet b (allSay true (size b)) = b
+  | [] => rfl
+  | x :: xs => by
+      show (x && true) :: meet xs (allSay true (size xs)) = x :: xs
+      rw [and_true_right, meet_allT_right xs]
+
+/-- **Issue by issue.** Three rules, one for `p`, one for `q`, one for "both", each reading only its own ballot. If the
+answer on "both" is always the "and" of the answers on `p` and on `q`, and a unanimous vote is respected, the three
+rules are ONE rule, and it is a coalition. That they coincide is derived, not assumed. -/
+theorem issue_by_issue (n : Nat) (fp fq fr : List Bool → Bool)
+    (h : ∀ b c, size b = n → size c = n → fr (meet b c) = (fp b && fq c))
+    (hp : fp (allSay true n) = true) (hq : fq (allSay true n) = true) (h0 : fp (allSay false n) = false) :
+    ∃ C, size C = n ∧ hasMember C = true ∧
+      ∀ b, size b = n → fp b = covers C b ∧ fq b = covers C b ∧ fr b = covers C b := by
+  have ep : ∀ b, size b = n → fr b = fp b := by
+    intro b hb
+    have e := h b (allSay true n) hb (size_allSay true n)
+    rw [hq, and_true_right, ← hb, meet_allT_right] at e; exact e
+  have eq : ∀ b, size b = n → fr b = fq b := by
+    intro b hb
+    have e := h (allSay true n) b (size_allSay true n) hb
+    rw [hp, ← hb, meet_allT] at e; exact e
+  obtain ⟨C, hC, hm, hf⟩ := coalition n fr
+    (fun b c hb hc => by rw [ep b hb, eq c hc]; exact h b c hb hc)
+    ((ep _ (size_allSay true n)).trans hp) ((ep _ (size_allSay false n)).trans h0)
+  exact ⟨C, hC, hm, fun b hb => ⟨(ep b hb).symm.trans (hf b hb), (eq b hb).symm.trans (hf b hb), hf b hb⟩⟩
+
 end ZQuota
 
 #print axioms ZQuota.quota_witness
@@ -378,3 +408,4 @@ end ZQuota
 #print axioms ZQuota.cycle
 #print axioms ZQuota.logical_bell
 #print axioms ZQuota.coalition
+#print axioms ZQuota.issue_by_issue

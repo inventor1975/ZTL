@@ -314,6 +314,7 @@ STANDS = [
                                  "несёт канонические байты и отпечаток"]),
     ("test_zfl.py", ["ZFL FOUNDATION GREEN"]),
     ("test_zfl_laws_closed.py", ["ZFL LAWS AND UNCHECKABLE GREEN — 37 checks"]),   # 2026-12-09: laws in degrees; uncheckable
+    ("test_zfl_choice.py", ["ZFL CHOICE GREEN — 28 checks"]),   # 2026-12-22: OPEN for want of a choice, not of a check
     ("zfldoc.py", ["ZFL DOC GREEN",
                    "every code the validator raises is documented"]),
     # DROPPED 2026-09-13: tool/test_zfl2.py (its docket cross-check moved to the

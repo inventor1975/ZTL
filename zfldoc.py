@@ -121,6 +121,8 @@ CODE_HELP = {
               "статус не verified и не unverified, или проверенный закон без основания"),
     "E_UNCHECKABLE": ("'no check possible any more' on a statement that is not unverified",
                       "«проверить уже нельзя» у утверждения, которое не unverified"),
+    "E_CHOICE": ("'chosen, not checked' on a statement that is not unverified, or together with 'no check possible any more'",
+                 "«выбирают, а не проверяют» у утверждения, которое не unverified, или вместе с «проверить уже нельзя»"),
     "E_COMPARE_ROW": ("a comparison row that leads back to itself, or a statement definition leaning on a comparison row",
                       "строка-сравнение, ведущая сама к себе, или определение-высказывание, опирающееся на строку-сравнение"),
     "E_TYPE_EQ": ("a statement set equal to a number with `=` — no reading makes a truth value equal to a number",
@@ -823,6 +825,10 @@ REPORT_HELP = {
                      "парадокс, опровергнутое или истекшее основание или строка «проверить уже нельзя», которую не "
                      "обойти никакой оставшейся проверкой, — поэтому никакая будущая проверка его не погасит"),
     "judge.unredeemable": ("the rows that make the claim unredeemable", "строки, из-за которых утверждение непогашаемо"),
+    "judge.choice": ("rows that are a choice to make, not a fact to check, and the answer under each choice, the other rows "
+                     "as marked (no answers are given past the cap on their number)",
+                     "строки, которые выбирают, а не проверяют, и ответ при каждом выборе, остальные строки — как "
+                     "помечены (при слишком большом числе таких строк ответы не даются)"),
     "judge.search_not_proof": ("rows marked verified on a search that found nothing: read as unverified, since a "
                                "search proves no 'none'",
                                "строки, помеченные проверенными по поиску, который ничего не нашёл: читаются как "
@@ -912,7 +918,7 @@ REPORT_HELP = {
 }
 
 REPORT_ORDER = ["judge", "judge.why", "judge.classical_safe", "judge.credit", "judge.unredeemable",
-                "judge.search_not_proof", "judge.chance", "what_to_check", "check_plan", "passport", "passport_rows",
+                "judge.search_not_proof", "judge.chance", "judge.choice", "what_to_check", "check_plan", "passport", "passport_rows",
                 "numeric", "numeric.verdict", "numeric.grade", "numeric.unverified", "numeric.comparisons",
                 "numeric.polarity", "numeric.missing", "numeric.roots_left", "numeric.joint", "numeric.joint_note", "numeric.implicit",
                 "numeric.system", "bounds", "epoch", "ledger", "receipt", "on_stipulation", "demoted_grounds", "sets", "degree"]

@@ -441,6 +441,30 @@ COLUMNS = [
                                            "кредит назавжди"),
         "he": ("אין עוד אפשרות לבדוק", "שום דבר כבר לא יכול לבדוק זאת: טענה שנשענת על כך נשארת באשראי לתמיד"),
     },
+    {
+        # A CHOICE, NOT A FACT (2026-12-22, the curator: "иногда потому, что мы в приборе что-то не сделали" ... "Да,
+        # добавь"). MEASURED on dilemmas/between.py: "the universe is Goedel's L" was laid as an unverified statement and
+        # the judge sent the reader to verify it, though nobody can check it: it is a stipulation, like the rules of a
+        # game. The row stays unverified and the disposition does not move; the report names the row apart, does not send
+        # it to be checked, and gives the answer under each choice.
+        "key": "choice", "type": "bool", "required": False, "advanced": True,
+        "default": False,
+        "en": ("chosen, not checked",
+               "this is a choice to make (which rules, which universe, which meaning of a word), not a fact to check: "
+               "the report gives the answer under each choice; only on an unverified statement"),
+        "ru": ("выбирают, а не проверяют",
+               "это выбор (какие правила, какой мир, какое значение слова), а не факт: проверять нечего, отчёт даёт "
+               "ответ при каждом выборе; только для непроверенного утверждения"),
+        "de": ("gewählt, nicht geprüft", "dies ist eine Wahl (welche Regeln, welche Bedeutung), keine Tatsache: der "
+                                         "Bericht gibt die Antwort für jede Wahl"),
+        "fr": ("choisi, non vérifié", "c'est un choix (quelles règles, quel sens), pas un fait : le rapport donne la "
+                                      "réponse pour chaque choix"),
+        "es": ("se elige, no se comprueba", "es una elección (qué reglas, qué sentido), no un hecho: el informe da la "
+                                            "respuesta para cada elección"),
+        "uk": ("обирають, а не перевіряють", "це вибір (які правила, яке значення), а не факт: звіт дає відповідь для "
+                                             "кожного вибору"),
+        "he": ("נבחר, לא נבדק", "זו בחירה (אילו כללים, איזו משמעות), לא עובדה: הדוח נותן את התשובה לכל בחירה"),
+    },
 ]
 
 DOC_FIELDS = [
@@ -902,7 +926,7 @@ def coerce(doc):
         for k, v in r.items():
             if k in ("sample", "convention"):
                 row[k] = bool(v)
-            elif k == "uncheckable":
+            elif k in ("uncheckable", "choice"):
                 row[k] = v if isinstance(v, bool) else str(v).strip().lower() in ("true", "yes", "1")
             elif k in ("value", "degree") and isinstance(v, (list, tuple)) and len(v) == 2 \
                     and all(isinstance(e, (int, float, str)) and not isinstance(e, bool) for e in v):
@@ -1133,6 +1157,11 @@ def validate(doc):
             issues.append(_issue("error", "E_UNCHECKABLE", f"{at} / uncheckable",
                                  "'no check possible any more' is said of an UNVERIFIED statement: a checked one needs "
                                  "no check, and a defined one is settled by its ground"))
+        if r.get("choice") and ((r.get("status") or "").strip() != "unverified" or r.get("uncheckable")):
+            issues.append(_issue("error", "E_CHOICE", f"{at} / choice",
+                                 "'chosen, not checked' is said of an UNVERIFIED statement still to be chosen, and not "
+                                 "together with 'no check possible any more': once the choice is made, mark the row "
+                                 "verified or refuted and name the choice as its ground"))
         status = (r.get("status") or "").strip()
         if status not in STATUSES:
             issues.append(_issue("error", "E_STATUS", f"{at} / status",
@@ -3096,12 +3125,30 @@ def run(doc, ground_registry=None):
                                       "settles it; the probability is in the degree section, and only the observed "
                                       "outcome (the row then verified or refuted, without a degree) makes it T or F")
         _closed = sorted(n for n in r["unverified"] if n in _byn and _byn[n].get("uncheckable"))
-        _checkable = sorted(set(r["unverified"]) - set(_chance) - set(_closed))
+        _choice = sorted(n for n in r["unverified"] if n in _byn and _byn[n].get("choice"))
+        _checkable = sorted(set(r["unverified"]) - set(_chance) - set(_closed) - set(_choice))
+        if _choice:
+            # A CHOICE IS NOT A CHECK (2026-12-22): the disposition stays as the core computed it; the answer under each
+            # choice is the judge's own, the other rows as they are marked. Above the cap nothing is claimed.
+            _cb = resolved_marking(rows)
+            _cf = inline_definitions(claim, rows) or claim
+            _ch = {"rows": _choice}
+            if len(_choice) <= CLOSED_CAP:
+                _ch["answers"] = [
+                    {"choice": dict(zip(_choice, v)),
+                     "disposition": judge(_cf, dict(_cb, **dict(zip(_choice, v))), search=ZFL_SEARCH_CONFLICTS)["disposition"]}
+                    for v in itertools.product(("T", "F"), repeat=len(_choice))]
+            report["judge"]["choice"] = _ch
+            report["judge"]["why"] = ((report["judge"].get("why") or "") + ("; " if report["judge"].get("why")
+                                      else "") + f"{_choice} is a choice to make, not a fact to check" + (
+                                      ": " + ", ".join(" & ".join(k if x == "T" else f"~{k}" for k, x in a["choice"].items())
+                                                       + f" gives {a['disposition']}" for a in _ch["answers"])
+                                      if "answers" in _ch else ""))
         if _closed:
             report["judge"]["why"] = ((report["judge"].get("why") or "") + ("; " if report["judge"].get("why")
                                       else "") + f"{_closed} can no longer be checked: what rests on them stays on "
                                       "credit for good")
-        if _chance or _closed:
+        if _chance or _closed or _choice:
             # the core's reason names every Z input to verify; a chance row is not one to verify, nor a closed one
             _w = report["judge"].get("why") or ""
             _w = _w.replace(f"verify {sorted(r['unverified'])} (it could still turn either way)",
@@ -3109,8 +3156,8 @@ def run(doc, ground_registry=None):
                             else "no check settles it")
             report["judge"]["why"] = _w.replace(f"check {sorted(r['unverified'])} (", f"check {_checkable} (")
         if _checkable:
-            report["what_to_check"] = what_to_check(claim, resolved_marking(rows), _checkable, hold=_chance)
-            _cp = check_plan(claim, resolved_marking(rows), _checkable, rows, hold=_chance)
+            report["what_to_check"] = what_to_check(claim, resolved_marking(rows), _checkable, hold=sorted(_chance + _choice))
+            _cp = check_plan(claim, resolved_marking(rows), _checkable, rows, hold=sorted(_chance + _choice))
             if _cp is not None:
                 report["check_plan"] = _cp
         # The grade stands as the core computed it; what the marking could
@@ -3119,13 +3166,14 @@ def run(doc, ground_registry=None):
         # A CLOSED INPUT makes the claim unredeemable only if no check still possible can settle it: `g | h` with g
         # closed is still earned by checking h true, `g & h` still refuted by h false. Every outcome of the checkable
         # inputs is tried (at most CLOSED_CAP of them, 2^k judges); above the cap nothing is claimed.
-        if _closed and len(_checkable) <= CLOSED_CAP:
+        _movable = sorted(_checkable + _choice)                 # a choice still to be made can settle the claim too
+        if _closed and len(_movable) <= CLOSED_CAP:
             _base = resolved_marking(rows)
             _f = inline_definitions(claim, rows) or claim
             def _settles(vals):
-                m = dict(_base, **dict(zip(_checkable, vals)))
+                m = dict(_base, **dict(zip(_movable, vals)))
                 return judge(_f, m, search=ZFL_SEARCH_CONFLICTS)["disposition"].startswith(("EARNED", "REFUTED"))
-            if not any(_settles(v) for v in itertools.product(("T", "F"), repeat=len(_checkable))):
+            if not any(_settles(v) for v in itertools.product(("T", "F"), repeat=len(_movable))):
                 touched = sorted(set(touched) | set(_closed))
         if touched and r["grade"] == "until-verification":
             report["judge"]["credit"] = "UNREDEEMABLE"

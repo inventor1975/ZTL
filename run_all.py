@@ -646,6 +646,8 @@ STANDS = [
         "VOTING DONE",
         "PREDICTION CHECK: 1 miss(es):",
         "   'the majority is right each time': REFUTED IF STABLE",
+        "   the majority is right on all three, the law not laid: OPEN; the law laid and grounded: REFUTED IF STABLE",
+        "   no answer, not needed today: EARNED; no answer, needed today: REFUTED; an answer on unchecked facts: OPEN / OPEN",
         "   three trusts and an order: REFUTED IF STABLE",
         "   k impossible sentences, at most r rejections each: possible iff k*r >= n; 0 exceptions in 81"]),
     ("dilemmas/theseus.py", [

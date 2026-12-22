@@ -87,7 +87,7 @@ def _task(job):
 def _measure_all():
     jobs = [("r", s, None) for s in SEEDS] + [("q", s, None) for s in SEEDS] + \
         [("roots", s, row[:3]) for row in ROOT_ROWS for s in SEEDS] + [("t", s, None) for s in SEEDS]
-    workers = min(len(jobs), os.cpu_count() or 4)
+    workers = min(len(jobs), os.cpu_count() or 4, int(os.environ.get("ZTL_JOBS", "32")))
     if os.environ.get("ZTL_SUITE"):           # inside run_all: a modest share — the suite fills the machine
         workers = min(workers, 10)
     with ProcessPoolExecutor(max_workers=workers) as ex:

@@ -183,7 +183,7 @@ if __name__ == "__main__":
     mats = [random_matrix(rnd) for _ in range(N)]
 
     from concurrent.futures import ProcessPoolExecutor
-    workers = min(os.cpu_count() or 1, 32)
+    workers = min(os.cpu_count() or 1, int(os.environ.get("ZTL_JOBS", "32")))
     chunk = max(1, (N + workers - 1) // workers)
     chunks = [mats[i:i + chunk] for i in range(0, N, chunk)]
     computed = []

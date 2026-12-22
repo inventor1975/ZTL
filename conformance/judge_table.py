@@ -316,7 +316,7 @@ def main():
         if a == "--jobs" and i + 1 < len(sys.argv):
             jobs = int(sys.argv[i + 1])
     if jobs <= 0:
-        jobs = min(32, os.cpu_count() or 1)
+        jobs = min(int(os.environ.get("ZTL_JOBS", "32")), os.cpu_count() or 1)
     if "--emit" in sys.argv:                    # used by `against`
         fp, census, rare, total, codes, classes = sweep(jobs)
         print(json.dumps({"fingerprint": fp, "census": census,

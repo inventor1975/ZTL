@@ -91,6 +91,31 @@ def sec1_court():
           f"with a declared list of accepted grounds that has no ballots: {held}")
 
 
+def sec1b_grounds():
+    """Added after the run, on the curator's question "did you lay the ZFL right?" (2026-12-22). Not predicted.
+    In COURT the row mn reads "must not pay" as "not both". That step is the LAW, a premise of its own, and the
+    document had it inside the meaning of a row. Here it is laid as a row."""
+    print("-" * 72)
+    print("V1+. THE GROUND THAT WAS MISSING — 'must not pay' means 'not both' only by the law")
+    rows = [open_row("p", "there was a contract"), open_row("q", "it was breached"), open_row("r", "must pay"),
+            ballot_row("mp", "the majority said p"), ballot_row("mq", "the majority said q"),
+            ballot_row("mr", "the majority said: must not pay")]
+    trusts = "(mp -> p) & (mq -> q) & (mr -> ~r)"
+    bare = disposition(rows, trusts)
+    law = {"name": "d", "means": "the law: pay exactly when p and q", "status": "verified", "ground": "statute"}
+    full = disposition(rows + [law], f"{trusts} & d & (d -> (r <-> (p & q)))")
+    print(f"   the majority is right on all three, the law not laid: {bare}; the law laid and grounded: {full}")
+    # "No answer" is honest: honest = what is asserted has a ground (a definition, the author's); needed = today.
+    claim = "(need -> ans) & (ans -> (gp & gq))"
+    g = [open_row("gp", "'contract' is grounded in fact"), open_row("gq", "'breach' is grounded in fact")]
+
+    def row(name, yes):
+        return {"name": name, "means": name, "status": "verified" if yes else "refuted", "ground": "minutes"}
+    got = {(a, n): disposition(g + [row("ans", a), row("need", n)], claim) for a in (0, 1) for n in (0, 1)}
+    print(f"   no answer, not needed today: {got[0, 0]}; no answer, needed today: {got[0, 1]}; "
+          f"an answer on unchecked facts: {got[1, 0]} / {got[1, 1]}")
+
+
 def sec2_cycle():
     print("-" * 72)
     print("V2. CONDORCET — the same document shape")
@@ -180,6 +205,7 @@ def sec3_counting():
 
 if __name__ == "__main__":
     sec1_court()
+    sec1b_grounds()
     sec2_cycle()
     sec3_counting()
     print("-" * 72)

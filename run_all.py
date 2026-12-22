@@ -651,6 +651,32 @@ STANDS = [
         "   no answer, not needed today: EARNED; no answer, needed today: REFUTED; an answer on unchecked facts: OPEN / OPEN",
         "   three trusts and an order: REFUTED IF STABLE",
         "   k impossible sentences, at most r rejections each: possible iff k*r >= n; 0 exceptions in 81"]),
+    ("dilemmas/wason.py", [
+        "WASON DONE",
+        "PREDICTION CHECK: 0 miss(es)",
+        "   the four cards at once: OPEN; the rule holds in 4 of 16 ways the hidden sides may be",
+        "odd ones: 0",
+        "   [W4c] as predicted: with NOT, 15 of 24 still take A and 4"]),
+    ("dilemmas/way_out.py", [
+        "WAY OUT DONE",
+        "PREDICTION CHECK: 0 miss(es)",
+        "   [S2b] as predicted: called verified with no ground: accepted False, ['E_NOGROUND']",
+        "   [S8c] as predicted: em not taken, as in VR"]),
+    ("dilemmas/between.py", [
+        "BETWEEN DONE",
+        "PREDICTION CHECK: 0 miss(es)",
+        "   [B2b] as predicted: the same, mazes answered by the excluded middle and choice",
+        "   [B3b] as predicted: the same with the mazes answered"]),
+    ("dilemmas/ceiling.py", [
+        "CEILING DONE",
+        "PREDICTION CHECK: 0 miss(es)",
+        "   3000 random claims, all completions of each: settled T 948, F 623, open 1429; the judge differs in 0",
+        "under L REFUTED, under Cohen's extension EARNED"]),
+    ("dilemmas/finite_plan.py", [
+        "FINITE PLAN DONE",
+        "PREDICTION CHECK: 0 miss(es)",
+        "   [P1] as predicted: the test, the room, the list, no room beside the list",
+        "   [P3] as predicted: the free part together with the places"]),
     ("dilemmas/theseus.py", [
         "ok  step 0: material T (ledger)       structural T (witness re-checked)",
         "ok  step 1: material F (culprit n0)   structural T (witness re-checked)"]),

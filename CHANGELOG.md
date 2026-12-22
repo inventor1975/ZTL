@@ -2,6 +2,14 @@
 
 Changes to what a client of `ztljudge` receives. Announced here before anything is retired.
 
+## 2026-12-22 — "chosen, not checked": OPEN for want of a choice (ZFL)
+
+- A row may carry `choice: true` (only on an `unverified` statement): it is a choice to make (which rules, which universe,
+  which meaning of a word), not a fact to check. The disposition does not move. The report no longer sends the reader to
+  verify such a row; `judge.choice` names it and gives the disposition under each choice, the other rows as marked.
+- `E_CHOICE`: the flag on a row that is not `unverified`, or together with `uncheckable`.
+- Documents without the flag are judged as before. In the repository; the public API is updated separately.
+
 ## 2026-12-17 — comparisons that share quantities are read together (numeric floor)
 
 - `(dA < dB) & (dB < dC) & (dC < dA)` over verified boxes was `OPEN` with "it could still turn either way", though no

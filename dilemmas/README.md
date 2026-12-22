@@ -50,6 +50,10 @@ each on a run; the closing statement; the aphorism if one was earned).
 | Diophantine equations — a root is shown (Pell 61, smallest x = 1 766 319 049), an absence is proved (x² = 3y + 2); a theory's consistency polynomial is OPEN on its own ground | `diophantine.py` | measured 2026-11-06 |
 | the quantum stones made runnable (emulator qemu.py) | `quantum.py` | demos |
 | voting paradoxes — the doctrinal paradox and Condorcet's cycle as one shape | `voting.py`, `lean/ZQuota.lean` | measured 2026-12-22; prediction frozen first, 1 miss (V1d) |
+| Wason's four cards — which cards each reading of the rule asks for; no truth-functional reading asks for an odd number | `wason.py`, `lean/ZCards.lean` | measured 2026-12-22; prediction frozen first, 0 misses |
+| a way out of a box — must it have a principle that can be presented? every reading; it turns on the excluded middle | `way_out.py` | measured 2026-12-22; prediction frozen first, 0 misses |
+| an infinity in between — the continuum hypothesis by how the part is given (facts: VR) | `between.py`, `finite_plan.py` | measured 2026-12-22; predictions frozen first, 0 misses |
+| "unsolved, hence false or without a subject" — refuted; what is a theorem is the ceiling for the laying | `ceiling.py`, `lean/ZStableCeiling.lean` | measured 2026-12-22; prediction frozen first, 0 misses |
 
 *AI participation: designed and written in a dialogue between the curator
 (Vitaly Reznik) and Claude (Anthropic); all fork decisions are the curator's.*

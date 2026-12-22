@@ -15,6 +15,7 @@ Run:  python3 dilemmas/chance.py
 """
 import itertools
 import math
+import zlib
 from fractions import Fraction as Q
 
 from way_out import MISSES, check, dirty, judged, yes
@@ -89,11 +90,36 @@ def judge():
           dirty("nocause", "the difference has no cause at all")], f"({law}) -> nocause", "OPEN")
 
 
+def rule30(n):
+    """The centre column of Wolfram's rule 30: one line, started from a single 1."""
+    cells, out = 1, []
+    for t in range(n):
+        out.append(cells >> t & 1)
+        cells ^= cells << 1 | cells << 2
+    return out
+
+
+def foam(n=60000):
+    """Added AFTER the first run (the curator, 16:00: an algorithm that computes itself, unpredictable from inside). Not a prediction."""
+    print("R. A RULE THAT LOOKS LIKE CHANCE, IN THE BELL GAME")
+    f = rule30(n)
+    packed = bytes(sum(f[i + j] << j for j in range(8)) for i in range(0, n - 7, 8))
+    print(f"   rule 30, {n} digits: ones {sum(f) / n:.4f}; {len(packed)} bytes, compressed {len(zlib.compress(packed, 9))};"
+          f" a second run gives the same: {rule30(3000) == f[:3000]}")
+    won = lambda a, b, x, y: (a ^ b) == (x & y)
+    best = [e for e in itertools.product((0, 1), repeat=4) if sum(won(e[x], e[2 + y], x, y) for x in (0, 1) for y in (0, 1)) == 3]
+    rounds = [f[i:i + 6] for i in range(0, n - 5, 6)]           # three digits pick an envelope, one is left out, two ask
+    free = sum(won((e := best[r[0] + 2 * r[1] + 4 * r[2]])[r[4]], e[2 + r[5]], r[4], r[5]) for r in rounds)
+    told = sum(won(r[0], r[0] ^ (r[4] & r[5]), r[4], r[5]) for r in rounds)
+    print(f"   it writes the best envelopes, other digits ask: {free} of {len(rounds)} won; it knows the questions beforehand: {told} of {len(rounds)}")
+
+
 def main():
     records()
     games()
     judge()
     after()
+    foam()
     print("-" * 72)
     print(f"PREDICTION CHECK: {len(MISSES)} miss(es)" + "".join("\n   " + m for m in MISSES))
     print("CHANCE DONE")

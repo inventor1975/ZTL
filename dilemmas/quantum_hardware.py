@@ -27,6 +27,14 @@ about quantum mechanics (both circuits are textbook).  The point is that
 the "theatre" of qemu.py becomes real: genuine fresh bits, genuine
 entanglement.
 
+CORRECTION (2026-12-22): "genuine" and "real" randomness, here and below,
+are the words of 2026-07-17 and claim more than these two circuits show.
+Bits of one qubit, and a singlet measured in ONE direction, can be
+imitated by answers written beforehand (`envelopes_fit_every_record`,
+lean/ZUnwritten.lean).  Only a game like CHSH says more, and only if the
+questions are free and the sides do not influence each other.  The
+measured numbers stand; the word for them was too strong.
+
 MEASURED on real hardware (IBM ibm_fez, 156-qubit superconducting
 processor, 2026-07-17, 4096 shots each):
   ¬N=N fresh bits:  0 -> 0.504, 1 -> 0.496 — a fair coin, GENUINE quantum

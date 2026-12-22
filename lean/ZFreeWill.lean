@@ -9,7 +9,8 @@ Two sides share a pair. The first is asked a LINE of the Mermin–Peres square (
 
 1. `no_rule`: no rule gives each side's answer from the past and its own choice alone, for all the choices.
 2. `line_first`, `cell_first`: a rule exists in each order of time, the later side answering with a view of the earlier choice.
-3. `rule_knows_who_was_first`: whatever rules are taken for the two orders, some answer differs between them.
+3. `rule_knows_who_was_first`: whatever rules are taken for the two orders, some answer differs between them;
+   `no_stable_rule`: so no rule gives the same answers whoever was first.
 4. `one_freedom_line`, `one_freedom_cell`: if the past fixes either choice, a rule without order exists.
 
 ASSUMED, not proved here: Spin and Twin (quantum theory; the QZ judge checks them exactly); that no choice is fixed by the past.
@@ -171,6 +172,12 @@ theorem rule_knows_who_was_first (R S : Rule) (hR : LineFirst R) (hS : CellFirst
     rw [hS (.row .x) l (on l j), ← e l j, ← twin l j]
     exact hR l (on l j) (on l .x) j
 
+/-- **No rule is stable.** One rule giving the same answers whoever was first, with Spin and Twin kept, is impossible. -/
+theorem no_stable_rule (R : Rule) (hl : LineFirst R) (hc : CellFirst R) (spin : Spin R) (twin : Twin R) : False :=
+  match rule_knows_who_was_first R R hl hc spin twin with
+  | .inl ⟨_, _, _, n⟩ => n rfl
+  | .inr ⟨_, _, n⟩ => n rfl
+
 /-! ## 4. One freedom is not enough -/
 
 /-- The past fixes the LINE: answers from each side's own choice alone are possible for every cell. -/
@@ -202,5 +209,6 @@ end ZFreeWill
 #print axioms ZFreeWill.line_first
 #print axioms ZFreeWill.cell_first
 #print axioms ZFreeWill.rule_knows_who_was_first
+#print axioms ZFreeWill.no_stable_rule
 #print axioms ZFreeWill.one_freedom_cell
 #print axioms ZFreeWill.one_freedom_line

@@ -21,3 +21,13 @@ Facts used, with their grounds: VR `SetsOp/Ordinal.lean` (`ord_not_enumerable`: 
   house it is a convention, true by its definition, and proves nothing about the world.
 - S6b. "To count" taken separately, as ZFC does: claim counts -> presented, both dirty: OPEN [0.6].
 - S7. The package S1 & not S3 & not S5: EARNED [0.95]; with w added: OPEN, and w is the only named check [0.85].
+
+## Addendum, 2026-12-22, after S1-S7 ran with 0 misses and BEFORE the second run
+The run could not catch a fault of the laying: S4 marked w "no check possible any more", and that is too strong. The rule of the language
+description "is there a hidden premise?" finds one: the excluded middle and choice (em), which ZFC takes and VR does not. So w splits:
+w1 = some principle, the language not fixed; w2 = one numbered language, but which texts are good is not recognisable.
+- S8a. w1 dirty, no mark: OPEN, no UNREDEEMABLE [0.95].
+- S8b. Law (em & w2) -> l (proof: with em each good number gives an ordinal, each bad one gives zero, so there is a list), l refuted.
+  With em taken (verified, ground zfc): ((em & w2) -> l) -> ~w2: EARNED IF STABLE [0.8].
+- S8c. The same with em dirty, as in VR: not earned, em named among the checks [0.9]; disposition OPEN [0.55] or ON CREDIT [0.4].
+S4 stays in the stand as run, called a fault of the laying.

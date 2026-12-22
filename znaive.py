@@ -9,7 +9,7 @@ in one of three ways:
   list   {"list": [a, b]}           — extensional, closed: a and b are in,
                                       every other name is out (F);
   data   {"data": {"a": "T", "b": "Z"}} — given cell by cell; an unlisted cell
-                                      is UNKNOWN (Z, an unverified input);
+                                      is UNKNOWN (Z, a dirty input);
   abs    {"abs": φ}                 — by a property: {x : φ}, with NO
                                       restriction on φ (it may mention the set
                                       being defined, x ∈ x, anything).
@@ -414,7 +414,7 @@ def _rand_universe(rng):
 
 def full_models(sysm, lfp, cap=10):
     """Every classical (two-valued) valuation that is a fixed point of the system, with the
-    unverified inputs (cells given as Z) read freely. None if too many free cells."""
+    dirty inputs (cells given as Z) read freely. None if too many free cells."""
     free = sorted(c for c, v in lfp.items() if v in (Z, N))
     if len(free) > cap:
         return None

@@ -1,7 +1,7 @@
 ZTL — the theorem inventory
 ============================================================
 
-6021 theorems across 297 modules, all on the empty axiom list.
+6298 theorems across 316 modules, all on the empty axiom list.
 
 Every theorem below is machine-checked by the Lean 4 kernel
 on the EMPTY axiom list (no Classical.choice, no Quot.sound,
@@ -195,7 +195,7 @@ inventory/axiom_audit.py, which re-checks every line in CI.
     V.engines_agree
 
 ## ZSets.lean  (17)
-     — sets with unverified elements (membership, {Z} vs {Z,Z})
+     — sets with dirty elements (membership, {Z} vs {Z,Z})
     V.zorZ
     V.zorF
     V.zandXF
@@ -503,7 +503,7 @@ inventory/axiom_audit.py, which re-checks every line in CI.
     Signature.signature
 
 ## ZEq.lean  (9)
-     — first-order identity: reflexivity earned (Z on an unverified reference), Leibniz salva-veritate-not-salva-Z
+     — first-order identity: reflexivity earned (Z on a dirty reference), Leibniz salva-veritate-not-salva-Z
     ZEq.refl_ground
     ZEq.refl_marked
     ZEq.refl_not_free
@@ -1416,6 +1416,160 @@ inventory/axiom_audit.py, which re-checks every line in CI.
     ZOrigin.T_second
     ZOrigin.birth_order
 
+## ZCeiling.lean  (28)
+    ZCeiling.cg2
+    ZCeiling.rd_rn
+    ZCeiling.clEval_rn
+    ZCeiling.clEval_congr
+    ZCeiling.rn_congr
+    ZCeiling.rn_rn
+    ZCeiling.half_dbl
+    ZCeiling.half_dbl1
+    ZCeiling.par_dbl
+    ZCeiling.par_dbl1
+    ZCeiling.mix_l
+    ZCeiling.mix_r
+    ZCeiling.back_l
+    ZCeiling.back_r
+    ZCeiling.rn_ap
+    ZCeiling.any2
+    ZCeiling.and3
+    ZCeiling.not_t
+    ZCeiling.comb_ok
+    ZCeiling.pick_ok
+    ZCeiling.atom_ok
+    ZCeiling.realize_bin
+    ZCeiling.realize
+    ZCeiling.to_apart
+    ZCeiling.earned_ceiling
+    ZCeiling.refuted_ceiling
+    ZCeiling.earned_attains
+    ZCeiling.stable_takes_credit
+
+## ZLiar.lean  (12)
+    V.liar_step_t
+    V.liar_step_f
+    V.liar_step_n
+    V.liar_fixed
+    V.liar_never_true
+    V.liar_never_false
+    V.truthteller_true
+    V.truthteller_false
+    V.strong_step_t
+    V.strong_step_f
+    V.strong_step_n
+    V.strong_liar_false
+
+## ZLawvere.lean  (9)
+    ZLawvere.lawvere
+    ZLawvere.cantor
+    ZLawvere.ztl_table_no_fixed
+    ZLawvere.ztl_table_no_selfref
+    ZLawvere.ztl_liar_witness
+    ZLawvere.bool_no_selfref
+    ZLawvere.phase_neg_fixed
+    ZLawvere.phase_neg_only_n
+    ZLawvere.liar_lands_on_n
+
+## QZLiar.lean  (11)
+    QZLiar.x_e0
+    QZLiar.x_e1
+    QZLiar.classical_restless
+    QZLiar.x_twice
+    QZLiar.x_plus
+    QZLiar.x_minus
+    QZLiar.minus_phase_period
+    QZLiar.minus_state_fixed
+    QZLiar.plus_state_fixed
+    QZLiar.mixed_fixed
+    QZLiar.classical_state_moves
+
+## QZCarousel.lean  (11)
+    QZCarousel.carousel_bits_period
+    QZCarousel.carousel_bits_restless
+    QZCarousel.r_twice
+    QZCarousel.r_four
+    QZCarousel.real_restless
+    QZCarousel.r_vi
+    QZCarousel.r_vmi
+    QZCarousel.i_period4
+    QZCarousel.vi_state_fixed
+    QZCarousel.vmi_state_fixed
+    QZCarousel.real_state_moves
+
+## QZLoop.lean  (32)
+    QZLoop.map_geo
+    QZLoop.geo_snoc
+    QZLoop.loop_rests
+    QZLoop.loop_rests_one
+    QZLoop.classical_moves
+    QZLoop.liar_instance
+    QZLoop.carousel_instance
+    QZLoop.app_nil
+    QZLoop.app_assoc
+    QZLoop.rot_shift
+    QZLoop.rot_full
+    QZLoop.map_app
+    QZLoop.map_rot
+    QZLoop.map_congr'
+    QZLoop.map_map'
+    QZLoop.iter_eq
+    QZLoop.iter_scale
+    QZLoop.phase_is_root
+    QZLoop.phase_is_root_cancel
+    QZLoop.p4_one
+    QZLoop.p4_assoc
+    QZLoop.p4_cancel
+    QZLoop.cube_root_one
+    QZLoop.p4_three_loop
+    QZLoop.w_primitive3
+    QZLoop.z6_primitive6
+    QZLoop.loop3_instance
+    QZLoop.loop6_instance
+    QZLoop.odd_no_fixed
+    QZLoop.orb6_cycle
+    QZLoop.orb6_double
+    QZLoop.orb6_no_shorter
+
+## ZLiarDirty.lean  (6)
+    ZLiarDirty.liar_dirty
+    ZLiarDirty.teller_not_dirty
+    ZLiarDirty.strong_not_dirty
+    ZLiarDirty.liar_reads_both
+    ZLiarDirty.liar_reads_are_Z
+    ZLiarDirty.liar_not_Z_in_table
+
+## QZInfinity.lean  (29)
+    QZInfinity.sumTo_congr
+    QZInfinity.add4
+    QZInfinity.sumTo_add
+    QZInfinity.sumTo_zeros
+    QZInfinity.sumTo_swap
+    QZInfinity.trace_swap
+    QZInfinity.tr_add
+    QZInfinity.tr_com
+    QZInfinity.tr_diag
+    QZInfinity.eq_add_self
+    QZInfinity.const_sum_zero
+    QZInfinity.no_finite_commutator
+    QZInfinity.heisenberg_int
+    QZInfinity.heisenberg_no_finite
+    QZInfinity.heisenberg_zero_ok
+    QZInfinity.weyl_exact
+    QZInfinity.cut_lt
+    QZInfinity.cut_ge
+    QZInfinity.weyl_cut_inside
+    QZInfinity.weyl_cut_edge
+    QZInfinity.weyl_one_level
+    QZInfinity.hotel_back_up
+    QZInfinity.hotel_up_back_zero
+    QZInfinity.hotel_up_back_pos
+    QZInfinity.hotel_cut_inside
+    QZInfinity.hotel_cut_edge
+    QZInfinity.infinite_hotel
+    QZInfinity.finite_hotel
+    QZInfinity.hotel_needs_infinity
+
 ## ZTopology.lean  (19)
     ZTopology.leqb_refl
     ZTopology.leqb_trans
@@ -1459,6 +1613,39 @@ inventory/axiom_audit.py, which re-checks every line in CI.
     ZMajority.capture_full
     ZMajority.lie_suffices
     ZMajority.depth4
+
+## ZQuota.lean  (31)
+    ZQuota.swap4
+    ZQuota.sum_add
+    ZQuota.holds_or_costs
+    ZQuota.quota_witness
+    ZQuota.sum_le
+    ZQuota.quota_uniform
+    ZQuota.same_refl
+    ZQuota.same_lt
+    ZQuota.same_gt
+    ZQuota.size_upto
+    ZQuota.mem_upto
+    ZQuota.rejected_above
+    ZQuota.rejected_once
+    ZQuota.quota_sharp
+    ZQuota.at_most_fails
+    ZQuota.court
+    ZQuota.cycle
+    ZQuota.gain_cost
+    ZQuota.accepted_rejected
+    ZQuota.sum_const
+    ZQuota.sum_congr
+    ZQuota.rejections_ge
+    ZQuota.logical_bell
+    ZQuota.size_allSay
+    ZQuota.meet_allT
+    ZQuota.mask
+    ZQuota.covers_nobody
+    ZQuota.coalition
+    ZQuota.and_true_right
+    ZQuota.meet_allT_right
+    ZQuota.issue_by_issue
 
 ## ZQuasi.lean  (9)
     ZQuasi.refines_sameT
@@ -1597,6 +1784,10 @@ inventory/axiom_audit.py, which re-checks every line in CI.
     ZLP.add_le_add
     ZLP.affine_min_sound
     ZLP.lower_bound_sound_box
+
+## ZLPStrict.lean  (2)
+    ZLP.wsum_pos
+    ZLP.infeasible_strict_sound
 
 ## ZSlope.lean  (12)
     ZSlope.eval_dep
@@ -3566,6 +3757,11 @@ inventory/axiom_audit.py, which re-checks every line in CI.
 ## ZExpLaw.lean  (1)
     ZExpLaw.ex_reflect
 
+## ZExpDeriv.lean  (3)
+    ZExpDeriv.unit_close
+    ZExpDeriv.exp_deriv_lo
+    ZExpDeriv.exp_deriv
+
 ## ZExpIv.lean  (16)
     ZExpIv.cond_some'
     ZExpIv.dv_natD
@@ -4824,35 +5020,13 @@ inventory/axiom_audit.py, which re-checks every line in CI.
     ZRankMany.solves_congr
     ZRankMany.rank_one_corners
 
-## QZ1.lean  (18)
-    QZ1.meet_glb
-    QZ1.neg_meet_l
-    QZ1.neg_meet_r
-    QZ1.join_ub_l
-    QZ1.join_ub_r
-    QZ1.neg_join
-    QZ1.neg_neg
-    QZ1.kneg_T
-    QZ1.kneg_F
-    QZ1.kand_T
-    QZ1.kand_F
-    QZ1.kor_T
-    QZ1.kor_F
-    QZ1.strict_sound
+## QZ1.lean  (6)
     QZ1.run_a_yes
+    QZ1.strict_sound
+    QZ1.a_clean
     QZ1.converse_fails
     QZ1.stable_is_not_lattice
     QZ1.stable_refuted_by_lattice
-
-## QZ2.lean  (8)
-    QZ2.kneg_T
-    QZ2.kneg_F
-    QZ2.kand_T
-    QZ2.kand_F
-    QZ2.kor_T
-    QZ2.kor_F
-    QZ2.neg_join
-    QZ2.strict_sound
 
 ## QZ3.lean  (31)
     QZ3.neg_bot_above
@@ -5392,6 +5566,20 @@ inventory/axiom_audit.py, which re-checks every line in CI.
     QZ17.C2.PY_complex
     QZ17.C2.PY_born
     QZ17.C2.real_ray_not_complex
+
+## QZ17N.lean  (12)
+    QZ17N.pr_pr
+    QZ17N.pr_inj
+    QZ17N.sg_sq
+    QZ17N.mul_ite
+    QZ17N.uv_one
+    QZ17N.vu_one
+    QZ17N.pr_ev
+    QZ17N.pr_ev1
+    QZ17N.cl_lt
+    QZ17N.cl_nodup
+    QZ17N.cl_closed
+    QZ17N.cx_splits_iff_comm_n
 
 ## QZCtx.lean  (156)
     QZCtx.absorb
@@ -6322,6 +6510,61 @@ inventory/axiom_audit.py, which re-checks every line in CI.
     QZ29CU.Wf.ev
     QZ29CU.undetermined
 
+## QZ30.lean  (5)
+    QZ30.ip_mv_tr
+    QZ30.push_append
+    QZ30.mv_back
+    QZ30.push_pull
+    QZ30.weight_evolve
+
+## ZExpNatCert.lean  (7)
+    ZExpNatCert.rle_rofQ'
+    ZExpNatCert.ivexp_succ
+    ZExpNatCert.qnat_pos_succ
+    ZExpNatCert.ivexp_inv
+    ZExpNatCert.S_le_rexp
+    ZExpNatCert.xr_nonneg
+    ZExpNatCert.quantile_sound
+
+## QZ31.lean  (26)
+    QZ31.cx_ext
+    QZ31.ceq_trans
+    QZ31.cadd_congr
+    QZ31.s2_congr
+    QZ31.s22_congr
+    QZ31.term_fact
+    QZ31.sum_fact
+    QZ31.form_pt_prod
+    QZ31.norm_re
+    QZ31.term_add
+    QZ31.s2_add
+    QZ31.term_sc
+    QZ31.s2_sc
+    QZ31.term_zero
+    QZ31.s2_zero
+    QZ31.s2_congr2
+    QZ31.form_add
+    QZ31.form_smul
+    QZ31.form_zero
+    QZ31.bell_value
+    QZ31.add_nonneg
+    QZ31.peres
+    QZ31.form_same
+    QZ31.same_pt
+    QZ31.neg_two_not_nonneg
+    QZ31.bell_entangled
+
+## QZ32.lean  (9)
+    QZ32.twoPow_congr
+    QZ32.trc_assoc
+    QZ32.start_eq
+    QZ32.half_eq
+    QZ32.dbl_z
+    QZ32.keep_eq
+    QZ32.zero_eq
+    QZ32.chain_eq
+    QZ32.dead_eq
+
 ## ZFine.lean  (141)
     ZFine.dv_TTTT_1
     ZFine.dv_TTTT_2
@@ -6649,4 +6892,76 @@ inventory/axiom_audit.py, which re-checks every line in CI.
     Theoremocracy.no_refutation
     Theoremocracy.argue_the_premise
     Theoremocracy.premise_left_open
+
+## ZCards.lean  (14)
+    ZCards.count4_even
+    ZCards.parity
+    ZCards.textbook
+    ZCards.other_readings
+    ZCards.differ_back
+    ZCards.last_side
+    ZCards.every_even_set
+    ZCards.differ_not
+    ZCards.negation_same
+    ZCards.only_two
+    ZCards.differ_self
+    ZCards.differ_chain
+    ZCards.walk
+    ZCards.closed_walk
+
+## ZStableCeiling.lean  (10)
+    ZStableCeiling.always_sound
+    ZStableCeiling.completed
+    ZStableCeiling.always_complete
+    ZStableCeiling.best_sound
+    ZStableCeiling.ceiling
+    ZStableCeiling.open_has_two_worlds
+    ZStableCeiling.any_truth_laid_bare_is_open
+    ZStableCeiling.never_neither
+    ZStableCeiling.no_lamp_is_an_answer
+    ZStableCeiling.excluded_middle_waits_for_an_act
+
+## ZUnwritten.lean  (27)
+    ZUnwritten.rule_start
+    ZUnwritten.not_self
+    ZUnwritten.row_twice
+    ZUnwritten.row_all
+    ZUnwritten.finite_has_a_rule_endless_may_not
+    ZUnwritten.finite_ruled_endless_not
+    ZUnwritten.eqN_self
+    ZUnwritten.eqN_eq
+    ZUnwritten.envelopes_fit_every_record
+    ZUnwritten.swap4
+    ZUnwritten.one_round
+    ZUnwritten.share
+    ZUnwritten.cancel
+    ZUnwritten.split
+    ZUnwritten.written_le_losses
+    ZUnwritten.no_losses_no_envelope
+    ZUnwritten.share_sharp
+    ZUnwritten.share_vanishes
+    ZUnwritten.same_trans
+    ZUnwritten.same_self
+    ZUnwritten.one_le
+    ZUnwritten.agree_le
+    ZUnwritten.lose_or_same
+    ZUnwritten.ring_le
+    ZUnwritten.ring_reached
+    ZUnwritten.ghz_le
+    ZUnwritten.ghz_reached
+
+## ZFreeWill.lean  (13)
+    ZFreeWill.count_twice
+    ZFreeWill.no_table
+    ZFreeWill.odd_congr
+    ZFreeWill.no_rule
+    ZFreeWill.line_first
+    ZFreeWill.cell_first
+    ZFreeWill.search
+    ZFreeWill.searchL
+    ZFreeWill.same_or_not
+    ZFreeWill.rule_knows_who_was_first
+    ZFreeWill.no_stable_rule
+    ZFreeWill.one_freedom_cell
+    ZFreeWill.one_freedom_line
 

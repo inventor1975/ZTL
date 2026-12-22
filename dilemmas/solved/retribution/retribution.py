@@ -35,7 +35,7 @@ def law_identity():
     outside = judge(pp, {"d": "M"})
     own_t = judge(pp, {"d": "T"})
     own_f = judge(pp, {"d": "F"})
-    print(f"  d→d outside (d unverified) → {outside[0]}, {outside[1]}")
+    print(f"  d→d outside (d dirty) → {outside[0]}, {outside[1]}")
     print(f"  d→d own ground (T→T, F→F) → {own_t[0]}, {own_t[1]} / "
           f"{own_f[0]}, {own_f[1]}")
     assert outside[:2] == ("F", "until-verification")
@@ -72,7 +72,7 @@ def law_dne():
     print(f"  ¬¬(repaid), future open: greedy {g} · stage court {s} · forced {fz}")
     assert g == T and s == Z and fz == N
     dne = judge(("imp", ("not", ("not", "p")), "p"), {"p": "M"})
-    print(f"  DNE ¬¬p→p on the unverified → {dne[0]}, {dne[1]}")
+    print(f"  DNE ¬¬p→p on the dirty → {dne[0]}, {dne[1]}")
     assert dne[:2] == ("F", "until-verification")
     print("\n  the comfort 'it will be repaid' is a greedy ¬¬ over an open"
           "\n  future — T minted from ignorance where the honest court says Z"

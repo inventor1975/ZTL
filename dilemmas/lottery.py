@@ -215,7 +215,7 @@ if __name__ == "__main__":
     sec5_degrees_and_a_declared_threshold()
     print("=" * 72)
     print("LOTTERY GREEN — the conjunction was never the problem. With the")
-    print("thousand losses left unverified, no contradiction arises,")
+    print("thousand losses left dirty, no contradiction arises,")
     print("because a probability is not a witness and nothing was believed.")
     print("Stamp them and the break comes on the LAST stamp, not by")
     print("accumulation: 999 are as sound as one, and completeness is what")

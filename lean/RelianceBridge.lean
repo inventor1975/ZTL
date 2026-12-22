@@ -287,7 +287,7 @@ theorem no_chain_of_lemmas_launders (fs : List (Nat → Nat)) (i : Nat) :
   ZTaint.no_laundering_mark fs i
 
 /-- And the only sanitiser is not an application at all: it is SUBSTITUTION of a
-checked element for an unchecked one — an act outside the proof graph. -/
+checked element for a dirty one — an act outside the proof graph. -/
 theorem sanitiser_is_outside_the_graph (n : Nat) :
     ZTaint.isMark (El.v n) = false :=
   ZTaint.sanitizer_is_substitution n

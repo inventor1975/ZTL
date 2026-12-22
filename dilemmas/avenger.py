@@ -86,9 +86,9 @@ SYSTEM = {
 GLOSS = {
     "liar":  "this sentence is false",
     "truth": "this sentence is true",
-    "A":     "this slot is unverified",
+    "A":     "this slot is dirty",
     "B":     "this slot is verified",
-    "C":     "this slot is unverified OR this sentence is false",
+    "C":     "this slot is dirty OR this sentence is false",
     "D":     "this slot is verified AND this sentence is false",
 }
 
@@ -127,9 +127,9 @@ def main():
 
     print("""
   THE PURE AVENGER DOES NOT BITE. A and B are GROUNDED, not paradoxical:
-  A ("my slot is unverified") is F and B ("my slot is verified") is T whatever
+  A ("my slot is dirty") is F and B ("my slot is verified") is T whatever
   they are — classics settles both by their form (pure branch; formerly INTRINSIC).
-  Saying of a slot that it is unverified does not verify it; saying it is
+  Saying of a slot that it is dirty does not verify it; saying it is
   verified supplies no witness. Neither inverts, and inversion is what makes
   a liar.
 

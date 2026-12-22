@@ -158,7 +158,7 @@ def main():
         ("...and permission as a second grade", "SHIPS", "yes",
          "sr_minmax, demonstrated in their docs as Minimum Security "
          "Clearance — question 8"),
-        ("bracket for unverified independence", "twice", "yes",
+        ("bracket for dirty independence", "twice", "yes",
          "0.9900 by default; both ends computable — 0.99 and 0.90 — with ONE "
          "statement pointing one row's token at the other's"),
     ]

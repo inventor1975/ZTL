@@ -6,7 +6,8 @@ The prediction was frozen and committed BEFORE this file: dilemmas/ceiling.PREDI
 to the prediction it tests; misses are reported as misses.
 
 The first half of the thesis is a theorem about the LAYING (lean/ZStableCeiling.lean `ceiling`): no judge that is never wrong and sees
-only the formula and the marks says more than the completion judge.  Section C0 checks that the judge in the code IS that judge,
+only the formula and the marks says more than the completion judge ("never wrong" in the classical sense: each statement has one value
+at all its occurrences; without that the ceiling is EARNED, lean/ZCeiling.lean).  Section C0 checks that the judge in the code IS that judge,
 by brute force over every completion.  The second half is judged on four problems.
 
 WHAT THIS IS NOT.  Not a proof of the facts it cites (Wiles, Goedel, Cohen, named as grounds).

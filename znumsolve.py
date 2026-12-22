@@ -1663,7 +1663,7 @@ def _root_standing(rq, w, some_root_holds):
         answer = "an answer in classical logic, not earned in ZTL (true in every cleaning, if the dirty grounds are stable)"
     else:
         turns = [c for c in (w.get("next_check") or []) if not c.split(" ", 1)[-1].startswith("_lit")]
-        answer = "not settled: it turns on " + (", ".join(turns) if turns else "grounds that are not verified")
+        answer = "not settled: it turns on " + (", ".join(turns) if turns else "dirty grounds")
     return {"root": root, "verdict": v, "disposition": d, "answer": answer}
 
 

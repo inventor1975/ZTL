@@ -42,7 +42,7 @@ ordered by how much an event CARRIES. That is not the only order: the
 GENETIC one — what was recognised first — runs `N → F → T → Z` inside
 and `E → M → σ → O` at the seam. Falsity precedes truth (denial is
 cheap, assertion is earned), and the mark comes LAST, because "an input
-may be unverified, and that is not a third truth value" is a modern
+may be dirty, and that is not a third truth value" is a modern
 recognition: IEEE NaN 1985, SQL NULL 1986. The pairing is unaffected —
 a pairing is not an ordering. (IDEAS 12.7.)
 
@@ -496,19 +496,19 @@ and holds on clean ones — `lean/ZAxiomsRead.lean`, zero axioms:
   under any reading of its uses; "two uses denote the same element" holds at every stable reading and fails at some
   independent one (two elements); "the pick is this element" holds at one stable reading and fails at another; a
   choice function on finitely many non-empty lists is built, with no axiom. Reading, not proved: a pick no one can
-  exhibit is an unchecked value used stably, so the axiom, whose content is infinite families, is the judge's IF
+  exhibit is a dirty value used stably, so the axiom, whose content is infinite families, is the judge's IF
   STABLE stipulated for infinitely many picks at once.
 * Its ancestor, Hilbert's ε (introduced in the early 1920s; the epsilon theorems in Hilbert–Bernays 1939).
   Proved (`lean/ZEpsilon.lean`, a non-empty finite list, a computable property): with picks constrained by the
   critical axiom, "P(ε)" holds for every admissible pick exactly when a witness exists, found by search with no
   excluded middle (for non-computable P the critical axiom brings the excluded middle); which element ε is stays
   undetermined; two admissible picks can differ. Reading: a finite, semantic counterpart for P(ε) of the epsilon
-  theorems, which are about proofs; ZTL's addition is to make explicit, and judge, the two readings of an unchecked
+  theorems, which are about proofs; ZTL's addition is to make explicit, and judge, the two readings of a dirty
   value — read anew (dirty) or the same everywhere (stable).
 
 So the analogues are usable where no dirty parameter is involved. This does NOT make the axioms false in Lean: they
 are consistent there and hold in the usual set-theoretic model. It makes them stipulations whose ZTL readings break
-on unchecked data — the reason to keep them out by default; a proof on the empty list stays valid whoever adds them.
+on dirty data — the reason to keep them out by default; a proof on the empty list stays valid whoever adds them.
 
 ## Degrees (draft for ZTL 2.2, 2026-11-05)
 
@@ -615,7 +615,7 @@ set in Walley's sense.
   (0, 1) enters the judge as Z (the input map). Its degree may be
   documented; its truth is settled by no document, only by the observed
   outcome — after which it is a verified or refuted row without a
-  degree. Such a row is Z in a second sense — chance, not an unverified
+  degree. Such a row is Z in a second sense — chance, not a dirty
   input — and the report keeps the two apart: the judge names such rows
   as chance, and "what to check" never offers them.
 

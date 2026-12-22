@@ -6,29 +6,30 @@ import ZTL
 THE QUESTION (the curator, 2026-11-25: "раз propext ошибочен на грязном параметре — это дверь к новой теореме, или
 к опровержению чего-то классического, или к взгляду под другим углом"). Classical set theory has extensionality:
 two sets with the same members are equal, and so are interchangeable everywhere. In Lean it rests on `propext` (and
-`funext`). ZTL refutes `propext`'s reading on unverified data (`ZAxiomsRead.propext_fails_dirty`, the same fact as
+`funext`). ZTL refutes `propext`'s reading on dirty data (`ZAxiomsRead.propext_fails_dirty`, the same fact as
 `ZAlgebra.not_selfextensional`). What happens to extensionality?
 
-A SET READ IN ZTL is a membership with a ZTL value: `A x = T` (membership earned), `F` (refuted), `Z` (unverified).
+A SET READ IN ZTL is a membership with a ZTL value: `A x = T` (membership earned), `F` (refuted), `Z` (dirty: not ours, it may
+change between two reads, so each occurrence is read on its own).
 "x ∈ A" in the classical sense is the EARNED membership, `A x = T`. Then:
 
     compl_ext_fails_dirty   two sets with the same members can have complements with DIFFERENT members —
-                            the classical theorem "same members ⇒ same non-members" is refuted on unverified data
-    coext_gap               and the leak is exactly one thing: F against Z — refuted against unverified
+                            the classical theorem "same members ⇒ same non-members" is refuted on dirty data
+    coext_gap               and the leak is exactly one thing: F against Z — refuted against dirty
     compl_ext_clean         on verified sets (no Z) the classical theorem holds
     scoext_iff_same         TWO-SIDED extensionality — the same members AND the same non-members — is equality,
                             dirty data included (Nelson's "strong equivalence", here a theorem of the three values)
     compl_ext_strong        so two-sided extensionality survives complement, union and intersection everywhere
-    inter_coext, union_coext   one-sided extensionality survives ∩ and ∪: only ¬ lets the unverified leak through
+    inter_coext, union_coext   one-sided extensionality survives ∩ and ∪: only ¬ lets the dirty leak through
                             (the same boundary as ContextClosure's negation-free fragment)
 
 READING. Classically "the same members" is enough, because "not a member" is the same as "not earned a member".
 In ZTL they differ: Z is not earned AND not refuted. One-sided extensionality cannot see that difference, and the
-complement makes it visible: the complement of a refuted membership is earned, the complement of an unverified one is
+complement makes it visible: the complement of a refuted membership is earned, the complement of a dirty one is
 not. So the classical principle splits into two, and only the two-sided one is the identity of sets.
 
 NOT CLAIMED: that Lean's `Set.ext` is false. In Lean a membership is a Prop, and there is no third value. What is
-shown is that extensionality read on unverified data needs its second side.
+shown is that extensionality read on dirty data needs its second side.
 
 `Same` is pointwise equality: equality of the functions would need `funext`, an axiom here.
 -/
@@ -37,7 +38,7 @@ namespace ZExt
 
 open V
 
-/-- A set over `α` read in ZTL: membership earned (T), refuted (F), or unverified (Z). -/
+/-- A set over `α` read in ZTL: membership earned (T), refuted (F), or dirty (Z). -/
 abbrev ZSet (α : Type) := α → V
 
 /-- Complement, intersection, union: ZTL's own connectives, pointwise. -/
@@ -54,7 +55,7 @@ def SCoext {α : Type} (A B : ZSet α) : Prop := ∀ x, (A x = T ↔ B x = T) �
 /-- The same value at every element (pointwise: no `funext`). -/
 def Same {α : Type} (A B : ZSet α) : Prop := ∀ x, A x = B x
 
-/-- Verified: no element unverified. -/
+/-- Verified: no element dirty. -/
 def Clean {α : Type} (A : ZSet α) : Prop := ∀ x, A x ≠ Z
 
 /-! ### The three values, once -/
@@ -69,12 +70,12 @@ theorem pt_gap : ∀ a b : V, (a = T ↔ b = T) → a ≠ b → (a = F ∧ b = Z
 /-- On verified values one-sided agreement is equality. -/
 theorem pt_clean : ∀ a b : V, a ≠ Z → b ≠ Z → (a = T ↔ b = T) → a = b := by decide
 
-/-- Two-sided agreement is equality, the unverified value included. -/
+/-- Two-sided agreement is equality, the dirty value included. -/
 theorem pt_strong : ∀ a b : V, ((a = T ↔ b = T) ∧ (a = F ↔ b = F)) ↔ a = b := by decide
 
-/-! ### The classical theorem, refuted on unverified data -/
+/-! ### The classical theorem, refuted on dirty data -/
 
-/-- Same members, different non-members: A refutes the element, B leaves it unverified. -/
+/-- Same members, different non-members: A refutes the element, B leaves it dirty. -/
 theorem compl_ext_fails_dirty :
     ∃ A B : ZSet Unit, Coext A B ∧ ¬ Coext (compl A) (compl B) :=
   ⟨fun _ => F, fun _ => Z, fun _ => (by decide : (F = T ↔ Z = T)),
@@ -113,7 +114,7 @@ theorem compl_ext_clean {α : Type} (A B : ZSet α) (hA : Clean A) (hB : Clean B
     Coext (compl A) (compl B) :=
   same_coext (same_compl (coext_clean_same A B hA hB h))
 
-/-- Two-sided extensionality is the identity of sets — unverified elements included. -/
+/-- Two-sided extensionality is the identity of sets — dirty elements included. -/
 theorem scoext_iff_same {α : Type} (A B : ZSet α) : SCoext A B ↔ Same A B :=
   ⟨fun h x => (pt_strong (A x) (B x)).mp (h x), fun h x => (pt_strong (A x) (B x)).mpr (h x)⟩
 
@@ -129,7 +130,7 @@ theorem union_ext_strong {α : Type} (A B C D : ZSet α) (h1 : SCoext A B) (h2 :
     SCoext (union A C) (union B D) :=
   (scoext_iff_same _ _).mpr (same_union ((scoext_iff_same A B).mp h1) ((scoext_iff_same C D).mp h2))
 
-/-! ### One-sided extensionality survives ∩ and ∪: only ¬ lets the unverified through -/
+/-! ### One-sided extensionality survives ∩ and ∪: only ¬ lets the dirty through -/
 
 theorem inter_coext {α : Type} (A B C D : ZSet α) (h1 : Coext A B) (h2 : Coext C D) :
     Coext (inter A C) (inter B D) := fun x =>

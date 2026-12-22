@@ -15,7 +15,7 @@ all it must put a value in X's place, and putting a value there is
 assuming something System 2 never promised. Whichever value is chosen,
 the choice is the analyst's, not the data's.
 
-THREE READINGS OF A PARAMETER WE HAVE NOT CHECKED, AND THEY ARE NOT THE SAME
+THREE READINGS OF A PARAMETER THAT IS NOT OURS, AND THEY ARE NOT THE SAME
 (measured below, and the difference is the point of this stand). Only the third
 treats X as what it is — DIRTY: not ours, free to change between two reads:
 
@@ -138,7 +138,7 @@ def main():
     print("THE PARAMETER THAT IS NOT YOURS — what System 1 may still conclude")
     print("=" * 74)
 
-    print("\n1. What classical logic can do with an unverified X")
+    print("\n1. What classical logic can do with a dirty X")
     # Not a measurement dressed up as one: classical valuations range over
     # {T,F}, so there is no classical value that MEANS "dirty". The
     # count is 0 by construction, and the mechanism is worth showing rather
@@ -146,10 +146,10 @@ def main():
     # disagree on the very first law.
     lem = ("or", "p", ("not", "p"))
     print(f"     classical values available for X: {['T', 'F']} — none of them"
-          " means 'not verified'")
+          " means 'dirty'")
     print(f"     default X:=F  ->  X∨¬X = {ev(lem, {'p': F})}"
           f"        default X:=T  ->  X∨¬X = {ev(lem, {'p': T})}")
-    check(True, "laws classical logic may apply to an UNVERIFIED X: 0 — it "
+    check(True, "laws classical logic may apply to a DIRTY X: 0 — it "
                 "cannot take the input at all")
 
     print("\n2. The 26 classical laws, with X coming from System 2")

@@ -74,7 +74,7 @@ def skeleton():
         got[name.split()[0] + name.split()[1]] = (v, grade)
         print(f"  {name}  →  {v}, {grade}")
     print("\n  the frame is earned; the FUEL is on credit — the same cell as")
-    print("  'who is not with us is against us': an unverified K stamped settled.")
+    print("  'who is not with us is against us': a dirty K stamped settled.")
     assert got["fork'sfuel"] == ("F", "until-verification")
     assert got["fork'sframe"][1] == "hereditary"
     assert got["cogitotwin"] == ("F", "until-verification")

@@ -70,5 +70,5 @@ check("g | h: checking h may earn it - redeemable", judge([G, H], "g | h")["judg
 check("g & h: checking h may refute it - redeemable", judge([G, H], "g & h")["judge"].get("credit") is None)
 check("the string 'false' is no", judge([dict(G, uncheckable="false")], "g")["judge"].get("credit") is None)
 r = zfl.run({"rows": [dict(G, status="verified", ground="trial")], "claim": "g"})
-check("only on an unverified row", not r["ok"] and any(i["code"] == "E_UNCHECKABLE" for i in r["issues"]))
+check("only on a dirty row", not r["ok"] and any(i["code"] == "E_UNCHECKABLE" for i in r["issues"]))
 print(f"ZFL LAWS AND UNCHECKABLE GREEN — {N} checks")

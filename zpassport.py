@@ -159,7 +159,7 @@ def passports(system):
             if not self_ref and len(comp) == 1:
                 kind = ("INPUT", None)
                 reports.append((comp, "INPUT",
-                                "unverified input; refusal until verification"))
+                                "dirty input; refusal until verification"))
             else:
                 models = component_models(comp, system, env)
                 # THE PERIOD IS REPORTED FOR EVERY CYCLIC COMPONENT, not only

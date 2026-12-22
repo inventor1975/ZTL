@@ -5,18 +5,18 @@ import ZGrade
 The curator's thesis (2026-12-22): ZTL is the logical maximum; a problem it leaves unsolved is to be refuted or is without a
 subject. Two claims are inside, and they part here.
 
-1. THE CEILING HOLDS FOR THE LAYING. Let a judge be ANY function of the marking and the formula. If it is never wrong — its
-   "yes" is true in every completion of the marks, its "no" false in every completion — then whatever it says, `best` says
-   too (`ceiling`), and `best` is never wrong itself (`best_sound`). Where `best` is silent there are two completions, one
+1. THE CEILING HOLDS FOR THE LAYING. Let a judge be ANY function of the marking and the formula. If it is never wrong IN
+   CLASSICAL LOGIC, where an atom has one value at all its occurrences — its "yes" is true in every completion of the marks,
+   its "no" false in every completion — then whatever it says, `best` says too (`ceiling`), and `best` is never wrong itself (`best_sound`). Where `best` is silent there are two completions, one
    where the claim is not true and one where it is not false (`open_has_two_worlds`).
-2. SILENCE IS NOT YET "WITHOUT A SUBJECT". `any_truth_laid_bare_is_open`: any statement laid as one unverified atom is OPEN,
+2. SILENCE IS NOT YET "WITHOUT A SUBJECT". `any_truth_laid_bare_is_open`: any statement laid as one dirty atom is OPEN,
    a proved one too; the ceiling is the laying's, not the problem's. `never_neither`: of a proposition it can never be shown
    that it is neither so nor not so. `no_lamp_is_an_answer`: once "a lamp is lit" is ruled out, that is the answer "none is".
 3. THREE ACTS TO A BINARY ANSWER (the curator: do nothing, switch on, switch off): `excluded_middle_waits_for_an_act`.
 
 RELATION TO `ZCeiling` (2026-12-13). That module gives the ceiling of verdicts that take no credit on identity either (two
-occurrences of one unchecked atom are not assumed to agree): it is EARNED. Here that credit is allowed, and the ceiling is
-IF STABLE. Together: both levels of the judge are the best possible of their kind.
+occurrences of one dirty atom are not assumed to agree: its owner may change it between two reads): it is EARNED, and it is
+ZTL's own. Here that credit is allowed, and the ceiling is IF STABLE: classical truth, not truth earned in ZTL. Together: both levels of the judge are the best possible of their kind.
 
 Elementary; not claimed as new (the ceiling is the supervaluation argument). The prediction, frozen first:
 `dilemmas/ceiling.PREDICTION.md`; the stand: `dilemmas/ceiling.py`.
@@ -29,7 +29,7 @@ open ZGrade
 /-- `w` is a completion of `m`: verified atoms keep their value and every mark is read. -/
 def Completion (m w : Nat → V) : Prop := refines m w ∧ ∀ n, w n ≠ Z
 
-/-- A judge never wrong: "yes" is true, "no" is false, in every completion. -/
+/-- A judge never wrong in classical logic: "yes" is true, "no" is false, in every completion, one value per atom. -/
 def NeverWrong (J : (Nat → V) → Fm → Option Bool) : Prop :=
   ∀ m φ, (J m φ = some true → ∀ w, Completion m w → evalF w φ = T) ∧
          (J m φ = some false → ∀ w, Completion m w → evalF w φ = F)
@@ -127,7 +127,7 @@ theorem open_has_two_worlds {m : Nat → V} {φ : Fm} (h : best m φ = none) :
 /-- Before any verification. -/
 def untouched : Nat → V := fun _ => Z
 
-/-- Any statement, a proved one too, laid as one unverified atom is OPEN: the silence is about the laying. -/
+/-- Any statement, a proved one too, laid as one dirty atom is OPEN: the silence is about the laying. -/
 theorem any_truth_laid_bare_is_open (P : Prop) (_proved : P) : best untouched (.atom 0) = none := rfl
 
 /-- Of a proposition it can never be shown that it is neither so nor not so. -/

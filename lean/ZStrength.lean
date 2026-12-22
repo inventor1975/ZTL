@@ -8,9 +8,9 @@ named, and for two months the relation here was named wrongly: "ZTL keeps only 1
 is weaker". The same inclusion read the right way says the opposite, and this file states it once.
 
 `x == x` and `x === x` are two laws, not one. Likewise "φ holds when every atom is VERIFIED" and "φ holds when
-some atoms are NOT verified" are two statements about one formula. Classical logic has only the first. So a law
+some atoms are DIRTY" are two statements about one formula. Classical logic has only the first. So a law
 is a formula TOGETHER WITH A MARKING — which atoms are verified — and it holds when the formula is T under every
-valuation that puts T or F on the verified atoms (an unverified atom may carry anything, the mark Z included).
+valuation that puts T or F on the verified atoms (a dirty atom may carry anything, the mark Z included).
 
 What is proved, for the whole formula language:
 
@@ -19,7 +19,7 @@ What is proved, for the whole formula language:
    propositional logic is complete for two-valued truth; a further law there would be false.)
 2. `law_weaken` — verifying MORE atoms never loses a law. So a law under a marking implies the same law under
    every stronger marking, and in particular
-3. `law_implies_classical` — every ZTL law implies its classical counterpart. A law that holds with unverified
+3. `law_implies_classical` — every ZTL law implies its classical counterpart. A law that holds with dirty
    atoms is a STRONGER THEOREM than the classical one, not a rival of it.
 4. `lnc_none` — the new layer is not empty: non-contradiction holds with NO atom verified.
 5. `identity_splits` — and the new layer is not a copy of the old: `p → p` is a law when `p` is verified and is
@@ -127,7 +127,7 @@ theorem law_weaken (m m' : Nat → Bool) (hm : ∀ n, m n = true → m' n = true
   exact h v (fun n hn => hr n (hm n hn))
 
 /-- **3. Every ZTL law implies its classical counterpart.** Whatever the marking, a law of ZTL is a classical law:
-a law that holds with unverified atoms is the stronger statement. -/
+a law that holds with dirty atoms is the stronger statement. -/
 theorem law_implies_classical (m : Nat → Bool) (φ : Fm) : Law m φ → CLaw φ := by
   intro h
   exact (law_all_iff_classical φ).mp (law_weaken m allVerified (fun _ _ => rfl) φ h)
@@ -148,7 +148,7 @@ theorem identity_splits :
   · intro h
     exact absurd (h (fun _ => Z) (fun _ hn => Bool.noConfusion hn)) (by decide)
 
-/-- The layer of unverified atoms and the layer of verified atoms are different sets of laws. -/
+/-- The layer of dirty atoms and the layer of verified atoms are different sets of laws. -/
 theorem layers_differ : ¬ (∀ φ : Fm, Law noneVerified φ ↔ Law allVerified φ) := by
   intro h
   exact identity_splits.2 ((h _).mpr identity_splits.1)

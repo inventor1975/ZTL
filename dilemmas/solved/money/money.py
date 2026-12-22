@@ -51,7 +51,7 @@ def mimetic_pair():
 def leak():
     print("THE LEAK — the priced '=' migrating to value cells\n")
     v = judge(("imp", "paid", "right"), {"paid": "T", "right": "M"})
-    print(f"  'paid → right', rightness unverified → {v[0]}, {v[1]}")
+    print(f"  'paid → right', rightness dirty → {v[0]}, {v[1]}")
     assert v[:2] == ("F", "until-verification")
     print("\n  on exchange cells 'paid → delivered' is the most verified")
     print("  implication in history; migrated to worth ('rich = deserving',")
@@ -91,7 +91,7 @@ def the_stones():
     print(f"  1. NOMINAL: earned YES → {yes[0]}, {yes[1]}; earned NO → "
           f"{no[0]}, {no[1]}")
     print(f"     — one grade, one bit, ONE NOMINAL (polarity does not price);")
-    print(f"     unverified → {z[0]}, {z[1]} — the note is not issued")
+    print(f"     dirty → {z[0]}, {z[1]} — the note is not issued")
     assert yes[:2] == ("T", "hereditary") and no[:2] == ("F", "hereditary")
     assert z[1] == "until-verification"
 

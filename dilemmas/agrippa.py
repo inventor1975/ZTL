@@ -120,7 +120,7 @@ def run():
     print("=" * 72)
 
     print("\n### F1-F3. The skeptic's engine")
-    expect("F1 inference itself, everything unverified", SKEPTIC, None,
+    expect("F1 inference itself, everything dirty", SKEPTIC, None,
            "EARNED IF STABLE", "T", "hereditary", ["j", "k", "ra", "rb", "rc"])
     expect("F2 everything granted EXCEPT j", PACKAGE, {"rc": "T", "k": "F"},
            "OPEN", "F", "until-verification", ["j"])

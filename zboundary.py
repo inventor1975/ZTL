@@ -74,7 +74,7 @@ def verdict(phi, env, boundary=None):
     if not boundary or not marks:
         return {"verdict": value, "admitted": None, "excluded": [],
                 "defeating": [], "note": "no boundary declared — every reading"
-                                         " of the unverified is in view"}
+                                         " of the dirty is in view"}
 
     admitted, excluded, defeating = [], [], []
     for combo in product((T, F), repeat=len(marks)):

@@ -3,7 +3,7 @@ import ZAlgebra
 /-!
 # ZReplace — where ZTL keeps propext, and where it refuses it. Zero axioms. (2026-11-25)
 
-THE QUESTION (the curator's line "ZTL без propext → математика", direction C): ZTL refutes `propext` on unverified
+THE QUESTION (the curator's line "ZTL без propext → математика", direction C): ZTL refutes `propext` on dirty
 data — p and p ∧ p are true exactly together, yet ¬(p ∧ p) and ¬p differ at p = Z (`ZAxiomsRead.propext_fails_dirty`,
 `ZAlgebra.not_selfextensional`).  Which equivalent formulas ARE interchangeable in every context?
 
@@ -12,7 +12,7 @@ THE ANSWER, complete:
     replace_compound      two COMPOUND formulas that are true exactly together (under every valuation) are
                           interchangeable in EVERY context — propext holds between judgments;
     replace_atom_fails    a bare ATOM and any compound formula true exactly together with it are told apart by
-                          the context ¬ (at the all-unverified valuation);
+                          the context ¬ (at the all-dirty valuation);
     replace_iff           so: equivalent φ, ψ are interchangeable in every context iff both are compound, or they
                           are the same formula.
 
@@ -21,7 +21,7 @@ WHY. Greediness (`evalF_classical`): a compound formula never takes Z — it is 
 atom is an INPUT: it may be unverified (Z), and Z is not a verdict — "not T" covers both F and Z, and ¬ tells them
 apart (¬F = T, ¬Z = F).
 
-READING. ZTL does not refute propext wholesale.  It refuses one thing: to substitute a raw, unverified datum for a
+READING. ZTL does not refute propext wholesale.  It refuses one thing: to substitute a raw, dirty datum for a
 judgment about it.  Equivalent judgments are interchangeable as in classical logic; an input and its judgment are
 not — "p" and "p is the case" are different objects until p is verified.
 -/
@@ -90,10 +90,10 @@ theorem replace_compound {φ ψ : Fm} (hφ : Compound φ) (hψ : Compound ψ)
   · show evalF v (if n = k then φ else .atom n) = evalF v (if n = k then ψ else .atom n)
     rw [if_neg hn, if_neg hn]
 
-/-- The all-unverified valuation. -/
+/-- The all-dirty valuation. -/
 def allZ : Nat → V := fun _ => Z
 
-/-- **A bare atom and any compound formula equivalent to it are told apart by ¬**, at the all-unverified
+/-- **A bare atom and any compound formula equivalent to it are told apart by ¬**, at the all-dirty
 valuation: the atom is Z, the compound is a verdict (F, since it is not T), and ¬Z = F while ¬F = T. -/
 theorem replace_atom_fails {ψ : Fm} (hψ : Compound ψ) (n : Nat)
     (heq : ∀ v, evalF v (.atom n) = T ↔ evalF v ψ = T) :

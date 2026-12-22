@@ -88,7 +88,7 @@ def main():
           f"{'2 + 3 = 5 confirmed inside ZTL' if closed else 'not confirmed'}")
 
     # --- 2. one reduction left dirty: the ring will not close ----------
-    _banner("2. one reduction NOT verified (flatten = Z) — zero trust")
+    _banner("2. one reduction DIRTY (flatten = Z) — zero trust")
     one_missing = {k: T for k in FACTS if k != "flatten"}   # flatten stays Z
     j2, closed2 = ring(one_missing)
     print(f"    left  {j2['left']['formula']}")
@@ -98,7 +98,7 @@ def main():
     print(f"    solder by = :  → {j2['verdict']}  ({j2['grade']})")
     print(f"      {j2['reading']}")
     print(f"\n    RING {'CLOSED' if closed2 else 'OPEN'} — a single "
-          f"unverified link and ZTL will not close it on credit")
+          f"dirty link and ZTL will not close it on credit")
 
     # --- 3. solder the WRONG target (claim 2+3 = 6): the ring resists -------
     _banner("3. solder a false target (5 replaced by 6) — the ring resists")
@@ -114,8 +114,8 @@ def main():
 
     # the grade tells WHY each open ring is open — the sharp distinction
     _banner("what the grade distinguishes")
-    print(f"    unverified link : left grade = {j2['left']['grade']:20s}"
-          "  (open because NOT YET CHECKED)")
+    print(f"    dirty link : left grade = {j2['left']['grade']:20s}"
+          "  (open because DIRTY: no check has cleaned it)")
     print(f"    false target    : ring grade = {j3['grade']:20s}"
           "  (open because CHECKED AND FALSE)")
     print("    ZTL separates 'not established' from 'refuted' — the mark is "
@@ -123,12 +123,12 @@ def main():
 
     # honest self-check
     assert closed,      "the true proof must close the ring"
-    assert not closed2, "an unverified link must leave the ring open"
+    assert not closed2, "a dirty link must leave the ring open"
     assert not closed3, "a false target must leave the ring open"
     print("\n" + "=" * 76)
     print("PROOF-RING GREEN — ZTL confirmed the META-logic of 2+3=5: the ring")
     print("closes when every arithmetic link is grounded, and refuses to close")
-    print("on an unverified link or a false target. ZTL judged the proof, not")
+    print("on a dirty link or a false target. ZTL judged the proof, not")
     print("the arithmetic, and not itself.")
 
 

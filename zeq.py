@@ -178,7 +178,7 @@ if __name__ == "__main__":
           f" FAILS on marks")
     assert witness is not None, "expected an indiscernible-but-unequal pair"
     print(f"    witness: {witness[0]} ≢ {witness[1]} though nothing tells them"
-          f" apart — unverified references are not equal by default.")
+          f" apart — dirty references are not equal by default.")
 
     print("\n" + "=" * 76)
     print("WHAT E31 ADDS")
@@ -188,7 +188,7 @@ if __name__ == "__main__":
     print("  transitivity all hold as RULES for earned equalities (measured")
     print("  total). It loses exactly the free half — reflexivity-on-credit")
     print("  and indiscernibility-on-credit — because a verdict is never")
-    print("  granted on an unverified reference. The marked individual is the")
+    print("  granted on a dirty reference. The marked individual is the")
     print("  individual-level face of Z, and it is the seed of E32 (a non-")
     print("  denoting term is a marked reference).")
     print("\n  ZEQ GREEN — identity added; free half falls on the mark, rules survive.")

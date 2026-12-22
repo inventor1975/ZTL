@@ -103,7 +103,7 @@ doc_w2 = {"claim": GRID, "rows": rows}
 issues, t = run_real(doc_w2)
 check(not issues, f"W2 the grid document passes the validator ({issues})")
 check(t is not None and t < BOUND,
-      f"W2 grid claim, 10 atoms, 6 unverified, {len(GRID)} chars: zfl.run {fmt(t)} — "
+      f"W2 grid claim, 10 atoms, 6 dirty, {len(GRID)} chars: zfl.run {fmt(t)} — "
       f"what_to_check calls judge ~1,419 times")
 W.use_fixed_lazy(True)
 _, t_fix = run_real(doc_w2)
@@ -155,7 +155,7 @@ for fam in ("xorcycle", "grid", "repeat", "random"):
         m = {a: "Z" for a in names}
         t, _ = W.timed(lambda: ztljudge.judge(claim, m), BUDGET)
         worst = max(worst, BUDGET if t is None else t)
-    check(worst < BOUND, f"control {fam}: 10 unverified atoms, judge worst {worst:.3f} s")
+    check(worst < BOUND, f"control {fam}: 10 dirty atoms, judge worst {worst:.3f} s")
 
 # ---- the proposed W1 fix is the same function as _forced
 import redteam_logic_oracle as O                       # noqa: E402

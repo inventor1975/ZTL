@@ -3,7 +3,7 @@
 (2026-11-24).
 
 Before the fix, zfl.run handed the judge a defined row as the passport's stable-step value, so `safe := ~ok | ok` with
-`ok` unverified came back EARNED "grounded outright"; the same formula as the claim is EARNED IF STABLE. Each check
+`ok` dirty came back EARNED "grounded outright"; the same formula as the claim is EARNED IF STABLE. Each check
 below is the claim-as-formula verdict, which the defined-row path must now equal; plus the cases that must NOT move
 (a Tr(...) definition, a self-referential system, rows of verified marks, the book's chapter 03).
 """

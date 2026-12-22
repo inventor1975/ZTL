@@ -33,7 +33,7 @@ DESC = {
     "TableauCert": "the signed-tableau proof engine on {¬,∧,∨}: closure ⟺ "
                    "unsatisfiability, ⊢ ⟺ ⊨",
     "TableauCertN": "the native engine with →/⊕/↔ and engines-agree",
-    "ZSets": "sets with unverified elements (membership, {Z} vs {Z,Z})",
+    "ZSets": "sets with dirty elements (membership, {Z} vs {Z,Z})",
     "Facts": "quantifiers (dom 2), the periods, Curry, parity, Yablo-3, the "
              "crocodile",
     "ZAlgebra": "algebraizability (Blok–Pigozzi), the two-way external DDT, "
@@ -54,7 +54,7 @@ DESC = {
     "Frame": "the incompatibility mini-theorems (the refuted laws as a frame)",
     "Signature": "the signature: ¬¬p ⊨ p separates ZTL from any "
                  "involutive-negation matrix; the broken involution ¬¬Z = T",
-    "ZEq": "first-order identity: reflexivity earned (Z on an unverified "
+    "ZEq": "first-order identity: reflexivity earned (Z on a dirty "
            "reference), Leibniz salva-veritate-not-salva-Z",
     "ZDesc": "free logic + definite descriptions: a non-denoting term takes "
              "the mark; existence = earned self-identity",

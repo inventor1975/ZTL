@@ -193,7 +193,7 @@ def run_zoo():
     v, w = eq_earn(DUP, sup([empty()]))
     assert v == T and check_witness(DUP, sup([empty()]), w)
     print(f"  {{∅,∅}} ≈ {{∅}}: T with witness |R|={len(w)} — dedup EARNED.")
-    print("  E5 measured {Z,Z} ≠ {Z}: merging UNVERIFIED members is not")
+    print("  E5 measured {Z,Z} ≠ {Z}: merging DIRTY members is not")
     print("  earned. Together: deduplication happens exactly when identity")
     print("  is witnessed — the two-register story closes.")
     return t_pairs

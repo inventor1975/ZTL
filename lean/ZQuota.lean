@@ -20,6 +20,10 @@ Proved here, for any number of voters and sentences, on the empty axiom list:
    "yes iff everyone in C says yes", for a non-empty coalition C. `issue_by_issue`: the same from three separate rules
    for `p`, `q` and "both" that never contradict one another; that the rules coincide is derived.
 
+ASSUMED, in the types: a sentence is ONE sentence for every voter and wherever it is used (`hold v i` is one Boolean). In
+ZTL's words the sentences are stable. Whether "contract" means the same where it is voted on and where the law is applied is
+not a matter of counting; the judge keeps it apart (`dilemmas/voting.py`, V1++).
+
 Not new mathematics: List and Pettit 2002, Dietrich and List 2007 (quota rules), Abramsky and Hardy 2012; item 4 is the
 finite case of "a filter is principal". Prediction frozen first: `dilemmas/voting.PREDICTION.md` (2dc32e4).
 Ballots are lists, so no equality of functions is used. The clauses of `meet` and `covers` do not overlap: with a

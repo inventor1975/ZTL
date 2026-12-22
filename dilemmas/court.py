@@ -105,7 +105,7 @@ def sec2_the_price_of_deciding_it_early():
         settled += d["disposition"] == "EARNED"
         credit += c["disposition"] == "EARNED"
         print(f"   {who}: condition DECIDED -> {d['disposition']:7} · "
-              f"UNVERIFIED -> {c['disposition']} "
+              f"DIRTY -> {c['disposition']} "
               f"(verify {c['unverified']})")
     assert settled == 2 and credit == 0
     print(f"   {settled} of 2 earned while the condition is spent as decided,")

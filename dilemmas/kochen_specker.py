@@ -22,7 +22,7 @@ non-contextual ones misses KS. The prediction was written BEFORE this file ran
       cross pairs do not.
   K2  E1, a run asking row 1: answers EARNED; the six unasked Z_PERMANENT; the six laws together false in
       EVERY completion (kernel grade 'sound'; brute force 0/64), but NOT hereditary: after checking four of the
-      six (v21=F, v22=T, v31=F, v32=T) the verdict reads T, because the two still unchecked cells make their
+      six (v21=F, v22=T, v31=F, v32=T) the verdict reads T, because the two still dirty cells make their
       laws hold ON CREDIT (Z<->Z is F in the greedy register, so its negation is T). A verdict some path of
       checks revokes is not established, so judge() says OPEN, as the kernel's theorems require (hereditary is
       the only grade no check revokes). My prediction point 1 (REFUTED) FAILED: I assumed the KS contradiction
@@ -215,7 +215,7 @@ def run():
     # every completion; brute force 0/64) but not hereditary: the path below reads T on the way. OPEN is right.
     path = dict(m, v21="F", v22="T", v31="F", v32="T")
     on_way = judge(CHAIN_E1, path)["verdict"]
-    print(f"ok  on the way: after checking v21=F, v22=T, v31=F, v32=T (v23, v33 unchecked) the verdict reads {on_way};"
+    print(f"ok  on the way: after checking v21=F, v22=T, v31=F, v32=T (v23, v33 dirty) the verdict reads {on_way};"
           f" so the F is revocable on a path -> not hereditary -> judge: {r['disposition']}")
     # Since 2026-10-29 (IF STABLE by completions) the judge names what the grade found: false in every completion,
     # i.e. under every NON-CONTEXTUAL assignment (each observable read the same in every context it occurs in),

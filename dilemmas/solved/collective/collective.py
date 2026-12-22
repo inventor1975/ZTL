@@ -46,7 +46,7 @@ def transfer():
     print("THE TRANSFER — identity does not travel between persons\n")
     tr = ("imp", ("imp", "a", "a"), ("imp", "b", "b"))
     v = judge(tr, {"a": "T", "b": "M"})
-    print(f"  (a→a)→(b→b), b unverified → {v[0]}, {v[1]}")
+    print(f"  (a→a)→(b→b), b dirty → {v[0]}, {v[1]}")
     assert v[:2] == ("F", "until-verification")
     print("\n  from my identity to another's — falls at once: each person's")
     print("  atom earns only on its own ground (solved/job).")
@@ -56,9 +56,9 @@ def merge():
     print("THE MERGE — 'he is one of THEM' is not earnable\n")
     same = ("xnor", "b", "p")
     v_zz = ev(same, {"b": Z, "p": Z})
-    print(f"  b↔p, both unverified → {v_zz}   (the axiom Z↔Z=F)")
+    print(f"  b↔p, both dirty → {v_zz}   (the axiom Z↔Z=F)")
     assert v_zz == F
-    print("\n  two unverified atoms do not even equal EACH OTHER — the greedy")
+    print("\n  two dirty atoms do not even equal EACH OTHER — the greedy")
     print("  court denies the glue. The merge that feeds the wrapper is the")
     print("  forged step: a million b_i pressed into one p with no witness.")
 

@@ -12,7 +12,7 @@ MEASURED HERE (atoms per observed object: r — it is a raven, b — it is black
   1. on VERIFIED observations the instance and its contrapositive have the same verdict in every marking — the
      equivalence condition holds there, and the white shoe (r = F, b = F) earns the instance exactly as a black
      raven does. ZTL has no logical objection to Hempel's step;
-  2. they part only where the colour is NOT verified: a raven of unchecked colour leaves "raven -> black" OPEN but
+  2. they part only where the colour is DIRTY: a raven of dirty colour leaves "raven -> black" OPEN but
      makes "non-black -> non-raven" ON CREDIT (T now, a verification can kill it) — contraposition is the rule ZTL
      gives up on dirty atoms (ztl.py, fixed fork 1), and it gives it up exactly here;
   3. so the paradox is not logical but QUANTITATIVE, and the quantity depends on how the object was found (the
@@ -22,7 +22,7 @@ MEASURED HERE (atoms per observed object: r — it is a raven, b — it is black
 
 WHAT THIS IS NOT: news. The Bayesian reading (Hosiasson-Lindenbaum; Good; Fitelson & Hawthorne 2010) and the
 protocol dependence are the literature's. The machine adds only where its logic draws the line: equivalence is
-safe on verified data and fails, by design, on unverified colour.
+safe on verified data and fails, by design, on dirty colour.
 
 The factors over their boxes are Lean theorems (tools/zbound2lean.py, 2026-11-09): nR in [5, 10]: the raven's
 factor >= 10/9; nB in [50, 90]: the shoe's factor in [1.011, 1.021].
@@ -61,7 +61,7 @@ def sec1_and_2_equivalence():
     raven = judge(LAW, {"r": T, "b": T})["disposition"]
     assert shoe == raven == "EARNED"
     print("   Verified data: the same verdict in all four clean markings — equivalence holds, the white")
-    print("   shoe earns the instance exactly as a black raven does. Only an unverified colour splits them:")
+    print("   shoe earns the instance exactly as a black raven does. Only a dirty colour splits them:")
     print("   the law OPEN, its contrapositive ON CREDIT.")
 
 
@@ -87,6 +87,6 @@ if __name__ == "__main__":
     sec1_and_2_equivalence()
     sec3_the_quantity_and_its_protocol()
     print("-" * 72)
-    print("RAVEN: equivalence holds on verified data; it splits only on unverified colour; the confirmation")
+    print("RAVEN: equivalence holds on verified data; it splits only on dirty colour; the confirmation")
     print("is a number, and the number depends on the protocol.")
     print("RAVEN GREEN")

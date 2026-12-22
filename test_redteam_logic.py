@@ -93,7 +93,7 @@ except Exception as e:                                # noqa: BLE001
 # atom answers Z; a compound never does; no living document says "verdicts are always".
 r = ztljudge.judge("p", {})
 check(r["verdict"] == "Z" and r["disposition"] == "OPEN",
-      f"L2 a claim that is one unverified atom answers Z / OPEN: got {r['verdict']} / {r['disposition']}")
+      f"L2 a claim that is one dirty atom answers Z / OPEN: got {r['verdict']} / {r['disposition']}")
 for text in ("p & q", "p | ~p", "p -> q", "~p", "p ^ q", "p = q", "~~p"):
     r = ztljudge.judge(text, {})
     check(r["verdict"] in ("T", "F"), f"L2 compound {text!r} must be two-valued: got {r['verdict']}")

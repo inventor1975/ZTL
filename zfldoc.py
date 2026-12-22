@@ -107,10 +107,10 @@ CODE_HELP = {
                      "цена проверки — не неотрицательное число, либо стоит на определённой строке"),
     "E_NEED": ("a threshold that is not a degree inside [0, 1]", "порог — не степень внутри [0, 1]"),
     "W_SEARCH_NOT_PROOF": ("a verified row whose ground is a search that found nothing: it proves no 'none' and no "
-                           "'for all', so the row is read as not verified — prove it, or ground the bound the search "
+                           "'for all', so the row is read as dirty — prove it, or ground the bound the search "
                            "covered",
                            "проверенная строка на поиске, ничего не нашедшем: он не доказывает ни «нет», ни «для всех», "
-                           "строка читается как непроверенная — докажите или обоснуйте границу, которую поиск покрыл"),
+                           "строка читается как грязная — докажите или обоснуйте границу, которую поиск покрыл"),
     "E_INDEPENDENT": ("independence groups that are not a list of lists of row names, a statement in two groups, "
                       "or text that is neither true nor groups",
                       "группы независимости — не список списков имён строк, утверждение в двух группах, "
@@ -238,7 +238,7 @@ PROSE = {
          "Truth is not granted on credit. A name is verified when a "
          "verification was produced, and the ground column is where you say "
          "what produced it. A name with nothing backing it is not false — it "
-         "is unverified, which is an honest third answer and the reason this "
+         "is dirty, which is an honest third answer and the reason this "
          "logic exists."),
         ("Asking for a number",
          "Put `?` in a value and the row stops being an answer and becomes a "
@@ -267,7 +267,7 @@ PROSE = {
         ("Правило, лежащее под всем",
          "Истина не даётся в кредит. Имя проверено, когда проверка "
          "произведена, и колонка «основание» — это место, где вы говорите, "
-         "чем именно. Имя без основания не ложно — оно НЕ ПРОВЕРЕНО, и это "
+         "чем именно. Имя без основания не ложно — оно ГРЯЗНОЕ, и это "
          "честный третий ответ, ради которого вся эта логика и существует."),
         ("Как спросить число",
          "Поставьте `?` в величину — и строка перестаёт быть ответом и "
@@ -750,28 +750,28 @@ OUT_HEAD = {
 }
 
 DISP_HELP = {
-    "EARNED": ("true under every reading of every occurrence of the unverified values: settled whatever they turn "
+    "EARNED": ("true under every reading of every occurrence of the dirty values: settled whatever they turn "
                "out to be",
-               "истинно при каждом прочтении каждого вхождения непроверенных значений: решено, чем бы они ни "
+               "истинно при каждом прочтении каждого вхождения грязных значений: решено, чем бы они ни "
                "оказались"),
-    "EARNED IF STABLE": ("not settled read by read, but true after every verification of the unverified values, to "
+    "EARNED IF STABLE": ("not settled read by read, but true after every verification of the dirty values, to "
                          "either answer — provided each keeps one value until then; the judge names which",
-                         "по прочтениям не решено, но истинно после любой проверки непроверенных значений, с любым "
+                         "по прочтениям не решено, но истинно после любой проверки грязных значений, с любым "
                          "ответом, — если каждое держит одно значение до тех пор; судья называет какие"),
     "ON CREDIT": ("true as written now, and some verification would refute it",
                   "истинно как написано сейчас, и какая-то проверка его опровергнет"),
     "OPEN": ("not true as written, and the verifications disagree: not established",
              "не истинно как написано, и проверки расходятся: не установлено"),
     "UNSEARCHED": ("not established, and nothing checked says how the verifications stand: too many repeated "
-                   "unverified values meet in one place for the exact pass, and the judge's own searcher found no "
+                   "dirty values meet in one place for the exact pass, and the judge's own searcher found no "
                    "evidence either way within its limit; the value as written is still given",
                    "не установлено, и ничего проверенного не говорит, как стоят проверки: слишком много повторных "
-                   "непроверенных значений сходится в одном месте для точного прохода, а собственный поисковик судьи "
+                   "грязных значений сходится в одном месте для точного прохода, а собственный поисковик судьи "
                    "в своём пределе не нашёл свидетельства ни туда, ни сюда; значение как написано всё равно дано"),
     "REFUTED IF STABLE": ("the mirror of EARNED IF STABLE: false after every verification",
                           "зеркало EARNED IF STABLE: ложно после любой проверки"),
-    "REFUTED": ("false under every reading of every occurrence: settled whatever the unverified values turn out to be",
-                "ложно при каждом прочтении каждого вхождения: решено, чем бы ни оказались непроверенные значения"),
+    "REFUTED": ("false under every reading of every occurrence: settled whatever the dirty values turn out to be",
+                "ложно при каждом прочтении каждого вхождения: решено, чем бы ни оказались грязные значения"),
     "E": ("unjudgeable: the claim rests on a name with no subject (an absent row, or an interval written backwards); "
           "nothing to verify — repair the claim or withdraw it",
           "не судимо: утверждение опирается на имя без предмета (отсутствующая строка или интервал, записанный "
@@ -779,8 +779,8 @@ DISP_HELP = {
 }
 
 GRADE_HELP = {
-    "hereditary": ("no verification of any of the unverified values, in any combination, changes the verdict",
-                   "никакая проверка непроверенных значений, в любом сочетании, не меняет вердикт"),
+    "hereditary": ("no verification of any of the dirty values, in any combination, changes the verdict",
+                   "никакая проверка грязных значений, в любом сочетании, не меняет вердикт"),
     "sound": ("every full verification agrees with the verdict, but a partial one can change it on the way",
               "каждая полная проверка согласна с вердиктом, но частичная может изменить его по дороге"),
     "sound-or-better": ("every full verification agrees with the verdict; whether partial ones can change it was not "
@@ -802,16 +802,16 @@ PASSPORT_HELP = {
                         "две классические модели или больше: открыто, пока кто-то не установит значение"),
     "PARADOX": ("no classical model: the refusal is permanent, no act can lift it",
                 "классической модели нет: отказ навсегда, никакой акт его не снимет"),
-    "INPUT": ("an unverified input brought into the system: open until verified",
-              "непроверенный вход, внесённый в систему: открыто до проверки"),
+    "INPUT": ("a dirty input brought into the system: open until verified",
+              "грязный вход, внесённый в систему: открыто до проверки"),
     "DOWNSTREAM": ("sound itself, but it reads quarantined rows below; the culprits are named",
                    "сама по себе в порядке, но читает строки в карантине ниже; виновники названы"),
 }
 
 REPORT_HELP = {
-    "judge": ("the claim judged as a whole: verdict (its value as written), disposition, grade, the unverified names "
+    "judge": ("the claim judged as a whole: verdict (its value as written), disposition, grade, the dirty names "
               "it rests on, and why",
-              "утверждение, судимое целиком: вердикт (значение как написано), диспозиция, ступень, непроверенные "
+              "утверждение, судимое целиком: вердикт (значение как написано), диспозиция, ступень, грязные "
               "имена, на которых оно держится, и почему"),
     "judge.why": ("the reason in words, with what to verify", "причина словами и что проверить"),
     "judge.classical_safe": ("every statement the claim reads is verified, so the classical laws, the substitution of "
@@ -829,10 +829,10 @@ REPORT_HELP = {
                      "as marked (no answers are given past the cap on their number)",
                      "строки, которые выбирают, а не проверяют, и ответ при каждом выборе, остальные строки — как "
                      "помечены (при слишком большом числе таких строк ответы не даются)"),
-    "judge.search_not_proof": ("rows marked verified on a search that found nothing: read as unverified, since a "
+    "judge.search_not_proof": ("rows marked verified on a search that found nothing: read as dirty, since a "
                                "search proves no 'none'",
                                "строки, помеченные проверенными по поиску, который ничего не нашёл: читаются как "
-                               "непроверенные, ведь поиск не доказывает «нет»"),
+                               "грязные, ведь поиск не доказывает «нет»"),
     "judge.chance": ("rows with a degree between 0 and 1: chance, which no document settles",
                      "строки со степенью между 0 и 1: случай, который не решит никакой документ"),
     "what_to_check": ("the smallest sets of checks after which the claim is EARNED, REFUTED, or settled either way "
@@ -840,9 +840,9 @@ REPORT_HELP = {
                       "наименьшие наборы проверок, после которых утверждение EARNED, REFUTED или решено в любую "
                       "сторону (SETTLED)"),
     "check_plan": ("the cheapest order of checks, each next one chosen by the last answer (given a cost of checking "
-                   "on every unverified input; the optimum is a theorem, lean/ZPlan.lean)",
+                   "on every dirty input; the optimum is a theorem, lean/ZPlan.lean)",
                    "самый дешёвый порядок проверок, где следующая выбирается по ответу предыдущей (если у каждого "
-                   "непроверенного входа указана цена проверки; оптимальность — теорема, lean/ZPlan.lean)"),
+                   "грязного входа указана цена проверки; оптимальность — теорема, lean/ZPlan.lean)"),
     "passport": ("the defined rows that the grounding does not settle, by component, with their kind",
                  "определённые строки, которых обоснование не решает, по компонентам, с их видом"),
     "passport_rows": ("every defined row: what it holds and how it came out",
@@ -853,7 +853,7 @@ REPORT_HELP = {
                 "следующая проверка"),
     "numeric.verdict": ("the numeric claim's value as written", "значение числового утверждения как написано"),
     "numeric.grade": ("the numeric verdict's warranty grade", "ступень гарантии числового вердикта"),
-    "numeric.unverified": ("the unverified rows the numbers rest on", "непроверенные строки, на которых стоят числа"),
+    "numeric.unverified": ("the dirty rows the numbers rest on", "грязные строки, на которых стоят числа"),
     "numeric.comparisons": ("which comparison each internal atom nc1, nc2, … stands for",
                             "какое сравнение стоит за каждым внутренним атомом nc1, nc2, …"),
     "numeric.polarity": ("toward T / toward F: which way the verdict leans while it rides bounds that are unearned "
@@ -862,9 +862,9 @@ REPORT_HELP = {
                          "границах (поэтому он держится на ON CREDIT, в любую сторону)"),
     "numeric.missing": ("for a question the table does not determine: the facts that would settle it",
                         "для вопроса, который таблица не определяет: факты, которые его решат"),
-    "numeric.roots_left": ("roots of an asked quantity that are not lost, only waiting on an unverified row, and what "
+    "numeric.roots_left": ("roots of an asked quantity that are not lost, only waiting on a dirty row, and what "
                            "they turn on",
-                           "корни искомой величины, которые не потеряны, а ждут непроверенной строки, и от чего они "
+                           "корни искомой величины, которые не потеряны, а ждут грязной строки, и от чего они "
                            "зависят"),
     "numeric.implicit": ("one unknown defined implicitly: whether a solution exists and is unique in the region, and "
                          "how that was shown",
@@ -905,8 +905,8 @@ REPORT_HELP = {
     "on_stipulation": ("names that earned their status on a ground the document declared as said, not shown",
                        "имена, заработавшие статус на основании, которое документ объявил сказанным, а не "
                        "предъявленным"),
-    "demoted_grounds": ("rows that claimed a ground outside the admissible list and were read as unverified",
-                        "строки с основанием вне списка допустимых, прочитанные как непроверенные"),
+    "demoted_grounds": ("rows that claimed a ground outside the admissible list and were read as dirty",
+                        "строки с основанием вне списка допустимых, прочитанные как грязные"),
     "sets": ("the sets: each set's earned members and non-members, a passport for every undecided cell, and the "
              "claims over the whole universe",
              "множества: заработанные члены и не-члены каждого, паспорт для каждой нерешённой клетки и утверждения "

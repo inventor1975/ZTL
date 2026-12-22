@@ -4,7 +4,7 @@ import ZSets
 # ZCard — the cardinality interval is FORCED, not chosen. Zero axioms. (2026-11-25)
 
 `ZSets` gives the cardinality of a collection with dirty identity as an interval: `k` verified, pairwise distinct
-elements (the core) and `q` marked ones (identity unverified) have |S| = [cardLo k q, cardHi k q], with
+elements (the core) and `q` marked ones (identity dirty) have |S| = [cardLo k q, cardHi k q], with
 cardLo = k (or min q 1 when k = 0) and cardHi = k + q.  There it is a DEFINITION with examples.
 
 Here it is a theorem, in the shape of ZTL's generating principle (a verdict is what is forced under every reading).
@@ -17,9 +17,9 @@ named by distinct labels.  The count under a reading is the number of distinct l
                    (`ZQuasi`: the count of acts against the count of objects);
     two_marks      |{Z, Z}| is 1 under one reading and 2 under another — "two" is not earned.
 
-So the interval is exactly the set of counts the unverified identities leave open: nothing is added, nothing
+So the interval is exactly the set of counts the dirty identities leave open: nothing is added, nothing
 excluded.  Reading for the propext line: cardinality is where classical mathematics uses extensionality to turn
-"same members" into "same number".  With unverified identity the number does not collapse to Z — it is a
+"same members" into "same number".  With dirty identity the number does not collapse to Z — it is a
 forced interval, and it collapses to a point exactly when the readings agree (q = 0, or k = 0 and q = 1).
 
 NOT NEW MATHEMATICS: elementary counting.  New is only that ZSets' interval is now proved to be the forced
@@ -229,7 +229,7 @@ theorem card_lo_attained (k q : Nat) (hk : 1 ≤ k) :
     rw [if_neg (fun e => Nat.noConfusion e)]
     exact hn
 
-/-- **|{Z}| = 1 under every reading**: one unverified element is one, whatever it is. The number is earned
+/-- **|{Z}| = 1 under every reading**: one dirty element is one, whatever it is. The number is earned
 although its identity is not. -/
 theorem single_mark (r : List Nat) (h : r.length = 1) : ndist r = 1 := by
   cases r with

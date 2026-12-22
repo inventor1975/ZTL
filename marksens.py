@@ -115,7 +115,7 @@ def main():
     check(n_either == 1830, f"EITHER (union of the two): {n_either} of 2924 = {100*n_either/2924:.1f}%")
     check(n_sens == 1840, f"MARK-SENSITIVE (the paper's): {n_sens} of 2924 = {100*n_sens/2924:.1f}%")
 
-    print("3. what the one-mark reading cannot reach: both atoms unverified at once")
+    print("3. what the one-mark reading cannot reach: both atoms dirty at once")
     only_both = [f for f in comp if mark_sensitive(f) and not either_mark(f)]
     check(len(only_both) == 10, f"{len(only_both)} compounds need BOTH marks")
     for f in sorted(only_both, key=lambda g: len(show(g)))[:3]:

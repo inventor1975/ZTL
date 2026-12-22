@@ -7,7 +7,7 @@ question it is for: what is the claim worth today, and what would change
 it. The answer is sharper than expected, and it is the machine's own, not
 a sentiment about it.
 
-At the quantifier floor ZTL is DEFAULT DENY: one unchecked cell makes
+At the quantifier floor ZTL is DEFAULT DENY: one dirty cell makes
 'every n reaches 1' come out **F** — not "unknown". The interesting part
 is what it does NOT say alongside: 'some n fails' stays F too. The
 universal is denied without a counterexample being invented; the machine
@@ -22,7 +22,7 @@ the same letter, and the WARRANTY is the whole difference:
 
 Which is exactly the reading discipline: read the warranty, not the
 verdict. Enumerating further changes neither: the grade over domains with
-one unchecked cell is constant, and the earned neighbour theorem lifts
+one dirty cell is constant, and the earned neighbour theorem lifts
 nothing.
 
 Run:  python3 dilemmas/collatz.py
@@ -64,7 +64,7 @@ def collatz_steps(limit):
 
 def fo_grade(phi, dom, cells):
     """The warranty of a first-order verdict: is it invariant under every
-    way the unchecked cells could come out? (The propositional grade of
+    way the dirty cells could come out? (The propositional grade of
     zverify, lifted to the quantifier floor — same question, same answer
     shape: hereditary, or until-verification.)"""
     v0 = ev_fo(phi, dom, {"P": cells}, {})
@@ -105,7 +105,7 @@ def sec2_the_quantifier_floor():
         print(f"   {name}: every n reaches 1 = {v} ({g:18}) "
               f"| some n fails = {w}")
     assert seen["all cells checked, all reach 1"] == (T, "hereditary", F)
-    # the finding: DEFAULT DENY. An unchecked cell makes the universal F —
+    # the finding: DEFAULT DENY. A dirty cell makes the universal F —
     # and the existential stays F as well, so no phantom witness is minted
     assert seen["one cell never checked"] == (F, "until-verification", F)
     assert seen["one cell is a counterexample"] == (F, "hereditary", T)

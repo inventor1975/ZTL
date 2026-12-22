@@ -1,5 +1,5 @@
 /-
-  ZEpsilon.lean — Hilbert's ε read in ZTL: an ideal element is a stable unchecked pick, and what is earned of it is
+  ZEpsilon.lean — Hilbert's ε read in ZTL: an ideal element is a stable dirty pick, and what is earned of it is
   exactly what an ε-free statement says. Zero axioms.
 
   WHY (2026-11-06, the curator: "сопоставь"). Hilbert's ε-term (introduced in the early 1920s; Ackermann and von Neumann
@@ -7,7 +7,7 @@
   by the critical axiom P(t) → P(εx.P(x)). The epsilon theorems (Hilbert and Bernays, Grundlagen der Mathematik II,
   1939) show, under conditions (an ε-free conclusion and ε-free non-logical axioms), that what is derivable with ε-terms
   is derivable without them: the ideal elements can be eliminated from proofs. Read in ZTL (ZChoiceRead), the ε-term is a pick no one exhibits,
-  an unchecked value, used stably and constrained by the critical axiom. What can be earned of it?
+  a dirty value, used stably and constrained by the critical axiom. What can be earned of it?
 
   The finite face, proved here on a list X (a finite domain given in some order):
   * `Admissible X P e` — e is in X and obeys the critical axiom: if some element of X has P, so does e.

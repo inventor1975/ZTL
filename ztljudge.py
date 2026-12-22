@@ -165,7 +165,7 @@ def _read_mark(atom, v):
     happened to act as Z."""
     v2 = v.strip().upper() if isinstance(v, str) else v
     if v2 not in MARKS:
-        hint = (" — 'M' is zverify's mark; here the unverified mark is Z"
+        hint = (" — 'M' is zverify's mark; here the dirty mark is Z"
                 if v2 == "M" else "")
         raise ValueError(f"unknown mark {v!r} for {atom!r}: a mark is T, F, "
                          f"Z or E{hint}")
@@ -183,7 +183,7 @@ def _full(phi, marking):
 def _kernel(m):
     """What the KERNEL is allowed to see. An absent subject reaches the
     connectives as an ordinary mark, and this is a measured decision, not a
-    convenience: distinguishing 'no subject' from 'not yet checked' changes no
+    convenience: distinguishing 'no subject' from 'dirty' changes no
     verdict anywhere (`lab/desc/`), because E is not a value of the logic — it
     is a fact about the claim's subject. So the kernel is left exactly as it
     was, and the distinction is spent where it was measured to bite: on the
@@ -213,7 +213,7 @@ def _forced(phi, m):
     LOAD-BEARING, so the responsible atoms fall out of one evaluation
     instead of n probes.
 
-    The label tracks UNCHECKED atoms only, and it is a SOUND
+    The label tracks DIRTY atoms only, and it is a SOUND
     OVER-APPROXIMATION of the load-bearing ones. The sound half is now
     PROVED, not merely measured: `lean/Receipt.lean`, `receipt_complete`,
     empty axiom list — for the whole language and every valuation, a
@@ -504,7 +504,7 @@ def _besides(unv, gone):
     """Name what did not matter — without pretending the two are one thing."""
     bits = []
     if unv:
-        bits.append(f"the unverified {unv}")
+        bits.append(f"the dirty {unv}")
     if gone:
         bits.append(f"the subjectless {gone}")
     return " nor ".join(bits)
@@ -592,7 +592,7 @@ def judge(text, marking=None, budget=None, search=None):
     that can never be filled.
 
     This is the sort a plain truth-check and a proof kernel do NOT give: which
-    conclusions ride on something unchecked, and exactly which link that is."""
+    conclusions ride on something dirty, and exactly which link that is."""
     r = check(text, marking, budget)
     v, g, unv, gone = (r["verdict"], r["grade"],
                        r["unverified"], r["absent"])
@@ -613,7 +613,7 @@ def judge(text, marking=None, budget=None, search=None):
         # Still T, and still on credit: the verdict is not the judge's to
         # revise here. What changes is whether the credit can EVER be redeemed.
         disp = "ON CREDIT"
-        why = (f"true only on credit — rides the unverified {unv}; "
+        why = (f"true only on credit — rides the dirty {unv}; "
                "if one flips, the claim can die" if unv else
                f"true only on credit, and the credit CANNOT BE REDEEMED — it "
                f"rides {gone}, which has no subject to verify")
@@ -661,7 +661,7 @@ def judge(text, marking=None, budget=None, search=None):
             disp = "EARNED IF STABLE" if stable == T else "REFUTED IF STABLE"
             # CLASSICAL FIRST (2026-12-22, the curator: "it means true in classical logic; true in ZTL is EARNED alone").
             why = (f"{what} in CLASSICAL logic, NOT {'earned' if stable == T else 'refuted'} in ZTL while {dirty} "
-                   f"{'is' if len(dirty) == 1 else 'are'} not settled: {what} whichever value, true or false, each dirty atom has, "
+                   f"{'is' if len(dirty) == 1 else 'are'} dirty: {what} whichever value, true or false, each dirty atom has, "
                    f"provided it has one value at all its occurrences (it is enough that {if_stable} do); "
                    f"read each occurrence on its own and it is not established")
     else:
@@ -670,7 +670,7 @@ def judge(text, marking=None, budget=None, search=None):
         if disp in ("EARNED", "REFUTED") and not _has_const_z(phi):
             if_stable = repeated
             what = "true" if disp == "EARNED" else "false"
-            why = f"{what} in CLASSICAL logic, NOT {disp.lower()} in ZTL while {dirty} {'is' if len(dirty) == 1 else 'are'} not settled; {why}"
+            why = f"{what} in CLASSICAL logic, NOT {disp.lower()} in ZTL while {dirty} {'is' if len(dirty) == 1 else 'are'} dirty; {why}"
             disp += " IF STABLE"
         why += (f"; stability not searched: {stable[1]}" + ("; settled by the warranty grade instead" if if_stable else ""))
         # UNSEARCHED, NOT OPEN / ON CREDIT (2026-11-30, the curator's «да»). OPEN says "the completions disagree" and ON
@@ -915,7 +915,7 @@ def _read(op, va, vb, vj):
         return f"glued: the {op}-claim is earned ({va} {op} {vb} = T)"
     if Z in (va, vb):
         return (f"not glued: a mark reached the join ({va} {op} {vb} = {vj}); "
-                f"nothing spoke against, something is unverified")
+                f"nothing spoke against, something is dirty")
     return f"not glued: {va} {op} {vb} = {vj} — the {op}-claim is not met"
 
 
@@ -1021,7 +1021,7 @@ if __name__ == "__main__":
     print("\n3. hand it both and an operator — glued, with a report:")
     _print_join(join("p -> q", "~r", "∧", {"p": T, "q": T, "r": F}))
 
-    print("\n4. one ground left unverified — the mark reaches the join:")
+    print("\n4. one ground left dirty — the mark reaches the join:")
     _print_join(join("p", "q", "∧", {"p": T}))                 # q left Z
 
     print("\n5. the same two, a different operator — glued this time:")
@@ -1048,7 +1048,7 @@ if __name__ == "__main__":
     assert _nc["atom"] == "q" and _nc["settles"]                # checking q ends it
     assert not next_check("a & b", {})["settles"]               # one of two: narrows
     # ---- the fourth corner, reached by declaration (2026-08-19)
-    print("\n  NO SUBJECT vs NOT YET CHECKED — the two silences")
+    print("\n  NO SUBJECT vs DIRTY — the two silences")
     _CASE = "weapon_carries_trace & suspect_was_present"
     for _label, _mk in (
             ("the weapon has not been identified",

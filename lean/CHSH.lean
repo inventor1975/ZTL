@@ -20,7 +20,7 @@ PROVED HERE:
    * The real CHSH value S = S'/(⟨Φ|Φ⟩·√2) has S² = 64/8 = 8 (`tsirelson`): S = 2√2 > 2. With P(win) = 1/2 + S/8,
      quantum wins with (2+√2)/4 ≈ 0.854.
    * Every one-sided correlator is 0: each side alone is a fair coin, so there is no signalling.
-3. The judge. With the answers as four unverified atoms, "win all four rounds" is REFUTED IF STABLE (`chsh_stable`) and
+3. The judge. With the answers as four dirty atoms, "win all four rounds" is REFUTED IF STABLE (`chsh_stable`) and
    not REFUTED (`chsh_not_refuted`); "not all four" is EARNED IF STABLE. A played round is EARNED. So the envelope bound IS
    the judge's stability condition: each pre-written answer has one value in both rounds it plays in.
 

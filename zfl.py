@@ -379,7 +379,7 @@ COLUMNS = [
         # ZTL degrees (2026-11-05, the curator's plan): the DEGREE of a statement — the probability that it is true, as a
         # point or an interval in [0, 1]. Not 'value' (a quantity): a statement has a degree, a quantity a value, and
         # the two are kept apart as '==' and '<->' are. A degree needs a ground like anything else: on a verified
-        # row it is earned, on an unverified row it is told and whatever rests on it is on credit.
+        # row it is earned, on a dirty row it is told and whatever rests on it is on credit.
         "key": "degree", "type": "text", "required": False, "advanced": True,
         "en": ("degree", "the probability that this statement is true: 0.3, or an interval [0.2, 0.4] when it is "
                          "only known within bounds; verified = measured, unverified = told"),
@@ -395,15 +395,15 @@ COLUMNS = [
     {
         # The cost of checking (2026-11-27, the curator: "для судьи нужно делать оптимально, так как мы только теоремы
         # там принимаем"; "столбец цены в ZFL — сделай"). What it costs to check THIS statement, a number in one unit
-        # of the author's own. With a cost on every unverified statement the claim rests on, the report adds
+        # of the author's own. With a cost on every dirty statement the claim rests on, the report adds
         # `check_plan`: the order of checks with the least worst-case cost (zplan.py; lean/ZPlan.lean proves it is the
         # least over all plans). No cost anywhere -> no section, and nothing else in the report moves.
         "key": "check_cost", "type": "text", "required": False, "advanced": True,
         "en": ("cost of checking", "what it costs to check this statement: a number in one unit of your own (hours, "
-                                   "money) — 3, 0.5, 1/2. With a cost on every unverified statement the report adds "
+                                   "money) — 3, 0.5, 1/2. With a cost on every dirty statement the report adds "
                                    "the cheapest order of checks"),
         "ru": ("цена проверки", "сколько стоит проверить это утверждение: число в одной вашей единице (часы, деньги) "
-                                "— 3, 0.5, 1/2. Когда цена стоит на каждом непроверенном утверждении, отчёт добавляет "
+                                "— 3, 0.5, 1/2. Когда цена стоит на каждом грязном утверждении, отчёт добавляет "
                                 "самый дешёвый порядок проверок"),
         "de": ("Prüfkosten", "was es kostet, diese Aussage zu prüfen: eine Zahl in einer eigenen Einheit (Stunden, "
                              "Geld) — 3, 0.5, 1/2"),
@@ -421,16 +421,16 @@ COLUMNS = [
         # has long told a refusal some act could still lift from one no act can (zredeem: Z_REDEEMABLE vs
         # Z_PERMANENT); a document could reach the second only through a PARADOX passport. An AI grounder met the
         # gap on Girard's scapegoat: once the accused is dead, no trial can establish or clear his guilt. The row stays
-        # unverified - nothing about its truth changes - but a claim resting on it is on credit for good:
+        # dirty - nothing about its truth changes - but a claim resting on it is on credit for good:
         # judge.credit UNREDEEMABLE, and it is not sent to be checked.
         "key": "uncheckable", "type": "bool", "required": False, "advanced": True,
         "default": False,
         "en": ("no check possible any more",
                "nothing can check this any more (the witness is gone, the record destroyed): a claim resting on it is "
-               "on credit for good; only on an unverified statement"),
+               "on credit for good; only on a dirty statement"),
         "ru": ("проверить уже нельзя",
                "проверить это больше нечем (свидетеля нет, запись уничтожена): утверждение, которое на нём держится, — "
-               "в кредит навсегда; только для непроверенного утверждения"),
+               "в кредит навсегда; только для грязного утверждения"),
         "de": ("keine Prüfung mehr möglich", "nichts kann dies mehr prüfen: eine Behauptung, die darauf ruht, bleibt "
                                              "für immer auf Kredit"),
         "fr": ("plus aucune vérification possible", "plus rien ne peut le vérifier : une affirmation qui en dépend "
@@ -443,18 +443,18 @@ COLUMNS = [
     },
     {
         # A CHOICE, NOT A FACT (2026-12-22, the curator: "иногда потому, что мы в приборе что-то не сделали" ... "Да,
-        # добавь"). MEASURED on dilemmas/between.py: "the universe is Goedel's L" was laid as an unverified statement and
+        # добавь"). MEASURED on dilemmas/between.py: "the universe is Goedel's L" was laid as a dirty statement and
         # the judge sent the reader to verify it, though nobody can check it: it is a stipulation, like the rules of a
-        # game. The row stays unverified and the disposition does not move; the report names the row apart, does not send
+        # game. The row stays dirty and the disposition does not move; the report names the row apart, does not send
         # it to be checked, and gives the answer under each choice.
         "key": "choice", "type": "bool", "required": False, "advanced": True,
         "default": False,
         "en": ("chosen, not checked",
                "this is a choice to make (which rules, which universe, which meaning of a word), not a fact to check: "
-               "the report gives the answer under each choice; only on an unverified statement"),
+               "the report gives the answer under each choice; only on a dirty statement"),
         "ru": ("выбирают, а не проверяют",
                "это выбор (какие правила, какой мир, какое значение слова), а не факт: проверять нечего, отчёт даёт "
-               "ответ при каждом выборе; только для непроверенного утверждения"),
+               "ответ при каждом выборе; только для грязного утверждения"),
         "de": ("gewählt, nicht geprüft", "dies ist eine Wahl (welche Regeln, welche Bedeutung), keine Tatsache: der "
                                          "Bericht gibt die Antwort für jede Wahl"),
         "fr": ("choisi, non vérifié", "c'est un choix (quelles règles, quel sens), pas un fait : le rapport donne la "
@@ -480,14 +480,14 @@ DOC_FIELDS = [
         "key": "grounds", "type": "text", "required": False, "advanced": True,
         "en": ("admissible grounds",
                "the grounds this document accepts, comma-separated. A row "
-               "earning on a ground outside the list falls to unverified "
+               "earning on a ground outside the list falls to dirty "
                "rather than to false. A tier may be given — "
                "'master:story, perebor:act': story means 'so it was said', "
                "and what earns on it is marked. Empty: the gate says nothing"),
         "ru": ("допустимые основания",
                "основания, которые этот документ признаёт, через запятую. "
                "Строка, заработавшая на основании вне списка, падает в "
-               "непроверенное, а не в ложь. Можно указать ярус — "
+               "грязное, а не в ложь. Можно указать ярус — "
                "«master:story, perebor:act»: story значит «так сказано», и "
                "заработавшее на нём будет помечено. Пусто — ворота молчат"),
         "de": ("zulässige Grundlagen",
@@ -578,17 +578,17 @@ DOC_FIELDS = [
         # with probability 1 - the lottery's "exactly one ticket wins" - so the joint lives only where every law holds
         # (Boole's conditions in Hailperin's linear program; zdegree.degree(laws=...)). Found by an AI grounder that
         # could not say it: without the law "all five lose" is [0, 4/5]; with it, 0. A law has a status like a row:
-        # verified (given by the rules, a construction) or unverified (told) - and a degree resting on an unverified
+        # verified (given by the rules, a construction) or unverified (told) - and a degree resting on a dirty
         # law is held ON CREDIT of it. Read by the degree section only; the judge's verdict does not read it.
         "key": "laws", "type": "object", "required": False, "advanced": True,
         "en": ("laws", "formulas that hold with probability 1 (\"exactly one ticket wins\"): the degrees are computed "
                        "only over the worlds where every law holds. A list: [\"~(a & b)\"] or [{\"formula\": "
                        "\"~(a & b)\", \"status\": \"verified\", \"ground\": \"rules\"}]; a law without a status "
-                       "is told (unverified), and a degree resting on it is on credit. Read by the degree section only"),
+                       "is told (dirty), and a degree resting on it is on credit. Read by the degree section only"),
         "ru": ("законы", "формулы, верные с вероятностью 1 («выигрывает ровно один билет»): степени считаются только "
                          "по мирам, где выполнен каждый закон. Список: [\"~(a & b)\"] или [{\"formula\": "
                          "\"~(a & b)\", \"status\": \"verified\", \"ground\": \"rules\"}]; закон без статуса — "
-                         "сообщённый (не проверен), и степень, которая на нём держится, — в кредит. Читает только "
+                         "сообщённый (грязный), и степень, которая на нём держится, — в кредит. Читает только "
                          "раздел степеней"),
         "eg": ["[\"~(a & b)\"]", "[{\"formula\": \"a | b\", \"status\": \"verified\", \"ground\": \"rules\"}]"],
     },
@@ -739,7 +739,7 @@ def _issue(level, code, where, hint):
 #     (the same grounding znaive does) — so the passport office, the judge, the validator and the back-reading treat
 #     it exactly as any self-referential row: Russell's R ∈ R is a PARADOX the same way the Liar is;
 #   * a given cell (list, or data T/F) -> verified / refuted on the ground `set-S` (the document's own list);
-#   * a data cell left Z -> unverified.
+#   * a data cell left Z -> dirty.
 # The claim and the grounds of the person's own defined rows may name a cell as `a_in_S` or `in(a, S)`.
 # The rows are added at the door (coerce), marked `from_sets`, and re-made on every pass, so coercing twice adds
 # nothing twice. What the language does NOT get: a quantifier in the claim — "every key is trusted or not" is a
@@ -1155,11 +1155,11 @@ def validate(doc):
                                  "convention could fix), or it changes nothing"))
         if r.get("uncheckable") and (r.get("status") or "").strip() != "unverified":
             issues.append(_issue("error", "E_UNCHECKABLE", f"{at} / uncheckable",
-                                 "'no check possible any more' is said of an UNVERIFIED statement: a checked one needs "
+                                 "'no check possible any more' is said of a DIRTY statement: a checked one needs "
                                  "no check, and a defined one is settled by its ground"))
         if r.get("choice") and ((r.get("status") or "").strip() != "unverified" or r.get("uncheckable")):
             issues.append(_issue("error", "E_CHOICE", f"{at} / choice",
-                                 "'chosen, not checked' is said of an UNVERIFIED statement still to be chosen, and not "
+                                 "'chosen, not checked' is said of a DIRTY statement still to be chosen, and not "
                                  "together with 'no check possible any more': once the choice is made, mark the row "
                                  "verified or refuted and name the choice as its ground"))
         status = (r.get("status") or "").strip()
@@ -1226,7 +1226,7 @@ def validate(doc):
                                  "ground. Either name what backs it — a "
                                  "supposition counts once it is named, e.g. "
                                  "by-assumption — or set the status to "
-                                 "'not verified'"))
+                                 "'dirty'"))
         # A GROUND IS AN IDENTIFIER. The sheet is space-separated, so a
         # ground with a space is silently CUT — and a ground's whole job is
         # identity, which makes a truncated one a different document that
@@ -1254,7 +1254,7 @@ def validate(doc):
         if status == "verified" and kind == "search":
             issues.append(_issue(
                 "warn", "W_SEARCH_NOT_PROOF", f"{at} / kind of ground",
-                "a search that found nothing proves no 'none' and no 'for all': the row is read as not verified. "
+                "a search that found nothing proves no 'none' and no 'for all': the row is read as dirty. "
                 "Prove it (a document or a proof as ground), or write the bound the search covered into the row "
                 "('no root with y <= 10^6') and ground THAT"))
         if (r.get("degree") or "").strip():
@@ -1894,9 +1894,9 @@ def _row_mark(r):
     (2026-11-05, the curator: "да, делай Z"): it enters by the projection of that degree — [1,1] -> T, [0,0] -> F,
     anything between -> Z, the input value ZTL already has. The connectives are untouched and still answer only T or
     F; before this, 'a & b' at degrees 0.3 and 0.7 was EARNED while its probability is at most 3/10. A told degree
-    (an unverified row) stays Z whatever it says."""
+    (a dirty row) stays Z whatever it says."""
     m = _MARK.get(r.get("status"), "Z")
-    # A SEARCH THAT FOUND NOTHING is no proof of "none" (2026-11-06): the row enters as Z, as unchecked
+    # A SEARCH THAT FOUND NOTHING is no proof of "none" (2026-11-06): the row enters as Z, as dirty
     if m == "T" and (r.get("ground_kind") or "").strip() == "search":
         return "Z"
     if m == "T" and (r.get("degree") or "").strip():
@@ -1992,7 +1992,7 @@ def degree_report(doc, rows, claim):
     """ZTL degrees: the claim's degree — the least and greatest probability that it is true, over every joint of its
     statements that keeps each one's own degree (zdegree.py: exact, each end proved by a witness and a dual).
     Rows without a degree count as verified [1,1], refuted [0,0], unverified [0,1] (a dirty atom, read anew at each
-    occurrence); a comparison counts by the numeric floor's verdict. A degree on an UNVERIFIED row was told, not
+    occurrence); a comparison counts by the numeric floor's verdict. A degree on a DIRTY row was told, not
     checked: where the result rests on it, a threshold verdict is held at ON CREDIT."""
     if not claim:
         return None
@@ -2307,7 +2307,7 @@ def what_to_check(claim, marking, unverified, hold=()):
     phi = formalize(claim)
     atoms = _formula_atoms(phi)
     own = sorted(a for a in unverified if a in atoms)
-    # READ-ONCE: NO CAP (ZTL 610984c, zbackward_tree). Where every unverified input
+    # READ-ONCE: NO CAP (ZTL 610984c, zbackward_tree). Where every dirty input
     # occurs once in the claim, the reverse pass is read off the connectives' tables in
     # one walk — no judge per filling, no size cut: "a & b & c & d & e & f & g" gets its
     # one set of seven instead of a refusal. Where an input repeats, the enumeration and
@@ -2326,7 +2326,7 @@ def what_to_check(claim, marking, unverified, hold=()):
     repeated = [a for a in own if occ.get(a, 0) > 1]
     read_once = len(repeated) <= READ_ONCE_REPEATED and len(own) <= READ_ONCE_INPUTS
     if len(own) > BACKWARD_CAP and not read_once:
-        return {"refused": f"{len(own)} unverified inputs, {len(repeated)} of them used more than "
+        return {"refused": f"{len(own)} dirty inputs, {len(repeated)} of them used more than "
                            f"once; the reverse pass is then computed up to {BACKWARD_CAP} (it calls the "
                            f"whole judge up to 3·Σ C(u,k)·2^k times)"}
     m = {a: v for a, v in marking.items() if a in atoms}
@@ -2391,7 +2391,7 @@ def parse_cost(text):
 
 def check_plan(claim, marking, checkable, rows, hold=()):
     """THE CHEAPEST ORDER OF CHECKS (zplan.py; the optimum is a theorem, lean/ZPlan.lean). Asked for by the document:
-    with no `check_cost` on any unverified input of the claim there is no section (None). Otherwise the plan needs a
+    with no `check_cost` on any dirty input of the claim there is no section (None). Otherwise the plan needs a
     cost on EVERY one of them - a missing one is a refusal that names it, never a guess. `hold`: inputs no check can
     settle (chance rows); with every other dirty input the claim has outside `checkable` they are never asked."""
     phi = formalize(claim)
@@ -2598,7 +2598,7 @@ def inline_definitions(claim, rows, max_len=20000):
     faithfully (then the judge reads the passport's values, as before).
 
     WHY (2026-11-24, measured). Handing the judge a defined row as the passport's VALUE identifies the occurrences of
-    the dirty atoms inside it: the stable step reads each name once. So `safe := ~ok | ok` with `ok` unverified came
+    the dirty atoms inside it: the stable step reads each name once. So `safe := ~ok | ok` with `ok` dirty came
     back EARNED "grounded outright", while the same formula as the claim is EARNED IF STABLE; `ok & ~ok` came back
     REFUTED for REFUTED IF STABLE, and `~~ok` OPEN for ON CREDIT. An identification ZTL requires to be earned was
     made by the document layer. Written out, each occurrence is read on its own and the judge decides.
@@ -2607,7 +2607,7 @@ def inline_definitions(claim, rows, max_len=20000):
     business — the stable step is the point there), no `Tr(...)` in a reached ground (the claim language has no Tr:
     it reads Z as F at each occurrence, so it is per-occurrence already), no comparison/numeric or integral row.
     Measured on 11,448 ZFL documents on 2026-11-24: 1 verdict changed - the book's chapter 02, the three laws over
-    an unverified atom (identity & excluded_middle & noncontradiction), EARNED -> EARNED IF STABLE, which is what the
+    a dirty atom (identity & excluded_middle & noncontradiction), EARNED -> EARNED IF STABLE, which is what the
     same formulas give as a claim (chapter 07)."""
     by = {r.get("name"): r for r in rows if r.get("name")}
     cmp_names = set(compare_rows(rows))
@@ -2734,7 +2734,7 @@ def cyclic_stable(claim, rows):
         return {**per_occ, "disposition": "EARNED IF STABLE" if outs == {"T"} else "REFUTED IF STABLE",
                 "if_stable": repeated,
                 "why": (f"{what} in CLASSICAL logic, NOT {'earned' if what == 'true' else 'refuted'} in ZTL while {repeated} "
-                        f"{'is' if len(repeated) == 1 else 'are'} not settled: {what} in every completion (each read as one fact at all its occurrences in "
+                        f"{'is' if len(repeated) == 1 else 'are'} dirty: {what} in every completion (each read as one fact at all its occurrences in "
                         f"the self-referential system); read each occurrence on its own and it is not established")}
     return per_occ
 
@@ -3244,7 +3244,7 @@ def run(doc, ground_registry=None):
         # The same crossing as the statement floor above, read by the numeric floor: at each declared event the rows
         # held by its clock lose their ground (status unverified, ground empty — exactly what `rows_after` does
         # there), and the claim's NUMERIC disposition is read on both sides. Nothing new is decided: the numeric
-        # floor already reads an unverified value as ON CREDIT (verified [2,3] > 1 -> EARNED, unverified -> ON CREDIT,
+        # floor already reads a dirty value as ON CREDIT (verified [2,3] > 1 -> EARNED, dirty -> ON CREDIT,
         # measured 2026-12-08); this only asks it the question on both sides of the clock. Each side is a fresh `run`
         # of the document with the clocks stripped, so the two sides are judged by the very instrument that judges
         # the document without a clock, and the recursion has nowhere to go.

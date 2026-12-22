@@ -149,10 +149,10 @@ theorem commuting_earns_the_impossible :
 
 /-! ## The pigeonhole itself, as the judge reads it
 
-Measured with zfl.run (2026-11-26). The three pair atoms are DEFINED from three unverified boxes, and the claim
+Measured with zfl.run (2026-11-26). The three pair atoms are DEFINED from three dirty boxes, and the claim
 "d12 & d23 & d13" comes back REFUTED IF STABLE, not REFUTED. -/
 
-/-- Atoms 0, 1, 2 = the box of particle 1, 2, 3 (unverified). -/
+/-- Atoms 0, 1, 2 = the box of particle 1, 2, 3 (dirty). -/
 def boxesDiffer : Fm := .conj (.conj (.xor (.atom 0) (.atom 1)) (.xor (.atom 1) (.atom 2))) (.xor (.atom 0) (.atom 2))
 
 def unverifiedBoxes : Nat → V := fun _ => Z

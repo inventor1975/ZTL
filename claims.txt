@@ -1,6 +1,6 @@
 # claims.txt — a stream of dirty claims for the ztljudge judge.
 #   run:  python3 claim_ledger.py claims.txt
-# format:  label :: formula :: marks      (unlisted atoms are Z = unchecked)
+# format:  label :: formula :: marks      (unlisted atoms are Z = dirty: not ours, may change between two reads)
 # the field separator is '::' so the OR operator '|' is free inside a formula.
 # operators: ~ not · & and · | or · -> implies · ^ xor · = iff
 

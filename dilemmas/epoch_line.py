@@ -80,7 +80,7 @@ def sec1_moore_needs_no_event():
     assert verdicts == {"REFUTED", "REFUTED IF STABLE"}
     # a defect that is present at EVERY marking cannot require reaching one
     still = judge(formula, {"p": Z, "bp": Z})
-    print(f"   at the wholly unverified marking, before anything happens: "
+    print(f"   at the wholly dirty marking, before anything happens: "
           f"{still['disposition']} on {still['if_stable']}")
     assert still["disposition"] == "REFUTED IF STABLE" and still["if_stable"] == ["bp", "p"]
     print("   Refuted with nothing verified and nothing expired — the defect")

@@ -48,7 +48,7 @@ def stones():
                     if ev(phi, mark(w, vA)) != ev(phi, mark(w, vB)):
                         dis += 1
                         dis_z += (0 in vA or 0 in vB)
-    print(f"  K1 disagreements: {dis}, of them on unverified ground: {dis_z}"
+    print(f"  K1 disagreements: {dis}, of them on dirty ground: {dis_z}"
           f" (bare: {dis - dis_z})")
     assert dis == dis_z
 
@@ -73,7 +73,7 @@ def stones():
     assert died_by == {"until-verification": died}
     print("  K3 full grounding: agents' verdicts coincide by force "
           "(the table has no agent index)")
-    print("\n  'one's own truth' lives only on unverified cells, rots at 44%")
+    print("\n  'one's own truth' lives only on dirty cells, rots at 44%")
     print("  per verification, and hereditary verdicts never rot — the only")
     print("  perishable stock is the credit.")
 

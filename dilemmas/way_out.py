@@ -9,6 +9,9 @@ THE POINT OF THE LAYING.  "Must a way out have a principle" is several questions
 (in one language, or in some language), about a last way out, and about what "counts" is agreed to mean.  The judge does not say
 which reading is the right one; it says what each reading rests on.
 
+EARNED IF STABLE here and in the stands that import this one means TRUE IN CLASSICAL LOGIC, where each statement has one value
+at all its occurrences.  In ZTL a dirty statement is read anew at each occurrence, and the claim is not earned.
+
 WHAT THIS IS NOT.  Not a proof of the facts it cites (they are VR theorems, named as grounds) and not a new position.
 
 Run:  python3 dilemmas/way_out.py

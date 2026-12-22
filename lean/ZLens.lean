@@ -19,11 +19,11 @@ reading of every occurrence (`ZRead.earnedR` / `refutedR`). With that:
 1. `lens_exact_on_checked` — AGREEMENT. On a valuation with no mark, the verdict IS the classical
    value: never OPEN, never different.
 2. `lens_sound` / `lens_sound_F` — SOUNDNESS. What the judge earns (refutes) is classically true
-   (false) under EVERY way of filling in the unchecked atoms consistently with what was checked.
+   (false) under EVERY way of filling in the dirty atoms consistently with what was checked.
 3. `lens_mono` / `lens_mono_F` — MONOTONICITY. Checking more never withdraws a verdict: only OPEN
    can move, and only to T or F.
 4. `lens_strict` — PRICE. The converse of 2 fails: `p → p` is classically true under every filling,
-   and on an unchecked `p` the judge leaves it OPEN.
+   and on a dirty `p` the judge leaves it OPEN.
 5. `lens_no_new_truth` — CEILING. A formula earned when NOTHING is checked is a classical tautology.
 
 Hence, as theorems (scope: propositional formulas, independent atoms, checked values taken as given,
@@ -72,7 +72,7 @@ theorem lens_exact_on_checked (b : Nat → Bool) :
   | .xnor φ ψ => by
       show comb _ (rd _ φ) (rd _ ψ) = _; rw [lens_exact_on_checked b φ, lens_exact_on_checked b ψ]; exact comb_emb _ _ _
 
-/-! ## 2. Soundness: a verdict holds under every consistent filling of the unchecked atoms -/
+/-! ## 2. Soundness: a verdict holds under every consistent filling of the dirty atoms -/
 
 /-- `b` fills in `v`: a classical valuation that agrees with `v` wherever `v` was checked. -/
 def Fills (v : Nat → V) (b : Nat → Bool) : Prop := ∀ n, v n ≠ Z → v n = emb (b n)
@@ -106,7 +106,7 @@ theorem lens_mono_F (v w : Nat → V) (hr : refinesR v w) (φ : Fm) (h : refuted
 
 /-! ## 4. Price: the converse of soundness fails -/
 
-/-- **Strictness.** `p → p` is true under every filling, and the judge does not earn it on an unchecked `p`
+/-- **Strictness.** `p → p` is true under every filling, and the judge does not earn it on a dirty `p`
 (a reading of its two occurrences makes it false: the judge says EARNED IF STABLE). -/
 theorem lens_strict :
     (∀ b : Nat → Bool, Fills (fun _ => Z) b → cval b (.imp (.atom 0) (.atom 0)) = true) ∧

@@ -9,6 +9,7 @@ The prediction was frozen and committed BEFORE this file: dilemmas/voting.PREDIC
 THE SKELETON, IN WORDS. Three judges on p, q and p & q: TT, TF, FT. The majority says p, says q, denies p & q.
   Condorcet: the majority has a > b, b > c, c > a. One shape: k sentences that cannot all hold, and every voter
   rejects one of them. "The majority said p" is proved by the ballots; "p" is not.
+  REFUTED IF STABLE below is the classical verdict; what becomes of it when the words are dirty is V1++.
 
 WHAT THIS IS NOT. Not new mathematics (List-Pettit 2002, Dietrich-List 2007, Dokow-Holzman 2010, Abramsky-Hardy 2012).
 The quantum half (V4) is QZ/calib/voting_qz.py; the theorems for any number of voters (V5) are lean/ZQuota.lean.
@@ -113,7 +114,34 @@ def sec1b_grounds():
         return {"name": name, "means": name, "status": "verified" if yes else "refuted", "ground": "minutes"}
     got = {(a, n): disposition(g + [row("ans", a), row("need", n)], claim) for a in (0, 1) for n in (0, 1)}
     print(f"   no answer, not needed today: {got[0, 0]}; no answer, needed today: {got[0, 1]}; "
-          f"an answer on unchecked facts: {got[1, 0]} / {got[1, 1]}")
+          f"an answer on dirty facts: {got[1, 0]} / {got[1, 1]}")
+
+
+def sec1c_dirty():
+    """Added on the curator's correction of 2026-12-22, 16:45: Z is a DIRTY parameter (not ours, it may change between
+    two reads), not "one value we have not looked at". Not predicted. REFUTED IF STABLE above is the CLASSICAL verdict:
+    it takes "contract" to mean one thing where it is voted on and where the law is applied. Here that is measured."""
+    print("-" * 72)
+    print("V1++. ONE WORD READ TWICE — the vote says it, the law uses it")
+    votes = [ballot_row("mp", "the majority said p"), ballot_row("mq", "the majority said q"),
+             ballot_row("mr", "the majority said: must not pay")]
+    law = {"name": "d", "means": "the law: pay exactly when p and q", "status": "verified", "ground": "statute"}
+    names = ("p", "q", "r")
+
+    def court(same, marks=None):
+        """`same`: the words that keep one value in the vote and in the law; the others are read anew in the law."""
+        in_law = {n: n if n in same else n + "2" for n in names}
+        rows = [open_row(n, n) for n in names] + [open_row(n + "2", n + " as read by the law") for n in names if n not in same]
+        if marks:
+            rows = [{"name": n, "means": n, "status": "verified" if v else "refuted", "ground": "checked"}
+                    for n, v in marks.items()]
+        return disposition(rows + votes + [law], "(mp -> p) & (mq -> q) & (mr -> ~r) & d & "
+                           f"(d -> ({in_law['r']} <-> ({in_law['p']} & {in_law['q']})))")
+    once = court(names)
+    parts = {court(same) for k in range(3) for same in itertools.combinations(names, k)}
+    clean = [court(names, dict(zip(names, v))) for v in itertools.product((1, 0), repeat=3)]
+    print(f"   the three words keep one value: {once}; only two of them, one or none do: {sorted(parts)}; "
+          f"cleaned, all {len(clean)} ways: {sorted(set(clean))}")
 
 
 def sec2_cycle():
@@ -206,6 +234,7 @@ def sec3_counting():
 if __name__ == "__main__":
     sec1_court()
     sec1b_grounds()
+    sec1c_dirty()
     sec2_cycle()
     sec3_counting()
     print("-" * 72)

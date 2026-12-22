@@ -85,7 +85,7 @@ from ztljudge import judge  # noqa: E402
 
 # label, formula, marking, expected (disposition, verdict, grade, weak-links)
 CASES = [
-    ("regress engine, all links unverified",
+    ("regress engine, all links dirty",
      "(g & s & n) -> r", None,
      ("ON CREDIT", "T", "until-verification", ["g", "n", "r", "s"])),
 

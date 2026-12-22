@@ -4,13 +4,14 @@ claim_ledger — ztljudge as a WARRANT JUDGE over a stream of dirty claims.
 
 Not mathematics: everyday claims whose supporting facts are PARTLY checked.
 Each claim is a small argument; the marking says which supporting facts are
-verified (T), refuted (F), or still unchecked (Z, the default). The judge
+verified (T), refuted (F), or dirty (Z, the default: not
+ours, it may change between two reads, so each occurrence is read on its own). The judge
 sorts each claim by its warranty, not its bare truth, and names the weak link.
 
 The point — the thing a plain truth-check and a proof kernel do NOT give:
     * two claims both read 'true', yet one is EARNED and one is ON CREDIT;
     * two claims both read 'not true', yet one is REFUTED and one is merely
-      OPEN (not yet established) — one unchecked fact away from either answer.
+      OPEN (not yet established) — one dirty fact away from either answer.
 Telling these apart, and pointing at the exact dirty link, is the sort.
 
 Run:  python3 claim_ledger.py              (built-in stream)
@@ -68,7 +69,7 @@ def main():
         print("\nthe sort the verdict alone cannot make:")
         print("  · two T-claims, both EARNED — the judge knows the unknown does "
               "not matter.")
-        print("  · 'looks fine' is also T, yet ON CREDIT: it rides an unverified "
+        print("  · 'looks fine' is also T, yet ON CREDIT: it rides a dirty "
               "link and dies if it flips.")
         print("  · two F-claims — one only OPEN (verify the link), one truly "
               "REFUTED.")

@@ -320,7 +320,7 @@ def run():
     assert kinds["J"][0] == "INPUT" and kinds["S"][0] == "DOWNSTREAM"
     culprit = [d for c, k, d in reports if "S" in c][0]
     assert "'J'" in culprit and "conditional" in culprit
-    print(f"ok  world C (Jones unverified): INPUT + DOWNSTREAM ({culprit[:45]})")
+    print(f"ok  world C (Jones dirty): INPUT + DOWNSTREAM ({culprit[:45]})")
     print("ok  one sentence, three passports — a paradox is an EVENT, not a")
     print("    text; no syntactic sieve can quarantine paradoxes in advance")
 

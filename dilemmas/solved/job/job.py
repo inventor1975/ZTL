@@ -67,7 +67,7 @@ def registers():
     assert forced(("not", "g"), {"g": Z}) == N
     print("\n  the friends run the greedy register (a verdict NOW); Job runs the")
     print("  forced one (N until ground). The demanded confession is unearned")
-    print("  either way — any bivalent answer about an unverified g is credit.")
+    print("  either way — any bivalent answer about a dirty g is credit.")
 
 
 def the_flip():
@@ -82,7 +82,7 @@ def the_flip():
     row_pp = {v: ev(pp, {"p": v}) for v in VALUES}
     row_np = {v: ev(npnp, {"p": v}) for v in VALUES}
     print(f"  p→p   over T,F,Z : {row_pp[T]}, {row_pp[F]}, {row_pp[Z]}"
-          "   — fails honestly on the unverified")
+          "   — fails honestly on the dirty")
     print(f"  ¬p→¬p over T,F,Z : {row_np[T]}, {row_np[F]}, {row_np[Z]}"
           "   — CANNOT fail: ¬ burns the mark (¬Z=F),")
     print("                     the test is unfalsifiable — a frame, not a fact")
@@ -114,7 +114,7 @@ def resolution():
     innocent knowing his innocence — IS Job)."""
     pp = ("imp", "g", "g")
     cells = [
-        ("g→g outside (g unverified)", pp, {"g": "M"},
+        ("g→g outside (g dirty)", pp, {"g": "M"},
          ("F", "until-verification")),
         ("g→g self, guilty   (T→T)  ", pp, {"g": "T"}, ("T", "hereditary")),
         ("g→g self, innocent (F→F)  ", pp, {"g": "F"}, ("T", "hereditary")),

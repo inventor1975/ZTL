@@ -115,7 +115,7 @@ STANDS = [
     ("marksens.py",    ["MARK SENSITIVITY GREEN", "1840 of 2924", "1263 of 2924",
                         "10 compounds need BOTH marks"]),
     # Поставлен 2026-09-19 вместе с рамкой 2.0.0 «классика на проверенном,
-    # решение на непроверенном»: каждое число этой рамки — 588 = 588 и одно
+    # решение на грязном»: каждое число этой рамки — 588 = 588 и одно
     # множество, 26 законов = 12 + 14 опровергнуты и 0 нерешённых, умолчание
     # «:= ложь» = внешний Бочвар на 45 из 45, 7 и 8 клеток, сток с двумя
     # пропусками и отсутствие консервативного умолчания — сторожится ЗДЕСЬ,
@@ -544,10 +544,10 @@ STANDS = [
     # three months they held by luck while the judge kept changing. The
     # markers below pin the FINDING of each file, not merely its exit code.
     ("dilemmas/plato_third_man.py", [
-        "ok  regress engine, all links unverified                                ON CREDIT T  until-verification weak=['g', 'n', 'r', 's']",
+        "ok  regress engine, all links dirty                                     ON CREDIT T  until-verification weak=['g', 'n', 'r', 's']",
         "ok  middle Plato: every premise granted — regress still not delivered   OPEN      F  until-verification weak=['r']"]),
     ("dilemmas/agrippa.py", [
-        "ok  F1 inference itself, everything unverified                 EARNED IF STABLE T hereditary         weak=['j', 'k', 'ra', 'rb', 'rc']",
+        "ok  F1 inference itself, everything dirty                      EARNED IF STABLE T hereditary         weak=['j', 'k', 'ra', 'rb', 'rc']",
         "ok  F2 everything granted EXCEPT j                             OPEN      F until-verification weak=['j']"]),
     ("dilemmas/hume_guillotine.py", [
         "ok  F1 is -> ought, fact granted: nothing is delivered       OPEN      F until-verification weak=['o']",
@@ -648,7 +648,8 @@ STANDS = [
         "PREDICTION CHECK: 1 miss(es):",
         "   'the majority is right each time': REFUTED IF STABLE",
         "   the majority is right on all three, the law not laid: OPEN; the law laid and grounded: REFUTED IF STABLE",
-        "   no answer, not needed today: EARNED; no answer, needed today: REFUTED; an answer on unchecked facts: OPEN / OPEN",
+        "   no answer, not needed today: EARNED; no answer, needed today: REFUTED; an answer on dirty facts: OPEN / OPEN",
+        "   the three words keep one value: REFUTED IF STABLE; only two of them, one or none do: ['OPEN']; cleaned, all 8 ways: ['REFUTED']",
         "   three trusts and an order: REFUTED IF STABLE",
         "   k impossible sentences, at most r rejections each: possible iff k*r >= n; 0 exceptions in 81"]),
     ("dilemmas/wason.py", [

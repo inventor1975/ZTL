@@ -3,7 +3,7 @@
 
   Classical FO has a `=` predicate with reflexivity and Leibniz's law.
   ZTL's FO layer never had one. Here identity is an EARNED verdict: a
-  *marked* individual is a reference that is dirty (not yet verified; the
+  *marked* individual is a reference that is dirty (not ours, no check has cleaned it; the
   individual-level face of Z — a null pointer, an unresolved description,
   1/0), and equality inherits the mark:
 

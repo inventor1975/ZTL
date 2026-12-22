@@ -51,9 +51,9 @@ two included. What ZTL refuses is to apply them to an atom nobody checked
 — and those two moves are exactly the engines of the paradoxes:
 
 * `¬(p → q) ≡ p ∧ ¬q` — classically valid, and valid here on verified
-  atoms; **not** at an unchecked one. This is the sorites' engine: it
+  atoms; **not** at a dirty one. This is the sorites' engine: it
   turns "this step failed" into "here is the cliff".
-* `p ∨ ¬p` at an unchecked `p` — **F** here. Asserting the excluded
+* `p ∨ ¬p` at a dirty `p` — **F** here. Asserting the excluded
   middle about the undecided is what launches the surprise-exam
   elimination.
 
@@ -61,14 +61,14 @@ Modus ponens is **untouched**, and so is the rest of the working kit —
 syllogism, reductio, and **proof by cases** `((p→q) ∧ (¬p→q)) → q`, which
 is ZTL-valid (measured in `zprove.py`; an earlier claim in this corpus
 that case analysis was lost was simply wrong). What is refused at an
-unchecked atom is Peirce's law — the one that separates classical from
+dirty atom is Peirce's law — the one that separates classical from
 intuitionistic logic — and the excluded middle. The resolutions were not
 bought by breaking inference; what is refused is truth on credit.
 
 ## Two traps in our own numbers
 
 * **Vacuous validity.** Under default deny a dirty antecedent is
-  F, so *every* conditional over unchecked atoms is ZTL-valid for free.
+  F, so *every* conditional over dirty atoms is ZTL-valid for free.
   "ZTL-valid" for a conditional must always be read with "and its
   antecedent is earnable at all" (`zprove.py`, section 2).
 * **Validity is not derivability.** From an empty ledger nothing is
@@ -297,7 +297,7 @@ verdict out of ignorance**: `¬Z = T`, `Z→F = T`, `Z↔Z = T`.
   question: it counts the compounds that separate the two inputs when the mark
   sits on **one designated atom** and the other atom is verified (1263 for `p`,
   1263 for `q`, 1830 for the union). The remaining 10 need **both** atoms
-  unverified at once — e.g. `((p→p)∨(q→q))`, which is F when both carry the
+  dirty at once — e.g. `((p→p)∨(q→q))`, which is F when both carry the
   mark and T as soon as either one is verified — so marking one atom at a time
   cannot reach them. The sentence above claimed the general fact and quoted the
   narrow count, which understated the result by twenty points; and no script in
@@ -321,7 +321,7 @@ and only one of them is true. (Solving is a third matter, taken separately below
 *Has strictly more laws, each implying the classical one* — **a theorem** since
 v2.1.7 (`lean/ZStrength.lean`, empty axiom list). A law is a formula together with
 a marking — which atoms are verified — as `x == x` and `x === x` are two laws and
-not one. A verified atom carries T or F; an unverified one may carry anything,
+not one. A verified atom carries T or F; a dirty one may carry anything,
 the mark included. Classical logic has the laws of one marking only: every atom verified.
 On that marking ZTL's laws are exactly the classical laws
 (`law_all_iff_classical`); under every other marking a law of ZTL implies the

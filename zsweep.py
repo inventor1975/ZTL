@@ -181,7 +181,7 @@ def sec3_forced_or_chosen():
     assert with_id == [] and with_ord == []
     print("   ZERO and ZERO. The identity law and the order condition are")
     print("   not available to ANY arrow that refuses credit — the loss was")
-    print("   never a decision. p -> p at an unverified p is literally a")
+    print("   never a decision. p -> p at a dirty p is literally a")
     print("   conditional designated with an unexamined consequent, which is")
     print("   what 'no free truth' forbids. The split is a list of")
     print("   theorems about the space, not of preferences.")
@@ -289,7 +289,7 @@ def sec7_the_empty_cell():
     print("   So the incompatibility is not about three values at all — it")
     print("   is about F1. And here is why no table can take the vacancy: an")
     print("   arrow sees VALUES, not formulas. At p = Z the pairs (p -> p)")
-    print("   and (p -> q with q also unverified) are the SAME cell (Z, Z),")
+    print("   and (p -> q with q also dirty) are the SAME cell (Z, Z),")
     print("   so any table that designates the first designates the second —")
     print("   which is credit in the plainest form. The occupant of this")
     print("   cell must therefore be NON-TRUTH-FUNCTIONAL.")

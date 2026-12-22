@@ -117,7 +117,7 @@ def hdr(t):
 
 if __name__ == "__main__":
     print("=" * 72)
-    print("E5. SETS WITH UNVERIFIED ELEMENTS")
+    print("E5. SETS WITH DIRTY ELEMENTS")
     print("=" * 72)
 
     z1, z2 = M_("sensor#1"), M_("sensor#2")

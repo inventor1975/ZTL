@@ -177,7 +177,7 @@ def run():
            "EARNED IF STABLE", "T", "hereditary", ["i", "t"])
 
     print("\n### F3. The package sheds links and never settles")
-    expect("   everything unverified", PACKAGE, None,
+    expect("   everything dirty", PACKAGE, None,
            "OPEN", "F", "until-verification", ["b", "i", "t"])
     expect("   thinking granted", PACKAGE, {"t": "T"},
            "OPEN", "F", "until-verification", ["b", "i"])

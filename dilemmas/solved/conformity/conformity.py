@@ -77,7 +77,7 @@ def triad():
     mint = ev(("not", ("not", "p")), {"p": Z})
     print(f"  ¬Z = {free_no}                the denial is free — take it first")
     print("                             → Отвергни!  (reject)")
-    print(f"  ¬p→q on the unverified → {hyp[0]}, {hyp[1]}, counter p:="
+    print(f"  ¬p→q on the dirty → {hyp[0]}, {hyp[1]}, counter p:="
           f"{hyp[2]['p']}")
     print("        a hypothesis held on credit — run its consequences")
     print("        before asserting     → Подумай!   (think it through)")

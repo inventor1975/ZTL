@@ -145,7 +145,7 @@ class Claim:
 class Decision(str):
     """The outcome a decision returned (a str, so `== "approve"` works) AND the path that decided it:
     "ztl" — the judge's tables, each occurrence on its own (EARNED / REFUTED); "classical" — every completion of the
-    unverified facts, each one fact at all its occurrences (EARNED / REFUTED IF STABLE, taken by the author's word
+    dirty facts, each one fact at all its occurrences (EARNED / REFUTED IF STABLE, taken by the author's word
     `if_stable="classical"`); "check" — nothing settled it."""
     __slots__ = ("path", "disposition")
 

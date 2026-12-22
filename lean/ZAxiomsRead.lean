@@ -12,7 +12,7 @@
   So the analogues below are tools with their condition written in: usable where no dirty parameter is involved.
 
   NOT CLAIMED: that the axioms are false in Lean. They are consistent there and true in the usual set-theoretic model.
-  What is shown is that their ZTL readings break on unchecked data — the reason the corpus keeps them out by default,
+  What is shown is that their ZTL readings break on dirty data — the reason the corpus keeps them out by default,
   and a proof on the empty list stays valid whoever adds them later.
 
   PROVED, all by finite cases over ZTL's three values:

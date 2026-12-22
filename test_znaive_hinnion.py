@@ -7,7 +7,7 @@ In PST+ the terms ρ = {x | x ∉ x}, φ = {x | ρ ∈ ρ} (the "double empty se
 
 In ZTL (2026-11-25): one cell is the source — ρ∈ρ, passport PARADOX; every other cell is DOWNSTREAM. The EXT
 premise τ(τ*) ≐ τ(τ*) ∩ φ is NOT earned (OPEN): in PST+ "φ is double empty" is a proved fact (the gap counts as
-knowledge), in ZTL φ's cells are unverified, so no identity is earned over them and the argument stops there.
+knowledge), in ZTL φ's cells are dirty, so no identity is earned over them and the argument stops there.
 znaive's identity is earned only on sets that decide every probe — Hinnion's EXT_Cl, which he shows consistent.
 A finite universe (five names): a demonstration of the mechanism, not a consistency proof of the infinite theory.
 """

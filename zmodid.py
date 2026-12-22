@@ -124,7 +124,7 @@ if __name__ == "__main__":
           f"identities → {'HOLDS' if bad == 0 else 'FAILS'}")
     assert bad == 0, "necessity of identity failed for an earned identity"
     print("    Kripke recovered: an earned identity is necessary. The mark")
-    print("    licenses none (eqI never T through an unverified reference).")
+    print("    licenses none (eqI never T through a dirty reference).")
 
     # --------------------------------------- 3. necessity of distinctness
     print("\n### 3. Necessity of distinctness — a≠b ⊨ □(a≠b)")

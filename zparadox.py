@@ -108,7 +108,7 @@ PARADOXES = [
     ("grounded chain  a≡b, b≡T",
      {"a": "b", "b": T}, "a", "the control: nothing paradoxical"),
     ("plain input     m ≡ Z",
-     {"m": "Z"}, "m", "the control: unverified, not paradoxical"),
+     {"m": "Z"}, "m", "the control: dirty, not paradoxical"),
 ]
 
 

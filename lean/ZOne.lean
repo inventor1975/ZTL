@@ -62,7 +62,7 @@ how the logic reads it. `ZOrigin` showed Z, F, T born from ONE atom (¬p = F, ¬
      the table records p ∧ p as checked-false and then grants F → p.
 
 READING, not proved: classical logic never has to choose between the two readings — its values are clean, and on
-clean values they coincide. With an unchecked value they come apart; ZTL picks the cautious one and treats "the same
+clean values they coincide. With a dirty value they come apart; ZTL picks the cautious one and treats "the same
 value both times" as an extra assumption, as it treats a choice used consistently.
 -/
 namespace ZOne

@@ -11,7 +11,7 @@ REWRITTEN 2026-12-13 on ZTL's own reading. Version 1 (2026-11-27) computed the s
 (`ke`), a stand-in from before the pure branch; the curator's word of 2026-11-22 ("only ZTL") removed Kleene from the
 kernel, and on 2026-12-13 he caught that the stand-in had been read as ZTL itself (ZTL's table is not Kleene's: there
 ¬Z = F, every compound is T or F, `V.evalF_classical`). Now every verdict below is the kernel's own: `earnedR` /
-`refutedR` (the dirty reading `V.rd`, each occurrence of an unchecked atom read on its own) and `stableT` (one value
+`refutedR` (the dirty reading `V.rd`, each occurrence of a dirty atom read on its own) and `stableT` (one value
 per atom, every cleaning), all from `ZRead.lean`. QZ2 (the Kleene version for every lattice) is deleted: its statement
 for the kernel's own reading is `QZ3.earned_sound` / `QZ3.refuted_sound`.
 
@@ -21,7 +21,7 @@ is a.
 
   * `strict_sound`  — on MO2, EARNED lies above the state and REFUTED has its negation above it (QZ3 on `QZ3.mo2`).
   * `converse_fails` — the lattice refutes `a ∧ b` (its value is ⊥), the kernel neither earns nor refutes it: the
-    lattice knows that the two contexts exclude each other, the reading of the unchecked b does not.
+    lattice knows that the two contexts exclude each other, the reading of the dirty b does not.
   * `stable_is_not_lattice` — `¬b ∨ (a ∧ b)` holds in every cleaning (IF STABLE) and is not EARNED; its lattice value
     is b', which the state a neither lies under nor excludes.
   * `stable_refuted_by_lattice` — `((a ∧ b) ∨ ¬b) ∧ a` holds in every cleaning and is not EARNED, yet its lattice

@@ -20,7 +20,7 @@ in one place, so this stand puts them there:
               has no words for that at all.
 
 And the punchline for the docket: both paradoxes resolved this week run
-on moves that are classically valid and REFUSED here at an unchecked atom
+on moves that are classically valid and REFUSED here at a dirty atom
 (on verified atoms they hold, like every classical law). What ZTL refuses
 is exactly truth on credit.
 
@@ -75,7 +75,7 @@ def sec1_shared():
           f"  divergences: {bad}")
     assert bad == 0
     print("   so nothing is taken away where everything is checked. The")
-    print("   third value is a discipline about UNVERIFIED ground, not a")
+    print("   third value is a discipline about DIRTY ground, not a")
     print("   rival arithmetic of truth.")
     # and the answer to the question everyone actually asks — "so you
     # abolished De Morgan?" — is a schedule, not a yes or a no: the
@@ -115,7 +115,7 @@ def sec2_lost_and_gained(pool):
           f"ZTL {len(ztl_taut)}, NEW in ZTL: {len(new)}")
     assert len(new) == 0 and len(ztl_taut) < len(cl_taut)
     print("   (the classical count is over {T,F}, ours over the wider {T,F,Z}:")
-    print("   212 beside 584 is the price of admitting unverified input — fewer")
+    print("   212 beside 584 is the price of admitting dirty input — fewer")
     print("   formulas hold on every valuation; on verified ground the sets are")
     print("   equal — section 1, and 588 = 588 as a list in")
     print("   publications/ztl/core_logic_checks.py; corrected 2026-09-28)")
@@ -157,13 +157,13 @@ def sec4_only_here(pool):
                                         for v in V))
     assert [ev(isz, {"p": v}) for v in V] == [F, F, T]
     print("   T and F both answer F, the mark answers T: the formula says")
-    print("   'this is unverified' from inside. Classical logic cannot even")
+    print("   'this is dirty' from inside. Classical logic cannot even")
     print("   phrase the question — not 'unprovable there', but no words.")
 
 
 def sec5_refusal_is_the_point():
     print("-" * 72)
-    print("5. THE TOOLS REFUSED AT AN UNCHECKED ATOM ARE THE PARADOX ENGINES")
+    print("5. THE TOOLS REFUSED AT A DIRTY ATOM ARE THE PARADOX ENGINES")
     # the sorites' engine: rewriting a failed implication as a cliff
     lhs, rhs = ("not", ("imp", "p", "q")), ("and", "p", ("not", "q"))
     cl_same = sig(lhs, CL) == sig(rhs, CL)
@@ -174,15 +174,15 @@ def sec5_refusal_is_the_point():
     mp = ("and", ("imp", "p", "q"), "p")
     from_mark = ev(("imp", mp, "q"), {"p": Z, "q": Z})
     lem = ("or", "p", ("not", "p"))
-    print(f"   p | ~p at an unverified p : {ev(lem, {'p': Z})}"
-          f"                    <- case analysis on the unchecked")
+    print(f"   p | ~p at a dirty p : {ev(lem, {'p': Z})}"
+          f"                    <- case analysis on the dirty")
     assert cl_same and not ztl_same
     assert ev(lem, {"p": Z}) == F
     assert from_mark == T                      # MP itself survives, note
     print(f"   and modus ponens itself is untouched ({from_mark}) — we did")
     print("   not buy the resolutions by breaking inference. What is gone")
     print("   is exactly the free-truth kit: excluded middle on an")
-    print("   unchecked atom, and the rewriting that turns 'this step")
+    print("   dirty atom, and the rewriting that turns 'this step")
     print("   failed' into 'here is the cliff'. Both paradoxes of this")
     print("   week run on precisely those two moves.")
 
@@ -227,7 +227,7 @@ def sec7_the_card():
     print("   We are NOT a stronger logic. On verified ground we are the")
     print("   classical one, cell for cell; as a system of laws we are a")
     print("   strict fragment and can never gain a law. What we add is")
-    print("   sight on unverified ground: twelve times as many")
+    print("   sight on dirty ground: twelve times as many")
     print("   distinctions, a name for the mark inside the language, and")
     print("   a refusal to make the two moves that manufacture free truth.")
     print("   The honest boundary: this makes a good AUDITOR and a poor")
@@ -253,6 +253,6 @@ if __name__ == "__main__":
     print("ZLEDGER GREEN — shared on verified ground (0 divergences);")
     print("the same laws on verified ground and provably no new ones; 16")
     print("classical classes split into 195; the mark sayable from inside;")
-    print("and the two moves refused at an unchecked atom are the engines")
+    print("and the two moves refused at a dirty atom are the engines")
     print("of the two paradoxes we resolved. Equal in strength on verified data, finer in")
     print("sight, and no truth on credit.")

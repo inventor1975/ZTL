@@ -23,7 +23,7 @@ theorem, classically a tautology):
 
 And the correction this stand forced on its own author: proof by cases
 is NOT lost. `((p→q) ∧ (¬p→q)) → q` is ZTL-valid. What is lost is
-asserting `p ∨ ¬p` about an unchecked p — and the case schema, though
+asserting `p ∨ ¬p` about a dirty p — and the case schema, though
 valid, never fires unless q is already decided, because a BARE ATOM is
 never earned by inference. A COMPOUND claim is: the pigeonhole conclusion
 is earned from three verified atoms while three others stay marks. That
@@ -84,8 +84,8 @@ def sec2_the_vacuity_trap():
           f"{ev(HOUSED, nothing)}, theorem = {ev(PIGEONHOLE, nothing)}")
     assert all(v == T for v in vals)
     assert ev(HOUSED, nothing) == F and ev(PIGEONHOLE, nothing) == T
-    print("   — an empty truth. Under default deny an unverified antecedent")
-    print("   is FALSE, so every conditional over unchecked atoms is valid")
+    print("   — an empty truth. Under default deny a dirty antecedent")
+    print("   is FALSE, so every conditional over dirty atoms is valid")
     print("   for free. This is a trap in our own instrument: 'ZTL-valid'")
     print("   for a conditional must always be read together with 'and its")
     print("   antecedent is earnable at all'.")
@@ -146,7 +146,7 @@ def sec4_the_correction():
     print("   so the working kit survives: modus ponens, syllogism,")
     print("   reductio, even proof by cases. Peirce's law — the one that")
     print("   separates classical from intuitionistic logic — does not,")
-    print("   and neither does excluded middle on an unchecked atom.")
+    print("   and neither does excluded middle on a dirty atom.")
     print("   Earlier in this session the author said 'we cannot do case")
     print("   analysis'; the machine says otherwise, and the machine is")
     print("   right. The correct statement is the next section.")
@@ -194,7 +194,7 @@ if __name__ == "__main__":
     print("non-vacuously on 125 markings, for a bill of exactly 3 witnessed")
     print("atoms — the price of its own subject matter. The working kit")
     print("(MP, syllogism, reductio, proof by cases) survives; Peirce and")
-    print("excluded middle on an unchecked atom do not. Inference")
+    print("excluded middle on a dirty atom do not. Inference")
     print("transports verification into compound claims and never mints")
-    print("the first coin. And conditionals over unverified antecedents are")
+    print("the first coin. And conditionals over dirty antecedents are")
     print("valid for free — a trap of our own making, now under assert.")

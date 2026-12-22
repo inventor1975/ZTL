@@ -11,7 +11,7 @@ Nothing is assumed about how it computes: not compositional, not a table, not mo
     (no credit on a VALUE: whatever the owner of a Z later reports, the true stands);
   * `Blind J` — J sees an atom only through its mark, never through its name: merging two names
     that carry the same mark does not change what J says (no credit on IDENTITY: J may not count on
-    two occurrences of one unchecked atom agreeing — the owner of a Z may change it between two reads).
+    two occurrences of one dirty atom agreeing — the owner of a Z may change it between two reads).
 
     earned_ceiling       a blind verdict with no credit says true only of what is EARNED
     refuted_ceiling      the same, dually, for false and REFUTED

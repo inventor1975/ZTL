@@ -257,8 +257,8 @@ theorem e1_false_every_completion : ∀ c, Completion c run1 → evalF c chainE1
     cases b8 <;> rfl
 
 /-- **The path that reads T** — why the F is not hereditary (and the judge says OPEN): after checking
-v(2,1) = F, v(2,2) = T, v(3,1) = F, v(3,2) = T with v(2,3), v(3,3) still unchecked, the verdict is T, because
-the laws over the two unchecked cells hold ON CREDIT (Z ↔ Z is F, and its negation T). -/
+v(2,1) = F, v(2,2) = T, v(3,1) = F, v(3,2) = T with v(2,3), v(3,3) still dirty, the verdict is T, because
+the laws over the two dirty cells hold ON CREDIT (Z ↔ Z is F, and its negation T). -/
 def path : Marking := fun n =>
   if n < 3 then V.T else if n = 3 then V.F else if n = 4 then V.T else if n = 6 then V.F
   else if n = 7 then V.T else V.Z
@@ -300,7 +300,7 @@ theorem fill3_refines (m : Marking) (a b c : Nat) (x y z : Bool) : Refines (fill
   show (if m n = V.Z then _ else m n) = m n
   rw [if_neg hn]
 
-/-- The law of context k can be made T by filling its own unchecked atoms. -/
+/-- The law of context k can be made T by filling its own dirty atoms. -/
 abbrev TurnableE1 (m : Marking) (k : Nat) : Prop :=
   ∃ x y z : Bool, evalF (fill3 m (cell k 0) (cell k 1) (cell k 2) x y z) (lawE1 k) = V.T
 

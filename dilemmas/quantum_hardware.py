@@ -17,7 +17,7 @@ Two circuits, each one stone of the arc:
 
   2. Z↔Z=F — the singlet.  The entangled pair (|01>-|10>)/√2: each side
      measures random (¬N=N), yet the two are perfectly anti-correlated —
-     "two unverified are not equal even to each other" (Z↔Z=F, the
+     "two dirty atoms are not equal even to each other" (Z↔Z=F, the
      quarantine axiom of the very first evening) realized as the law of
      entanglement.
 
@@ -43,7 +43,7 @@ processor, 2026-07-17, 4096 shots each):
     00 -> 0.032, 11 -> 0.017 (same-outcome 4.9% = hardware noise:
     decoherence + readout error). The ideal law is exact (simulator:
     0.000 same-outcome); the physical realization carries ~5% noise.
-    "Two unverified are not equal even to each other" (Z↔Z=F, the axiom
+    "Two dirty atoms are not equal even to each other" (Z↔Z=F, the axiom
     of the first evening) holds at 95% on real entangled qubits — and
     even the processor's verdict comes with a warranty grade, not
     certainty: the 4.9% is the Z of measurement itself.

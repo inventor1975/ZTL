@@ -82,7 +82,7 @@ print("1. equal to zbackward.backward (uncut) on read-once formulas")
 mism, cases = equivalence()
 check(f"{cases} comparisons over 1500 random formulas: 0 mismatches", not mism, str(mism[:2]))
 
-print("2. beyond the old cut: a conjunction of n unverified grounds, target settled")
+print("2. beyond the old cut: a conjunction of n dirty grounds, target settled")
 settled = ZB.TERMINAL
 
 
@@ -119,7 +119,7 @@ for a in atoms[1:]:
 r = ZT.backward_tree(phi, {a: Z for a in atoms}, settled)
 check("n = 200: one guaranteed set of all 200 grounds", [len(s) for s in r["guaranteed"]] == [200], str(r)[:200])
 
-print("3. repeated unverified grounds: worlds")
+print("3. repeated dirty grounds: worlds")
 
 
 def equivalence_repeated(n_formulas=800, seed=21):

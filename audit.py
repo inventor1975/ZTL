@@ -123,11 +123,11 @@ def run_audit():
     # другому признаку: распространяется закон на МЕЧЕНЫЙ вход или нет. Прежние
     # заголовки («fallen», «цена принципа») читались реестром потерь и расползлись
     # отсюда по документам; слово куратора: занижать значимость — то же враньё.
-    print("\n-- LAWS YOU MAY USE ON AN UNVERIFIED ATOM (12; classically: none) --")
+    print("\n-- LAWS YOU MAY USE ON A DIRTY ATOM (12; classically: none) --")
     for name, _ in alive:
         print("  ✓ " + name)
 
-    print("\n-- LAWS NOT AVAILABLE ON AN UNVERIFIED ATOM (14) --")
+    print("\n-- LAWS NOT AVAILABLE ON A DIRTY ATOM (14) --")
     print("   they hold on verified data exactly as classically; on a marked atom\n   ZTL proves the REFUTATION instead, and the witness is printed with each")
     for name, fails in dead:
         env = fails[0][0]
@@ -150,7 +150,7 @@ def run_audit():
         print(f"  ✗ violated: {eager[0]}")
 
     print(f"\nTotal: all {len(alive)+len(dead)} hold on verified data, here and classically alike."
-          f"\nOn an UNVERIFIED atom ZTL lets you use {len(alive)} of them; classical logic lets you"
+          f"\nOn a DIRTY atom ZTL lets you use {len(alive)} of them; classical logic lets you"
           f"\nuse NONE, because it cannot take the input at all. The remaining {len(dead)} are not"
           f"\navailable there either — ZTL proves the refutation instead, with the witness named.")
     return alive, dead

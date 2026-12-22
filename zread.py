@@ -2,7 +2,7 @@
 """
 zread — the dirty reading and the forced outcome, from ZTL alone (pure branch, curator 2026-11-22).
 
-Mirror of Lean `ZRead` / `ZForced`. Each OCCURRENCE of an unverified atom is read on its own (the canon of the
+Mirror of Lean `ZRead` / `ZForced`. Each OCCURRENCE of a dirty atom is read on its own (the canon of the
 dirty parameter). `reach(phi, v)` = (can_be_true, can_be_false): which classical values the readings of the
 occurrences reach. Readings of a compound are the products of the readings of its parts, so the count is one
 pass (Lean `foC_eq_fo`: the one-pass count IS the reading).

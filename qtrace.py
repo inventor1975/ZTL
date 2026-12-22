@@ -56,7 +56,7 @@ def _walk(phi, env, depth):
     where a Z collapses."""
     if isinstance(phi, str):
         v = phi if phi in (T, F, Z) else env.get(phi, Z)
-        tag = "   ← unverified atom, in quarantine (Z)" if v == Z else ""
+        tag = "   ← dirty atom, in quarantine (Z)" if v == Z else ""
         return v, ["  " * depth + f"{phi} = {v}{tag}"]
 
     child_vals, child_blocks = [], []

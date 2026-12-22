@@ -5,7 +5,7 @@ zmodal ↔ ZGround.evalS — the modal layer IS the stable step (2026-11-27).
 `zmodal.global_super` (used by `zverify`) reads a formula over the classical completions of a marking: T when it holds
 in every completion (□), F when in none (¬◇), else the super-gap. `ZGround.evalS` — the stable step, a definition the
 kernel proves monotone and grounds the passport with — is the same three-way reading over the completions of a phase
-list (T→t, F→f, unverified→n). This stand makes the identity a checked fact: on seeded random formulas and markings,
+list (T→t, F→f, dirty→n). This stand makes the identity a checked fact: on seeded random formulas and markings,
 the kernel's `evalS` equals `global_super` (t↔T, f↔F, n↔Z). Also `box`/`dia` duality: dia φ == not box ¬φ.
 MUTATION: one marking's checked atom flipped on the Python side -> a difference appears.
 

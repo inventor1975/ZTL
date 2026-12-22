@@ -682,6 +682,7 @@ STANDS = [
         "PREDICTION CHECK: 2 miss(es)",
         "   from the full list: heads ON CREDIT, tails ON CREDIT, not heads ON CREDIT; said alone: heads OPEN, tails OPEN",
         "   our chip, 99%: two particles, at least 0.3396 of the rounds; three particles, at least 0.8290",
+        "   every record has the same probability in both orders: 54 of 54 pairs of questions; signs of the lines: 54 of 54; equal answers on a common cell: 18 of 18",
         "   it writes the best envelopes, other digits ask: 7379 of 10000 won; it knows the questions beforehand: 10000 of 10000"]),
     ("dilemmas/theseus.py", [
         "ok  step 0: material T (ledger)       structural T (witness re-checked)",

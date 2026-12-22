@@ -43,3 +43,6 @@ the qubits are neighbours, and the questions were asked in batches, not drawn an
   is checked. Read after the run: from the full list of variants "heads", "tails" and "not heads" all get the same ON CREDIT, so the
   claim H3 itself stands (the list does not say which one came), but my word for the disposition was wrong.
 - P5, the growth with the number of questions, is computed from the textbook quantum value, not proved in Lean.
+- F1-F3 (who was first) were predicted and first run with the QZ judge (its repository, calib/free_will, 2026-12-22, frozen before that
+  run); they are repeated in this stand, with an independent calculation in integers: 54 of 54, no difference from the QZ judge.
+- The part on rule 30 was added after the first run and had no prediction.

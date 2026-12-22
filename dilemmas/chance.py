@@ -49,6 +49,52 @@ def records():
     check("H3b", "both variants are listed: it is heads", two, "((all -> (a ^ b)) & all) -> a", "OPEN")
 
 
+def first():
+    """Who was first (lean/ZFreeWill.lean).  Predicted and run first with the QZ judge (QZ calib/free_will.py, 2026-12-22); repeated here
+    in integers, so that this repository can check it alone.  The nine questions of the Mermin-Peres square; two Bell pairs, one
+    half of each on either side, written as a 4 x 4 table M: a question O of the first side makes O M, of the second M O^T."""
+    print("F. WHO WAS FIRST")
+    i2, x, z, j = [[1, 0], [0, 1]], [[0, 1], [1, 0]], [[1, 0], [0, -1]], [[0, -1], [1, 0]]
+    kron = lambda a, b, k=1: [[k * a[r // 2][c // 2] * b[r % 2][c % 2] for c in range(4)] for r in range(4)]
+    square = [[kron(x, i2), kron(i2, x), kron(x, x)], [kron(i2, z), kron(z, i2), kron(z, z)], [kron(x, z), kron(z, x), kron(j, j, -1)]]
+    mul = lambda a, b: [[sum(a[r][k] * b[k][c] for k in range(4)) for c in range(4)] for r in range(4)]
+    turn = lambda a: [list(r) for r in zip(*a)]
+    half = lambda o, v: [[(r == c) + v * o[r][c] for c in range(4)] for r in range(4)]        # twice the projection on the answer v
+    pairs = kron(i2, i2)
+    weight = lambda m: sum(e * e for row in m for e in row)
+    lines = [[(r, c) for c in range(3)] for r in range(3)] + [[(r, c) for r in range(3)] for c in range(3)]
+    same = spin = twin = 0
+    for l, line in enumerate(lines):
+        for cell in itertools.product(range(3), repeat=2):
+            rec = {}
+            for order in ("line", "cell"):
+                for ans in itertools.product((1, -1), repeat=4):
+                    m = pairs
+                    for side in (("line", "cell") if order == "line" else ("cell", "line")):
+                        if side == "line":
+                            for (r, c), v in zip(line, ans):
+                                m = mul(half(square[r][c], v), m)
+                        else:
+                            m = mul(m, turn(half(square[cell[0]][cell[1]], ans[3])))
+                    rec[order, ans] = Q(weight(m), 4 * 4 ** 4)
+            got = [a for a in itertools.product((1, -1), repeat=4) if rec["line", a]]
+            same += all(rec["line", a] == rec["cell", a] for a in itertools.product((1, -1), repeat=4)) and sum(rec["line", a] for a in got) == 1
+            spin += all(a[0] * a[1] * a[2] == (-1 if l == 5 else 1) for a in got)
+            twin += cell in line and all(a[line.index(cell)] == a[3] for a in got)
+    print(f"   every record has the same probability in both orders: {same} of 54 pairs of questions; signs of the lines: {spin} of 54;"
+          f" equal answers on a common cell: {twin} of 18")
+    names = {"freeA": "the first question is not fixed by the past", "freeB": "the second question is not fixed by the past",
+             "noorder": "there is no fact who was first", "rule": "a rule gives the answers"}
+    known = [yes("signs", "the signs of the lines", "computed-above"), yes("equal", "equal answers on a common cell", "computed-above"),
+             yes("thm", "the law below", "ZFreeWill.rule_knows_who_was_first")]
+    law = "((((((signs & equal) & freeA) & freeB) & noorder) -> ~rule) & (thm & (signs & equal)))"
+    for tag, granted, claim, want in (("F1", ("freeA", "freeB", "noorder"), "~rule", "EARNED IF STABLE"),
+                                      ("F2", (), "~(((freeA & freeB) & noorder) & rule)", "EARNED IF STABLE"),
+                                      ("F3", (), "~noorder", "OPEN")):
+        check(tag, f"granted: {', '.join(granted) or 'none of the four'}",
+              known + [yes(n, t, "granted") if n in granted else dirty(n, t) for n, t in names.items()], f"{law} -> {claim}", want)
+
+
 def after():
     """Written AFTER the first run, to read the two misses; not predictions."""
     print("A. AFTER THE RUN: WHAT 'ON CREDIT' SAYS IN H3b AND J2")
@@ -118,6 +164,7 @@ def main():
     records()
     games()
     judge()
+    first()
     after()
     foam()
     print("-" * 72)

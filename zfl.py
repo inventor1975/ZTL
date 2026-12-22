@@ -2733,7 +2733,8 @@ def cyclic_stable(claim, rows):
         what = "true" if outs == {"T"} else "false"
         return {**per_occ, "disposition": "EARNED IF STABLE" if outs == {"T"} else "REFUTED IF STABLE",
                 "if_stable": repeated,
-                "why": (f"{what} in every completion of {repeated} (each read as one fact at all its occurrences in "
+                "why": (f"{what} in CLASSICAL logic, NOT {'earned' if what == 'true' else 'refuted'} in ZTL while {repeated} "
+                        f"{'is' if len(repeated) == 1 else 'are'} not settled: {what} in every completion (each read as one fact at all its occurrences in "
                         f"the self-referential system); read each occurrence on its own and it is not established")}
     return per_occ
 

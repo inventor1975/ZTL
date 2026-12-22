@@ -1230,6 +1230,11 @@ def sec10_what_the_ground_holds_and_what_to_check():
     assert w["EARNED"]["guaranteed"] == [["p"]], w
     assert w["REFUTED"]["no_possible_set"] is True, w
     assert rep["judge"]["why"], rep["judge"]
+    # IF STABLE says "classical" first (2026-12-22, the curator): true in ZTL is EARNED alone
+    assert rep["judge"]["disposition"] == "EARNED IF STABLE", rep["judge"]
+    assert rep["judge"]["why"].startswith("true in CLASSICAL logic, NOT earned in ZTL while ['p']"), rep["judge"]["why"]
+    no = zfl.run(unverified("p & ~p", "p"))["report"]["judge"]
+    assert no["disposition"] == "REFUTED IF STABLE" and no["why"].startswith("false in CLASSICAL logic, NOT refuted in ZTL"), no
     w = zfl.run(unverified("p & (q | r)", "p", "q", "r"))["report"]["what_to_check"]
     assert w["EARNED"]["possible"] == [["p", "q"], ["p", "r"]] and w["EARNED"]["no_guaranteed_set"], w
     w = zfl.run(unverified("a & b & c & d & e & f & g", *"abcdefg"))["report"]["what_to_check"]

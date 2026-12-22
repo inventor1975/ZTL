@@ -1658,9 +1658,9 @@ def _root_standing(rq, w, some_root_holds):
     elif v == "T":
         answer = "now"
     elif d == "REFUTED IF STABLE":
-        answer = "not an answer if the dirty grounds are stable (false in every cleaning)"
+        answer = "not an answer in classical logic, not refuted in ZTL (false in every cleaning, if the dirty grounds are stable)"
     elif d == "EARNED IF STABLE":
-        answer = "an answer if the dirty grounds are stable (true in every cleaning), not read by read"
+        answer = "an answer in classical logic, not earned in ZTL (true in every cleaning, if the dirty grounds are stable)"
     else:
         turns = [c for c in (w.get("next_check") or []) if not c.split(" ", 1)[-1].startswith("_lit")]
         answer = "not settled: it turns on " + (", ".join(turns) if turns else "grounds that are not verified")

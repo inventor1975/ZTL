@@ -2,6 +2,12 @@
 
 Changes to what a client of `ztljudge` receives. Announced here before anything is retired.
 
+## 2026-12-22 — IF STABLE says "classical" first (wording only)
+
+- `why` of `EARNED IF STABLE` / `REFUTED IF STABLE` now opens with "true in CLASSICAL logic, NOT earned in ZTL while [...] is
+  not settled" (false / refuted). The dispositions, their definition and `if_stable` do not move. A client that parses
+  the text of `why` should read `disposition` instead. In the repository; the public API is updated separately.
+
 ## 2026-12-22 — "chosen, not checked": OPEN for want of a choice (ZFL)
 
 - A row may carry `choice: true` (only on an `unverified` statement): it is a choice to make (which rules, which universe,

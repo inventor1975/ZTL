@@ -659,15 +659,18 @@ def judge(text, marking=None, budget=None, search=None):
             if_stable = repeated
             what = "true" if stable == T else "false"
             disp = "EARNED IF STABLE" if stable == T else "REFUTED IF STABLE"
-            why = (f"{what} in every cleaning of the dirty atoms (once they are verified, to either value; for a claim "
-                   f"about the world, if each dirty atom stands for one fact at all its occurrences) "
-                   f"(it is enough that {if_stable} do: no other dirty atom occurs twice); read each occurrence on "
-                   f"its own and the matter is not established (verify the dirty atoms to settle it outright)")
+            # CLASSICAL FIRST (2026-12-22, the curator: "it means true in classical logic; true in ZTL is EARNED alone").
+            why = (f"{what} in CLASSICAL logic, NOT {'earned' if stable == T else 'refuted'} in ZTL while {dirty} "
+                   f"{'is' if len(dirty) == 1 else 'are'} not settled: {what} whichever value, true or false, each dirty atom has, "
+                   f"provided it has one value at all its occurrences (it is enough that {if_stable} do); "
+                   f"read each occurrence on its own and it is not established")
     else:
         # Over the cap the grade still decides one direction: a hereditary T (F) is T (F) in every completion —
         # when no constant Z occurs (a constant is read freely, the grade fixes it).
         if disp in ("EARNED", "REFUTED") and not _has_const_z(phi):
             if_stable = repeated
+            what = "true" if disp == "EARNED" else "false"
+            why = f"{what} in CLASSICAL logic, NOT {disp.lower()} in ZTL while {dirty} {'is' if len(dirty) == 1 else 'are'} not settled; {why}"
             disp += " IF STABLE"
         why += (f"; stability not searched: {stable[1]}" + ("; settled by the warranty grade instead" if if_stable else ""))
         # UNSEARCHED, NOT OPEN / ON CREDIT (2026-11-30, the curator's «да»). OPEN says "the completions disagree" and ON

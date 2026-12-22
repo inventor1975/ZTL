@@ -46,21 +46,21 @@ BOTH = ("-2", "2")
 CASES = [
     # the two the curator worked by hand, and the defect
     ("(x*x == 4) & ((x > 0) | p)", "EARNED", ("2", "2"), {"-2": ("OPEN", "not settled: it turns on verify p"), "2": ("EARNED", NOW)}),
-    ("(x*x == 4) & ((x > 0) | (p & ~p))", "EARNED", ("2", "2"), {"-2": ("REFUTED IF STABLE", "not an answer if"), "2": ("EARNED", NOW)}),
-    ("(x*x == 4) & ((x < 0) | (p & ~p))", "EARNED", ("-2", "-2"), {"-2": ("EARNED", NOW), "2": ("REFUTED IF STABLE", "not an answer if")}),
-    ("(x*x == 4) & ((x > 0) | (p | ~p))", "EARNED", ("2", "2"), {"-2": ("EARNED IF STABLE", "an answer if"), "2": ("EARNED", NOW)}),
+    ("(x*x == 4) & ((x > 0) | (p & ~p))", "EARNED", ("2", "2"), {"-2": ("REFUTED IF STABLE", "not an answer in classical logic"), "2": ("EARNED", NOW)}),
+    ("(x*x == 4) & ((x < 0) | (p & ~p))", "EARNED", ("-2", "-2"), {"-2": ("EARNED", NOW), "2": ("REFUTED IF STABLE", "not an answer in classical logic")}),
+    ("(x*x == 4) & ((x > 0) | (p | ~p))", "EARNED", ("2", "2"), {"-2": ("EARNED IF STABLE", "an answer in classical logic"), "2": ("EARNED", NOW)}),
     # the other side: no dirty ground - as it always was
     ("x*x == 4", "EARNED", BOTH, {"-2": ("EARNED", NOW), "2": ("EARNED", NOW)}),
     ("(x*x == 4) & (x > 0)", "EARNED", ("2", "2"), None),      # (-2 is cut by the narrowing itself: one root reaches the judge)
     ("(x*x == 4) & (x > 5)", "REFUTED", None, {}),
     # no root holds now: the disposition speaks of the roots not refuted
     ("(x*x == 4) & p", "OPEN", BOTH, {"-2": ("OPEN", "not settled"), "2": ("OPEN", "not settled")}),
-    ("(x*x == 4) & (p | ~p)", "EARNED IF STABLE", BOTH, {"-2": ("EARNED IF STABLE", "an answer if"), "2": ("EARNED IF STABLE", "an answer if")}),
-    ("(x*x == 4) & (p & ~p)", "REFUTED IF STABLE", BOTH, {"-2": ("REFUTED IF STABLE", "not an answer if"), "2": ("REFUTED IF STABLE", "not an answer if")}),
+    ("(x*x == 4) & (p | ~p)", "EARNED IF STABLE", BOTH, {"-2": ("EARNED IF STABLE", "an answer in classical logic"), "2": ("EARNED IF STABLE", "an answer in classical logic")}),
+    ("(x*x == 4) & (p & ~p)", "REFUTED IF STABLE", BOTH, {"-2": ("REFUTED IF STABLE", "not an answer in classical logic"), "2": ("REFUTED IF STABLE", "not an answer in classical logic")}),
     ("(x*x == 4) & ((x > 0) | (p & ~p)) & ((x < 0) | (p & ~p))", "REFUTED IF STABLE", BOTH, None),
-    ("(x*x == 4) & ((x > 0) | (p & ~p)) & ((x < 0) | p)", "OPEN", BOTH, {"-2": ("REFUTED IF STABLE", "not an answer if"), "2": ("OPEN", "not settled")}),
-    ("(x*x == 4) & ((x > 0) | (p | ~p)) & ((x < 0) | p)", "OPEN", BOTH, {"-2": ("EARNED IF STABLE", "an answer if"), "2": ("OPEN", "not settled")}),
-    ("(x*x == 4) & ((x > 0) | (p | ~p)) & ((x < 0) | (p & ~p))", "EARNED IF STABLE", BOTH, {"-2": ("EARNED IF STABLE", "an answer if"), "2": ("REFUTED IF STABLE", "not an answer if")}),
+    ("(x*x == 4) & ((x > 0) | (p & ~p)) & ((x < 0) | p)", "OPEN", BOTH, {"-2": ("REFUTED IF STABLE", "not an answer in classical logic"), "2": ("OPEN", "not settled")}),
+    ("(x*x == 4) & ((x > 0) | (p | ~p)) & ((x < 0) | p)", "OPEN", BOTH, {"-2": ("EARNED IF STABLE", "an answer in classical logic"), "2": ("OPEN", "not settled")}),
+    ("(x*x == 4) & ((x > 0) | (p | ~p)) & ((x < 0) | (p & ~p))", "EARNED IF STABLE", BOTH, {"-2": ("EARNED IF STABLE", "an answer in classical logic"), "2": ("REFUTED IF STABLE", "not an answer in classical logic")}),
 ]
 for claim, disp, kept, roots in CASES:
     d, x, st, r = solve(claim)

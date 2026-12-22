@@ -49,7 +49,8 @@ TB = ("ifpos(T - 100, ifpos(T - 200, ifpos(T - 400, ifpos(T - 600, 58/100, 68/10
 # stack, the sabotaged certificate) pass it per call (thread-local); the one that reuses a tree runs after the pool.
 from concurrent.futures import ProcessPoolExecutor  # noqa: E402 — PROCESSES: zimplicit is not thread-safe
 # (2026-11-09 MEASURED: with threads sin/tan read 'no verdict' at random — 4 fails, then 2; a shared mutable state)
-with ProcessPoolExecutor(max_workers=max(2, min(16, (os.cpu_count() or 4) // 2))) as pool:
+# ZTL_JOBS caps this pool too, as in zimplicit_lean_bridge.py (MEASURED 2026-12-22)
+with ProcessPoolExecutor(max_workers=max(2, min(16, int(os.environ.get("ZTL_JOBS", "16")), (os.cpu_count() or 4) // 2))) as pool:
     _F = {
     "ZGenDivider": pool.submit(ZB.bound_to_lean, *DIV, "Vout", [(">=", "2.475"), ("<=", "2.525")], "ZGenDivider"),
     "ZGenNet3": pool.submit(ZB.bound_to_lean, ["Vin - V1 == I*R1", "V1 - Vout == I*R3", "Vout == I*R2"], ["I", "V1", "Vout"],

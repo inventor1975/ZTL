@@ -54,6 +54,7 @@ each on a run; the closing statement; the aphorism if one was earned).
 | a way out of a box — must it have a principle that can be presented? every reading; it turns on the excluded middle | `way_out.py` | measured 2026-12-22; prediction frozen first, 0 misses |
 | an infinity in between — the continuum hypothesis by how the part is given (facts: VR) | `between.py`, `finite_plan.py` | measured 2026-12-22; predictions frozen first, 0 misses |
 | "unsolved, hence false or without a subject" — refuted; what is a theorem is the ceiling for the laying | `ceiling.py`, `lean/ZStableCeiling.lean` | measured 2026-12-22; prediction frozen first, 0 misses |
+| chance — is randomness only an infinite possibility? how many answers of the Bell games were not written beforehand | `chance.py`, `lean/ZUnwritten.lean` | measured 2026-12-22; prediction frozen first, 2 misses (H3b, J2) |
 
 *AI participation: designed and written in a dialogue between the curator
 (Vitaly Reznik) and Claude (Anthropic); all fork decisions are the curator's.*

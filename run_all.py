@@ -677,6 +677,11 @@ STANDS = [
         "PREDICTION CHECK: 0 miss(es)",
         "   [P1] as predicted: the test, the room, the list, no room beside the list",
         "   [P3] as predicted: the free part together with the places"]),
+    ("dilemmas/chance.py", [
+        "CHANCE DONE",
+        "PREDICTION CHECK: 2 miss(es)",
+        "   from the full list: heads ON CREDIT, tails ON CREDIT, not heads ON CREDIT; said alone: heads OPEN, tails OPEN",
+        "   our chip, 99%: two particles, at least 0.3396 of the rounds; three particles, at least 0.8290"]),
     ("dilemmas/theseus.py", [
         "ok  step 0: material T (ledger)       structural T (witness re-checked)",
         "ok  step 1: material F (culprit n0)   structural T (witness re-checked)"]),

@@ -34,3 +34,12 @@ WHAT THE SHARE RESTS ON: the question is free of the envelope; the sides do not 
 the qubits are neighbours, and the questions were asked in batches, not drawn anew for each round.
 - J1. The judge: "a third of the rounds was not written beforehand" with neither condition granted: OPEN; with both: settled [0.9].
 - J2. "The difference has no cause at all": OPEN in every case [0.9]: "not written beforehand in either envelope" is not "without a cause".
+
+## Measured (2026-12-22)
+
+- H1, H2, H4, P1-P5, J1 as predicted. `lean/ZUnwritten.lean`: twelve theorems, each on the empty axiom list; Agda twin
+  `ZTL/ZUnwritten.agda`.
+- H3b and J2: TWO MISSES. I expected OPEN; the judge says ON CREDIT: the claim passes on the marks as they stand and can die when one
+  is checked. Read after the run: from the full list of variants "heads", "tails" and "not heads" all get the same ON CREDIT, so the
+  claim H3 itself stands (the list does not say which one came), but my word for the disposition was wrong.
+- P5, the growth with the number of questions, is computed from the textbook quantum value, not proved in Lean.

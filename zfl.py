@@ -974,6 +974,15 @@ MAX_CERTIFICATES = 2    # bounds by certificate per document; MEASURED 2026-10-0
 MAX_ATOMS = 10          # REPEATED plain atoms (named twice or more); см. validate()
 MAX_DISTINCT_ATOMS = 64         # all plain atoms; read-once ones cost ~nothing (2026-09-29)
 MAX_COMPARISONS = 16            # distinct comparisons; measured in validate() 2026-09-27
+# A LOCAL RUN MAY ASK FOR MORE (2026-12-24, the curator: «Да» to 64 "locally, without the server"). The number above is
+# the PUBLIC door's and stays: MEASURED the same day, worst of eight shapes (xor chains, mixed connectives, every
+# comparison twice), one core - 16 comparisons 2.7 s, 32 comparisons 13-18 s, 64 comparisons 8-14 s for the shapes that
+# still fit the 2000-character cap. A machine that is not a public service sets ZFL_MAX_COMPARISONS in its environment;
+# nothing else changes, and a value that is not a number above 16 is ignored.
+try:
+    MAX_COMPARISONS = max(MAX_COMPARISONS, int(__import__("os").environ.get("ZFL_MAX_COMPARISONS", "")))
+except ValueError:
+    pass
 # THE LENGTH OF A FORMULA IS CAPPED TOO — the atom cap bounds the reading, not
 # the READERS, which are quadratic in the length of the text. MEASURED
 # 2026-09-24: a product chain of one name, 39 KB, took 4.6 s; at 4 KB the
@@ -2646,6 +2655,47 @@ def inline_definitions(claim, rows, max_len=20000):
 _CYCLE_STABLE_CAP = 10   # repeated dirty inputs enumerated in a self-referential system: 2^10 passport passes at most
 
 
+STIPULATION_CAP = 8     # 2026-12-24: stipulations listed for one claim; past it the section says how many there are
+
+
+def stipulation_answers(claim, rows, system, lfp, reports, names):
+    """THE ANSWER UNDER EACH STIPULATION (2026-12-24; the curator: "если шероховатость, то подправь судью").
+
+    MEASURED on dilemmas/toxin.py, reading R2 (D := I, I := D, M := I): the claim `M <-> D` came back OPEN, "only a
+    stipulation settles it" - correct, and silent about what a reader needs next: under EITHER stipulation the claim
+    is EARNED. A row marked `choice` already gets the answer under each choice; an UNDERDETERMINED component did not.
+
+    The disposition does not move. For every classical model of every underdetermined component the claim rests on
+    (zpassport.component_models - the stipulations the stipulation theorem covers, lean/ZStipulate.lean), the
+    component's rows are laid as stipulated facts and the SAME judge reads the claim. Past STIPULATION_CAP models
+    nothing is listed, and the section says so. None when the claim rests on no underdetermined name."""
+    comps = [list(c) for c, kind, _ in reports if kind == "UNDERDETERMINED" and set(c) & set(names)]
+    if not comps:
+        return None
+    families, total = [], 1
+    for comp in comps:
+        env_names = set()
+        for s in comp:
+            env_names |= zpassport.deps(system[s]) - set(comp)
+        families.append(zpassport.component_models(comp, system, {n: lfp[n] for n in env_names}))
+        total *= len(families[-1])
+    out = {"components": comps}
+    if not 0 < total <= STIPULATION_CAP:
+        out["not_listed"] = f"{total} stipulations; at most {STIPULATION_CAP} are listed"
+        return out
+    out["answers"] = []
+    for combo in itertools.product(*families):
+        m = {k: v for part in combo for k, v in part.items()}
+        rows2 = [dict(x, status="verified" if m[x["name"]] == zpassport.T else "refuted", ground="stipulated")
+                 if x.get("name") in m else x for x in rows]
+        inl = inline_definitions(claim, rows2)
+        r2 = judge(inl, resolved_marking(rows2), search=ZFL_SEARCH_CONFLICTS) if inl else (
+            cyclic_stable(claim, rows2) or judge(claim, resolved_marking(rows2), search=ZFL_SEARCH_CONFLICTS))
+        out["answers"].append({"stipulation": {k: ("T" if m[k] == zpassport.T else "F") for k in sorted(m)},
+                               "disposition": r2["disposition"]})
+    return out
+
+
 def cyclic_stable(claim, rows):
     """The judge's reading of a claim that reaches a SELF-REFERENTIAL system in which a dirty input occurs more than
     once — or None when there is no such input (then nothing was identified and the passport's values stand).
@@ -2925,6 +2975,8 @@ def run(doc, ground_registry=None):
                 report["numeric"]["joint"] = r["joint"]
             if r.get("joint_note"):
                 report["numeric"]["joint_note"] = r["joint_note"]
+            if r.get("joint_witnesses"):
+                report["numeric"]["joint_witnesses"] = r["joint_witnesses"]
             # THE ANSWER TRAVELS WITH ITS DISPOSITION. The numeric floor has
             # always known the two-valued answer (the core's verdict under
             # it) and, on credit, the side it leans to; this report kept
@@ -3095,6 +3147,16 @@ def run(doc, ground_registry=None):
                 _why += f"; {_px} is a paradox: no check can settle it, the refusal is permanent"
             if _ud:
                 _why += f"; {_ud} is underdetermined: no check settles it, only a stipulation"
+            # every underdetermined name the claim RESTS ON, also through a defined row downstream of it (`m := i`)
+            _ur = [n for n in sorted(_seen) if (report.get("passport_rows") or {}).get(n, {}).get("kind") == "UNDERDETERMINED"]
+            if _ur:
+                _st = stipulation_answers(claim, rows, system, lfp, reports, _ur) if what["passport"] else None
+                if _st:
+                    report["judge"]["stipulation"] = _st
+                    if "answers" in _st:
+                        _why += "; under each stipulation: " + ", ".join(
+                            " & ".join(k if x == "T" else f"~{k}" for k, x in a["stipulation"].items())
+                            + f" gives {a['disposition']}" for a in _st["answers"])
             report["judge"]["why"] = _why
         # CHANCE IS NOT A WEAK LINK TO CHECK (2026-11-05, the curator: "да, делай оба"): a verified row whose degree
         # lies strictly inside (0, 1) enters the judge as Z (_row_mark), but no document settles it — only its
@@ -3157,8 +3219,13 @@ def run(doc, ground_registry=None):
                             else "no check settles it")
             report["judge"]["why"] = _w.replace(f"check {sorted(r['unverified'])} (", f"check {_checkable} (")
         if _checkable:
-            report["what_to_check"] = what_to_check(claim, resolved_marking(rows), _checkable, hold=sorted(_chance + _choice))
-            _cp = check_plan(claim, resolved_marking(rows), _checkable, rows, hold=sorted(_chance + _choice))
+            # THE CLAIM THE JUDGE READ (2026-12-24, dilemmas/induction.py, document C): asked through defined rows, the
+            # reverse pass named the defined row itself ("check t2") - a formula nobody can check - while the same
+            # claim with its definitions written out names the one input that decides it ([w3]). The judge above
+            # already reads the written-out claim where that is faithful (inline_definitions); so does this section.
+            _wc = inlined or claim
+            report["what_to_check"] = what_to_check(_wc, resolved_marking(rows), _checkable, hold=sorted(_chance + _choice))
+            _cp = check_plan(_wc, resolved_marking(rows), _checkable, rows, hold=sorted(_chance + _choice))
             if _cp is not None:
                 report["check_plan"] = _cp
         # The grade stands as the core computed it; what the marking could

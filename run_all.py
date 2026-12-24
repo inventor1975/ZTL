@@ -100,6 +100,7 @@ STANDS = [
     ("test_zfl_inline_definitions.py", ["INLINE DEFINITIONS GREEN — 25 checks"]),   # 2026-11-24: a defined row does not identify occurrences
     ("test_znum_gap.py", ["STRICT BOUND GREEN — "]),   # 2026-11-24: a strict bound is a witnessed gap (zgap.py)
     ("test_znumjoint.py", ["ZNUMJOINT: all "]),   # 2026-12-17: comparisons sharing quantities read together (Penrose triangle)
+    ("test_znumjointsearch.py", ["ZNUMJOINTSEARCH: all "]),   # 2026-12-24: the same reading past the cap of 6, by search with checked evidence
     ("test_floor_limit.py", ["FLOOR LIMIT GREEN — "]),   # 2026-11-24: a floor limit is a mark with its reason, never E
     ("test_intwords.py", ["INTWORDS GREEN — "]),   # 2026-11-24: idiv mod dvd fact choose, the twin of VR/Numbers/Division.lean
     ("test_zlogexact.py", ["LOGEXACT GREEN — "]),   # 2026-11-24: exact logarithms of rationals at pinned points
@@ -315,6 +316,7 @@ STANDS = [
     ("test_zfl.py", ["ZFL FOUNDATION GREEN"]),
     ("test_zfl_laws_closed.py", ["ZFL LAWS AND UNCHECKABLE GREEN — 37 checks"]),   # 2026-12-09: laws in degrees; uncheckable
     ("test_zfl_choice.py", ["ZFL CHOICE GREEN — 28 checks"]),   # 2026-12-22: OPEN for want of a choice, not of a check
+    ("test_zfl_stipulation.py", ["ZFL STIPULATION GREEN — 33 checks"]),   # 2026-12-24: the answer under each stipulation; what_to_check reads the claim the judge read
     ("zfldoc.py", ["ZFL DOC GREEN",
                    "every code the validator raises is documented"]),
     # DROPPED 2026-09-13: tool/test_zfl2.py (its docket cross-check moved to the

@@ -54,6 +54,43 @@ allocations (the multiplicities add up to exactly that number).
 - **0 EFX allocations**; the judge on the comparison that breaks each of the 62 720: all EARNED.
 The paper proves non-existence by hand; this is an independent recount by exhaustion.
 
+## Step 2a — the whole question asked of the judge as ONE document (`ask_judge.py`), 2026-12-24
+
+The curator: «судья сам всё вычислит и выдаст. Всё, что нужно, — спросить его». Rows: what each agent gives for
+each good, any number in [0, 1]; one defined row per allocation ("this allocation is EFX"); claim: some allocation
+is EFX. Nothing else is told to the judge.
+
+BEFORE (ZTL ef2f8cf): 2x2 and 3x3 EARNED (trivial sizes). From 2x3 on the door refuses (18 comparisons, its cap is
+16); with the cap lifted inside the probe the engine said OPEN — 0.24 s (2x3), 4.9 s (2x4), 61 s (2x5) — although
+the claim is true for every valuation. Cause, measured on three-row documents: `znumjoint` reads comparisons that
+share quantities together only up to 6 of them (it walks all 2^k ways), and it was not asked at all when the core
+said ON CREDIT: `(a >= b & b >= c) -> (a >= c)` came out ON CREDIT, "until verification".
+
+ADDED: `znumjointsearch.py` (the same reading past the cap, by search: our solver proposes a way, an exact linear
+search answers with a Farkas certificate `znumjoint.check` accepts or with a point of the box that is re-read; the
+final "no way left" is an LRAT certificate checked by `zlrat`), wired into `znumjudge.judge_sheet_claim`; ON CREDIT
+now asks too; `zcdcl.solve(on_model=...)` keeps what it learned between ways. Test `test_znumjointsearch.py`
+(6722 checks: against Fourier-Motzkin, against the walk on random claims, against a grid of points, three sabotages).
+
+AFTER, MEASURED (door caps lifted inside the probe only; one core):
+
+| agents x goods | comparisons | verdict | time | impossible combinations learned |
+|---|---|---|---|---|
+| 2 x 3 | 18 | EARNED | 0.1 s | 10 |
+| 2 x 4 | 56 | EARNED | 3.6 s | 396 |
+| 2 x 5 | 150 | EARNED, with the search's limits raised in the probe | 156 s | 12 988 |
+| 2 x 5 | 150 | at the module's own limits: OPEN, "our solver stopped at its limit of 20000 conflicts" | 130 s | — |
+| 3 x 4 | — | NOT FINISHED in 900 s with the limits raised (1000 combinations checked by second 21, no line after; where the time went was not measured) | — | — |
+
+The step form (`this old allocation is EFX -> some new allocation is EFX`, one question per old allocation):
+2 agents 2->3 goods EARNED 4 of 4 (0.6 s in all), 3->4 goods EARNED 8 of 8 (6.5 s); 3 agents 2->3 goods EARNED 9 of 9
+(3.4 s). Before the change the same questions gave ON CREDIT / OPEN.
+
+WHAT THIS IS AND IS NOT. The judge now answers the question itself where it said OPEN, with checked evidence. The
+growth per good is still steep (x 36 - x 43 in time), so asking four agents and eleven goods at once is out of reach
+by this route. No Lean twin of the new module yet: its conclusions rest on checkers that exist (`znumjoint.check`,
+`zlrat`), the composition of the two is argued in the module's header, not proved.
+
 ## What is not done
 
 No search for a counterexample with four additive agents yet (step 2).

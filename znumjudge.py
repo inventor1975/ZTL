@@ -477,6 +477,7 @@ def extract_comparisons(formula, quantities, parse=True):
 
 # ----------------------------------------------------------------- judging
 import znumjoint   # comparisons that share quantities, read together (2026-12-17)
+import znumjointsearch   # the same reading past znumjoint's cap, by search with checked evidence (2026-12-24)
 
 
 def judge_sheet_claim(formula, quantities, marks, fixed=None):
@@ -532,12 +533,20 @@ def judge_sheet_claim(formula, quantities, marks, fixed=None):
     # OPEN "it could still turn either way"). Ways the open comparisons cannot fall for any value in the box are struck
     # out by a checked certificate; where the core gives ONE forced disposition on every way left, that is the claim's.
     # Nothing else moves: an atom's own verdict stays Z, and a claim the joint reading does not force is as before.
-    joint, joint_note = None, None
-    if core["disposition"] in ("OPEN", "EARNED IF STABLE", "REFUTED IF STABLE") and not fixed:
+    # ON CREDIT asks too (2026-12-24): `(a >= b & b >= c) -> (a >= c)` reads T now and was left ON CREDIT, "until
+    # verification" - while no value of a, b, c makes it false. A T (or F) that every way left confirms is forced.
+    # PAST znumjoint's CAP, A SEARCH (2026-12-24, znumjointsearch; the curator: «судья сам всё вычислит»): more than
+    # MAX_JOINT open comparisons were not read together at all, and "some allocation of 3 goods between 2 agents is
+    # envy-free up to any good" (18 comparisons, true for every valuation) came out OPEN. The search reaches the same
+    # conclusion as the walk - one forced disposition on every way not proved impossible - with a checked certificate.
+    joint, joint_note, joint_witnesses = None, None, None
+    if core["disposition"] in ("OPEN", "EARNED IF STABLE", "REFUTED IF STABLE", "ON CREDIT") and not fixed:
         joint = znumjoint.joint(natoms, quantities, marking,
                                 lambda way: judge(core_formula, dict(marking, **way))["disposition"])
+        if joint is None:
+            joint = znumjointsearch.search(natoms, quantities, marking, core_formula)
         if joint and joint["disposition"] is None:
-            joint_note, joint = joint["note"], None            # every way struck out: said, and no verdict from it
+            joint_note, joint_witnesses, joint = joint["note"], joint.get("witnesses"), None   # said, and no verdict from it
         if joint and joint["disposition"] == core["disposition"]:
             joint = None
     # A DIVISOR 0 IN EVERY READING (2026-11-05; ZTL 2.1 §25 on the numeric floor): the atom's value stays Z — no
@@ -707,6 +716,7 @@ def judge_sheet_claim(formula, quantities, marks, fixed=None):
             "pending": [_say(a) for a in core["pending"]],
             **({"joint": joint} if joint else {}),
             **({"joint_note": joint_note} if joint_note else {}),
+            **({"joint_witnesses": joint_witnesses} if joint_witnesses else {}),
             "disposition": disposition, "polarity": polarity,
             "credit_quantities": credit_quantities,
             "bearing_credit": bearing_credit,

@@ -51,10 +51,19 @@ def _luby(i):
     return 1 << (k - 1)
 
 
-def solve(cnf, max_conflicts=None, proof=True):
+def solve(cnf, max_conflicts=None, proof=True, on_model=None):
     """cnf: list of clauses of nonzero ints, already `normalize`d (its clause k has id k + 1).
     -> ("SAT", model {var: bool}) | ("UNSAT", steps) | ("UNKNOWN", conflicts). `steps` as zlrat.check takes them,
-    literals as DIMACS ints."""
+    literals as DIMACS ints.
+
+    `on_model` (2026-12-24, znumjointsearch): a caller that knows MORE than the clauses say is shown every model
+    before it is returned, and may answer with clauses the model breaks (over the formula's own variables); the
+    search goes on with them, keeping what it has learned. With `on_model` NO certificate is written (the added
+    clauses are not in `cnf`, so the steps would refer to nothing a checker holds): an "UNSAT" of such a run is a
+    SEARCH RESULT only, and the caller who wants a checked "no" solves `cnf` plus the clauses it gave once more,
+    plainly. Without `on_model` nothing here is different."""
+    if on_model is not None:
+        proof = False
     nvars = max((abs(x) for c in cnf for x in c), default=0)
     clauses = {}                                   # id -> list of literals
     watches = {}                                   # literal -> list of clause ids watching it
@@ -194,7 +203,43 @@ def solve(cnf, max_conflicts=None, proof=True):
                     v = cand
                     break
         if not v:
-            return ("SAT", {u: val[u] == 1 for u in range(1, nvars + 1)})
+            model = {u: val[u] == 1 for u in range(1, nvars + 1)}
+            more = on_model(model) if on_model is not None else None
+            if not more:
+                return ("SAT", model)
+            while lim:                             # back to level 0, as a restart does; phases are kept
+                t = lim.pop()
+                while len(trail) > t:
+                    y = trail.pop()
+                    u = abs(y)
+                    phase[u] = y > 0
+                    val[u] = 0
+                    reason[u] = 0
+                    heapq.heappush(heap, (-activity[u], u))
+            qhead[0] = len(trail)
+            for c in more:
+                c = list(dict.fromkeys(c))
+                if not c or any(-x in c for x in c):
+                    if not c:
+                        return ("UNSAT", steps)
+                    continue
+                cid = next_id[0]
+                next_id[0] += 1
+                c.sort(key=lambda x: value(x) == -1)       # the literals not false at level 0 first: they are watched
+                clauses[cid] = c
+                if value(c[0]) == -1:
+                    return emit_empty(cid)
+                if len(c) == 1 or value(c[1]) == -1:
+                    if len(c) > 1:
+                        watch(cid)
+                    if value(c[0]) == 0:
+                        assign(c[0], cid)
+                else:
+                    watch(cid)
+            conflict = propagate()
+            if conflict:
+                return emit_empty(conflict)
+            continue
         lim.append(len(trail))
         assign(v if phase[v] else -v, 0)
         while True:

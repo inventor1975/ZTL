@@ -1,0 +1,1376 @@
+{
+"library_commit": "314b2fed94689c38d3aaaf8101ed622b3501c7f7",
+"cap": 12,
+"inputs_cap": 6,
+"seconds": 30,
+"models": {
+"[id-003]__[var-19]__[in-1]__[MAMMALIAN-CELL-CYCLE]": {
+"vars": 19,
+"inputs": 1,
+"settings": 2,
+"slow": 0,
+"refused": 0,
+"disagree": [],
+"fixed_points": {
+"2": 1,
+"1": 1
+},
+"kinds": {
+"UNDERDETERMINED": 1,
+"DOWNSTREAM": 6
+},
+"no_fixed_point_settings": 0,
+"top_paradox_settings": 0
+},
+"[id-007]__[var-5]__[in-0]__[CORTICAL-AREA-DEVELOPMENT]": {
+"vars": 5,
+"inputs": 0,
+"settings": 1,
+"slow": 0,
+"refused": 0,
+"disagree": [],
+"fixed_points": {
+"2": 1
+},
+"kinds": {
+"UNDERDETERMINED": 1
+},
+"no_fixed_point_settings": 0,
+"top_paradox_settings": 0
+},
+"[id-010]__[var-13]__[in-2]__[CARDIAC-DEVELOPMENT]": {
+"vars": 13,
+"inputs": 2,
+"settings": 4,
+"slow": 0,
+"refused": 0,
+"disagree": [],
+"fixed_points": {
+"2": 2,
+"1": 2
+},
+"kinds": {
+"UNDERDETERMINED": 2
+},
+"no_fixed_point_settings": 0,
+"top_paradox_settings": 0
+},
+"[id-015]__[var-14]__[in-2]__[NEUROTRANSMITTER-SIGNALING-PATHWAY]": {
+"vars": 14,
+"inputs": 2,
+"settings": 4,
+"slow": 0,
+"refused": 0,
+"disagree": [],
+"fixed_points": {
+"1": 2,
+"0": 2
+},
+"kinds": {
+"PARADOX": 2,
+"DOWNSTREAM": 14
+},
+"no_fixed_point_settings": 2,
+"top_paradox_settings": 2
+},
+"[id-021]__[var-14]__[in-3]__[BODY-SEGMENTATION-IN-DROSOPHILA-2013]": {
+"vars": 14,
+"inputs": 3,
+"settings": 8,
+"slow": 0,
+"refused": 0,
+"disagree": [],
+"fixed_points": {
+"1": 6,
+"2": 2
+},
+"kinds": {
+"INTRINSIC": 3,
+"DOWNSTREAM": 11,
+"UNDERDETERMINED": 2
+},
+"no_fixed_point_settings": 0,
+"top_paradox_settings": 0
+},
+"[id-022]__[var-17]__[in-5]__[B-CELL-DIFFERENTIATION]": {
+"vars": 17,
+"inputs": 5,
+"settings": 32,
+"slow": 0,
+"refused": 0,
+"disagree": [],
+"fixed_points": {
+"4": 2,
+"3": 6,
+"2": 8,
+"1": 16
+},
+"kinds": {
+"UNDERDETERMINED": 16,
+"DOWNSTREAM": 28
+},
+"no_fixed_point_settings": 0,
+"top_paradox_settings": 0
+},
+"[id-023]__[var-9]__[in-1]__[MAMMALIAN-CELL-CYCLE-2006]": {
+"vars": 9,
+"inputs": 1,
+"settings": 2,
+"slow": 0,
+"refused": 0,
+"disagree": [],
+"fixed_points": {
+"1": 1,
+"0": 1
+},
+"kinds": {
+"INTRINSIC": 1,
+"PARADOX": 1
+},
+"no_fixed_point_settings": 1,
+"top_paradox_settings": 1
+},
+"[id-029]__[var-9]__[in-2]__[TOLL-PATHWAY-OF-DROSOPHILA]": {
+"vars": 9,
+"inputs": 2,
+"settings": 4,
+"slow": 0,
+"refused": 0,
+"disagree": [],
+"fixed_points": {
+"1": 4
+},
+"kinds": {},
+"no_fixed_point_settings": 0,
+"top_paradox_settings": 0
+},
+"[id-030]__[var-18]__[in-6]__[SPZ-NETWORK-OF-DROSOPHILA]": {
+"vars": 18,
+"inputs": 6,
+"settings": 64,
+"slow": 0,
+"refused": 0,
+"disagree": [],
+"fixed_points": {
+"1": 64
+},
+"kinds": {},
+"no_fixed_point_settings": 0,
+"top_paradox_settings": 0
+},
+"[id-031]__[var-9]__[in-0]__[CELL-CYCLE-TRANSCRIPTION]": {
+"vars": 9,
+"inputs": 0,
+"settings": 1,
+"slow": 0,
+"refused": 0,
+"disagree": [],
+"fixed_points": {
+"1": 1
+},
+"kinds": {
+"INTRINSIC": 1
+},
+"no_fixed_point_settings": 0,
+"top_paradox_settings": 0
+},
+"[id-032]__[var-37]__[in-3]__[T-CELL-SIGNALLING-2006]": {
+"vars": 37,
+"inputs": 3,
+"settings": 8,
+"slow": 0,
+"refused": 0,
+"disagree": [],
+"fixed_points": {
+"1": 7,
+"0": 1
+},
+"kinds": {
+"PARADOX": 1,
+"DOWNSTREAM": 60,
+"INTRINSIC": 1
+},
+"no_fixed_point_settings": 1,
+"top_paradox_settings": 1
+},
+"[id-035]__[var-11]__[in-5]__[BT474-BREAST-CELL-LINE-SHORT-TERM]": {
+"vars": 11,
+"inputs": 5,
+"settings": 32,
+"slow": 0,
+"refused": 0,
+"disagree": [],
+"fixed_points": {
+"19": 1,
+"18": 1,
+"9": 8,
+"24": 4,
+"1": 4,
+"2": 2,
+"3": 8,
+"4": 4
+},
+"kinds": {
+"UNDERDETERMINED": 40,
+"DOWNSTREAM": 67
+},
+"no_fixed_point_settings": 0,
+"top_paradox_settings": 0
+},
+"[id-036]__[var-11]__[in-5]__[HCC1954-BREAST-CELL-LINE-SHORT-TERM]": {
+"vars": 11,
+"inputs": 5,
+"settings": 32,
+"slow": 0,
+"refused": 0,
+"disagree": [],
+"fixed_points": {
+"5": 1,
+"3": 1,
+"15": 4,
+"10": 4,
+"12": 8,
+"8": 8,
+"1": 6
+},
+"kinds": {
+"UNDERDETERMINED": 26,
+"DOWNSTREAM": 23
+},
+"no_fixed_point_settings": 0,
+"top_paradox_settings": 0
+},
+"[id-037]__[var-11]__[in-5]__[SKBR3-BREAST-CELL-LINE-SHORT-TERM]": {
+"vars": 11,
+"inputs": 5,
+"settings": 32,
+"slow": 0,
+"refused": 0,
+"disagree": [],
+"fixed_points": {
+"22": 1,
+"20": 1,
+"27": 24,
+"2": 3,
+"1": 2,
+"4": 1
+},
+"kinds": {
+"UNDERDETERMINED": 80,
+"DOWNSTREAM": 110
+},
+"no_fixed_point_settings": 0,
+"top_paradox_settings": 0
+},
+"[id-053]__[var-13]__[in-2]__[PREDICTING-VARIABILITIES-IN-CARDIAC-GENE]": {
+"vars": 13,
+"inputs": 2,
+"settings": 4,
+"slow": 0,
+"refused": 0,
+"disagree": [],
+"fixed_points": {
+"2": 2,
+"1": 2
+},
+"kinds": {
+"UNDERDETERMINED": 2
+},
+"no_fixed_point_settings": 0,
+"top_paradox_settings": 0
+},
+"[id-062]__[var-12]__[in-6]__[CD4-T-CELL-DIFFERENTIATION-AND-PLASTICITY]": {
+"vars": 12,
+"inputs": 6,
+"settings": 64,
+"slow": 0,
+"refused": 0,
+"disagree": [],
+"fixed_points": {
+"13": 1,
+"5": 3,
+"8": 4,
+"3": 13,
+"10": 2,
+"6": 10,
+"9": 5,
+"2": 8,
+"1": 8,
+"4": 8,
+"7": 2
+},
+"kinds": {
+"UNDERDETERMINED": 56
+},
+"no_fixed_point_settings": 0,
+"top_paradox_settings": 0
+},
+"[id-063]__[var-10]__[in-3]__[LAC-OPERON]": {
+"vars": 10,
+"inputs": 3,
+"settings": 8,
+"slow": 0,
+"refused": 0,
+"disagree": [],
+"fixed_points": {
+"1": 7,
+"2": 1
+},
+"kinds": {
+"UNDERDETERMINED": 1
+},
+"no_fixed_point_settings": 0,
+"top_paradox_settings": 0
+},
+"[id-064]__[var-8]__[in-4]__[METABOLIC-INTERACTIONS-IN-GUT-MICROBIOME]": {
+"vars": 8,
+"inputs": 4,
+"settings": 16,
+"slow": 0,
+"refused": 0,
+"disagree": [],
+"fixed_points": {
+"3": 8,
+"2": 8
+},
+"kinds": {
+"UNDERDETERMINED": 16,
+"DOWNSTREAM": 16
+},
+"no_fixed_point_settings": 0,
+"top_paradox_settings": 0
+},
+"[id-067]__[var-9]__[in-4]__[REGULATION-OF-L-ARABINOSE-OPERON]": {
+"vars": 9,
+"inputs": 4,
+"settings": 16,
+"slow": 0,
+"refused": 0,
+"disagree": [],
+"fixed_points": {
+"1": 15,
+"2": 1
+},
+"kinds": {
+"UNDERDETERMINED": 1,
+"DOWNSTREAM": 3
+},
+"no_fixed_point_settings": 0,
+"top_paradox_settings": 0
+},
+"[id-069]__[var-20]__[in-2]__[IRON-ACQUISITION-AND-STRESS-RESPONSE]": {
+"vars": 20,
+"inputs": 2,
+"settings": 4,
+"slow": 0,
+"refused": 0,
+"disagree": [],
+"fixed_points": {
+"0": 4
+},
+"kinds": {
+"PARADOX": 4,
+"DOWNSTREAM": 24
+},
+"no_fixed_point_settings": 4,
+"top_paradox_settings": 4
+},
+"[id-074]__[var-18]__[in-0]__[T-LGL-SURVIVAL-NETWORK-2011-REDUCED]": {
+"vars": 18,
+"inputs": 0,
+"settings": 1,
+"slow": 0,
+"refused": 0,
+"disagree": [],
+"fixed_points": {
+"1": 1
+},
+"kinds": {
+"UNDERDETERMINED": 1,
+"DOWNSTREAM": 5
+},
+"no_fixed_point_settings": 0,
+"top_paradox_settings": 0
+},
+"[id-081]__[var-40]__[in-2]__[TLR5-SIGNALING-2018]": {
+"vars": 40,
+"inputs": 2,
+"settings": 4,
+"slow": 0,
+"refused": 0,
+"disagree": [],
+"fixed_points": {
+"1": 4
+},
+"kinds": {},
+"no_fixed_point_settings": 0,
+"top_paradox_settings": 0
+},
+"[id-085]__[var-23]__[in-4]__[REPROGRAMMING-TESTES-DERIVED-STEM-CELLS]": {
+"vars": 23,
+"inputs": 4,
+"settings": 16,
+"slow": 0,
+"refused": 0,
+"disagree": [],
+"fixed_points": {
+"2": 4,
+"1": 12
+},
+"kinds": {
+"UNDERDETERMINED": 4,
+"DOWNSTREAM": 20
+},
+"no_fixed_point_settings": 0,
+"top_paradox_settings": 0
+},
+"[id-086]__[var-18]__[in-2]__[TUMOUR-CELL-INVASION-AND-MIGRATION-REDUCED]": {
+"vars": 18,
+"inputs": 2,
+"settings": 4,
+"slow": 0,
+"refused": 0,
+"disagree": [],
+"fixed_points": {
+"2": 1,
+"1": 1,
+"3": 2
+},
+"kinds": {
+"UNDERDETERMINED": 3,
+"DOWNSTREAM": 28,
+"INTRINSIC": 1
+},
+"no_fixed_point_settings": 0,
+"top_paradox_settings": 0
+},
+"[id-088]__[var-6]__[in-0]__[MIR-9-NEUROGENESIS]": {
+"vars": 6,
+"inputs": 0,
+"settings": 1,
+"slow": 0,
+"refused": 0,
+"disagree": [],
+"fixed_points": {
+"3": 1
+},
+"kinds": {
+"UNDERDETERMINED": 1
+},
+"no_fixed_point_settings": 0,
+"top_paradox_settings": 0
+},
+"[id-089]__[var-13]__[in-4]__[MAPK-REDUCED-1]": {
+"vars": 13,
+"inputs": 4,
+"settings": 16,
+"slow": 0,
+"refused": 16,
+"disagree": [],
+"fixed_points": {},
+"kinds": {},
+"no_fixed_point_settings": 0,
+"top_paradox_settings": 0,
+"refusal": [
+"E_TOOLONG"
+]
+},
+"[id-090]__[var-14]__[in-4]__[MAPK-REDUCED-2]": {
+"vars": 14,
+"inputs": 4,
+"settings": 16,
+"slow": 0,
+"refused": 0,
+"disagree": [],
+"fixed_points": {
+"2": 2,
+"1": 8,
+"0": 6
+},
+"kinds": {
+"UNDERDETERMINED": 2,
+"DOWNSTREAM": 32,
+"PARADOX": 6
+},
+"no_fixed_point_settings": 6,
+"top_paradox_settings": 6
+},
+"[id-091]__[var-12]__[in-4]__[MAPK-REDUCED-3]": {
+"vars": 12,
+"inputs": 4,
+"settings": 16,
+"slow": 0,
+"refused": 0,
+"disagree": [],
+"fixed_points": {
+"2": 2,
+"1": 8,
+"0": 6
+},
+"kinds": {
+"UNDERDETERMINED": 2,
+"DOWNSTREAM": 24,
+"PARADOX": 6
+},
+"no_fixed_point_settings": 6,
+"top_paradox_settings": 6
+},
+"[id-095]__[var-9]__[in-1]__[FISSION-YEAST-2008]": {
+"vars": 9,
+"inputs": 1,
+"settings": 2,
+"slow": 0,
+"refused": 0,
+"disagree": [],
+"fixed_points": {
+"12": 1,
+"0": 1
+},
+"kinds": {
+"UNDERDETERMINED": 1,
+"PARADOX": 1
+},
+"no_fixed_point_settings": 1,
+"top_paradox_settings": 1
+},
+"[id-096]__[var-19]__[in-1]__[ERBB-REGULATED-G1-S-TRANSITION]": {
+"vars": 19,
+"inputs": 1,
+"settings": 2,
+"slow": 0,
+"refused": 0,
+"disagree": [],
+"fixed_points": {
+"2": 1,
+"1": 1
+},
+"kinds": {
+"UNDERDETERMINED": 1,
+"DOWNSTREAM": 6
+},
+"no_fixed_point_settings": 0,
+"top_paradox_settings": 0
+},
+"[id-097]__[var-8]__[in-2]__[DROSOPHILA-WINGS-AP]": {
+"vars": 8,
+"inputs": 2,
+"settings": 4,
+"slow": 0,
+"refused": 0,
+"disagree": [],
+"fixed_points": {
+"1": 4
+},
+"kinds": {},
+"no_fixed_point_settings": 0,
+"top_paradox_settings": 0
+},
+"[id-099]__[var-16]__[in-3]__[YEAST-HYPHAL-TRANSITION]": {
+"vars": 16,
+"inputs": 3,
+"settings": 8,
+"slow": 0,
+"refused": 0,
+"disagree": [],
+"fixed_points": {
+"4": 3,
+"2": 5
+},
+"kinds": {
+"UNDERDETERMINED": 8,
+"DOWNSTREAM": 16
+},
+"no_fixed_point_settings": 0,
+"top_paradox_settings": 0
+},
+"[id-100]__[var-18]__[in-3]__[ACUTE-MYELOID-LEUKEMIA]": {
+"vars": 18,
+"inputs": 3,
+"settings": 8,
+"slow": 0,
+"refused": 0,
+"disagree": [],
+"fixed_points": {
+"1": 8
+},
+"kinds": {},
+"no_fixed_point_settings": 0,
+"top_paradox_settings": 0
+},
+"[id-102]__[var-17]__[in-5]__[PANCREATIC-CANCER-MICROENVIRONMENT-REDUCED]": {
+"vars": 17,
+"inputs": 5,
+"settings": 32,
+"slow": 0,
+"refused": 0,
+"disagree": [],
+"fixed_points": {
+"0": 24,
+"1": 8
+},
+"kinds": {
+"PARADOX": 24,
+"DOWNSTREAM": 164,
+"INTRINSIC": 8
+},
+"no_fixed_point_settings": 24,
+"top_paradox_settings": 24
+},
+"[id-104]__[var-11]__[in-3]__[DROSOPHILA-CELL-CYCLE]": {
+"vars": 11,
+"inputs": 3,
+"settings": 8,
+"slow": 0,
+"refused": 0,
+"disagree": [],
+"fixed_points": {
+"1": 5,
+"2": 1,
+"0": 2
+},
+"kinds": {
+"INTRINSIC": 5,
+"UNDERDETERMINED": 1,
+"PARADOX": 2
+},
+"no_fixed_point_settings": 2,
+"top_paradox_settings": 2
+},
+"[id-109]__[var-5]__[in-0]__[ASYMMETRIC-CELL-DIVISION-A]": {
+"vars": 5,
+"inputs": 0,
+"settings": 1,
+"slow": 0,
+"refused": 0,
+"disagree": [],
+"fixed_points": {
+"1": 1
+},
+"kinds": {
+"INTRINSIC": 1
+},
+"no_fixed_point_settings": 0,
+"top_paradox_settings": 0
+},
+"[id-110]__[var-9]__[in-0]__[ASYMMETRIC-CELL-DIVISION-B]": {
+"vars": 9,
+"inputs": 0,
+"settings": 1,
+"slow": 0,
+"refused": 0,
+"disagree": [],
+"fixed_points": {
+"2": 1
+},
+"kinds": {
+"UNDERDETERMINED": 1,
+"DOWNSTREAM": 6
+},
+"no_fixed_point_settings": 0,
+"top_paradox_settings": 0
+},
+"[id-119]__[var-13]__[in-6]__[JNK-PATHWAY]": {
+"vars": 13,
+"inputs": 6,
+"settings": 64,
+"slow": 0,
+"refused": 0,
+"disagree": [],
+"fixed_points": {
+"1": 64
+},
+"kinds": {},
+"no_fixed_point_settings": 0,
+"top_paradox_settings": 0
+},
+"[id-129]__[var-33]__[in-1]__[RTC-AND-TRANSCRIPTION]": {
+"vars": 33,
+"inputs": 1,
+"settings": 2,
+"slow": 0,
+"refused": 0,
+"disagree": [],
+"fixed_points": {
+"1": 2
+},
+"kinds": {},
+"no_fixed_point_settings": 0,
+"top_paradox_settings": 0
+},
+"[id-133]__[var-8]__[in-2]__[ROOT-STEM-CELL-2010]": {
+"vars": 8,
+"inputs": 2,
+"settings": 4,
+"slow": 0,
+"refused": 0,
+"disagree": [],
+"fixed_points": {
+"1": 2,
+"4": 2
+},
+"kinds": {
+"UNDERDETERMINED": 4,
+"DOWNSTREAM": 5
+},
+"no_fixed_point_settings": 0,
+"top_paradox_settings": 0
+},
+"[id-135]__[var-28]__[in-2]__[SIGNAL-TRANSDUCTION]": {
+"vars": 28,
+"inputs": 2,
+"settings": 4,
+"slow": 0,
+"refused": 0,
+"disagree": [],
+"fixed_points": {
+"0": 3,
+"1": 1
+},
+"kinds": {
+"PARADOX": 4,
+"DOWNSTREAM": 11
+},
+"no_fixed_point_settings": 3,
+"top_paradox_settings": 3
+},
+"[id-136]__[var-26]__[in-2]__[EGF-TNF-ALPHA-SIGNALLING-PATHWAY]": {
+"vars": 26,
+"inputs": 2,
+"settings": 4,
+"slow": 0,
+"refused": 0,
+"disagree": [],
+"fixed_points": {
+"2": 1,
+"0": 2,
+"1": 1
+},
+"kinds": {
+"UNDERDETERMINED": 2,
+"PARADOX": 2,
+"INTRINSIC": 2,
+"DOWNSTREAM": 8
+},
+"no_fixed_point_settings": 2,
+"top_paradox_settings": 2
+},
+"[id-141]__[var-43]__[in-2]__[HIGH-OSMOLARITY-AND-MATING-PATHWAYS]": {
+"vars": 43,
+"inputs": 2,
+"settings": 4,
+"slow": 0,
+"refused": 0,
+"disagree": [],
+"fixed_points": {
+"0": 2,
+"1": 2
+},
+"kinds": {
+"PARADOX": 2,
+"DOWNSTREAM": 36
+},
+"no_fixed_point_settings": 2,
+"top_paradox_settings": 2
+},
+"[id-147]__[var-11]__[in-5]__[BUDDING-YEAST-EXIT-MODULE]": {
+"vars": 11,
+"inputs": 5,
+"settings": 32,
+"slow": 0,
+"refused": 32,
+"disagree": [],
+"fixed_points": {},
+"kinds": {},
+"no_fixed_point_settings": 0,
+"top_paradox_settings": 0,
+"refusal": [
+"E_TOOLONG"
+]
+},
+"[id-149]__[var-12]__[in-2]__[AGS-CELL-FATE-DECISION-REDUCED]": {
+"vars": 12,
+"inputs": 2,
+"settings": 4,
+"slow": 0,
+"refused": 0,
+"disagree": [],
+"fixed_points": {
+"1": 4
+},
+"kinds": {
+"INTRINSIC": 1,
+"DOWNSTREAM": 2
+},
+"no_fixed_point_settings": 0,
+"top_paradox_settings": 0
+},
+"[id-153]__[var-17]__[in-1]__[CONTROL-OF-PROLIFERATION]": {
+"vars": 17,
+"inputs": 1,
+"settings": 2,
+"slow": 0,
+"refused": 0,
+"disagree": [],
+"fixed_points": {
+"2": 1,
+"0": 1
+},
+"kinds": {
+"UNDERDETERMINED": 1,
+"DOWNSTREAM": 4,
+"PARADOX": 1
+},
+"no_fixed_point_settings": 1,
+"top_paradox_settings": 1
+},
+"[id-158]__[var-7]__[in-0]__[LAMBDA-PHAGE-LYSOGENY]": {
+"vars": 7,
+"inputs": 0,
+"settings": 1,
+"slow": 0,
+"refused": 0,
+"disagree": [],
+"fixed_points": {
+"1": 1
+},
+"kinds": {
+"INTRINSIC": 1
+},
+"no_fixed_point_settings": 0,
+"top_paradox_settings": 0
+},
+"[id-165]__[var-4]__[in-4]__[EGGSHELL-PATTERNING-PHENOMOENOLOGICAL]": {
+"vars": 4,
+"inputs": 4,
+"settings": 16,
+"slow": 0,
+"refused": 0,
+"disagree": [],
+"fixed_points": {
+"1": 8,
+"2": 8
+},
+"kinds": {
+"UNDERDETERMINED": 8,
+"DOWNSTREAM": 4
+},
+"no_fixed_point_settings": 0,
+"top_paradox_settings": 0
+},
+"[id-168]__[var-7]__[in-6]__[DROSOPHILA-NOTCH-PATHWAY]": {
+"vars": 7,
+"inputs": 6,
+"settings": 64,
+"slow": 0,
+"refused": 0,
+"disagree": [],
+"fixed_points": {
+"1": 64
+},
+"kinds": {},
+"no_fixed_point_settings": 0,
+"top_paradox_settings": 0
+},
+"[id-169]__[var-5]__[in-2]__[DROSOPHILA-GAP-A]": {
+"vars": 5,
+"inputs": 2,
+"settings": 4,
+"slow": 0,
+"refused": 0,
+"disagree": [],
+"fixed_points": {
+"1": 4
+},
+"kinds": {},
+"no_fixed_point_settings": 0,
+"top_paradox_settings": 0
+},
+"[id-170]__[var-4]__[in-3]__[DROSOPHILA-GAP-B]": {
+"vars": 4,
+"inputs": 3,
+"settings": 8,
+"slow": 0,
+"refused": 0,
+"disagree": [],
+"fixed_points": {
+"1": 7,
+"2": 1
+},
+"kinds": {
+"UNDERDETERMINED": 1
+},
+"no_fixed_point_settings": 0,
+"top_paradox_settings": 0
+},
+"[id-171]__[var-5]__[in-2]__[DROSOPHILA-GAP-C]": {
+"vars": 5,
+"inputs": 2,
+"settings": 4,
+"slow": 0,
+"refused": 0,
+"disagree": [],
+"fixed_points": {
+"1": 3,
+"2": 1
+},
+"kinds": {
+"INTRINSIC": 1,
+"UNDERDETERMINED": 1,
+"DOWNSTREAM": 1
+},
+"no_fixed_point_settings": 0,
+"top_paradox_settings": 0
+},
+"[id-172]__[var-5]__[in-2]__[DROSOPHILA-GAP-D]": {
+"vars": 5,
+"inputs": 2,
+"settings": 4,
+"slow": 0,
+"refused": 0,
+"disagree": [],
+"fixed_points": {
+"1": 1,
+"2": 2,
+"4": 1
+},
+"kinds": {
+"UNDERDETERMINED": 4,
+"DOWNSTREAM": 6
+},
+"no_fixed_point_settings": 0,
+"top_paradox_settings": 0
+},
+"[id-177]__[var-11]__[in-0]__[MYELOID-PROGENITORS]": {
+"vars": 11,
+"inputs": 0,
+"settings": 1,
+"slow": 0,
+"refused": 0,
+"disagree": [],
+"fixed_points": {
+"6": 1
+},
+"kinds": {
+"UNDERDETERMINED": 1,
+"DOWNSTREAM": 1
+},
+"no_fixed_point_settings": 0,
+"top_paradox_settings": 0
+},
+"[id-180]__[var-11]__[in-1]__[MORPHOGENETIC-CHECKPOINT]": {
+"vars": 11,
+"inputs": 1,
+"settings": 2,
+"slow": 0,
+"refused": 0,
+"disagree": [],
+"fixed_points": {
+"1": 1,
+"2": 1
+},
+"kinds": {
+"UNDERDETERMINED": 1
+},
+"no_fixed_point_settings": 0,
+"top_paradox_settings": 0
+},
+"[id-181]__[var-12]__[in-1]__[MULTILEVEL-CELL-CYCLE]": {
+"vars": 12,
+"inputs": 1,
+"settings": 2,
+"slow": 0,
+"refused": 0,
+"disagree": [],
+"fixed_points": {
+"2": 1,
+"0": 1
+},
+"kinds": {
+"UNDERDETERMINED": 1,
+"PARADOX": 1
+},
+"no_fixed_point_settings": 1,
+"top_paradox_settings": 1
+},
+"[id-182]__[var-12]__[in-2]__[BOOLEAN-CELL-CYCLE]": {
+"vars": 12,
+"inputs": 2,
+"settings": 4,
+"slow": 0,
+"refused": 0,
+"disagree": [],
+"fixed_points": {
+"3": 2,
+"0": 1,
+"1": 1
+},
+"kinds": {
+"UNDERDETERMINED": 2,
+"PARADOX": 1,
+"INTRINSIC": 1
+},
+"no_fixed_point_settings": 1,
+"top_paradox_settings": 1
+},
+"[id-184]__[var-5]__[in-1]__[P53-MDM2-NETWORK]": {
+"vars": 5,
+"inputs": 1,
+"settings": 2,
+"slow": 0,
+"refused": 0,
+"disagree": [],
+"fixed_points": {
+"1": 2
+},
+"kinds": {
+"INTRINSIC": 1
+},
+"no_fixed_point_settings": 0,
+"top_paradox_settings": 0
+},
+"[id-185]__[var-12]__[in-3]__[CHICKEN-SEX-DETERMINATION]": {
+"vars": 12,
+"inputs": 3,
+"settings": 8,
+"slow": 0,
+"refused": 0,
+"disagree": [],
+"fixed_points": {
+"3": 8
+},
+"kinds": {
+"UNDERDETERMINED": 8
+},
+"no_fixed_point_settings": 0,
+"top_paradox_settings": 0
+},
+"[id-186]__[var-7]__[in-3]__[CHICKEN-SEX-DETERMINATION-REDUCED]": {
+"vars": 7,
+"inputs": 3,
+"settings": 8,
+"slow": 0,
+"refused": 0,
+"disagree": [],
+"fixed_points": {
+"3": 8
+},
+"kinds": {
+"UNDERDETERMINED": 8
+},
+"no_fixed_point_settings": 0,
+"top_paradox_settings": 0
+},
+"[id-187]__[var-13]__[in-6]__[MAMMAL-SEX-DETERMINATION-1-CELL]": {
+"vars": 13,
+"inputs": 6,
+"settings": 64,
+"slow": 0,
+"refused": 0,
+"disagree": [],
+"fixed_points": {
+"4": 23,
+"2": 12,
+"1": 8,
+"3": 9,
+"6": 4,
+"8": 7,
+"7": 1
+},
+"kinds": {
+"UNDERDETERMINED": 56,
+"DOWNSTREAM": 24
+},
+"no_fixed_point_settings": 0,
+"top_paradox_settings": 0
+},
+"[id-189]__[var-5]__[in-1]__[TRP-BIOSYNTHESIS]": {
+"vars": 5,
+"inputs": 1,
+"settings": 2,
+"slow": 0,
+"refused": 0,
+"disagree": [],
+"fixed_points": {
+"0": 1,
+"2": 1
+},
+"kinds": {
+"PARADOX": 1,
+"UNDERDETERMINED": 1,
+"DOWNSTREAM": 1
+},
+"no_fixed_point_settings": 1,
+"top_paradox_settings": 1
+},
+"[id-193]__[var-28]__[in-2]__[SENESCENCE-G1S-CHECKPOINT]": {
+"vars": 28,
+"inputs": 2,
+"settings": 4,
+"slow": 0,
+"refused": 0,
+"disagree": [],
+"fixed_points": {
+"1": 1,
+"2": 2,
+"4": 1
+},
+"kinds": {
+"UNDERDETERMINED": 4,
+"DOWNSTREAM": 18
+},
+"no_fixed_point_settings": 0,
+"top_paradox_settings": 0
+},
+"[id-198]__[var-11]__[in-0]__[PAIR-RULE-MODULE]": {
+"vars": 11,
+"inputs": 0,
+"settings": 1,
+"slow": 0,
+"refused": 0,
+"disagree": [],
+"fixed_points": {
+"4": 1
+},
+"kinds": {
+"UNDERDETERMINED": 1
+},
+"no_fixed_point_settings": 0,
+"top_paradox_settings": 0
+},
+"[id-208]__[var-15]__[in-0]__[HEMATOPOIESIS-AGING]": {
+"vars": 15,
+"inputs": 0,
+"settings": 1,
+"slow": 0,
+"refused": 0,
+"disagree": [],
+"fixed_points": {
+"5": 1
+},
+"kinds": {
+"UNDERDETERMINED": 1,
+"DOWNSTREAM": 3
+},
+"no_fixed_point_settings": 0,
+"top_paradox_settings": 0
+},
+"[id-212]__[var-13]__[in-3]__[ESCHERICHIA-COLI-TRYPTOPHAN]": {
+"vars": 13,
+"inputs": 3,
+"settings": 8,
+"slow": 0,
+"refused": 0,
+"disagree": [],
+"fixed_points": {
+"1": 8
+},
+"kinds": {
+"INTRINSIC": 6,
+"DOWNSTREAM": 12
+},
+"no_fixed_point_settings": 0,
+"top_paradox_settings": 0
+},
+"[id-230]__[var-50]__[in-5]__[HEPATOCYTE-GROWTH-FACTOR]": {
+"vars": 50,
+"inputs": 5,
+"settings": 32,
+"slow": 0,
+"refused": 0,
+"disagree": [],
+"fixed_points": {
+"1": 16,
+"0": 16
+},
+"kinds": {
+"PARADOX": 16,
+"DOWNSTREAM": 230
+},
+"no_fixed_point_settings": 16,
+"top_paradox_settings": 16
+},
+"[id-237]__[var-17]__[in-0]__[COLORECTAL-TUMORIGENESIS-REVERSION-SWITCH]": {
+"vars": 17,
+"inputs": 0,
+"settings": 1,
+"slow": 0,
+"refused": 0,
+"disagree": [],
+"fixed_points": {
+"31": 1
+},
+"kinds": {
+"UNDERDETERMINED": 1,
+"DOWNSTREAM": 3
+},
+"no_fixed_point_settings": 0,
+"top_paradox_settings": 0
+},
+"[id-245]__[var-17]__[in-4]__[CARDIOMYOCYTE-DIFFERENTIATION]": {
+"vars": 17,
+"inputs": 4,
+"settings": 16,
+"slow": 0,
+"refused": 0,
+"disagree": [],
+"fixed_points": {
+"2": 8,
+"1": 8
+},
+"kinds": {
+"UNDERDETERMINED": 8,
+"DOWNSTREAM": 14
+},
+"no_fixed_point_settings": 0,
+"top_paradox_settings": 0
+},
+"[id-264]__[var-18]__[in-3]__[PREIMPLANTATION-EMBRYO-TROPHECTODERM-1]": {
+"vars": 18,
+"inputs": 3,
+"settings": 8,
+"slow": 0,
+"refused": 0,
+"disagree": [],
+"fixed_points": {
+"1": 8
+},
+"kinds": {},
+"no_fixed_point_settings": 0,
+"top_paradox_settings": 0
+},
+"[id-265]__[var-14]__[in-3]__[PREIMPLANTATION-EMBRYO-TROPHECTODERM-1-MATURE]": {
+"vars": 14,
+"inputs": 3,
+"settings": 8,
+"slow": 0,
+"refused": 0,
+"disagree": [],
+"fixed_points": {
+"1": 8
+},
+"kinds": {},
+"no_fixed_point_settings": 0,
+"top_paradox_settings": 0
+},
+"[id-266]__[var-21]__[in-5]__[PREIMPLANTATION-EMBRYO-TROPHECTODERM-2]": {
+"vars": 21,
+"inputs": 5,
+"settings": 32,
+"slow": 0,
+"refused": 0,
+"disagree": [],
+"fixed_points": {
+"1": 32
+},
+"kinds": {},
+"no_fixed_point_settings": 0,
+"top_paradox_settings": 0
+},
+"[id-267]__[var-21]__[in-2]__[PREIMPLANTATION-EMBRYO-TROPHECTODERM-2-MATURE]": {
+"vars": 21,
+"inputs": 2,
+"settings": 4,
+"slow": 0,
+"refused": 0,
+"disagree": [],
+"fixed_points": {
+"1": 4
+},
+"kinds": {},
+"no_fixed_point_settings": 0,
+"top_paradox_settings": 0
+},
+"[id-271]__[var-11]__[in-0]__[BLOOD-STEM-CELL-HETEROGENEITY]": {
+"vars": 11,
+"inputs": 0,
+"settings": 1,
+"slow": 0,
+"refused": 0,
+"disagree": [],
+"fixed_points": {
+"2": 1
+},
+"kinds": {
+"UNDERDETERMINED": 1
+},
+"no_fixed_point_settings": 0,
+"top_paradox_settings": 0
+},
+"[id-273]__[var-34]__[in-2]__[HSC-MAINTENANCE]": {
+"vars": 34,
+"inputs": 2,
+"settings": 4,
+"slow": 0,
+"refused": 0,
+"disagree": [],
+"fixed_points": {
+"1": 4
+},
+"kinds": {},
+"no_fixed_point_settings": 0,
+"top_paradox_settings": 0
+},
+"[id-275]__[var-45]__[in-5]__[MERGE-AML-PROGRESSION-100-273]": {
+"vars": 45,
+"inputs": 5,
+"settings": 32,
+"slow": 0,
+"refused": 0,
+"disagree": [],
+"fixed_points": {
+"1": 29,
+"2": 3
+},
+"kinds": {
+"UNDERDETERMINED": 3,
+"DOWNSTREAM": 3
+},
+"no_fixed_point_settings": 0,
+"top_paradox_settings": 0
+},
+"[id-279]__[var-22]__[in-2]__[EMT-HEDGEHOG-SIGNALING]": {
+"vars": 22,
+"inputs": 2,
+"settings": 4,
+"slow": 0,
+"refused": 0,
+"disagree": [],
+"fixed_points": {
+"1": 2,
+"0": 2
+},
+"kinds": {
+"INTRINSIC": 2,
+"DOWNSTREAM": 20,
+"PARADOX": 2
+},
+"no_fixed_point_settings": 2,
+"top_paradox_settings": 2
+},
+"[id-281]__[var-12]__[in-0]__[EMT-SWITCH]": {
+"vars": 12,
+"inputs": 0,
+"settings": 1,
+"slow": 0,
+"refused": 0,
+"disagree": [],
+"fixed_points": {
+"3": 1
+},
+"kinds": {
+"UNDERDETERMINED": 1,
+"DOWNSTREAM": 2
+},
+"no_fixed_point_settings": 0,
+"top_paradox_settings": 0
+}
+},
+"totals": {
+"settings": 949,
+"slow": 0,
+"refused": 48,
+"disagree": 0,
+"no_fixed_point": 76,
+"paradox_seen": 76
+}
+}

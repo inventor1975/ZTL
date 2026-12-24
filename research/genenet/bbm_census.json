@@ -1,0 +1,2274 @@
+[
+{
+"model": "[id-001]__[var-302]__[in-19]__[SIGNALING-IN-MACROPHAGE-ACTIVATION]",
+"vars": 302,
+"inputs": 19,
+"largest": 15,
+"cyclic_components": 4,
+"constants": 0
+},
+{
+"model": "[id-002]__[var-130]__[in-9]__[SIGNAL-TRANSDUCTION-IN-FIBROBLASTS]",
+"vars": 130,
+"inputs": 9,
+"largest": 121,
+"cyclic_components": 3,
+"constants": 0
+},
+{
+"model": "[id-003]__[var-19]__[in-1]__[MAMMALIAN-CELL-CYCLE]",
+"vars": 19,
+"inputs": 1,
+"largest": 4,
+"cyclic_components": 2,
+"constants": 0
+},
+{
+"model": "[id-004]__[var-225]__[in-22]__[ERBB-RECEPTOR-SIGNALING]",
+"vars": 225,
+"inputs": 22,
+"largest": 204,
+"cyclic_components": 3,
+"constants": 0
+},
+{
+"model": "[id-005]__[var-28]__[in-0]__[FA-BRCA-PATHWAY]",
+"vars": 28,
+"inputs": 0,
+"largest": 28,
+"cyclic_components": 1,
+"constants": 0
+},
+{
+"model": "[id-006]__[var-62]__[in-6]__[HGF-SIGNALING-IN-KERATINOCYTES]",
+"vars": 62,
+"inputs": 6,
+"largest": 43,
+"cyclic_components": 1,
+"constants": 0
+},
+{
+"model": "[id-007]__[var-5]__[in-0]__[CORTICAL-AREA-DEVELOPMENT]",
+"vars": 5,
+"inputs": 0,
+"largest": 5,
+"cyclic_components": 1,
+"constants": 0
+},
+{
+"model": "[id-008]__[var-25]__[in-3]__[DEATH-RECEPTOR-SIGNALING]",
+"vars": 25,
+"inputs": 3,
+"largest": 19,
+"cyclic_components": 1,
+"constants": 0
+},
+{
+"model": "[id-009]__[var-60]__[in-13]__[YEAST-APOPTOSIS]",
+"vars": 60,
+"inputs": 13,
+"largest": 6,
+"cyclic_components": 2,
+"constants": 0
+},
+{
+"model": "[id-010]__[var-13]__[in-2]__[CARDIAC-DEVELOPMENT]",
+"vars": 13,
+"inputs": 2,
+"largest": 3,
+"cyclic_components": 1,
+"constants": 0
+},
+{
+"model": "[id-011]__[var-40]__[in-4]__[GUARD-CELL-ABSCISIC-ACID-SIGNALING]",
+"vars": 40,
+"inputs": 4,
+"largest": 17,
+"cyclic_components": 3,
+"constants": 0
+},
+{
+"model": "[id-012]__[var-94]__[in-7]__[T-CELL-RECEPTOR-SIGNALING]",
+"vars": 94,
+"inputs": 7,
+"largest": 32,
+"cyclic_components": 1,
+"constants": 0
+},
+{
+"model": "[id-013]__[var-32]__[in-2]__[CHOLESTEROL-REGULATORY-PATHWAY]",
+"vars": 32,
+"inputs": 2,
+"largest": 29,
+"cyclic_components": 1,
+"constants": 0
+},
+{
+"model": "[id-014]__[var-54]__[in-7]__[T-LGL-SURVIVAL-NETWORK-2008]",
+"vars": 54,
+"inputs": 7,
+"largest": 51,
+"cyclic_components": 1,
+"constants": 0
+},
+{
+"model": "[id-015]__[var-14]__[in-2]__[NEUROTRANSMITTER-SIGNALING-PATHWAY]",
+"vars": 14,
+"inputs": 2,
+"largest": 5,
+"cyclic_components": 2,
+"constants": 0
+},
+{
+"model": "[id-016]__[var-104]__[in-14]__[IL-1-SIGNALING]",
+"vars": 104,
+"inputs": 14,
+"largest": 61,
+"cyclic_components": 2,
+"constants": 0
+},
+{
+"model": "[id-017]__[var-41]__[in-9]__[DIFFERENTIATION-OF-T-LYMPHOCYTES]",
+"vars": 41,
+"inputs": 9,
+"largest": 31,
+"cyclic_components": 1,
+"constants": 0
+},
+{
+"model": "[id-018]__[var-76]__[in-28]__[EGFR-ERBB-SIGNALING]",
+"vars": 76,
+"inputs": 28,
+"largest": 34,
+"cyclic_components": 1,
+"constants": 0
+},
+{
+"model": "[id-019]__[var-71]__[in-15]__[IL-6-SIGNALING]",
+"vars": 71,
+"inputs": 15,
+"largest": 38,
+"cyclic_components": 1,
+"constants": 0
+},
+{
+"model": "[id-020]__[var-39]__[in-2]__[APOPTOSIS-NETWORK]",
+"vars": 39,
+"inputs": 2,
+"largest": 25,
+"cyclic_components": 1,
+"constants": 0
+},
+{
+"model": "[id-021]__[var-14]__[in-3]__[BODY-SEGMENTATION-IN-DROSOPHILA-2013]",
+"vars": 14,
+"inputs": 3,
+"largest": 4,
+"cyclic_components": 2,
+"constants": 0
+},
+{
+"model": "[id-022]__[var-17]__[in-5]__[B-CELL-DIFFERENTIATION]",
+"vars": 17,
+"inputs": 5,
+"largest": 5,
+"cyclic_components": 1,
+"constants": 0
+},
+{
+"model": "[id-023]__[var-9]__[in-1]__[MAMMALIAN-CELL-CYCLE-2006]",
+"vars": 9,
+"inputs": 1,
+"largest": 9,
+"cyclic_components": 1,
+"constants": 0
+},
+{
+"model": "[id-024]__[var-16]__[in-4]__[BUDDING-YEAST-CELL-CYCLE]",
+"vars": 16,
+"inputs": 4,
+"largest": 15,
+"cyclic_components": 1,
+"constants": 0
+},
+{
+"model": "[id-025]__[var-54]__[in-6]__[T-LGL-SURVIVAL-NETWORK-2011]",
+"vars": 54,
+"inputs": 6,
+"largest": 51,
+"cyclic_components": 1,
+"constants": 0
+},
+{
+"model": "[id-026]__[var-18]__[in-0]__[BUDDING-YEAST-CELL-CYCLE-2009]",
+"vars": 18,
+"inputs": 0,
+"largest": 18,
+"cyclic_components": 1,
+"constants": 0
+},
+{
+"model": "[id-027]__[var-12]__[in-14]__[WG-PATHWAY-OF-DROSOPHILA]",
+"vars": 12,
+"inputs": 14,
+"largest": 2,
+"cyclic_components": 1,
+"constants": 0
+},
+{
+"model": "[id-028]__[var-10]__[in-8]__[VEGF-PATHWAY-OF-DROSOPHILA]",
+"vars": 10,
+"inputs": 8,
+"largest": 0,
+"cyclic_components": 0,
+"constants": 0
+},
+{
+"model": "[id-029]__[var-9]__[in-2]__[TOLL-PATHWAY-OF-DROSOPHILA]",
+"vars": 9,
+"inputs": 2,
+"largest": 0,
+"cyclic_components": 0,
+"constants": 0
+},
+{
+"model": "[id-030]__[var-18]__[in-6]__[SPZ-NETWORK-OF-DROSOPHILA]",
+"vars": 18,
+"inputs": 6,
+"largest": 0,
+"cyclic_components": 0,
+"constants": 0
+},
+{
+"model": "[id-031]__[var-9]__[in-0]__[CELL-CYCLE-TRANSCRIPTION]",
+"vars": 9,
+"inputs": 0,
+"largest": 9,
+"cyclic_components": 1,
+"constants": 0
+},
+{
+"model": "[id-032]__[var-37]__[in-3]__[T-CELL-SIGNALLING-2006]",
+"vars": 37,
+"inputs": 3,
+"largest": 7,
+"cyclic_components": 1,
+"constants": 0
+},
+{
+"model": "[id-033]__[var-19]__[in-5]__[BT474-BREAST-CELL-LINE-LONG-TERM]",
+"vars": 19,
+"inputs": 5,
+"largest": 13,
+"cyclic_components": 6,
+"constants": 0
+},
+{
+"model": "[id-034]__[var-19]__[in-4]__[HCC1954-BREAST-CELL-LINE-LONG-TERM]",
+"vars": 19,
+"inputs": 4,
+"largest": 16,
+"cyclic_components": 4,
+"constants": 0
+},
+{
+"model": "[id-035]__[var-11]__[in-5]__[BT474-BREAST-CELL-LINE-SHORT-TERM]",
+"vars": 11,
+"inputs": 5,
+"largest": 2,
+"cyclic_components": 9,
+"constants": 0
+},
+{
+"model": "[id-036]__[var-11]__[in-5]__[HCC1954-BREAST-CELL-LINE-SHORT-TERM]",
+"vars": 11,
+"inputs": 5,
+"largest": 7,
+"cyclic_components": 3,
+"constants": 0
+},
+{
+"model": "[id-037]__[var-11]__[in-5]__[SKBR3-BREAST-CELL-LINE-SHORT-TERM]",
+"vars": 11,
+"inputs": 5,
+"largest": 2,
+"cyclic_components": 9,
+"constants": 0
+},
+{
+"model": "[id-038]__[var-21]__[in-4]__[SKBR3-BREAST-CELL-LINE-LONG-TERM]",
+"vars": 21,
+"inputs": 4,
+"largest": 15,
+"cyclic_components": 7,
+"constants": 0
+},
+{
+"model": "[id-039]__[var-124]__[in-14]__[HIV-1-INTERACTIONS-WITH-T-CELL-SIGNALING]",
+"vars": 124,
+"inputs": 12,
+"largest": 86,
+"cyclic_components": 1,
+"constants": 0
+},
+{
+"model": "[id-040]__[var-19]__[in-4]__[T-CELL-DIFFERENTIATION]",
+"vars": 19,
+"inputs": 4,
+"largest": 16,
+"cyclic_components": 1,
+"constants": 0
+},
+{
+"model": "[id-041]__[var-120]__[in-11]__[INFLUENZA-VIRUS-REPLICATION-CYCLE]",
+"vars": 120,
+"inputs": 11,
+"largest": 60,
+"cyclic_components": 11,
+"constants": 0
+},
+{
+"model": "[id-042]__[var-14]__[in-10]__[TOL-REGULATORY-NETWORK]",
+"vars": 14,
+"inputs": 10,
+"largest": 0,
+"cyclic_components": 0,
+"constants": 0
+},
+{
+"model": "[id-043]__[var-33]__[in-0]__[BORDETELLA-BRONCHISEPTICA]",
+"vars": 33,
+"inputs": 0,
+"largest": 30,
+"cyclic_components": 1,
+"constants": 0
+},
+{
+"model": "[id-044]__[var-25]__[in-1]__[TRICHOSTRONGYLUS-RETORTAEFORMIS]",
+"vars": 25,
+"inputs": 1,
+"largest": 24,
+"cyclic_components": 1,
+"constants": 0
+},
+{
+"model": "[id-045]__[var-11]__[in-13]__[HH-PATHWAY-OF-DROSOPHILA]",
+"vars": 11,
+"inputs": 13,
+"largest": 0,
+"cyclic_components": 0,
+"constants": 0
+},
+{
+"model": "[id-046]__[var-52]__[in-1]__[B-BRONCHISEPTICA-AND-T-RETORTAEFORMIS]",
+"vars": 52,
+"inputs": 1,
+"largest": 47,
+"cyclic_components": 1,
+"constants": 0
+},
+{
+"model": "[id-047]__[var-14]__[in-9]__[FGF-PATHWAY-OF-DROSOPHILA]",
+"vars": 14,
+"inputs": 9,
+"largest": 0,
+"cyclic_components": 0,
+"constants": 0
+},
+{
+"model": "[id-048]__[var-55]__[in-18]__[GLUCOSE-REPRESSION-SIGNALING-2009]",
+"vars": 55,
+"inputs": 18,
+"largest": 5,
+"cyclic_components": 2,
+"constants": 0
+},
+{
+"model": "[id-049]__[var-18]__[in-1]__[OXIDATIVE-STRESS-PATHWAY]",
+"vars": 18,
+"inputs": 1,
+"largest": 13,
+"cyclic_components": 2,
+"constants": 0
+},
+{
+"model": "[id-050]__[var-154]__[in-34]__[CD4-T-CELL-SIGNALING]",
+"vars": 154,
+"inputs": 34,
+"largest": 86,
+"cyclic_components": 1,
+"constants": 0
+},
+{
+"model": "[id-051]__[var-69]__[in-1]__[COLITIS-ASSOCIATED-COLON-CANCER]",
+"vars": 69,
+"inputs": 1,
+"largest": 65,
+"cyclic_components": 1,
+"constants": 0
+},
+{
+"model": "[id-052]__[var-23]__[in-8]__[SEPTATION-INITIATION-NETWORK]",
+"vars": 23,
+"inputs": 8,
+"largest": 14,
+"cyclic_components": 1,
+"constants": 0
+},
+{
+"model": "[id-053]__[var-13]__[in-2]__[PREDICTING-VARIABILITIES-IN-CARDIAC-GENE]",
+"vars": 13,
+"inputs": 2,
+"largest": 3,
+"cyclic_components": 1,
+"constants": 0
+},
+{
+"model": "[id-054]__[var-61]__[in-1]__[PC12-CELL-DIFFERENTIATION]",
+"vars": 61,
+"inputs": 1,
+"largest": 31,
+"cyclic_components": 1,
+"constants": 0
+},
+{
+"model": "[id-055]__[var-19]__[in-0]__[HUMAN-GONADAL-SEX-DETERMINATION]",
+"vars": 19,
+"inputs": 0,
+"largest": 18,
+"cyclic_components": 1,
+"constants": 0
+},
+{
+"model": "[id-056]__[var-66]__[in-25]__[IGVH-MUTATIONS-IN-LYMPHOCYTIC-LEUKEMIA]",
+"vars": 66,
+"inputs": 25,
+"largest": 11,
+"cyclic_components": 2,
+"constants": 0
+},
+{
+"model": "[id-057]__[var-15]__[in-0]__[FANCONI-ANEMIA-AND-CHECKPOINT-RECOVERY]",
+"vars": 15,
+"inputs": 0,
+"largest": 15,
+"cyclic_components": 1,
+"constants": 0
+},
+{
+"model": "[id-058]__[var-14]__[in-0]__[ARABIDOPSIS-THALIANA-CELL-CYCLE]",
+"vars": 14,
+"inputs": 0,
+"largest": 14,
+"cyclic_components": 1,
+"constants": 0
+},
+{
+"model": "[id-059]__[var-62]__[in-5]__[BORTEZOMIB-RESPONSES-IN-MYELOMA-CELLS]",
+"vars": 62,
+"inputs": 5,
+"largest": 38,
+"cyclic_components": 2,
+"constants": 0
+},
+{
+"model": "[id-060]__[var-44]__[in-5]__[STOMATAL-OPENING]",
+"vars": 44,
+"inputs": 5,
+"largest": 18,
+"cyclic_components": 3,
+"constants": 0
+},
+{
+"model": "[id-061]__[var-24]__[in-2]__[TUMOR-MICROENVIRONMENT-IN-LYMPHOBLASTIC-LEUKEAMIA]",
+"vars": 24,
+"inputs": 2,
+"largest": 22,
+"cyclic_components": 1,
+"constants": 0
+},
+{
+"model": "[id-062]__[var-12]__[in-6]__[CD4-T-CELL-DIFFERENTIATION-AND-PLASTICITY]",
+"vars": 12,
+"inputs": 6,
+"largest": 12,
+"cyclic_components": 1,
+"constants": 0
+},
+{
+"model": "[id-063]__[var-10]__[in-3]__[LAC-OPERON]",
+"vars": 10,
+"inputs": 3,
+"largest": 9,
+"cyclic_components": 1,
+"constants": 0
+},
+{
+"model": "[id-064]__[var-8]__[in-4]__[METABOLIC-INTERACTIONS-IN-GUT-MICROBIOME]",
+"vars": 8,
+"inputs": 4,
+"largest": 3,
+"cyclic_components": 3,
+"constants": 0
+},
+{
+"model": "[id-065]__[var-30]__[in-2]__[TUMOUR-CELL-INVASION-AND-MIGRATION]",
+"vars": 30,
+"inputs": 2,
+"largest": 20,
+"cyclic_components": 1,
+"constants": 0
+},
+{
+"model": "[id-066]__[var-29]__[in-9]__[CD4-T-CELL-DIFFERENTIATION]",
+"vars": 29,
+"inputs": 9,
+"largest": 28,
+"cyclic_components": 2,
+"constants": 0
+},
+{
+"model": "[id-067]__[var-9]__[in-4]__[REGULATION-OF-L-ARABINOSE-OPERON]",
+"vars": 9,
+"inputs": 4,
+"largest": 5,
+"cyclic_components": 1,
+"constants": 0
+},
+{
+"model": "[id-068]__[var-19]__[in-4]__[AURORA-KINASE-A-IN-NEUROBLASTOMA]",
+"vars": 19,
+"inputs": 4,
+"largest": 19,
+"cyclic_components": 1,
+"constants": 0
+},
+{
+"model": "[id-069]__[var-20]__[in-2]__[IRON-ACQUISITION-AND-STRESS-RESPONSE]",
+"vars": 20,
+"inputs": 2,
+"largest": 10,
+"cyclic_components": 2,
+"constants": 0
+},
+{
+"model": "[id-070]__[var-49]__[in-4]__[MAPK-CANCER-CELL-FATE]",
+"vars": 49,
+"inputs": 4,
+"largest": 37,
+"cyclic_components": 1,
+"constants": 0
+},
+{
+"model": "[id-071]__[var-28]__[in-14]__[CASTRATION-RESISTANT-PROSTATE-CANCER]",
+"vars": 28,
+"inputs": 14,
+"largest": 0,
+"cyclic_components": 0,
+"constants": 0
+},
+{
+"model": "[id-072]__[var-67]__[in-14]__[LYMPHOPOIESIS-REGULATORY-NETWORK]",
+"vars": 67,
+"inputs": 14,
+"largest": 37,
+"cyclic_components": 2,
+"constants": 0
+},
+{
+"model": "[id-073]__[var-31]__[in-3]__[LYMPHOID-AND-MYELOID-CELL-SPECIFICATION]",
+"vars": 31,
+"inputs": 3,
+"largest": 26,
+"cyclic_components": 1,
+"constants": 0
+},
+{
+"model": "[id-074]__[var-18]__[in-0]__[T-LGL-SURVIVAL-NETWORK-2011-REDUCED]",
+"vars": 18,
+"inputs": 0,
+"largest": 11,
+"cyclic_components": 3,
+"constants": 0
+},
+{
+"model": "[id-075]__[var-47]__[in-0]__[INFLAMMATORY-BOWEL-DISEASE]",
+"vars": 47,
+"inputs": 0,
+"largest": 46,
+"cyclic_components": 1,
+"constants": 0
+},
+{
+"model": "[id-076]__[var-49]__[in-2]__[SENESCENCE-ASSOCIATED-SECRETORY-PHENOTYPE]",
+"vars": 49,
+"inputs": 2,
+"largest": 32,
+"cyclic_components": 3,
+"constants": 0
+},
+{
+"model": "[id-077]__[var-53]__[in-13]__[SIGNALLING-PATHWAY-FOR-BUTANOL-PRODUCTION]",
+"vars": 53,
+"inputs": 13,
+"largest": 40,
+"cyclic_components": 1,
+"constants": 0
+},
+{
+"model": "[id-078]__[var-151]__[in-13]__[IMMUNE-SYSTEM]",
+"vars": 151,
+"inputs": 13,
+"largest": 102,
+"cyclic_components": 1,
+"constants": 0
+},
+{
+"model": "[id-079]__[var-184]__[in-13]__[COLORECTAL-TUMORIGENESIS]",
+"vars": 184,
+"inputs": 13,
+"largest": 154,
+"cyclic_components": 5,
+"constants": 0
+},
+{
+"model": "[id-080]__[var-95]__[in-15]__[TCR-SIGNALING-2018]",
+"vars": 95,
+"inputs": 15,
+"largest": 43,
+"cyclic_components": 4,
+"constants": 0
+},
+{
+"model": "[id-081]__[var-40]__[in-2]__[TLR5-SIGNALING-2018]",
+"vars": 40,
+"inputs": 2,
+"largest": 1,
+"cyclic_components": 1,
+"constants": 0
+},
+{
+"model": "[id-082]__[var-112]__[in-16]__[TCR-TLR5-SIGNALING-2018]",
+"vars": 112,
+"inputs": 16,
+"largest": 70,
+"cyclic_components": 3,
+"constants": 0
+},
+{
+"model": "[id-083]__[var-122]__[in-11]__[SIGNALING-IN-PROSTATE-CANCER]",
+"vars": 122,
+"inputs": 11,
+"largest": 101,
+"cyclic_components": 1,
+"constants": 0
+},
+{
+"model": "[id-084]__[var-58]__[in-23]__[ABA-INDUCED-STOMATAL-CLOSURE]",
+"vars": 58,
+"inputs": 23,
+"largest": 34,
+"cyclic_components": 5,
+"constants": 0
+},
+{
+"model": "[id-085]__[var-23]__[in-4]__[REPROGRAMMING-TESTES-DERIVED-STEM-CELLS]",
+"vars": 23,
+"inputs": 4,
+"largest": 4,
+"cyclic_components": 3,
+"constants": 0
+},
+{
+"model": "[id-086]__[var-18]__[in-2]__[TUMOUR-CELL-INVASION-AND-MIGRATION-REDUCED]",
+"vars": 18,
+"inputs": 2,
+"largest": 11,
+"cyclic_components": 1,
+"constants": 0
+},
+{
+"model": "[id-087]__[var-99]__[in-34]__[INFLAMMATORY-GENE-EXPRESSION-IN-MACROPHAGES]",
+"vars": 99,
+"inputs": 34,
+"largest": 36,
+"cyclic_components": 1,
+"constants": 0
+},
+{
+"model": "[id-088]__[var-6]__[in-0]__[MIR-9-NEUROGENESIS]",
+"vars": 6,
+"inputs": 0,
+"largest": 6,
+"cyclic_components": 1,
+"constants": 0
+},
+{
+"model": "[id-089]__[var-13]__[in-4]__[MAPK-REDUCED-1]",
+"vars": 13,
+"inputs": 4,
+"largest": 10,
+"cyclic_components": 1,
+"constants": 0
+},
+{
+"model": "[id-090]__[var-14]__[in-4]__[MAPK-REDUCED-2]",
+"vars": 14,
+"inputs": 4,
+"largest": 10,
+"cyclic_components": 1,
+"constants": 0
+},
+{
+"model": "[id-091]__[var-12]__[in-4]__[MAPK-REDUCED-3]",
+"vars": 12,
+"inputs": 4,
+"largest": 9,
+"cyclic_components": 1,
+"constants": 0
+},
+{
+"model": "[id-092]__[var-61]__[in-8]__[HEPATOCELLULAR-CARCINOMA]",
+"vars": 61,
+"inputs": 8,
+"largest": 54,
+"cyclic_components": 2,
+"constants": 0
+},
+{
+"model": "[id-093]__[var-51]__[in-15]__[IMMUNE-CHECKPOINT-INHIBITORS]",
+"vars": 51,
+"inputs": 15,
+"largest": 37,
+"cyclic_components": 1,
+"constants": 0
+},
+{
+"model": "[id-094]__[var-23]__[in-8]__[MACROPHAGE-POLARIZATION-STATES]",
+"vars": 23,
+"inputs": 7,
+"largest": 3,
+"cyclic_components": 6,
+"constants": 0
+},
+{
+"model": "[id-095]__[var-9]__[in-1]__[FISSION-YEAST-2008]",
+"vars": 9,
+"inputs": 1,
+"largest": 8,
+"cyclic_components": 1,
+"constants": 0
+},
+{
+"model": "[id-096]__[var-19]__[in-1]__[ERBB-REGULATED-G1-S-TRANSITION]",
+"vars": 19,
+"inputs": 1,
+"largest": 4,
+"cyclic_components": 2,
+"constants": 0
+},
+{
+"model": "[id-097]__[var-8]__[in-2]__[DROSOPHILA-WINGS-AP]",
+"vars": 8,
+"inputs": 2,
+"largest": 4,
+"cyclic_components": 1,
+"constants": 0
+},
+{
+"model": "[id-098]__[var-30]__[in-12]__[MACROPHAGE-POLARIZATION-EXTENDED]",
+"vars": 30,
+"inputs": 12,
+"largest": 7,
+"cyclic_components": 3,
+"constants": 0
+},
+{
+"model": "[id-099]__[var-16]__[in-3]__[YEAST-HYPHAL-TRANSITION]",
+"vars": 16,
+"inputs": 3,
+"largest": 10,
+"cyclic_components": 1,
+"constants": 0
+},
+{
+"model": "[id-100]__[var-18]__[in-3]__[ACUTE-MYELOID-LEUKEMIA]",
+"vars": 18,
+"inputs": 3,
+"largest": 0,
+"cyclic_components": 0,
+"constants": 0
+},
+{
+"model": "[id-101]__[var-61]__[in-24]__[GUARD-CELL-CO2-SIGNALLING]",
+"vars": 61,
+"inputs": 24,
+"largest": 34,
+"cyclic_components": 5,
+"constants": 0
+},
+{
+"model": "[id-102]__[var-17]__[in-5]__[PANCREATIC-CANCER-MICROENVIRONMENT-REDUCED]",
+"vars": 17,
+"inputs": 5,
+"largest": 9,
+"cyclic_components": 1,
+"constants": 0
+},
+{
+"model": "[id-103]__[var-65]__[in-4]__[PANCREATIC-CANCER-MICROENVIRONMENT]",
+"vars": 65,
+"inputs": 4,
+"largest": 37,
+"cyclic_components": 3,
+"constants": 0
+},
+{
+"model": "[id-104]__[var-11]__[in-3]__[DROSOPHILA-CELL-CYCLE]",
+"vars": 11,
+"inputs": 3,
+"largest": 11,
+"cyclic_components": 1,
+"constants": 0
+},
+{
+"model": "[id-105]__[var-46]__[in-3]__[PLANT-GUARD-CELL-SIGNALLING]",
+"vars": 46,
+"inputs": 3,
+"largest": 27,
+"cyclic_components": 5,
+"constants": 0
+},
+{
+"model": "[id-106]__[var-58]__[in-22]__[STOMATAL-RESTING-STATE]",
+"vars": 58,
+"inputs": 22,
+"largest": 34,
+"cyclic_components": 5,
+"constants": 0
+},
+{
+"model": "[id-107]__[var-32]__[in-1]__[DNA-DAMAGE-INDUCED-AUTOPHAGY]",
+"vars": 32,
+"inputs": 1,
+"largest": 28,
+"cyclic_components": 1,
+"constants": 0
+},
+{
+"model": "[id-108]__[var-23]__[in-2]__[GEROCONVERSION]",
+"vars": 23,
+"inputs": 2,
+"largest": 21,
+"cyclic_components": 1,
+"constants": 0
+},
+{
+"model": "[id-109]__[var-5]__[in-0]__[ASYMMETRIC-CELL-DIVISION-A]",
+"vars": 5,
+"inputs": 0,
+"largest": 5,
+"cyclic_components": 1,
+"constants": 0
+},
+{
+"model": "[id-110]__[var-9]__[in-0]__[ASYMMETRIC-CELL-DIVISION-B]",
+"vars": 9,
+"inputs": 0,
+"largest": 3,
+"cyclic_components": 1,
+"constants": 0
+},
+{
+"model": "[id-111]__[var-18]__[in-15]__[APOPTOSIS]",
+"vars": 18,
+"inputs": 15,
+"largest": 0,
+"cyclic_components": 0,
+"constants": 0
+},
+{
+"model": "[id-112]__[var-85]__[in-27]__[COAGULATION-PATHWAY]",
+"vars": 85,
+"inputs": 27,
+"largest": 6,
+"cyclic_components": 2,
+"constants": 0
+},
+{
+"model": "[id-113]__[var-107]__[in-75]__[ER-STRESS]",
+"vars": 107,
+"inputs": 75,
+"largest": 12,
+"cyclic_components": 9,
+"constants": 0
+},
+{
+"model": "[id-114]__[var-46]__[in-38]__[ETC]",
+"vars": 46,
+"inputs": 38,
+"largest": 11,
+"cyclic_components": 6,
+"constants": 0
+},
+{
+"model": "[id-115]__[var-17]__[in-18]__[E-PROTEIN]",
+"vars": 17,
+"inputs": 18,
+"largest": 1,
+"cyclic_components": 3,
+"constants": 0
+},
+{
+"model": "[id-116]__[var-89]__[in-55]__[HMOX1-PATHWAY]",
+"vars": 89,
+"inputs": 55,
+"largest": 14,
+"cyclic_components": 5,
+"constants": 0
+},
+{
+"model": "[id-117]__[var-28]__[in-19]__[IFN-LAMBDA]",
+"vars": 28,
+"inputs": 19,
+"largest": 3,
+"cyclic_components": 3,
+"constants": 0
+},
+{
+"model": "[id-118]__[var-66]__[in-55]__[INTERFERON-1]",
+"vars": 66,
+"inputs": 55,
+"largest": 22,
+"cyclic_components": 1,
+"constants": 0
+},
+{
+"model": "[id-119]__[var-13]__[in-6]__[JNK-PATHWAY]",
+"vars": 13,
+"inputs": 6,
+"largest": 0,
+"cyclic_components": 0,
+"constants": 0
+},
+{
+"model": "[id-120]__[var-78]__[in-72]__[KYNURENINE-PATHWAY]",
+"vars": 78,
+"inputs": 72,
+"largest": 25,
+"cyclic_components": 2,
+"constants": 0
+},
+{
+"model": "[id-121]__[var-39]__[in-18]__[NLRP3-ACTIVATION]",
+"vars": 39,
+"inputs": 18,
+"largest": 6,
+"cyclic_components": 4,
+"constants": 0
+},
+{
+"model": "[id-122]__[var-74]__[in-94]__[NSP14]",
+"vars": 74,
+"inputs": 94,
+"largest": 47,
+"cyclic_components": 1,
+"constants": 0
+},
+{
+"model": "[id-123]__[var-43]__[in-17]__[NSP4-NSP6]",
+"vars": 43,
+"inputs": 17,
+"largest": 2,
+"cyclic_components": 3,
+"constants": 0
+},
+{
+"model": "[id-124]__[var-119]__[in-133]__[NSP9-PROTEIN]",
+"vars": 119,
+"inputs": 133,
+"largest": 1,
+"cyclic_components": 1,
+"constants": 0
+},
+{
+"model": "[id-125]__[var-34]__[in-17]__[ORF10-CUL2-PATHWAY]",
+"vars": 34,
+"inputs": 17,
+"largest": 25,
+"cyclic_components": 2,
+"constants": 0
+},
+{
+"model": "[id-126]__[var-24]__[in-18]__[ORF3A]",
+"vars": 24,
+"inputs": 18,
+"largest": 1,
+"cyclic_components": 10,
+"constants": 0
+},
+{
+"model": "[id-127]__[var-44]__[in-35]__[PAMP-SIGNALING]",
+"vars": 44,
+"inputs": 35,
+"largest": 4,
+"cyclic_components": 1,
+"constants": 0
+},
+{
+"model": "[id-128]__[var-56]__[in-34]__[PYRIMIDINE-DEPRIVATION]",
+"vars": 56,
+"inputs": 34,
+"largest": 3,
+"cyclic_components": 1,
+"constants": 0
+},
+{
+"model": "[id-129]__[var-33]__[in-1]__[RTC-AND-TRANSCRIPTION]",
+"vars": 33,
+"inputs": 1,
+"largest": 0,
+"cyclic_components": 0,
+"constants": 0
+},
+{
+"model": "[id-130]__[var-43]__[in-34]__[RENIN-ANGIOTENSIN]",
+"vars": 43,
+"inputs": 34,
+"largest": 6,
+"cyclic_components": 1,
+"constants": 0
+},
+{
+"model": "[id-131]__[var-7]__[in-14]__[TGFB-PATHWAY]",
+"vars": 7,
+"inputs": 14,
+"largest": 0,
+"cyclic_components": 0,
+"constants": 0
+},
+{
+"model": "[id-132]__[var-129]__[in-19]__[VIRUS-REPLICATION-CYCLE]",
+"vars": 129,
+"inputs": 19,
+"largest": 65,
+"cyclic_components": 1,
+"constants": 0
+},
+{
+"model": "[id-133]__[var-8]__[in-2]__[ROOT-STEM-CELL-2010]",
+"vars": 8,
+"inputs": 2,
+"largest": 1,
+"cyclic_components": 2,
+"constants": 0
+},
+{
+"model": "[id-134]__[var-35]__[in-3]__[RHEUMATOID-ARTHRITIS]",
+"vars": 35,
+"inputs": 3,
+"largest": 16,
+"cyclic_components": 1,
+"constants": 0
+},
+{
+"model": "[id-135]__[var-28]__[in-2]__[SIGNAL-TRANSDUCTION]",
+"vars": 28,
+"inputs": 2,
+"largest": 6,
+"cyclic_components": 2,
+"constants": 0
+},
+{
+"model": "[id-136]__[var-26]__[in-2]__[EGF-TNF-ALPHA-SIGNALLING-PATHWAY]",
+"vars": 26,
+"inputs": 2,
+"largest": 6,
+"cyclic_components": 2,
+"constants": 0
+},
+{
+"model": "[id-137]__[var-71]__[in-11]__[SIGNALLING-IN-LIVER-CANCER]",
+"vars": 71,
+"inputs": 11,
+"largest": 14,
+"cyclic_components": 1,
+"constants": 0
+},
+{
+"model": "[id-138]__[var-17]__[in-14]__[APOPTOSIS-UPDATED]",
+"vars": 17,
+"inputs": 14,
+"largest": 0,
+"cyclic_components": 0,
+"constants": 0
+},
+{
+"model": "[id-139]__[var-10]__[in-9]__[ACUTE-RESPONSES-DURING-HYPERINSULINEMIA]",
+"vars": 10,
+"inputs": 9,
+"largest": 10,
+"cyclic_components": 1,
+"constants": 0
+},
+{
+"model": "[id-140]__[var-62]__[in-18]__[BREAST-CANCER-DRUG-RESISTANCE]",
+"vars": 62,
+"inputs": 18,
+"largest": 24,
+"cyclic_components": 11,
+"constants": 0
+},
+{
+"model": "[id-141]__[var-43]__[in-2]__[HIGH-OSMOLARITY-AND-MATING-PATHWAYS]",
+"vars": 43,
+"inputs": 2,
+"largest": 3,
+"cyclic_components": 2,
+"constants": 0
+},
+{
+"model": "[id-142]__[var-27]__[in-2]__[BLOOD-STEM-CELL]",
+"vars": 27,
+"inputs": 2,
+"largest": 24,
+"cyclic_components": 3,
+"constants": 0
+},
+{
+"model": "[id-143]__[var-71]__[in-26]__[BREAST-CANCER-INHIBITORS]",
+"vars": 71,
+"inputs": 26,
+"largest": 24,
+"cyclic_components": 15,
+"constants": 0
+},
+{
+"model": "[id-144]__[var-146]__[in-56]__[SNF1-AMPK-PATHWAY]",
+"vars": 146,
+"inputs": 56,
+"largest": 8,
+"cyclic_components": 35,
+"constants": 0
+},
+{
+"model": "[id-145]__[var-61]__[in-1]__[MELANOGENESIS]",
+"vars": 61,
+"inputs": 1,
+"largest": 51,
+"cyclic_components": 1,
+"constants": 0
+},
+{
+"model": "[id-146]__[var-40]__[in-10]__[BUDDING-YEAST-FAURE-2009]",
+"vars": 40,
+"inputs": 10,
+"largest": 39,
+"cyclic_components": 2,
+"constants": 0
+},
+{
+"model": "[id-147]__[var-11]__[in-5]__[BUDDING-YEAST-EXIT-MODULE]",
+"vars": 11,
+"inputs": 5,
+"largest": 11,
+"cyclic_components": 1,
+"constants": 0
+},
+{
+"model": "[id-148]__[var-83]__[in-0]__[AGS-CELL-FATE-DECISION]",
+"vars": 83,
+"inputs": 0,
+"largest": 65,
+"cyclic_components": 5,
+"constants": 0
+},
+{
+"model": "[id-149]__[var-12]__[in-2]__[AGS-CELL-FATE-DECISION-REDUCED]",
+"vars": 12,
+"inputs": 2,
+"largest": 6,
+"cyclic_components": 3,
+"constants": 0
+},
+{
+"model": "[id-150]__[var-31]__[in-2]__[CELL-FATE-DECISION-MULTISCALE]",
+"vars": 31,
+"inputs": 2,
+"largest": 25,
+"cyclic_components": 1,
+"constants": 0
+},
+{
+"model": "[id-151]__[var-130]__[in-3]__[TCR-REDOX-METABOLISM]",
+"vars": 130,
+"inputs": 3,
+"largest": 105,
+"cyclic_components": 1,
+"constants": 0
+},
+{
+"model": "[id-152]__[var-50]__[in-3]__[TCR-REDOX-METABOLISM-REDUCED]",
+"vars": 50,
+"inputs": 3,
+"largest": 40,
+"cyclic_components": 1,
+"constants": 0
+},
+{
+"model": "[id-153]__[var-17]__[in-1]__[CONTROL-OF-PROLIFERATION]",
+"vars": 17,
+"inputs": 1,
+"largest": 11,
+"cyclic_components": 3,
+"constants": 0
+},
+{
+"model": "[id-154]__[var-18]__[in-3]__[CONTROL-OF-TH1-TH2-DIFFERENTIATION]",
+"vars": 18,
+"inputs": 3,
+"largest": 17,
+"cyclic_components": 1,
+"constants": 0
+},
+{
+"model": "[id-155]__[var-45]__[in-26]__[CONTROL-OF-TH1-TH2-TH17-TREG-DIFFERENTATION]",
+"vars": 45,
+"inputs": 26,
+"largest": 36,
+"cyclic_components": 2,
+"constants": 0
+},
+{
+"model": "[id-156]__[var-23]__[in-13]__[CONTROL-OF-TH1-TH2-TH17-TREG-DIFFERENTATION-REDUCED]",
+"vars": 23,
+"inputs": 13,
+"largest": 21,
+"cyclic_components": 1,
+"constants": 0
+},
+{
+"model": "[id-157]__[var-62]__[in-41]__[CONTROL-OF-TH-DIFFERENTATION]",
+"vars": 62,
+"inputs": 41,
+"largest": 40,
+"cyclic_components": 1,
+"constants": 0
+},
+{
+"model": "[id-158]__[var-7]__[in-0]__[LAMBDA-PHAGE-LYSOGENY]",
+"vars": 7,
+"inputs": 0,
+"largest": 7,
+"cyclic_components": 1,
+"constants": 0
+},
+{
+"model": "[id-159]__[var-31]__[in-8]__[BUDDING-YEAST-CORE]",
+"vars": 31,
+"inputs": 8,
+"largest": 28,
+"cyclic_components": 2,
+"constants": 0
+},
+{
+"model": "[id-160]__[var-76]__[in-16]__[IL17-DIFFERENTIAL-EXPRESSION]",
+"vars": 76,
+"inputs": 16,
+"largest": 31,
+"cyclic_components": 5,
+"constants": 0
+},
+{
+"model": "[id-161]__[var-94]__[in-2]__[DIFFERENTIATION-OF-MONOCYTES]",
+"vars": 94,
+"inputs": 2,
+"largest": 15,
+"cyclic_components": 4,
+"constants": 0
+},
+{
+"model": "[id-162]__[var-10]__[in-8]__[DROSOPHILA-DPP-PATHWAY]",
+"vars": 10,
+"inputs": 8,
+"largest": 4,
+"cyclic_components": 3,
+"constants": 0
+},
+{
+"model": "[id-163]__[var-24]__[in-10]__[DROSOPHILA-EGF-PATHWAY]",
+"vars": 24,
+"inputs": 10,
+"largest": 3,
+"cyclic_components": 9,
+"constants": 0
+},
+{
+"model": "[id-164]__[var-17]__[in-7]__[EGGSHELL-PATTERNING-MECHANISTIC]",
+"vars": 17,
+"inputs": 7,
+"largest": 12,
+"cyclic_components": 6,
+"constants": 0
+},
+{
+"model": "[id-165]__[var-4]__[in-4]__[EGGSHELL-PATTERNING-PHENOMOENOLOGICAL]",
+"vars": 4,
+"inputs": 4,
+"largest": 1,
+"cyclic_components": 1,
+"constants": 0
+},
+{
+"model": "[id-166]__[var-7]__[in-12]__[DROSOPHILA-JAK-STAT-PATHWAY]",
+"vars": 7,
+"inputs": 12,
+"largest": 5,
+"cyclic_components": 1,
+"constants": 0
+},
+{
+"model": "[id-167]__[var-41]__[in-16]__[MESODERM-SPECIFICATION-IN-DROSOPHILA]",
+"vars": 41,
+"inputs": 16,
+"largest": 6,
+"cyclic_components": 6,
+"constants": 0
+},
+{
+"model": "[id-168]__[var-7]__[in-6]__[DROSOPHILA-NOTCH-PATHWAY]",
+"vars": 7,
+"inputs": 6,
+"largest": 2,
+"cyclic_components": 2,
+"constants": 0
+},
+{
+"model": "[id-169]__[var-5]__[in-2]__[DROSOPHILA-GAP-A]",
+"vars": 5,
+"inputs": 2,
+"largest": 3,
+"cyclic_components": 1,
+"constants": 0
+},
+{
+"model": "[id-170]__[var-4]__[in-3]__[DROSOPHILA-GAP-B]",
+"vars": 4,
+"inputs": 3,
+"largest": 3,
+"cyclic_components": 1,
+"constants": 0
+},
+{
+"model": "[id-171]__[var-5]__[in-2]__[DROSOPHILA-GAP-C]",
+"vars": 5,
+"inputs": 2,
+"largest": 4,
+"cyclic_components": 2,
+"constants": 0
+},
+{
+"model": "[id-172]__[var-5]__[in-2]__[DROSOPHILA-GAP-D]",
+"vars": 5,
+"inputs": 2,
+"largest": 2,
+"cyclic_components": 2,
+"constants": 0
+},
+{
+"model": "[id-173]__[var-62]__[in-14]__[GLUCOSE-REPRESSION-SIGNALLING]",
+"vars": 62,
+"inputs": 14,
+"largest": 24,
+"cyclic_components": 2,
+"constants": 0
+},
+{
+"model": "[id-174]__[var-19]__[in-0]__[HEPATOCELLULAR-CARCINOMA-REDUCED]",
+"vars": 19,
+"inputs": 0,
+"largest": 19,
+"cyclic_components": 1,
+"constants": 0
+},
+{
+"model": "[id-175]__[var-32]__[in-9]__[SEA-URCHIN]",
+"vars": 32,
+"inputs": 9,
+"largest": 7,
+"cyclic_components": 10,
+"constants": 0
+},
+{
+"model": "[id-176]__[var-47]__[in-2]__[MYELOFIBROTIC-MICROENVIRONMENT]",
+"vars": 47,
+"inputs": 2,
+"largest": 38,
+"cyclic_components": 2,
+"constants": 0
+},
+{
+"model": "[id-177]__[var-11]__[in-0]__[MYELOID-PROGENITORS]",
+"vars": 11,
+"inputs": 0,
+"largest": 8,
+"cyclic_components": 2,
+"constants": 0
+},
+{
+"model": "[id-178]__[var-45]__[in-3]__[MAST-CELL-ACTIVATION]",
+"vars": 45,
+"inputs": 3,
+"largest": 17,
+"cyclic_components": 3,
+"constants": 0
+},
+{
+"model": "[id-179]__[var-46]__[in-10]__[MICROENVIRONMENT-CONTROL]",
+"vars": 46,
+"inputs": 10,
+"largest": 38,
+"cyclic_components": 3,
+"constants": 0
+},
+{
+"model": "[id-180]__[var-11]__[in-1]__[MORPHOGENETIC-CHECKPOINT]",
+"vars": 11,
+"inputs": 1,
+"largest": 7,
+"cyclic_components": 2,
+"constants": 0
+},
+{
+"model": "[id-181]__[var-12]__[in-1]__[MULTILEVEL-CELL-CYCLE]",
+"vars": 12,
+"inputs": 1,
+"largest": 12,
+"cyclic_components": 1,
+"constants": 0
+},
+{
+"model": "[id-182]__[var-12]__[in-2]__[BOOLEAN-CELL-CYCLE]",
+"vars": 12,
+"inputs": 2,
+"largest": 12,
+"cyclic_components": 1,
+"constants": 0
+},
+{
+"model": "[id-183]__[var-31]__[in-4]__[ALTERATIONS-IN-BLADDER]",
+"vars": 31,
+"inputs": 4,
+"largest": 22,
+"cyclic_components": 3,
+"constants": 0
+},
+{
+"model": "[id-184]__[var-5]__[in-1]__[P53-MDM2-NETWORK]",
+"vars": 5,
+"inputs": 1,
+"largest": 5,
+"cyclic_components": 1,
+"constants": 0
+},
+{
+"model": "[id-185]__[var-12]__[in-3]__[CHICKEN-SEX-DETERMINATION]",
+"vars": 12,
+"inputs": 3,
+"largest": 12,
+"cyclic_components": 1,
+"constants": 0
+},
+{
+"model": "[id-186]__[var-7]__[in-3]__[CHICKEN-SEX-DETERMINATION-REDUCED]",
+"vars": 7,
+"inputs": 3,
+"largest": 7,
+"cyclic_components": 1,
+"constants": 0
+},
+{
+"model": "[id-187]__[var-13]__[in-6]__[MAMMAL-SEX-DETERMINATION-1-CELL]",
+"vars": 13,
+"inputs": 6,
+"largest": 12,
+"cyclic_components": 1,
+"constants": 0
+},
+{
+"model": "[id-188]__[var-30]__[in-7]__[MAMMAL-SEX-DETERMINATION-2-CELL]",
+"vars": 30,
+"inputs": 7,
+"largest": 30,
+"cyclic_components": 1,
+"constants": 0
+},
+{
+"model": "[id-189]__[var-5]__[in-1]__[TRP-BIOSYNTHESIS]",
+"vars": 5,
+"inputs": 1,
+"largest": 4,
+"cyclic_components": 2,
+"constants": 0
+},
+{
+"model": "[id-190]__[var-32]__[in-5]__[BRAF-TREATMENT-RESPONSE]",
+"vars": 32,
+"inputs": 5,
+"largest": 20,
+"cyclic_components": 3,
+"constants": 0
+},
+{
+"model": "[id-191]__[var-17]__[in-2]__[SEGMENT-POLARITY-1-CELL]",
+"vars": 17,
+"inputs": 2,
+"largest": 15,
+"cyclic_components": 1,
+"constants": 0
+},
+{
+"model": "[id-192]__[var-102]__[in-0]__[SEGMENT-POLARITY-6-CELL]",
+"vars": 102,
+"inputs": 0,
+"largest": 102,
+"cyclic_components": 1,
+"constants": 0
+},
+{
+"model": "[id-193]__[var-28]__[in-2]__[SENESCENCE-G1S-CHECKPOINT]",
+"vars": 28,
+"inputs": 2,
+"largest": 9,
+"cyclic_components": 8,
+"constants": 0
+},
+{
+"model": "[id-194]__[var-78]__[in-28]__[VULVAR-PRECURSOR-CELLS]",
+"vars": 78,
+"inputs": 28,
+"largest": 40,
+"cyclic_components": 3,
+"constants": 0
+},
+{
+"model": "[id-195]__[var-161]__[in-55]__[CTLA4-PD1-CHECKPOINT-INHIBITORS]",
+"vars": 161,
+"inputs": 55,
+"largest": 95,
+"cyclic_components": 2,
+"constants": 0
+},
+{
+"model": "[id-196]__[var-58]__[in-3]__[T-LYMPHOCYTE-SPECIFICATION]",
+"vars": 58,
+"inputs": 3,
+"largest": 37,
+"cyclic_components": 2,
+"constants": 0
+},
+{
+"model": "[id-197]__[var-48]__[in-8]__[ANTERIOR-POSTERIOR-BOUNDARY]",
+"vars": 48,
+"inputs": 8,
+"largest": 39,
+"cyclic_components": 5,
+"constants": 0
+},
+{
+"model": "[id-198]__[var-11]__[in-0]__[PAIR-RULE-MODULE]",
+"vars": 11,
+"inputs": 0,
+"largest": 11,
+"cyclic_components": 1,
+"constants": 0
+},
+{
+"model": "[id-199]__[var-30]__[in-0]__[HEPATOCELLULAR-CARCINOMA-COMPARTMENTALIZED]",
+"vars": 30,
+"inputs": 0,
+"largest": 30,
+"cyclic_components": 1,
+"constants": 0
+},
+{
+"model": "[id-200]__[var-25]__[in-1]__[LUNG-CANCER-CELL-CYCLE]",
+"vars": 25,
+"inputs": 1,
+"largest": 22,
+"cyclic_components": 1,
+"constants": 0
+},
+{
+"model": "[id-201]__[var-31]__[in-2]__[ONKOGENE-ROLE-OF-INCRNA-ANRIL]",
+"vars": 31,
+"inputs": 2,
+"largest": 28,
+"cyclic_components": 1,
+"constants": 0
+},
+{
+"model": "[id-202]__[var-30]__[in-1]__[ONKOGENE-ROLE-OF-INCRNA-XIST]",
+"vars": 30,
+"inputs": 1,
+"largest": 27,
+"cyclic_components": 1,
+"constants": 0
+},
+{
+"model": "[id-203]__[var-39]__[in-1]__[DDR-SIGNALLING-PATHWAYS]",
+"vars": 39,
+"inputs": 1,
+"largest": 34,
+"cyclic_components": 1,
+"constants": 0
+},
+{
+"model": "[id-204]__[var-76]__[in-1]__[HUMAN-BRAIN-ORGANOIDS]",
+"vars": 76,
+"inputs": 1,
+"largest": 72,
+"cyclic_components": 1,
+"constants": 0
+},
+{
+"model": "[id-205]__[var-41]__[in-4]__[EPITHELIAL-MESENCHYMAL-TRANSITION-IN-BLADDER]",
+"vars": 41,
+"inputs": 4,
+"largest": 37,
+"cyclic_components": 1,
+"constants": 0
+},
+{
+"model": "[id-206]__[var-36]__[in-5]__[EPITHELIAL-MESENCHYMAL-TRANSITION-IN-BREAST]",
+"vars": 36,
+"inputs": 5,
+"largest": 32,
+"cyclic_components": 2,
+"constants": 0
+},
+{
+"model": "[id-207]__[var-85]__[in-18]__[BREAST-CANCER-TUMOUR]",
+"vars": 85,
+"inputs": 18,
+"largest": 56,
+"cyclic_components": 4,
+"constants": 0
+},
+{
+"model": "[id-208]__[var-15]__[in-0]__[HEMATOPOIESIS-AGING]",
+"vars": 15,
+"inputs": 0,
+"largest": 12,
+"cyclic_components": 1,
+"constants": 0
+},
+{
+"model": "[id-209]__[var-85]__[in-2]__[ABERRANT-CELL-CYCLE-PROGRESSION]",
+"vars": 85,
+"inputs": 2,
+"largest": 83,
+"cyclic_components": 2,
+"constants": 0
+},
+{
+"model": "[id-210]__[var-144]__[in-0]__[DRUG-SYNERGY-PREDICTION]",
+"vars": 144,
+"inputs": 0,
+"largest": 140,
+"cyclic_components": 1,
+"constants": 0
+},
+{
+"model": "[id-211]__[var-183]__[in-0]__[EPITHELIAL-DERIVED-CANCER-CELLS]",
+"vars": 183,
+"inputs": 0,
+"largest": 176,
+"cyclic_components": 1,
+"constants": 0
+},
+{
+"model": "[id-212]__[var-13]__[in-3]__[ESCHERICHIA-COLI-TRYPTOPHAN]",
+"vars": 13,
+"inputs": 3,
+"largest": 10,
+"cyclic_components": 1,
+"constants": 0
+},
+{
+"model": "[id-213]__[var-54]__[in-11]__[DOPAMINE-TRANSCRIPTION]",
+"vars": 54,
+"inputs": 11,
+"largest": 3,
+"cyclic_components": 1,
+"constants": 0
+},
+{
+"model": "[id-214]__[var-52]__[in-18]__[FOXO3-PATHWAY]",
+"vars": 52,
+"inputs": 18,
+"largest": 2,
+"cyclic_components": 3,
+"constants": 0
+},
+{
+"model": "[id-215]__[var-41]__[in-26]__[MTOR-PATHWAY]",
+"vars": 41,
+"inputs": 26,
+"largest": 5,
+"cyclic_components": 4,
+"constants": 0
+},
+{
+"model": "[id-216]__[var-52]__[in-17]__[PPARGC1A-PATHWAY]",
+"vars": 52,
+"inputs": 17,
+"largest": 2,
+"cyclic_components": 1,
+"constants": 0
+},
+{
+"model": "[id-217]__[var-21]__[in-35]__[PRKN-PATHWAY]",
+"vars": 21,
+"inputs": 35,
+"largest": 1,
+"cyclic_components": 2,
+"constants": 0
+},
+{
+"model": "[id-218]__[var-34]__[in-34]__[TCA-CYCLE]",
+"vars": 34,
+"inputs": 34,
+"largest": 22,
+"cyclic_components": 1,
+"constants": 0
+},
+{
+"model": "[id-219]__[var-45]__[in-39]__[WNT-PI3K-AKT-PATHWAY]",
+"vars": 45,
+"inputs": 39,
+"largest": 8,
+"cyclic_components": 2,
+"constants": 0
+},
+{
+"model": "[id-220]__[var-261]__[in-81]__[HEALING-RESPONSE-IN-LEISHMANIASIS]",
+"vars": 261,
+"inputs": 81,
+"largest": 129,
+"cyclic_components": 2,
+"constants": 0
+},
+{
+"model": "[id-221]__[var-280]__[in-37]__[MYCOBACTERIAL-LATENCY]",
+"vars": 280,
+"inputs": 37,
+"largest": 6,
+"cyclic_components": 6,
+"constants": 0
+},
+{
+"model": "[id-222]__[var-167]__[in-39]__[TEMPORAL-PROTEIN-EXPRESSION]",
+"vars": 167,
+"inputs": 39,
+"largest": 115,
+"cyclic_components": 1,
+"constants": 0
+},
+{
+"model": "[id-223]__[var-114]__[in-27]__[ANGIOGENESIS-MICROENVIRONMENT]",
+"vars": 114,
+"inputs": 27,
+"largest": 73,
+"cyclic_components": 3,
+"constants": 0
+},
+{
+"model": "[id-224]__[var-87]__[in-8]__[BORTEZOMIB-PHARMACODYNAMIC-HETEROGENEITY]",
+"vars": 87,
+"inputs": 8,
+"largest": 64,
+"cyclic_components": 2,
+"constants": 0
+},
+{
+"model": "[id-225]__[var-69]__[in-22]__[INTEGRATED-PROSTATE-CANCER-NETWORK]",
+"vars": 69,
+"inputs": 22,
+"largest": 29,
+"cyclic_components": 1,
+"constants": 0
+},
+{
+"model": "[id-226]__[var-68]__[in-7]__[B-CELL-APOPTOSIS]",
+"vars": 68,
+"inputs": 7,
+"largest": 42,
+"cyclic_components": 2,
+"constants": 0
+},
+{
+"model": "[id-227]__[var-37]__[in-28]__[HEDGEHOG-SIGNALING-PATHWAY]",
+"vars": 37,
+"inputs": 28,
+"largest": 11,
+"cyclic_components": 1,
+"constants": 0
+},
+{
+"model": "[id-228]__[var-47]__[in-9]__[INTEGRATION-OF-SIGNALING-AND-KINETIC-MODELS]",
+"vars": 47,
+"inputs": 9,
+"largest": 18,
+"cyclic_components": 2,
+"constants": 0
+},
+{
+"model": "[id-229]__[var-52]__[in-4]__[CALCIUM-SIGNALING-STOMATAL-CLOSURE]",
+"vars": 52,
+"inputs": 4,
+"largest": 44,
+"cyclic_components": 1,
+"constants": 0
+},
+{
+"model": "[id-230]__[var-50]__[in-5]__[HEPATOCYTE-GROWTH-FACTOR]",
+"vars": 50,
+"inputs": 5,
+"largest": 4,
+"cyclic_components": 1,
+"constants": 0
+},
+{
+"model": "[id-231]__[var-110]__[in-7]__[BREAST-CANCER-SIGNALLING-PATHWAYS]",
+"vars": 110,
+"inputs": 7,
+"largest": 98,
+"cyclic_components": 2,
+"constants": 0
+},
+{
+"model": "[id-232]__[var-109]__[in-8]__[BREAST-CANCER-PATHWAYS-MCF7-COMPLETE]",
+"vars": 109,
+"inputs": 8,
+"largest": 106,
+"cyclic_components": 2,
+"constants": 0
+},
+{
+"model": "[id-233]__[var-109]__[in-8]__[BREAST-CANCER-SIGNALLING-PATHWAYS-T47D-COMPLETE]",
+"vars": 109,
+"inputs": 8,
+"largest": 56,
+"cyclic_components": 7,
+"constants": 0
+},
+{
+"model": "[id-234]__[var-111]__[in-6]__[BREAST-CANCER-SIGNALLING-PATHWAYS-MDAMB468-COMPLETE]",
+"vars": 111,
+"inputs": 6,
+"largest": 106,
+"cyclic_components": 1,
+"constants": 0
+},
+{
+"model": "[id-235]__[var-110]__[in-7]__[BREAST-CANCER-SIGNALLING-PATHWAYS-MDAMB231-COMPLETE]",
+"vars": 110,
+"inputs": 7,
+"largest": 74,
+"cyclic_components": 6,
+"constants": 0
+},
+{
+"model": "[id-236]__[var-109]__[in-8]__[BREAST-CANCER-SIGNALLING-PATHWAYS-BT549-COMPLETE]",
+"vars": 109,
+"inputs": 8,
+"largest": 101,
+"cyclic_components": 2,
+"constants": 0
+},
+{
+"model": "[id-237]__[var-17]__[in-0]__[COLORECTAL-TUMORIGENESIS-REVERSION-SWITCH]",
+"vars": 17,
+"inputs": 0,
+"largest": 10,
+"cyclic_components": 3,
+"constants": 0
+},
+{
+"model": "[id-238]__[var-33]__[in-1]__[DNA-DAMAGE-INDUCED-FERROPTOSIS]",
+"vars": 33,
+"inputs": 1,
+"largest": 28,
+"cyclic_components": 1,
+"constants": 0
+},
+{
+"model": "[id-239]__[var-234]__[in-69]__[M1-SYNOVIAL-MACROPHAGE]",
+"vars": 234,
+"inputs": 69,
+"largest": 101,
+"cyclic_components": 2,
+"constants": 0
+},
+{
+"model": "[id-240]__[var-197]__[in-52]__[M2-SYNOVIAL-MACROPHAGE]",
+"vars": 197,
+"inputs": 52,
+"largest": 82,
+"cyclic_components": 1,
+"constants": 0
+},
+{
+"model": "[id-241]__[var-118]__[in-39]__[RHEUMATOID-ARTHRITIS-TH1]",
+"vars": 118,
+"inputs": 39,
+"largest": 30,
+"cyclic_components": 3,
+"constants": 0
+},
+{
+"model": "[id-242]__[var-286]__[in-85]__[RHEUMATOID-ARTHRITIS-FIBROBLAST]",
+"vars": 286,
+"inputs": 85,
+"largest": 106,
+"cyclic_components": 1,
+"constants": 0
+},
+{
+"model": "[id-243]__[var-853]__[in-223]__[RHEUMATOID-ARTHRITIS-MULTI-CELLULAR]",
+"vars": 853,
+"inputs": 223,
+"largest": 475,
+"cyclic_components": 2,
+"constants": 0
+},
+{
+"model": "[id-244]__[var-70]__[in-15]__[LIMPHOPOIESIS]",
+"vars": 70,
+"inputs": 15,
+"largest": 36,
+"cyclic_components": 8,
+"constants": 0
+},
+{
+"model": "[id-245]__[var-17]__[in-4]__[CARDIOMYOCYTE-DIFFERENTIATION]",
+"vars": 17,
+"inputs": 4,
+"largest": 3,
+"cyclic_components": 2,
+"constants": 0
+},
+{
+"model": "[id-246]__[var-148]__[in-20]__[C-ELEGANS-VULVAL-DEVELOPMENT]",
+"vars": 148,
+"inputs": 20,
+"largest": 114,
+"cyclic_components": 23,
+"constants": 0
+},
+{
+"model": "[id-247]__[var-280]__[in-20]__[MAMMALIAN-EPIDERMIS]",
+"vars": 280,
+"inputs": 20,
+"largest": 96,
+"cyclic_components": 48,
+"constants": 0
+},
+{
+"model": "[id-249]__[var-74]__[in-28]__[MYELOID-LEUKEMIA-DRUG-TARGETS]",
+"vars": 74,
+"inputs": 28,
+"largest": 2,
+"cyclic_components": 36,
+"constants": 0
+},
+{
+"model": "[id-250]__[var-23]__[in-8]__[MYELOID-LEUKEMIA-PIM-PATHWAY]",
+"vars": 23,
+"inputs": 8,
+"largest": 0,
+"cyclic_components": 0,
+"constants": 0
+},
+{
+"model": "[id-251]__[var-113]__[in-4]__[CELL-CYCLE-POOL]",
+"vars": 113,
+"inputs": 4,
+"largest": 110,
+"cyclic_components": 1,
+"constants": 0
+},
+{
+"model": "[id-252]__[var-695]__[in-65]__[MAMMALIAN-EPIDERMIS-2D]",
+"vars": 695,
+"inputs": 65,
+"largest": 156,
+"cyclic_components": 149,
+"constants": 0
+},
+{
+"model": "[id-253]__[var-268]__[in-30]__[STOMAL-OSMOREGULATION-IN-CANCER]",
+"vars": 268,
+"inputs": 30,
+"largest": 107,
+"cyclic_components": 42,
+"constants": 0
+},
+{
+"model": "[id-254]__[var-170]__[in-9]__[MYC-HETEROGENEITY-IN-CANCER-IN-VIVO]",
+"vars": 170,
+"inputs": 9,
+"largest": 77,
+"cyclic_components": 38,
+"constants": 0
+},
+{
+"model": "[id-255]__[var-172]__[in-13]__[MYC-HETEROGENEITY-IN-CANCER-IN-VITRO]",
+"vars": 172,
+"inputs": 13,
+"largest": 68,
+"cyclic_components": 43,
+"constants": 0
+},
+{
+"model": "[id-256]__[var-296]__[in-17]__[LACTIC-ACID-LYMPH-NODE-STROMA]",
+"vars": 296,
+"inputs": 17,
+"largest": 28,
+"cyclic_components": 38,
+"constants": 0
+},
+{
+"model": "[id-257]__[var-37]__[in-9]__[HOXA9-CANCER-SWITCH]",
+"vars": 37,
+"inputs": 9,
+"largest": 4,
+"cyclic_components": 17,
+"constants": 0
+},
+{
+"model": "[id-258]__[var-175]__[in-37]__[IMMUNE-SURVEILLANCE-OF-PRIMARY-MELANOMA]",
+"vars": 175,
+"inputs": 37,
+"largest": 78,
+"cyclic_components": 41,
+"constants": 0
+},
+{
+"model": "[id-259]__[var-53]__[in-23]__[IMMUNE-SURVEILLANCE-OF-PRIMARY-MELANOMA-LC]",
+"vars": 53,
+"inputs": 23,
+"largest": 2,
+"cyclic_components": 26,
+"constants": 0
+},
+{
+"model": "[id-260]__[var-230]__[in-55]__[IMMUNE-SURVEILLANCE-OF-PRIMARY-MELANOMA-COMBINED]",
+"vars": 230,
+"inputs": 55,
+"largest": 86,
+"cyclic_components": 64,
+"constants": 0
+},
+{
+"model": "[id-261]__[var-342]__[in-58]__[SARS-COV-2-HOST-INTERACTION]",
+"vars": 342,
+"inputs": 58,
+"largest": 146,
+"cyclic_components": 65,
+"constants": 0
+},
+{
+"model": "[id-262]__[var-17]__[in-10]__[CANCER-SIGNALLING-TUTORIAL]",
+"vars": 17,
+"inputs": 10,
+"largest": 0,
+"cyclic_components": 0,
+"constants": 0
+},
+{
+"model": "[id-263]__[var-313]__[in-42]__[METABOLISM-TUTORIAL]",
+"vars": 313,
+"inputs": 42,
+"largest": 189,
+"cyclic_components": 32,
+"constants": 0
+},
+{
+"model": "[id-264]__[var-18]__[in-3]__[PREIMPLANTATION-EMBRYO-TROPHECTODERM-1]",
+"vars": 18,
+"inputs": 3,
+"largest": 0,
+"cyclic_components": 0,
+"constants": 0
+},
+{
+"model": "[id-265]__[var-14]__[in-3]__[PREIMPLANTATION-EMBRYO-TROPHECTODERM-1-MATURE]",
+"vars": 14,
+"inputs": 3,
+"largest": 0,
+"cyclic_components": 0,
+"constants": 0
+},
+{
+"model": "[id-266]__[var-21]__[in-5]__[PREIMPLANTATION-EMBRYO-TROPHECTODERM-2]",
+"vars": 21,
+"inputs": 5,
+"largest": 0,
+"cyclic_components": 0,
+"constants": 0
+},
+{
+"model": "[id-267]__[var-21]__[in-2]__[PREIMPLANTATION-EMBRYO-TROPHECTODERM-2-MATURE]",
+"vars": 21,
+"inputs": 2,
+"largest": 0,
+"cyclic_components": 0,
+"constants": 0
+},
+{
+"model": "[id-268]__[var-156]__[in-47]__[COLORECTAL-CANCER-GSE1323]",
+"vars": 156,
+"inputs": 47,
+"largest": 104,
+"cyclic_components": 1,
+"constants": 0
+},
+{
+"model": "[id-269]__[var-156]__[in-47]__[COLORECTAL-CANCER-GSE8671]",
+"vars": 156,
+"inputs": 47,
+"largest": 104,
+"cyclic_components": 1,
+"constants": 0
+},
+{
+"model": "[id-270]__[var-23]__[in-7]__[PREECLAMPSIA-PATHOGENESIS]",
+"vars": 23,
+"inputs": 7,
+"largest": 7,
+"cyclic_components": 4,
+"constants": 0
+},
+{
+"model": "[id-271]__[var-11]__[in-0]__[BLOOD-STEM-CELL-HETEROGENEITY]",
+"vars": 11,
+"inputs": 0,
+"largest": 11,
+"cyclic_components": 1,
+"constants": 0
+},
+{
+"model": "[id-272]__[var-25]__[in-5]__[FLT3-ITD-AML-SIGNALING]",
+"vars": 25,
+"inputs": 5,
+"largest": 21,
+"cyclic_components": 1,
+"constants": 0
+},
+{
+"model": "[id-273]__[var-34]__[in-2]__[HSC-MAINTENANCE]",
+"vars": 34,
+"inputs": 2,
+"largest": 11,
+"cyclic_components": 1,
+"constants": 0
+},
+{
+"model": "[id-274]__[var-18]__[in-0]__[MERGE-HEMATOPOIESIS-177-271]",
+"vars": 18,
+"inputs": 0,
+"largest": 13,
+"cyclic_components": 2,
+"constants": 0
+},
+{
+"model": "[id-275]__[var-45]__[in-5]__[MERGE-AML-PROGRESSION-100-273]",
+"vars": 45,
+"inputs": 5,
+"largest": 11,
+"cyclic_components": 1,
+"constants": 0
+},
+{
+"model": "[id-276]__[var-31]__[in-0]__[GLUCAGON-AND-INSULIN-PRODUCTION]",
+"vars": 31,
+"inputs": 0,
+"largest": 31,
+"cyclic_components": 1,
+"constants": 0
+},
+{
+"model": "[id-277]__[var-158]__[in-7]__[HYPOXIA-AND-MECHANOSENSING-IN-METASTASIS]",
+"vars": 158,
+"inputs": 7,
+"largest": 146,
+"cyclic_components": 4,
+"constants": 0
+},
+{
+"model": "[id-278]__[var-20]__[in-1]__[STOCHASTICITY-IN-HEMATOPOIESIS]",
+"vars": 20,
+"inputs": 1,
+"largest": 20,
+"cyclic_components": 1,
+"constants": 0
+},
+{
+"model": "[id-279]__[var-22]__[in-2]__[EMT-HEDGEHOG-SIGNALING]",
+"vars": 22,
+"inputs": 2,
+"largest": 11,
+"cyclic_components": 2,
+"constants": 0
+},
+{
+"model": "[id-280]__[var-169]__[in-7]__[SHH-SIGNALING-EMT-REGULATION]",
+"vars": 169,
+"inputs": 7,
+"largest": 163,
+"cyclic_components": 3,
+"constants": 0
+},
+{
+"model": "[id-281]__[var-12]__[in-0]__[EMT-SWITCH]",
+"vars": 12,
+"inputs": 0,
+"largest": 10,
+"cyclic_components": 1,
+"constants": 0
+},
+{
+"model": "[id-282]__[var-132]__[in-4]__[EMT-MECHANOSENSING]",
+"vars": 132,
+"inputs": 4,
+"largest": 125,
+"cyclic_components": 4,
+"constants": 0
+},
+{
+"model": "[id-283]__[var-144]__[in-6]__[EMT-MECHANOSENSING-TGFB]",
+"vars": 144,
+"inputs": 6,
+"largest": 136,
+"cyclic_components": 4,
+"constants": 0
+},
+{
+"model": "[id-284]__[var-117]__[in-4]__[ANCHORAGE-DEPENDENCE-PROLIFERATION]",
+"vars": 117,
+"inputs": 4,
+"largest": 110,
+"cyclic_components": 4,
+"constants": 0
+},
+{
+"model": "[id-285]__[var-128]__[in-5]__[MITOCHONDRIAL-DISFUNCTION]",
+"vars": 128,
+"inputs": 5,
+"largest": 126,
+"cyclic_components": 2,
+"constants": 0
+}
+]

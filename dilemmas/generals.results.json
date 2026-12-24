@@ -1,0 +1,1305 @@
+[
+{
+"tag": "G1 c=0",
+"claim": "k1",
+"disposition": "OPEN",
+"why": "not established \u2014 verify ['d1'] (it could still turn either way)",
+"kinds": [
+"DOWNSTREAM",
+"INPUT"
+],
+"passport": [],
+"to_earn": [],
+"stipulation": null
+},
+{
+"tag": "G1 c=1",
+"claim": "k1",
+"disposition": "EARNED",
+"why": "grounded outright",
+"kinds": [
+"DOWNSTREAM",
+"INPUT"
+],
+"passport": [],
+"to_earn": null,
+"stipulation": null
+},
+{
+"tag": "G1 c=1",
+"claim": "k2",
+"disposition": "OPEN",
+"why": "not established \u2014 verify ['d2'] (it could still turn either way)",
+"kinds": [
+"DOWNSTREAM",
+"INPUT"
+],
+"passport": [],
+"to_earn": [],
+"stipulation": null
+},
+{
+"tag": "G1 c=2",
+"claim": "k1",
+"disposition": "EARNED",
+"why": "grounded outright",
+"kinds": [
+"DOWNSTREAM",
+"INPUT"
+],
+"passport": [],
+"to_earn": null,
+"stipulation": null
+},
+{
+"tag": "G1 c=2",
+"claim": "k2",
+"disposition": "EARNED",
+"why": "grounded outright",
+"kinds": [
+"DOWNSTREAM",
+"INPUT"
+],
+"passport": [],
+"to_earn": null,
+"stipulation": null
+},
+{
+"tag": "G1 c=2",
+"claim": "k3",
+"disposition": "OPEN",
+"why": "not established \u2014 verify ['d3'] (it could still turn either way)",
+"kinds": [
+"DOWNSTREAM",
+"INPUT"
+],
+"passport": [],
+"to_earn": [],
+"stipulation": null
+},
+{
+"tag": "G1 c=3",
+"claim": "k1",
+"disposition": "EARNED",
+"why": "grounded outright",
+"kinds": [
+"DOWNSTREAM",
+"INPUT"
+],
+"passport": [],
+"to_earn": null,
+"stipulation": null
+},
+{
+"tag": "G1 c=3",
+"claim": "k2",
+"disposition": "EARNED",
+"why": "grounded outright",
+"kinds": [
+"DOWNSTREAM",
+"INPUT"
+],
+"passport": [],
+"to_earn": null,
+"stipulation": null
+},
+{
+"tag": "G1 c=3",
+"claim": "k3",
+"disposition": "EARNED",
+"why": "grounded outright",
+"kinds": [
+"DOWNSTREAM",
+"INPUT"
+],
+"passport": [],
+"to_earn": null,
+"stipulation": null
+},
+{
+"tag": "G1 c=3",
+"claim": "k4",
+"disposition": "OPEN",
+"why": "not established \u2014 verify ['d4'] (it could still turn either way)",
+"kinds": [
+"DOWNSTREAM",
+"INPUT"
+],
+"passport": [],
+"to_earn": [],
+"stipulation": null
+},
+{
+"tag": "G1 c=4",
+"claim": "k1",
+"disposition": "EARNED",
+"why": "grounded outright",
+"kinds": [
+"DOWNSTREAM",
+"INPUT"
+],
+"passport": [],
+"to_earn": null,
+"stipulation": null
+},
+{
+"tag": "G1 c=4",
+"claim": "k2",
+"disposition": "EARNED",
+"why": "grounded outright",
+"kinds": [
+"DOWNSTREAM",
+"INPUT"
+],
+"passport": [],
+"to_earn": null,
+"stipulation": null
+},
+{
+"tag": "G1 c=4",
+"claim": "k3",
+"disposition": "EARNED",
+"why": "grounded outright",
+"kinds": [
+"DOWNSTREAM",
+"INPUT"
+],
+"passport": [],
+"to_earn": null,
+"stipulation": null
+},
+{
+"tag": "G1 c=4",
+"claim": "k4",
+"disposition": "EARNED",
+"why": "grounded outright",
+"kinds": [
+"DOWNSTREAM",
+"INPUT"
+],
+"passport": [],
+"to_earn": null,
+"stipulation": null
+},
+{
+"tag": "G1 c=4",
+"claim": "k5",
+"disposition": "OPEN",
+"why": "not established \u2014 verify ['d5'] (it could still turn either way)",
+"kinds": [
+"DOWNSTREAM",
+"INPUT"
+],
+"passport": [],
+"to_earn": [],
+"stipulation": null
+},
+{
+"tag": "G1 c=5",
+"claim": "k1",
+"disposition": "EARNED",
+"why": "grounded outright",
+"kinds": [
+"DOWNSTREAM",
+"INPUT"
+],
+"passport": [],
+"to_earn": null,
+"stipulation": null
+},
+{
+"tag": "G1 c=5",
+"claim": "k2",
+"disposition": "EARNED",
+"why": "grounded outright",
+"kinds": [
+"DOWNSTREAM",
+"INPUT"
+],
+"passport": [],
+"to_earn": null,
+"stipulation": null
+},
+{
+"tag": "G1 c=5",
+"claim": "k3",
+"disposition": "EARNED",
+"why": "grounded outright",
+"kinds": [
+"DOWNSTREAM",
+"INPUT"
+],
+"passport": [],
+"to_earn": null,
+"stipulation": null
+},
+{
+"tag": "G1 c=5",
+"claim": "k4",
+"disposition": "EARNED",
+"why": "grounded outright",
+"kinds": [
+"DOWNSTREAM",
+"INPUT"
+],
+"passport": [],
+"to_earn": null,
+"stipulation": null
+},
+{
+"tag": "G1 c=5",
+"claim": "k5",
+"disposition": "EARNED",
+"why": "grounded outright",
+"kinds": [
+"DOWNSTREAM",
+"INPUT"
+],
+"passport": [],
+"to_earn": null,
+"stipulation": null
+},
+{
+"tag": "G1 c=5",
+"claim": "k6",
+"disposition": "OPEN",
+"why": "not established \u2014 verify ['d6'] (it could still turn either way)",
+"kinds": [
+"DOWNSTREAM",
+"INPUT"
+],
+"passport": [],
+"to_earn": [],
+"stipulation": null
+},
+{
+"tag": "G1 c=6",
+"claim": "k1",
+"disposition": "EARNED",
+"why": "grounded outright",
+"kinds": [
+"DOWNSTREAM",
+"INPUT"
+],
+"passport": [],
+"to_earn": null,
+"stipulation": null
+},
+{
+"tag": "G1 c=6",
+"claim": "k2",
+"disposition": "EARNED",
+"why": "grounded outright",
+"kinds": [
+"DOWNSTREAM",
+"INPUT"
+],
+"passport": [],
+"to_earn": null,
+"stipulation": null
+},
+{
+"tag": "G1 c=6",
+"claim": "k3",
+"disposition": "EARNED",
+"why": "grounded outright",
+"kinds": [
+"DOWNSTREAM",
+"INPUT"
+],
+"passport": [],
+"to_earn": null,
+"stipulation": null
+},
+{
+"tag": "G1 c=6",
+"claim": "k4",
+"disposition": "EARNED",
+"why": "grounded outright",
+"kinds": [
+"DOWNSTREAM",
+"INPUT"
+],
+"passport": [],
+"to_earn": null,
+"stipulation": null
+},
+{
+"tag": "G1 c=6",
+"claim": "k5",
+"disposition": "EARNED",
+"why": "grounded outright",
+"kinds": [
+"DOWNSTREAM",
+"INPUT"
+],
+"passport": [],
+"to_earn": null,
+"stipulation": null
+},
+{
+"tag": "G1 c=6",
+"claim": "k6",
+"disposition": "EARNED",
+"why": "grounded outright",
+"kinds": [
+"DOWNSTREAM",
+"INPUT"
+],
+"passport": [],
+"to_earn": null,
+"stipulation": null
+},
+{
+"tag": "G1 c=6",
+"claim": "k7",
+"disposition": "OPEN",
+"why": "not established \u2014 verify ['d7'] (it could still turn either way)",
+"kinds": [
+"DOWNSTREAM",
+"INPUT"
+],
+"passport": [],
+"to_earn": [],
+"stipulation": null
+},
+{
+"tag": "G1 c=7",
+"claim": "k1",
+"disposition": "EARNED",
+"why": "grounded outright",
+"kinds": [
+"DOWNSTREAM",
+"INPUT"
+],
+"passport": [],
+"to_earn": null,
+"stipulation": null
+},
+{
+"tag": "G1 c=7",
+"claim": "k2",
+"disposition": "EARNED",
+"why": "grounded outright",
+"kinds": [
+"DOWNSTREAM",
+"INPUT"
+],
+"passport": [],
+"to_earn": null,
+"stipulation": null
+},
+{
+"tag": "G1 c=7",
+"claim": "k3",
+"disposition": "EARNED",
+"why": "grounded outright",
+"kinds": [
+"DOWNSTREAM",
+"INPUT"
+],
+"passport": [],
+"to_earn": null,
+"stipulation": null
+},
+{
+"tag": "G1 c=7",
+"claim": "k4",
+"disposition": "EARNED",
+"why": "grounded outright",
+"kinds": [
+"DOWNSTREAM",
+"INPUT"
+],
+"passport": [],
+"to_earn": null,
+"stipulation": null
+},
+{
+"tag": "G1 c=7",
+"claim": "k5",
+"disposition": "EARNED",
+"why": "grounded outright",
+"kinds": [
+"DOWNSTREAM",
+"INPUT"
+],
+"passport": [],
+"to_earn": null,
+"stipulation": null
+},
+{
+"tag": "G1 c=7",
+"claim": "k6",
+"disposition": "EARNED",
+"why": "grounded outright",
+"kinds": [
+"DOWNSTREAM",
+"INPUT"
+],
+"passport": [],
+"to_earn": null,
+"stipulation": null
+},
+{
+"tag": "G1 c=7",
+"claim": "k7",
+"disposition": "EARNED",
+"why": "grounded outright",
+"kinds": [
+"DOWNSTREAM",
+"INPUT"
+],
+"passport": [],
+"to_earn": null,
+"stipulation": null
+},
+{
+"tag": "G1 c=7",
+"claim": "k8",
+"disposition": "OPEN",
+"why": "not established \u2014 verify ['d8'] (it could still turn either way)",
+"kinds": [
+"DOWNSTREAM",
+"INPUT"
+],
+"passport": [],
+"to_earn": [],
+"stipulation": null
+},
+{
+"tag": "G1 c=8",
+"claim": "k1",
+"disposition": "EARNED",
+"why": "grounded outright",
+"kinds": [
+"DOWNSTREAM",
+"INPUT"
+],
+"passport": [],
+"to_earn": null,
+"stipulation": null
+},
+{
+"tag": "G1 c=8",
+"claim": "k2",
+"disposition": "EARNED",
+"why": "grounded outright",
+"kinds": [
+"DOWNSTREAM",
+"INPUT"
+],
+"passport": [],
+"to_earn": null,
+"stipulation": null
+},
+{
+"tag": "G1 c=8",
+"claim": "k3",
+"disposition": "EARNED",
+"why": "grounded outright",
+"kinds": [
+"DOWNSTREAM",
+"INPUT"
+],
+"passport": [],
+"to_earn": null,
+"stipulation": null
+},
+{
+"tag": "G1 c=8",
+"claim": "k4",
+"disposition": "EARNED",
+"why": "grounded outright",
+"kinds": [
+"DOWNSTREAM",
+"INPUT"
+],
+"passport": [],
+"to_earn": null,
+"stipulation": null
+},
+{
+"tag": "G1 c=8",
+"claim": "k5",
+"disposition": "EARNED",
+"why": "grounded outright",
+"kinds": [
+"DOWNSTREAM",
+"INPUT"
+],
+"passport": [],
+"to_earn": null,
+"stipulation": null
+},
+{
+"tag": "G1 c=8",
+"claim": "k6",
+"disposition": "EARNED",
+"why": "grounded outright",
+"kinds": [
+"DOWNSTREAM",
+"INPUT"
+],
+"passport": [],
+"to_earn": null,
+"stipulation": null
+},
+{
+"tag": "G1 c=8",
+"claim": "k7",
+"disposition": "EARNED",
+"why": "grounded outright",
+"kinds": [
+"DOWNSTREAM",
+"INPUT"
+],
+"passport": [],
+"to_earn": null,
+"stipulation": null
+},
+{
+"tag": "G1 c=8",
+"claim": "k8",
+"disposition": "EARNED",
+"why": "grounded outright",
+"kinds": [
+"DOWNSTREAM",
+"INPUT"
+],
+"passport": [],
+"to_earn": null,
+"stipulation": null
+},
+{
+"tag": "G1 c=8",
+"claim": "k9",
+"disposition": "OPEN",
+"why": "not established \u2014 verify ['d9'] (it could still turn either way)",
+"kinds": [
+"DOWNSTREAM",
+"INPUT"
+],
+"passport": [],
+"to_earn": [],
+"stipulation": null
+},
+{
+"tag": "G2 c=9",
+"claim": "k1",
+"disposition": "EARNED",
+"why": "grounded outright",
+"kinds": [
+"DOWNSTREAM",
+"INPUT"
+],
+"passport": [],
+"to_earn": null,
+"stipulation": null
+},
+{
+"tag": "G2 c=0",
+"claim": "k2",
+"disposition": "OPEN",
+"why": "not established \u2014 verify ['d1', 'd2'] (it could still turn either way)",
+"kinds": [
+"DOWNSTREAM",
+"INPUT"
+],
+"passport": [],
+"to_earn": [],
+"stipulation": null
+},
+{
+"tag": "G2 c=9",
+"claim": "k2",
+"disposition": "EARNED",
+"why": "grounded outright",
+"kinds": [
+"DOWNSTREAM",
+"INPUT"
+],
+"passport": [],
+"to_earn": null,
+"stipulation": null
+},
+{
+"tag": "G2 c=0",
+"claim": "k3",
+"disposition": "OPEN",
+"why": "not established \u2014 verify ['d1', 'd2', 'd3'] (it could still turn either way)",
+"kinds": [
+"DOWNSTREAM",
+"INPUT"
+],
+"passport": [],
+"to_earn": [],
+"stipulation": null
+},
+{
+"tag": "G2 c=1",
+"claim": "k3",
+"disposition": "OPEN",
+"why": "not established \u2014 verify ['d2', 'd3'] (it could still turn either way)",
+"kinds": [
+"DOWNSTREAM",
+"INPUT"
+],
+"passport": [],
+"to_earn": [],
+"stipulation": null
+},
+{
+"tag": "G2 c=9",
+"claim": "k3",
+"disposition": "EARNED",
+"why": "grounded outright",
+"kinds": [
+"DOWNSTREAM",
+"INPUT"
+],
+"passport": [],
+"to_earn": null,
+"stipulation": null
+},
+{
+"tag": "G2 c=0",
+"claim": "k4",
+"disposition": "OPEN",
+"why": "not established \u2014 verify ['d1', 'd2', 'd3', 'd4'] (it could still turn either way)",
+"kinds": [
+"DOWNSTREAM",
+"INPUT"
+],
+"passport": [],
+"to_earn": [],
+"stipulation": null
+},
+{
+"tag": "G2 c=1",
+"claim": "k4",
+"disposition": "OPEN",
+"why": "not established \u2014 verify ['d2', 'd3', 'd4'] (it could still turn either way)",
+"kinds": [
+"DOWNSTREAM",
+"INPUT"
+],
+"passport": [],
+"to_earn": [],
+"stipulation": null
+},
+{
+"tag": "G2 c=9",
+"claim": "k4",
+"disposition": "EARNED",
+"why": "grounded outright",
+"kinds": [
+"DOWNSTREAM",
+"INPUT"
+],
+"passport": [],
+"to_earn": null,
+"stipulation": null
+},
+{
+"tag": "G2 c=0",
+"claim": "k5",
+"disposition": "OPEN",
+"why": "not established \u2014 verify ['d1', 'd2', 'd3', 'd4', 'd5'] (it could still turn either way)",
+"kinds": [
+"DOWNSTREAM",
+"INPUT"
+],
+"passport": [],
+"to_earn": [],
+"stipulation": null
+},
+{
+"tag": "G2 c=1",
+"claim": "k5",
+"disposition": "OPEN",
+"why": "not established \u2014 verify ['d2', 'd3', 'd4', 'd5'] (it could still turn either way)",
+"kinds": [
+"DOWNSTREAM",
+"INPUT"
+],
+"passport": [],
+"to_earn": [],
+"stipulation": null
+},
+{
+"tag": "G2 c=3",
+"claim": "k5",
+"disposition": "OPEN",
+"why": "not established \u2014 verify ['d4', 'd5'] (it could still turn either way)",
+"kinds": [
+"DOWNSTREAM",
+"INPUT"
+],
+"passport": [],
+"to_earn": [],
+"stipulation": null
+},
+{
+"tag": "G2 c=9",
+"claim": "k5",
+"disposition": "EARNED",
+"why": "grounded outright",
+"kinds": [
+"DOWNSTREAM",
+"INPUT"
+],
+"passport": [],
+"to_earn": null,
+"stipulation": null
+},
+{
+"tag": "G2 c=0",
+"claim": "k6",
+"disposition": "OPEN",
+"why": "not established \u2014 verify ['d1', 'd2', 'd3', 'd4', 'd5', 'd6'] (it could still turn either way)",
+"kinds": [
+"DOWNSTREAM",
+"INPUT"
+],
+"passport": [],
+"to_earn": [],
+"stipulation": null
+},
+{
+"tag": "G2 c=1",
+"claim": "k6",
+"disposition": "OPEN",
+"why": "not established \u2014 verify ['d2', 'd3', 'd4', 'd5', 'd6'] (it could still turn either way)",
+"kinds": [
+"DOWNSTREAM",
+"INPUT"
+],
+"passport": [],
+"to_earn": [],
+"stipulation": null
+},
+{
+"tag": "G2 c=3",
+"claim": "k6",
+"disposition": "OPEN",
+"why": "not established \u2014 verify ['d4', 'd5', 'd6'] (it could still turn either way)",
+"kinds": [
+"DOWNSTREAM",
+"INPUT"
+],
+"passport": [],
+"to_earn": [],
+"stipulation": null
+},
+{
+"tag": "G2 c=9",
+"claim": "k6",
+"disposition": "EARNED",
+"why": "grounded outright",
+"kinds": [
+"DOWNSTREAM",
+"INPUT"
+],
+"passport": [],
+"to_earn": null,
+"stipulation": null
+},
+{
+"tag": "G2 c=0",
+"claim": "k7",
+"disposition": "OPEN",
+"why": "not established \u2014 verify ['d1', 'd2', 'd3', 'd4', 'd5', 'd6', 'd7'] (it could still turn either way)",
+"kinds": [
+"DOWNSTREAM",
+"INPUT"
+],
+"passport": [],
+"to_earn": [],
+"stipulation": null
+},
+{
+"tag": "G2 c=1",
+"claim": "k7",
+"disposition": "OPEN",
+"why": "not established \u2014 verify ['d2', 'd3', 'd4', 'd5', 'd6', 'd7'] (it could still turn either way)",
+"kinds": [
+"DOWNSTREAM",
+"INPUT"
+],
+"passport": [],
+"to_earn": [],
+"stipulation": null
+},
+{
+"tag": "G2 c=3",
+"claim": "k7",
+"disposition": "OPEN",
+"why": "not established \u2014 verify ['d4', 'd5', 'd6', 'd7'] (it could still turn either way)",
+"kinds": [
+"DOWNSTREAM",
+"INPUT"
+],
+"passport": [],
+"to_earn": [],
+"stipulation": null
+},
+{
+"tag": "G2 c=5",
+"claim": "k7",
+"disposition": "OPEN",
+"why": "not established \u2014 verify ['d6', 'd7'] (it could still turn either way)",
+"kinds": [
+"DOWNSTREAM",
+"INPUT"
+],
+"passport": [],
+"to_earn": [],
+"stipulation": null
+},
+{
+"tag": "G2 c=9",
+"claim": "k7",
+"disposition": "EARNED",
+"why": "grounded outright",
+"kinds": [
+"DOWNSTREAM",
+"INPUT"
+],
+"passport": [],
+"to_earn": null,
+"stipulation": null
+},
+{
+"tag": "G2 c=0",
+"claim": "k8",
+"disposition": "OPEN",
+"why": "not established \u2014 verify ['d1', 'd2', 'd3', 'd4', 'd5', 'd6', 'd7', 'd8'] (it could still turn either way)",
+"kinds": [
+"DOWNSTREAM",
+"INPUT"
+],
+"passport": [],
+"to_earn": [],
+"stipulation": null
+},
+{
+"tag": "G2 c=1",
+"claim": "k8",
+"disposition": "OPEN",
+"why": "not established \u2014 verify ['d2', 'd3', 'd4', 'd5', 'd6', 'd7', 'd8'] (it could still turn either way)",
+"kinds": [
+"DOWNSTREAM",
+"INPUT"
+],
+"passport": [],
+"to_earn": [],
+"stipulation": null
+},
+{
+"tag": "G2 c=3",
+"claim": "k8",
+"disposition": "OPEN",
+"why": "not established \u2014 verify ['d4', 'd5', 'd6', 'd7', 'd8'] (it could still turn either way)",
+"kinds": [
+"DOWNSTREAM",
+"INPUT"
+],
+"passport": [],
+"to_earn": [],
+"stipulation": null
+},
+{
+"tag": "G2 c=5",
+"claim": "k8",
+"disposition": "OPEN",
+"why": "not established \u2014 verify ['d6', 'd7', 'd8'] (it could still turn either way)",
+"kinds": [
+"DOWNSTREAM",
+"INPUT"
+],
+"passport": [],
+"to_earn": [],
+"stipulation": null
+},
+{
+"tag": "G2 c=9",
+"claim": "k8",
+"disposition": "EARNED",
+"why": "grounded outright",
+"kinds": [
+"DOWNSTREAM",
+"INPUT"
+],
+"passport": [],
+"to_earn": null,
+"stipulation": null
+},
+{
+"tag": "G2 c=2",
+"claim": "k4",
+"disposition": "OPEN",
+"why": "not established \u2014 verify ['d3', 'd4'] (it could still turn either way)",
+"kinds": [
+"DOWNSTREAM",
+"INPUT"
+],
+"passport": [],
+"to_earn": [],
+"stipulation": null
+},
+{
+"tag": "G2 c=2",
+"claim": "k5",
+"disposition": "OPEN",
+"why": "not established \u2014 verify ['d3', 'd4', 'd5'] (it could still turn either way)",
+"kinds": [
+"DOWNSTREAM",
+"INPUT"
+],
+"passport": [],
+"to_earn": [],
+"stipulation": null
+},
+{
+"tag": "G2 c=2",
+"claim": "k6",
+"disposition": "OPEN",
+"why": "not established \u2014 verify ['d3', 'd4', 'd5', 'd6'] (it could still turn either way)",
+"kinds": [
+"DOWNSTREAM",
+"INPUT"
+],
+"passport": [],
+"to_earn": [],
+"stipulation": null
+},
+{
+"tag": "G2 c=4",
+"claim": "k6",
+"disposition": "OPEN",
+"why": "not established \u2014 verify ['d5', 'd6'] (it could still turn either way)",
+"kinds": [
+"DOWNSTREAM",
+"INPUT"
+],
+"passport": [],
+"to_earn": [],
+"stipulation": null
+},
+{
+"tag": "G2 c=2",
+"claim": "k7",
+"disposition": "OPEN",
+"why": "not established \u2014 verify ['d3', 'd4', 'd5', 'd6', 'd7'] (it could still turn either way)",
+"kinds": [
+"DOWNSTREAM",
+"INPUT"
+],
+"passport": [],
+"to_earn": [],
+"stipulation": null
+},
+{
+"tag": "G2 c=4",
+"claim": "k7",
+"disposition": "OPEN",
+"why": "not established \u2014 verify ['d5', 'd6', 'd7'] (it could still turn either way)",
+"kinds": [
+"DOWNSTREAM",
+"INPUT"
+],
+"passport": [],
+"to_earn": [],
+"stipulation": null
+},
+{
+"tag": "G2 c=2",
+"claim": "k8",
+"disposition": "OPEN",
+"why": "not established \u2014 verify ['d3', 'd4', 'd5', 'd6', 'd7', 'd8'] (it could still turn either way)",
+"kinds": [
+"DOWNSTREAM",
+"INPUT"
+],
+"passport": [],
+"to_earn": [],
+"stipulation": null
+},
+{
+"tag": "G2 c=4",
+"claim": "k8",
+"disposition": "OPEN",
+"why": "not established \u2014 verify ['d5', 'd6', 'd7', 'd8'] (it could still turn either way)",
+"kinds": [
+"DOWNSTREAM",
+"INPUT"
+],
+"passport": [],
+"to_earn": [],
+"stipulation": null
+},
+{
+"tag": "G2 c=6",
+"claim": "k8",
+"disposition": "OPEN",
+"why": "not established \u2014 verify ['d7', 'd8'] (it could still turn either way)",
+"kinds": [
+"DOWNSTREAM",
+"INPUT"
+],
+"passport": [],
+"to_earn": [],
+"stipulation": null
+},
+{
+"tag": "G3",
+"claim": "attA & attB",
+"disposition": "OPEN",
+"why": "not established; ['attA', 'attB'] is underdetermined: no check settles it, only a stipulation; under each stipulation: attA & attB gives EARNED, ~attA & ~attB gives REFUTED",
+"kinds": [
+"UNDERDETERMINED"
+],
+"passport": [
+[
+"UNDERDETERMINED",
+null,
+null
+]
+],
+"to_earn": [],
+"stipulation": {
+"components": [
+[
+"attA",
+"attB"
+]
+],
+"answers": [
+{
+"stipulation": {
+"attA": "T",
+"attB": "T"
+},
+"disposition": "EARNED"
+},
+{
+"stipulation": {
+"attA": "F",
+"attB": "F"
+},
+"disposition": "REFUTED"
+}
+]
+}
+},
+{
+"tag": "G3",
+"claim": "attA <-> attB",
+"disposition": "OPEN",
+"why": "not established; ['attA', 'attB'] is underdetermined: no check settles it, only a stipulation; under each stipulation: attA & attB gives EARNED, ~attA & ~attB gives EARNED",
+"kinds": [
+"UNDERDETERMINED"
+],
+"passport": [
+[
+"UNDERDETERMINED",
+null,
+null
+]
+],
+"to_earn": [],
+"stipulation": {
+"components": [
+[
+"attA",
+"attB"
+]
+],
+"answers": [
+{
+"stipulation": {
+"attA": "T",
+"attB": "T"
+},
+"disposition": "EARNED"
+},
+{
+"stipulation": {
+"attA": "F",
+"attB": "F"
+},
+"disposition": "EARNED"
+}
+]
+}
+},
+{
+"tag": "E1",
+"claim": "2*(0.51 / (0.51 + 0.49*eps)) > -4*(0.51 / (0.51 + 0.49*eps)) + 2*(1 - (0.51 / (0.51 + 0.49*eps)))",
+"disposition": "EARNED",
+"next": [],
+"log": []
+},
+{
+"tag": "E1",
+"claim": "2*(0.51 / (0.51 + 0.49*eps)) > -4*(0.51 / (0.51 + 0.49*eps)) + 2*(1 - (0.51 / (0.51 + 0.49*eps)))",
+"disposition": "EARNED",
+"next": [],
+"log": []
+},
+{
+"tag": "E1",
+"claim": "2*(0.51 / (0.51 + 0.49*eps)) > -4*(0.51 / (0.51 + 0.49*eps)) + 2*(1 - (0.51 / (0.51 + 0.49*eps)))",
+"disposition": "EARNED",
+"next": [],
+"log": []
+},
+{
+"tag": "E1",
+"claim": "2*(0.51 / (0.51 + 0.49*eps)) > -4*(0.51 / (0.51 + 0.49*eps)) + 2*(1 - (0.51 / (0.51 + 0.49*eps)))",
+"disposition": "EARNED",
+"next": [],
+"log": []
+},
+{
+"tag": "E2",
+"claim": "-4*(eps / (eps + (1 - eps)*eps)) + 2*(1 - (eps / (eps + (1 - eps)*eps))) < 0",
+"disposition": "EARNED",
+"next": [],
+"log": []
+},
+{
+"tag": "E2",
+"claim": "-4*(eps / (eps + (1 - eps)*eps)) + 2*(1 - (eps / (eps + (1 - eps)*eps))) < 0",
+"disposition": "EARNED",
+"next": [],
+"log": []
+},
+{
+"tag": "E2",
+"claim": "-4*(eps / (eps + (1 - eps)*eps)) + 2*(1 - (eps / (eps + (1 - eps)*eps))) < 0",
+"disposition": "EARNED",
+"next": [],
+"log": []
+},
+{
+"tag": "E2",
+"claim": "-4*(eps / (eps + (1 - eps)*eps)) + 2*(1 - (eps / (eps + (1 - eps)*eps))) < 0",
+"disposition": "OPEN",
+"next": [
+"measure eps"
+],
+"log": []
+},
+{
+"tag": "E3",
+"claim": "-4*(eps / (eps + (1 - eps)*eps)) + 2*(1 - (eps / (eps + (1 - eps)*eps))) < 0",
+"disposition": "E",
+"next": [
+"repair the claim: -4*(eps / (eps + (1 - eps)*eps)) + 2*(1 - (eps / (eps + (1 - eps)*eps))) < 0: 0/0: every c satisfies c*0 = 0 - checking cannot settle it; a value must be stipulated (the claim is underdetermined, not open)"
+],
+"log": []
+},
+{
+"tag": "E2",
+"claim": "-4*(1 / (2 - eps)) + 2*(1 - (1 / (2 - eps))) < 0",
+"disposition": "EARNED",
+"next": [],
+"log": []
+},
+{
+"tag": "E2",
+"claim": "-4*(1 / (2 - eps)) + 2*(1 - (1 / (2 - eps))) < 0",
+"disposition": "EARNED",
+"next": [],
+"log": []
+},
+{
+"tag": "E2",
+"claim": "-4*(1 / (2 - eps)) + 2*(1 - (1 / (2 - eps))) < 0",
+"disposition": "EARNED",
+"next": [],
+"log": []
+},
+{
+"tag": "E2",
+"claim": "-4*(1 / (2 - eps)) + 2*(1 - (1 / (2 - eps))) < 0",
+"disposition": "EARNED",
+"next": [],
+"log": []
+},
+{
+"tag": "E3",
+"claim": "-4*(1 / (2 - eps)) + 2*(1 - (1 / (2 - eps))) < 0",
+"disposition": "EARNED",
+"next": [],
+"log": []
+},
+{
+"tag": "E3 zsteps",
+"result": {
+"verdict": "REFUTED",
+"steps": [
+{
+"from": "x/(x + (1-x)*x) = 1/2",
+"to": "1/(2-x) = 1/2",
+"lost": [],
+"gained": [
+[
+"0",
+"the original is undefined there ((x+(1-x)*x) is 0) \u2014 the step multiplied that denominator away"
+]
+],
+"verdict": "REFUTED"
+}
+]
+}
+},
+{
+"tag": "E4 first laying",
+"claim": "0.51*2 == 1.02",
+"disposition": "REFUSED",
+"refused": [
+[
+"E_EMPTY",
+"the table has no rows"
+]
+]
+},
+{
+"tag": "E4",
+"claim": "p1*2 == 1.02",
+"disposition": "EARNED",
+"next": [],
+"log": []
+},
+{
+"tag": "E4",
+"claim": "p1*2 + p2*2 == 2",
+"disposition": "EARNED",
+"next": [],
+"log": []
+},
+{
+"tag": "E5",
+"claim": "-1*(1 / (2 - eps)) + 2*(1 - (1 / (2 - eps))) < 0",
+"disposition": "REFUTED",
+"next": [],
+"log": []
+},
+{
+"tag": "E5",
+"claim": "-1*(1 / (2 - eps)) + 2*(1 - (1 / (2 - eps))) < 0",
+"disposition": "REFUTED",
+"next": [],
+"log": []
+},
+{
+"tag": "E5",
+"claim": "-1*(1 / (2 - eps)) + 2*(1 - (1 / (2 - eps))) < 0",
+"disposition": "REFUTED",
+"next": [],
+"log": []
+}
+]

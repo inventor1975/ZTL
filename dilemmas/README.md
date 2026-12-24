@@ -57,6 +57,7 @@ each on a run; the closing statement; the aphorism if one was earned).
 | chance — is randomness only an infinite possibility? how many answers of the Bell games were not written beforehand | `chance.py`, `lean/ZUnwritten.lean` | measured 2026-12-22; prediction frozen first, 2 misses (H3b, J2) |
 | Kavka's toxin — intend tonight, drink tomorrow: no liar in it; under the resolute ground a truth-teller that only a stipulation settles | `toxin.py` | measured 2026-12-24; prediction frozen first, 1 miss (P4) |
 | backward induction — the centipede and the traveler's dilemma: who paid for each step; no liar, one word 'rational' with two grounds (per node / per player) | `induction.py` | measured 2026-12-24; prediction frozen first, 2 half-misses (L4, N1) |
+| two generals and the e-mail game (Rubinstein) — every level of 'he knows that I know' is paid by one more delivery; no liar: a regress of receipts plus a truth-teller; the jump at 'no loss' is a zero divisor | `generals.py` | measured 2026-12-24; prediction frozen first, 9 of 9 hold; one laying of mine refused and redone |
 
 *AI participation: designed and written in a dialogue between the curator
 (Vitaly Reznik) and Claude (Anthropic); all fork decisions are the curator's.*

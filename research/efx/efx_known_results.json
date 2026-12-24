@@ -1,0 +1,122 @@
+[
+ {
+  "agents": 2,
+  "goods": 4,
+  "values": "0..5",
+  "instances": 200,
+  "without_efx": 0,
+  "allocations_looked_at": 927,
+  "judge_on_found": {
+   "EARNED": 399
+  },
+  "judge_on_broken": {
+   "EARNED": 200
+  },
+  "seconds": 5.0
+ },
+ {
+  "agents": 2,
+  "goods": 6,
+  "values": "0..9",
+  "instances": 200,
+  "without_efx": 0,
+  "allocations_looked_at": 2145,
+  "judge_on_found": {
+   "EARNED": 400
+  },
+  "judge_on_broken": {
+   "EARNED": 200
+  },
+  "seconds": 6.5
+ },
+ {
+  "agents": 3,
+  "goods": 4,
+  "values": "0..5",
+  "instances": 200,
+  "without_efx": 0,
+  "allocations_looked_at": 3570,
+  "judge_on_found": {
+   "EARNED": 1194
+  },
+  "judge_on_broken": {
+   "EARNED": 200
+  },
+  "seconds": 13.9
+ },
+ {
+  "agents": 3,
+  "goods": 6,
+  "values": "0..9",
+  "instances": 200,
+  "without_efx": 0,
+  "allocations_looked_at": 16133,
+  "judge_on_found": {
+   "EARNED": 1200
+  },
+  "judge_on_broken": {
+   "EARNED": 200
+  },
+  "seconds": 20.7
+ },
+ {
+  "agents": 3,
+  "goods": 8,
+  "values": "0..20",
+  "instances": 200,
+  "without_efx": 0,
+  "allocations_looked_at": 72472,
+  "judge_on_found": {
+   "EARNED": 1200
+  },
+  "judge_on_broken": {
+   "EARNED": 200
+  },
+  "seconds": 23.7
+ },
+ {
+  "agents": 4,
+  "goods": 5,
+  "values": "0..9",
+  "instances": 200,
+  "without_efx": 0,
+  "allocations_looked_at": 33306,
+  "judge_on_found": {
+   "EARNED": 2400
+  },
+  "judge_on_broken": {
+   "EARNED": 200
+  },
+  "seconds": 31.8
+ },
+ {
+  "agents": 4,
+  "goods": 7,
+  "values": "0..20",
+  "instances": 200,
+  "without_efx": 0,
+  "allocations_looked_at": 189263,
+  "judge_on_found": {
+   "EARNED": 2400
+  },
+  "judge_on_broken": {
+   "EARNED": 200
+  },
+  "seconds": 39.9
+ },
+ {
+  "agents": 4,
+  "goods": 9,
+  "values": "0..50",
+  "instances": 200,
+  "without_efx": 0,
+  "allocations_looked_at": 1764584,
+  "judge_on_found": {
+   "EARNED": 2400
+  },
+  "judge_on_broken": {
+   "EARNED": 200
+  },
+  "seconds": 56.9
+ }
+]

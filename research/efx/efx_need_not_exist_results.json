@@ -1,0 +1,38 @@
+{
+ "quoted": {
+  "v_a(BCx)": [
+   7,
+   7
+  ],
+  "v_a(Ay)": [
+   6,
+   6
+  ],
+  "v_b(BCCx)": [
+   4,
+   4
+  ],
+  "v_b(BCx)": [
+   4,
+   4
+  ],
+  "u_a(xy)": [
+   1,
+   1
+  ]
+ },
+ "monotone": true,
+ "efx_under_u": 24,
+ "shapes_u": [
+  "ABBx | AC | Cy",
+  "ACCx | By | AB",
+  "Ay | AC | BBCx",
+  "Ay | BCCx | AB",
+  "BC | AABx | Cy",
+  "BC | By | AACx"
+ ],
+ "efx_under_v": 0,
+ "judge": {
+  "EARNED": 6561
+ }
+}

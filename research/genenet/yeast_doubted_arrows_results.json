@@ -1,0 +1,158 @@
+{
+ "fixed_points": {
+  "green Cln3>MBF": [],
+  "green Cln3>SBF": [],
+  "green MBF>Clb56": [],
+  "green SBF>Cln12": [
+   "151:00110000000"
+  ],
+  "green Clb56>Clb12": [],
+  "green Clb56>Mcm1": [],
+  "green Clb12>Mcm1": [],
+  "green Clb12>Cdc20": [],
+  "green Mcm1>Clb12": [],
+  "green Mcm1>Cdc20": [],
+  "green Mcm1>Swi5": [],
+  "green Cdc20>Swi5": [],
+  "green Cdc20>Cdh1": [],
+  "green Cdc20>Sic1": [],
+  "green Swi5>Sic1": [],
+  "red Cln12>Sic1": [],
+  "red Cln12>Cdh1": [],
+  "red Clb56>Sic1": [],
+  "red Clb56>Cdh1": [],
+  "red Sic1>Clb56": [
+   "109:01001000100",
+   "7:01000000100"
+  ],
+  "red Sic1>Clb12": [],
+  "red Cdh1>Clb12": [],
+  "red Clb12>Sic1": [],
+  "red Clb12>Cdh1": [],
+  "red Clb12>MBF": [],
+  "red Clb12>SBF": [],
+  "red Clb12>Swi5": [],
+  "red Cdc20>Clb56": [],
+  "red Cdc20>Clb12": [],
+  "yellow Cln3": [],
+  "yellow Cln12": [],
+  "yellow Swi5": [],
+  "yellow Cdc20": [],
+  "yellow Mcm1": []
+ },
+ "pathway": {
+  "green Cln3>MBF": [
+   1
+  ],
+  "green Cln3>SBF": [
+   1
+  ],
+  "green MBF>Clb56": [
+   4
+  ],
+  "green SBF>Cln12": [
+   2,
+   3,
+   4,
+   5,
+   6
+  ],
+  "green Clb56>Clb12": [
+   5
+  ],
+  "green Clb56>Mcm1": [
+   5
+  ],
+  "green Clb12>Mcm1": [
+   8,
+   9
+  ],
+  "green Clb12>Cdc20": [],
+  "green Mcm1>Clb12": [
+   8
+  ],
+  "green Mcm1>Cdc20": [
+   10
+  ],
+  "green Mcm1>Swi5": [
+   7,
+   8,
+   9
+  ],
+  "green Cdc20>Swi5": [
+   7,
+   8,
+   9,
+   11
+  ],
+  "green Cdc20>Cdh1": [
+   10
+  ],
+  "green Cdc20>Sic1": [
+   8
+  ],
+  "green Swi5>Sic1": [
+   8
+  ],
+  "red Cln12>Sic1": [
+   3
+  ],
+  "red Cln12>Cdh1": [
+   3
+  ],
+  "red Clb56>Sic1": [],
+  "red Clb56>Cdh1": [],
+  "red Sic1>Clb56": [
+   2,
+   3
+  ],
+  "red Sic1>Clb12": [
+   9
+  ],
+  "red Cdh1>Clb12": [],
+  "red Clb12>Sic1": [],
+  "red Clb12>Cdh1": [
+   8,
+   9
+  ],
+  "red Clb12>MBF": [
+   6
+  ],
+  "red Clb12>SBF": [
+   6
+  ],
+  "red Clb12>Swi5": [
+   6
+  ],
+  "red Cdc20>Clb56": [
+   7
+  ],
+  "red Cdc20>Clb12": [
+   9
+  ],
+  "yellow Cln3": [
+   1
+  ],
+  "yellow Cln12": [
+   7
+  ],
+  "yellow Swi5": [
+   12
+  ],
+  "yellow Cdc20": [
+   11
+  ],
+  "yellow Mcm1": [
+   10
+  ]
+ },
+ "dispositions": {
+  "EARNED": 602,
+  "OPEN": 25,
+  "ON CREDIT": 19
+ },
+ "questions_fixed_points": 238,
+ "not_earned_fixed_points": 3,
+ "elements_breaking_the_pathway": 29,
+ "judge_vs_plain_disagreements": 0
+}

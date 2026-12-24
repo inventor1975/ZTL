@@ -1,0 +1,240 @@
+{
+ "green Cln3>MBF": {
+  "table1_equal": false,
+  "table2_equal": false,
+  "fixed_points": 7,
+  "states_in_cycles": 0,
+  "G1_basin": 1590
+ },
+ "green Cln3>SBF": {
+  "table1_equal": false,
+  "table2_equal": false,
+  "fixed_points": 7,
+  "states_in_cycles": 0,
+  "G1_basin": 1635
+ },
+ "green MBF>Clb56": {
+  "table1_equal": false,
+  "table2_equal": false,
+  "fixed_points": 10,
+  "states_in_cycles": 0,
+  "G1_basin": 1230
+ },
+ "green SBF>Cln12": {
+  "table1_equal": false,
+  "table2_equal": false,
+  "fixed_points": 12,
+  "states_in_cycles": 0,
+  "G1_basin": 1366
+ },
+ "green Clb56>Clb12": {
+  "table1_equal": false,
+  "table2_equal": false,
+  "fixed_points": 8,
+  "states_in_cycles": 0,
+  "G1_basin": 1585
+ },
+ "green Clb56>Mcm1": {
+  "table1_equal": false,
+  "table2_equal": false,
+  "fixed_points": 7,
+  "states_in_cycles": 0,
+  "G1_basin": 1734
+ },
+ "green Clb12>Mcm1": {
+  "table1_equal": false,
+  "table2_equal": false,
+  "fixed_points": 7,
+  "states_in_cycles": 0,
+  "G1_basin": 1635
+ },
+ "green Clb12>Cdc20": {
+  "table1_equal": false,
+  "table2_equal": true,
+  "fixed_points": 7,
+  "states_in_cycles": 0,
+  "G1_basin": 1814
+ },
+ "green Mcm1>Clb12": {
+  "table1_equal": false,
+  "table2_equal": false,
+  "fixed_points": 8,
+  "states_in_cycles": 0,
+  "G1_basin": 1567
+ },
+ "green Mcm1>Cdc20": {
+  "table1_equal": false,
+  "table2_equal": false,
+  "fixed_points": 7,
+  "states_in_cycles": 0,
+  "G1_basin": 1650
+ },
+ "green Mcm1>Swi5": {
+  "table1_equal": false,
+  "table2_equal": false,
+  "fixed_points": 8,
+  "states_in_cycles": 0,
+  "G1_basin": 489
+ },
+ "green Cdc20>Swi5": {
+  "table1_equal": false,
+  "table2_equal": false,
+  "fixed_points": 8,
+  "states_in_cycles": 0,
+  "G1_basin": 490
+ },
+ "green Cdc20>Cdh1": {
+  "table1_equal": false,
+  "table2_equal": false,
+  "fixed_points": 7,
+  "states_in_cycles": 0,
+  "G1_basin": 15
+ },
+ "green Cdc20>Sic1": {
+  "table1_equal": false,
+  "table2_equal": false,
+  "fixed_points": 9,
+  "states_in_cycles": 0,
+  "G1_basin": 449
+ },
+ "green Swi5>Sic1": {
+  "table1_equal": false,
+  "table2_equal": false,
+  "fixed_points": 9,
+  "states_in_cycles": 0,
+  "G1_basin": 410
+ },
+ "red Cln12>Sic1": {
+  "table1_equal": false,
+  "table2_equal": false,
+  "fixed_points": 9,
+  "states_in_cycles": 0,
+  "G1_basin": 1302
+ },
+ "red Cln12>Cdh1": {
+  "table1_equal": false,
+  "table2_equal": false,
+  "fixed_points": 9,
+  "states_in_cycles": 0,
+  "G1_basin": 1755
+ },
+ "red Clb56>Sic1": {
+  "table1_equal": false,
+  "table2_equal": true,
+  "fixed_points": 7,
+  "states_in_cycles": 0,
+  "G1_basin": 1747
+ },
+ "red Clb56>Cdh1": {
+  "table1_equal": false,
+  "table2_equal": true,
+  "fixed_points": 8,
+  "states_in_cycles": 0,
+  "G1_basin": 1738
+ },
+ "red Sic1>Clb56": {
+  "table1_equal": false,
+  "table2_equal": false,
+  "fixed_points": 8,
+  "states_in_cycles": 0,
+  "G1_basin": 1836
+ },
+ "red Sic1>Clb12": {
+  "table1_equal": false,
+  "table2_equal": false,
+  "fixed_points": 8,
+  "states_in_cycles": 0,
+  "G1_basin": 346
+ },
+ "red Cdh1>Clb12": {
+  "table1_equal": false,
+  "table2_equal": true,
+  "fixed_points": 7,
+  "states_in_cycles": 0,
+  "G1_basin": 1819
+ },
+ "red Clb12>Sic1": {
+  "table1_equal": false,
+  "table2_equal": true,
+  "fixed_points": 7,
+  "states_in_cycles": 0,
+  "G1_basin": 1761
+ },
+ "red Clb12>Cdh1": {
+  "table1_equal": false,
+  "table2_equal": false,
+  "fixed_points": 7,
+  "states_in_cycles": 0,
+  "G1_basin": 1760
+ },
+ "red Clb12>MBF": {
+  "table1_equal": false,
+  "table2_equal": false,
+  "fixed_points": 8,
+  "states_in_cycles": 0,
+  "G1_basin": 408
+ },
+ "red Clb12>SBF": {
+  "table1_equal": false,
+  "table2_equal": false,
+  "fixed_points": 8,
+  "states_in_cycles": 0,
+  "G1_basin": 431
+ },
+ "red Clb12>Swi5": {
+  "table1_equal": true,
+  "table2_equal": false,
+  "fixed_points": 7,
+  "states_in_cycles": 0,
+  "G1_basin": 1764
+ },
+ "red Cdc20>Clb56": {
+  "table1_equal": false,
+  "table2_equal": false,
+  "fixed_points": 11,
+  "states_in_cycles": 0,
+  "G1_basin": 559
+ },
+ "red Cdc20>Clb12": {
+  "table1_equal": false,
+  "table2_equal": false,
+  "fixed_points": 8,
+  "states_in_cycles": 0,
+  "G1_basin": 286
+ },
+ "yellow Cln3": {
+  "table1_equal": false,
+  "table2_equal": false,
+  "fixed_points": 11,
+  "states_in_cycles": 0,
+  "G1_basin": 856
+ },
+ "yellow Cln12": {
+  "table1_equal": false,
+  "table2_equal": false,
+  "fixed_points": 9,
+  "states_in_cycles": 0,
+  "G1_basin": 315
+ },
+ "yellow Swi5": {
+  "table1_equal": false,
+  "table2_equal": false,
+  "fixed_points": 14,
+  "states_in_cycles": 0,
+  "G1_basin": 1
+ },
+ "yellow Cdc20": {
+  "table1_equal": false,
+  "table2_equal": false,
+  "fixed_points": 13,
+  "states_in_cycles": 0,
+  "G1_basin": 3
+ },
+ "yellow Mcm1": {
+  "table1_equal": false,
+  "table2_equal": false,
+  "fixed_points": 13,
+  "states_in_cycles": 0,
+  "G1_basin": 15
+ }
+}

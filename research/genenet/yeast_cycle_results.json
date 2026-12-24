@@ -1,0 +1,57 @@
+{
+ "A_passport": [
+  {
+   "component": [
+    "Cdc20",
+    "Cdh1",
+    "Clb12",
+    "Clb56",
+    "Cln12",
+    "MBF",
+    "Mcm1",
+    "SBF",
+    "Sic1",
+    "Swi5"
+   ],
+   "kind": "UNDERDETERMINED",
+   "detail": "7 classical models; oscillation period 1; refusal until stipulation"
+  }
+ ],
+ "B_transitions_confirmed": 2048,
+ "B_not_confirmed": [],
+ "C_wrong_next_states_tried": 143,
+ "C_wrong_accepted": 0,
+ "D_fixed_points": [
+  [
+   1764,
+   "00001000100"
+  ],
+  [
+   151,
+   "00110000000"
+  ],
+  [
+   109,
+   "01001000100"
+  ],
+  [
+   9,
+   "00000000100"
+  ],
+  [
+   7,
+   "01000000100"
+  ],
+  [
+   7,
+   "00000000000"
+  ],
+  [
+   1,
+   "00001000000"
+  ]
+ ],
+ "D_table1_equal": true,
+ "D_states_ending_in_a_cycle": 0,
+ "D_table2_equal": true
+}

@@ -1,0 +1,12 @@
+{"source": "Li, Long, Lu, Ouyang, Tang, The yeast cell-cycle network is robustly designed, PNAS 101 (2004) 4781; arXiv:q-bio/0310010",
+ "how_obtained": "typed on 2026-12-24 from the arXiv PDF (pages 3, 9, 10, 11), read as page images",
+ "nodes": ["Cln3", "MBF", "SBF", "Cln12", "Cdh1", "Swi5", "Cdc20", "Clb56", "Sic1", "Clb12", "Mcm1"],
+ "nodes_note": "the paper's column order; Cdc20 stands for 'Cdc20 & Cdc14', Mcm1 for 'Mcm1/SFF', Cln12 for Cln1,2 and so on",
+ "rule": "eq. 1: S_i(t+1) = 1 if sum_j a_ij S_j(t) > 0; 0 if < 0; S_i(t) if = 0; green arrow a = 1, red arrow a = -1; a node with a yellow loop (self-degradation, t_d = 1) goes to 0 when its input sum is 0",
+ "arrows_note": "THE PAPER GIVES THE ARROWS ONLY AS A PICTURE (Fig. 1B). The lists below were read from that picture and from the operator's memory of the literature. They are not printed in the paper as text. Their only check is that they reproduce Tables 1 and 2.",
+ "green": ["Cln3>MBF", "Cln3>SBF", "MBF>Clb56", "SBF>Cln12", "Clb56>Clb12", "Clb56>Mcm1", "Clb12>Mcm1", "Clb12>Cdc20", "Mcm1>Clb12", "Mcm1>Cdc20", "Mcm1>Swi5", "Cdc20>Swi5", "Cdc20>Cdh1", "Cdc20>Sic1", "Swi5>Sic1"],
+ "red": ["Cln12>Sic1", "Cln12>Cdh1", "Clb56>Sic1", "Clb56>Cdh1", "Sic1>Clb56", "Sic1>Clb12", "Cdh1>Clb12", "Clb12>Sic1", "Clb12>Cdh1", "Clb12>MBF", "Clb12>SBF", "Clb12>Swi5", "Cdc20>Clb56", "Cdc20>Clb12"],
+ "yellow": ["Cln3", "Cln12", "Swi5", "Cdc20", "Mcm1"],
+ "table1_fixed_points": [[1764, "00001000100"], [151, "00110000000"], [109, "01001000100"], [9, "00000000100"], [7, "01000000100"], [7, "00000000000"], [1, "00001000000"]],
+ "table2_pathway": ["10001000100", "01101000100", "01111000100", "01110000000", "01110001000", "01110001011", "00010011011", "00000110011", "00000110111", "00000110101", "00001110100", "00001100100", "00001000100"],
+ "printed_in_text": {"states": 2048, "fixed_points": 7, "biggest_basin": 1764, "cycles": 0}}

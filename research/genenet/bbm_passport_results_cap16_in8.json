@@ -1711,6 +1711,32 @@
 },
 "no_fixed_point_settings": 0,
 "top_paradox_settings": 0
+},
+"[id-052]__[var-23]__[in-8]__[SEPTATION-INITIATION-NETWORK]": {
+"vars": 23,
+"inputs": 8,
+"settings": 256,
+"slow": 0,
+"refused": 0,
+"disagree": [],
+"fixed_points": {
+"2": 192,
+"4": 64
+},
+"kinds": {
+"UNDERDETERMINED": 256,
+"DOWNSTREAM": 128
+},
+"no_fixed_point_settings": 0,
+"top_paradox_settings": 0
 }
+},
+"totals": {
+"settings": 2474,
+"slow": 0,
+"refused": 48,
+"disagree": 0,
+"no_fixed_point": 83,
+"paradox_seen": 83
 }
 }

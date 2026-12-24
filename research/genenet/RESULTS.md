@@ -37,6 +37,8 @@ inputs were run: 78 models, 2 refused (a rule longer than 2000 characters).
   **0 disagreements** (grounded values, model counts of the first undetermined components, PARADOX = no fixed point).
 - 76 settings in 18 models have no fixed point at all; the passport says PARADOX in 76 of 76.
 - One model has no fixed point under any input setting: id-069, iron acquisition and stress response.
+- Wider reach (components up to 16 nodes, up to 8 inputs; 520 s): 95 models, 2426 input settings,
+  **0 disagreements**; 83 settings in 23 models have no fixed point, PARADOX in every one; the same 2 models refused.
 
 ## What the authors say (read 2026-12-24)
 | model | the judge | the paper | read how |

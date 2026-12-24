@@ -9,7 +9,7 @@ Additive valuations: an EFX allocation exists for 3 agents (Chaudhury, Garg, Meh
 goods (arXiv 2608.08590, August 2026) and at most 10 goods (arXiv 2612.36871, 22 December 2026). For 4 or more
 agents in general it is OPEN (Epoch AI lists it as unsolved: a counterexample with n >= 4 is asked for).
 Monotone, non-additive valuations: a counterexample with 3 agents and 8 goods (arXiv 2604.18216, April 2026).
-Chores, additive, n >= 4: a counterexample (arXiv 2606.08872, June 2026; not read by us yet).
+Chores, additive, n >= 4: a counterexample (He, Tao, arXiv 2606.08872, June 2026).
 
 ## Step 1a — known existence, repeated (`efx.py 200`, seed 20261224, 177 s)
 
@@ -44,6 +44,15 @@ Three agents, eight goods, the monotone valuations of the paper's equations (2) 
 Boundary: the bundle rule ("the best pair inside the bundle, 7 with the exceptional triple") is our reading of the
 paper's text, checked against the five quoted values and Proposition 3.2; the paper's appendix F (its own machine
 verification) was not read. The valuations are computed by plain code; the judge's part is the comparison.
+
+## Step 1c — the chores counterexample, recounted (`efx_chores_he_tao.py`)
+
+He and Tao (arXiv 2606.08872v3, Theorem 1, Table 1): four agents, 13 chores in groups A (3), B (5), C (5); costs
+20 / 1 / 7 for agents 1, 2 and 20 / 7 / 1 for agents 3, 4. ADDITIVE, so the judge does the sums itself.
+Chores of a group cost every agent the same, so 62 720 count-allocations stand for all 4^13 = 67 108 864
+allocations (the multiplicities add up to exactly that number).
+- **0 EFX allocations**; the judge on the comparison that breaks each of the 62 720: all EARNED.
+The paper proves non-existence by hand; this is an independent recount by exhaustion.
 
 ## What is not done
 

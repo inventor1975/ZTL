@@ -55,6 +55,8 @@ each on a run; the closing statement; the aphorism if one was earned).
 | an infinity in between — the continuum hypothesis by how the part is given (facts: VR) | `between.py`, `finite_plan.py` | measured 2026-12-22; predictions frozen first, 0 misses |
 | "unsolved, hence false or without a subject" — refuted; what is a theorem is the ceiling for the laying | `ceiling.py`, `lean/ZStableCeiling.lean` | measured 2026-12-22; prediction frozen first, 0 misses |
 | chance — is randomness only an infinite possibility? how many answers of the Bell games were not written beforehand | `chance.py`, `lean/ZUnwritten.lean` | measured 2026-12-22; prediction frozen first, 2 misses (H3b, J2) |
+| Kavka's toxin — intend tonight, drink tomorrow: no liar in it; under the resolute ground a truth-teller that only a stipulation settles | `toxin.py` | measured 2026-12-24; prediction frozen first, 1 miss (P4) |
+| backward induction — the centipede and the traveler's dilemma: who paid for each step; no liar, one word 'rational' with two grounds (per node / per player) | `induction.py` | measured 2026-12-24; prediction frozen first, 2 half-misses (L4, N1) |
 
 *AI participation: designed and written in a dialogue between the curator
 (Vitaly Reznik) and Claude (Anthropic); all fork decisions are the curator's.*

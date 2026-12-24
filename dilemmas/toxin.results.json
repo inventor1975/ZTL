@@ -1,0 +1,500 @@
+[
+ {
+  "reading": "R1",
+  "claim": "~M",
+  "verdict": "T",
+  "disposition": "EARNED",
+  "why": "grounded outright",
+  "choice": null,
+  "passport": [],
+  "kinds": {
+   "D": [
+    "GROUNDED",
+    "F"
+   ],
+   "I": [
+    "GROUNDED",
+    "F"
+   ],
+   "M": [
+    "GROUNDED",
+    "F"
+   ],
+   "gain": [
+    "GROUNDED",
+    "F"
+   ]
+  }
+ },
+ {
+  "reading": "R2",
+  "claim": "M",
+  "verdict": "Z",
+  "disposition": "OPEN",
+  "why": "not established; ['M'] are defined rows: they settle when their inputs do",
+  "choice": null,
+  "passport": [
+   {
+    "component": [
+     "D",
+     "I"
+    ],
+    "kind": "UNDERDETERMINED",
+    "detail": "2 classical models; oscillation period 1; refusal until stipulation"
+   },
+   {
+    "component": [
+     "M"
+    ],
+    "kind": "DOWNSTREAM",
+    "detail": "culprits ['I'], refusal conditional"
+   }
+  ],
+  "kinds": {
+   "D": [
+    "UNDERDETERMINED",
+    "Z"
+   ],
+   "I": [
+    "UNDERDETERMINED",
+    "Z"
+   ],
+   "M": [
+    "DOWNSTREAM",
+    "Z"
+   ]
+  }
+ },
+ {
+  "reading": "R2",
+  "claim": "M <-> D",
+  "verdict": "F",
+  "disposition": "OPEN",
+  "why": "not established; ['M'] are defined rows: they settle when their inputs do; ['D'] is underdetermined: no check settles it, only a stipulation",
+  "choice": null,
+  "passport": [
+   {
+    "component": [
+     "D",
+     "I"
+    ],
+    "kind": "UNDERDETERMINED",
+    "detail": "2 classical models; oscillation period 1; refusal until stipulation"
+   },
+   {
+    "component": [
+     "M"
+    ],
+    "kind": "DOWNSTREAM",
+    "detail": "culprits ['I'], refusal conditional"
+   }
+  ],
+  "kinds": {
+   "D": [
+    "UNDERDETERMINED",
+    "Z"
+   ],
+   "I": [
+    "UNDERDETERMINED",
+    "Z"
+   ],
+   "M": [
+    "DOWNSTREAM",
+    "Z"
+   ]
+  }
+ },
+ {
+  "reading": "R3",
+  "claim": "I & ~D",
+  "verdict": "T",
+  "disposition": "EARNED",
+  "why": "grounded outright",
+  "choice": null,
+  "passport": [],
+  "kinds": {
+   "D": [
+    "GROUNDED",
+    "F"
+   ],
+   "I": [
+    "GROUNDED",
+    "T"
+   ],
+   "M": [
+    "GROUNDED",
+    "T"
+   ],
+   "gain": [
+    "GROUNDED",
+    "F"
+   ],
+   "pays": [
+    "GROUNDED",
+    "T"
+   ]
+  }
+ },
+ {
+  "reading": "R3",
+  "claim": "I -> D",
+  "verdict": "F",
+  "disposition": "REFUTED",
+  "why": "grounded false",
+  "choice": null,
+  "passport": [],
+  "kinds": {
+   "D": [
+    "GROUNDED",
+    "F"
+   ],
+   "I": [
+    "GROUNDED",
+    "T"
+   ],
+   "M": [
+    "GROUNDED",
+    "T"
+   ],
+   "gain": [
+    "GROUNDED",
+    "F"
+   ],
+   "pays": [
+    "GROUNDED",
+    "T"
+   ]
+  }
+ },
+ {
+  "reading": "R4",
+  "claim": "I -> D",
+  "verdict": "F",
+  "disposition": "EARNED IF STABLE",
+  "why": "true in CLASSICAL logic, NOT earned in ZTL while ['D'] is dirty: true whichever value, true or false, each dirty atom has, provided it has one value at all its occurrences (it is enough that ['D'] do); read each occurrence on its own and it is not established",
+  "choice": null,
+  "passport": [
+   {
+    "component": [
+     "D"
+    ],
+    "kind": "INPUT",
+    "detail": "dirty input; refusal until verification"
+   },
+   {
+    "component": [
+     "I"
+    ],
+    "kind": "DOWNSTREAM",
+    "detail": "culprits ['D'], refusal conditional"
+   },
+   {
+    "component": [
+     "M"
+    ],
+    "kind": "DOWNSTREAM",
+    "detail": "culprits ['I'], refusal conditional"
+   }
+  ],
+  "kinds": {
+   "D": [
+    "INPUT",
+    "Z"
+   ],
+   "I": [
+    "DOWNSTREAM",
+    "Z"
+   ],
+   "M": [
+    "DOWNSTREAM",
+    "Z"
+   ]
+  }
+ },
+ {
+  "reading": "R5",
+  "claim": "M",
+  "verdict": "Z",
+  "disposition": "OPEN",
+  "why": "not established \u2014 check ['keeps'] (it could still turn either way); ['M'] are defined rows: they settle when their inputs do",
+  "choice": null,
+  "passport": [
+   {
+    "component": [
+     "keeps"
+    ],
+    "kind": "INPUT",
+    "detail": "dirty input; refusal until verification"
+   },
+   {
+    "component": [
+     "D",
+     "I"
+    ],
+    "kind": "DOWNSTREAM",
+    "detail": "culprits ['keeps'], refusal conditional"
+   },
+   {
+    "component": [
+     "M"
+    ],
+    "kind": "DOWNSTREAM",
+    "detail": "culprits ['I'], refusal conditional"
+   }
+  ],
+  "kinds": {
+   "D": [
+    "DOWNSTREAM",
+    "Z"
+   ],
+   "I": [
+    "DOWNSTREAM",
+    "Z"
+   ],
+   "M": [
+    "DOWNSTREAM",
+    "Z"
+   ],
+   "keeps": [
+    "INPUT",
+    "Z"
+   ]
+  }
+ },
+ {
+  "reading": "R5-refuted",
+  "claim": "~M",
+  "verdict": "T",
+  "disposition": "EARNED",
+  "why": "grounded outright",
+  "choice": null,
+  "passport": [],
+  "kinds": {
+   "D": [
+    "GROUNDED",
+    "F"
+   ],
+   "I": [
+    "GROUNDED",
+    "F"
+   ],
+   "M": [
+    "GROUNDED",
+    "F"
+   ],
+   "keeps": [
+    "GROUNDED",
+    "F"
+   ]
+  }
+ },
+ {
+  "reading": "R6",
+  "claim": "M",
+  "verdict": "Z",
+  "disposition": "OPEN",
+  "why": "not established \u2014 no check settles it; ['commit'] is a choice to make, not a fact to check: commit gives EARNED, ~commit gives REFUTED",
+  "choice": {
+   "rows": [
+    "commit"
+   ],
+   "answers": [
+    {
+     "choice": {
+      "commit": "T"
+     },
+     "disposition": "EARNED"
+    },
+    {
+     "choice": {
+      "commit": "F"
+     },
+     "disposition": "REFUTED"
+    }
+   ]
+  },
+  "passport": [
+   {
+    "component": [
+     "commit"
+    ],
+    "kind": "INPUT",
+    "detail": "dirty input; refusal until verification"
+   },
+   {
+    "component": [
+     "I"
+    ],
+    "kind": "DOWNSTREAM",
+    "detail": "culprits ['commit'], refusal conditional"
+   },
+   {
+    "component": [
+     "D"
+    ],
+    "kind": "DOWNSTREAM",
+    "detail": "culprits ['I'], refusal conditional"
+   },
+   {
+    "component": [
+     "M"
+    ],
+    "kind": "DOWNSTREAM",
+    "detail": "culprits ['I'], refusal conditional"
+   }
+  ],
+  "kinds": {
+   "D": [
+    "DOWNSTREAM",
+    "Z"
+   ],
+   "I": [
+    "DOWNSTREAM",
+    "Z"
+   ],
+   "M": [
+    "DOWNSTREAM",
+    "Z"
+   ],
+   "commit": [
+    "INPUT",
+    "Z"
+   ]
+  }
+ },
+ {
+  "reading": "X1-stipulate-drink",
+  "claim": "M <-> D",
+  "verdict": "T",
+  "disposition": "EARNED",
+  "why": "grounded outright",
+  "choice": null,
+  "passport": [],
+  "kinds": {
+   "D": [
+    "GROUNDED",
+    "T"
+   ],
+   "I": [
+    "GROUNDED",
+    "T"
+   ],
+   "M": [
+    "GROUNDED",
+    "T"
+   ]
+  }
+ },
+ {
+  "reading": "X1-stipulate-drink",
+  "claim": "M",
+  "verdict": "T",
+  "disposition": "EARNED",
+  "why": "grounded outright",
+  "choice": null,
+  "passport": [],
+  "kinds": {
+   "D": [
+    "GROUNDED",
+    "T"
+   ],
+   "I": [
+    "GROUNDED",
+    "T"
+   ],
+   "M": [
+    "GROUNDED",
+    "T"
+   ]
+  }
+ },
+ {
+  "reading": "X2-stipulate-not",
+  "claim": "M <-> D",
+  "verdict": "T",
+  "disposition": "EARNED",
+  "why": "grounded outright",
+  "choice": null,
+  "passport": [],
+  "kinds": {
+   "D": [
+    "GROUNDED",
+    "F"
+   ],
+   "I": [
+    "GROUNDED",
+    "F"
+   ],
+   "M": [
+    "GROUNDED",
+    "F"
+   ]
+  }
+ },
+ {
+  "reading": "X2-stipulate-not",
+  "claim": "~M",
+  "verdict": "T",
+  "disposition": "EARNED",
+  "why": "grounded outright",
+  "choice": null,
+  "passport": [],
+  "kinds": {
+   "D": [
+    "GROUNDED",
+    "F"
+   ],
+   "I": [
+    "GROUNDED",
+    "F"
+   ],
+   "M": [
+    "GROUNDED",
+    "F"
+   ]
+  }
+ },
+ {
+  "reading": "X3-keeps-verified",
+  "claim": "M",
+  "verdict": "Z",
+  "disposition": "OPEN",
+  "why": "not established; ['M'] are defined rows: they settle when their inputs do",
+  "choice": null,
+  "passport": [
+   {
+    "component": [
+     "D",
+     "I"
+    ],
+    "kind": "UNDERDETERMINED",
+    "detail": "2 classical models; oscillation period 1; refusal until stipulation"
+   },
+   {
+    "component": [
+     "M"
+    ],
+    "kind": "DOWNSTREAM",
+    "detail": "culprits ['I'], refusal conditional"
+   }
+  ],
+  "kinds": {
+   "D": [
+    "UNDERDETERMINED",
+    "Z"
+   ],
+   "I": [
+    "UNDERDETERMINED",
+    "Z"
+   ],
+   "M": [
+    "DOWNSTREAM",
+    "Z"
+   ],
+   "keeps": [
+    "GROUNDED",
+    "T"
+   ]
+  }
+ }
+]

@@ -31,7 +31,7 @@
   "claim": "M",
   "verdict": "Z",
   "disposition": "OPEN",
-  "why": "not established; ['M'] are defined rows: they settle when their inputs do",
+  "why": "not established; ['M'] are defined rows: they settle when their inputs do; under each stipulation: D & I gives EARNED, ~D & ~I gives REFUTED",
   "choice": null,
   "passport": [
    {
@@ -70,7 +70,7 @@
   "claim": "M <-> D",
   "verdict": "F",
   "disposition": "OPEN",
-  "why": "not established; ['M'] are defined rows: they settle when their inputs do; ['D'] is underdetermined: no check settles it, only a stipulation",
+  "why": "not established; ['M'] are defined rows: they settle when their inputs do; ['D'] is underdetermined: no check settles it, only a stipulation; under each stipulation: D & I gives EARNED, ~D & ~I gives EARNED",
   "choice": null,
   "passport": [
    {
@@ -459,7 +459,7 @@
   "claim": "M",
   "verdict": "Z",
   "disposition": "OPEN",
-  "why": "not established; ['M'] are defined rows: they settle when their inputs do",
+  "why": "not established; ['M'] are defined rows: they settle when their inputs do; under each stipulation: D & I gives EARNED, ~D & ~I gives REFUTED",
   "choice": null,
   "passport": [
    {

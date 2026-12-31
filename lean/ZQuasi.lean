@@ -11,7 +11,7 @@ The case. A detector clicks twice. `c1`, `c2` — the two clicks, each witnessed
 
 Vocabulary (2026-10-30). `earned` / `refuted` are `ZTopology`'s: T / F now and under every refinement — the
 HEREDITARY T / F. The judge's words since 2026-10-29 differ: EARNED / REFUTED = the forced T / F, every reading of every occurrence (which
-implies hereditary), EARNED IF STABLE = T in every cleaning. Each item says where the two agree.
+implies hereditary), UNEARNED, CLASSICALLY TRUE = T in every cleaning. Each item says where the two agree.
 
 Proved here, on the empty axiom list:
 1. `occurrences_earned` — "there were two occurrences" (c1 ∧ c2) is a hereditary T, proved through its forced
@@ -21,7 +21,7 @@ Proved here, on the empty axiom list:
    could settle either way (the judge: OPEN).
 3. `one_or_two_not_earned` — not even "one or two things" is a hereditary T: it is F as written, since
    excluded middle on an unwitnessed identity is not granted (`ZTopology.excluded_middle_not_earned`). It is T in
-   every cleaning, so the judge says EARNED IF STABLE.
+   every cleaning, so the judge says UNEARNED, CLASSICALLY TRUE.
 4. `count_follows_identity` — once identity is witnessed (same = F), "two things" is a hereditary T, proved
    through its forced T (the judge's EARNED):
    the number of objects is earned exactly by witnessing identity; nothing else is needed.
@@ -112,7 +112,7 @@ theorem one_object_open : ¬ earned oneObject clicks ∧ ¬ refuted oneObject cl
     have h2 : evalF sameT oneObject = T := rfl
     exact V.noConfusion (h2.symm.trans h1)
 
-/-- 3. Not even "one or two things" is a hereditary T (F as written; the judge: EARNED IF STABLE). -/
+/-- 3. Not even "one or two things" is a hereditary T (F as written; the judge: UNEARNED, CLASSICALLY TRUE). -/
 theorem one_or_two_not_earned : ¬ earned oneOrTwo clicks := by
   intro h
   have h1 : evalF clicks oneOrTwo = T := earned_now h

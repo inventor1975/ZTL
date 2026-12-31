@@ -152,10 +152,10 @@ def sec3_the_bridge_was_already_ours():
     print(f"   commissive, over all 9 markings : {sorted(com_d)}")
     print(f"   the hoped-for soft case (p=T, bp=Z): {soft['disposition']}"
           f", named check {sorted(soft['unverified'])}")
-    # Since 2026-10-29: REFUTED where every term is settled, REFUTED IF STABLE where a term is open — refuted on the
+    # Since 2026-10-29: REFUTED where every term is settled, UNEARNED, CLASSICALLY FALSE where a term is open — refuted on the
     # condition that the open belief is read once (the same moment in both places).
-    assert om_d == com_d == {"REFUTED", "REFUTED IF STABLE"}
-    assert soft["disposition"] == "REFUTED IF STABLE" and soft["if_stable"] == ["bp"]
+    assert om_d == com_d == {"REFUTED", "UNEARNED, CLASSICALLY FALSE"}
+    assert soft["disposition"] == "UNEARNED, CLASSICALLY FALSE" and soft["if_stable"] == ["bp"]
     print("   The prediction failed, and the refusal is worth more than the")
     print("   prediction was. There is no gentler form: both die refuted in")
     print("   every marking, and 'my belief is not settled yet' does not")

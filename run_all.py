@@ -549,17 +549,17 @@ STANDS = [
         "ok  regress engine, all links dirty                                     ON CREDIT T  until-verification weak=['g', 'n', 'r', 's']",
         "ok  middle Plato: every premise granted — regress still not delivered   OPEN      F  until-verification weak=['r']"]),
     ("dilemmas/agrippa.py", [
-        "ok  F1 inference itself, everything dirty                      EARNED IF STABLE T hereditary         weak=['j', 'k', 'ra', 'rb', 'rc']",
+        "ok  F1 inference itself, everything dirty                      UNEARNED, CLASSICALLY TRUE T hereditary         weak=['j', 'k', 'ra', 'rb', 'rc']",
         "ok  F2 everything granted EXCEPT j                             OPEN      F until-verification weak=['j']"]),
     ("dilemmas/hume_guillotine.py", [
         "ok  F1 is -> ought, fact granted: nothing is delivered       OPEN      F until-verification weak=['o']",
-        "ok  F2 bridge in place: bare modus ponens, earned if stable  EARNED IF STABLE T hereditary         weak=['d', 'o']"]),
+        "ok  F2 bridge in place: bare modus ponens, classically true  UNEARNED, CLASSICALLY TRUE T hereditary         weak=['d', 'o']"]),
     ("dilemmas/trolley.py", [
         "ok  f -> o, the fact granted                                   OPEN              F until-verification weak=['o']",
         "TROLLEY: all measurements hold."]),
     ("dilemmas/cogito.py", [
         "ok  F1 t -> i, thinking granted: no delivery                 OPEN      F until-verification weak=['i']",
-        "ok  F2 bridge in place: bare modus ponens, earned if stable  EARNED IF STABLE T hereditary         weak=['i', 't']"]),
+        "ok  F2 bridge in place: bare modus ponens, classically true  UNEARNED, CLASSICALLY TRUE T hereditary         weak=['i', 't']"]),
     ("dilemmas/many_worlds.py", [
         "MANY WORLDS: all measurements hold.",
         "ok  down-branch split into  5: Born P(up) = 1/3, branch counting P(up) = 1/6, total 1"]),
@@ -627,7 +627,7 @@ STANDS = [
         "BENACERRAF DONE",
         "PREDICTION CHECK: 1 miss(es):",
         "   arithmetic/order facts checked: 187; disagreements between the encodings: 0",
-        "   all four together: F REFUTED IF STABLE, checks ['A', 'E', 'S']"]),
+        "   all four together: F UNEARNED, CLASSICALLY FALSE, checks ['A', 'E', 'S']"]),
     ("dilemmas/continuum.py", [
         "CONTINUUM DONE",
         "   lists 66066; the diagonal found in its own list 0 times",
@@ -648,11 +648,11 @@ STANDS = [
     ("dilemmas/voting.py", [
         "VOTING DONE",
         "PREDICTION CHECK: 1 miss(es):",
-        "   'the majority is right each time': REFUTED IF STABLE",
-        "   the majority is right on all three, the law not laid: OPEN; the law laid and grounded: REFUTED IF STABLE",
+        "   'the majority is right each time': UNEARNED, CLASSICALLY FALSE",
+        "   the majority is right on all three, the law not laid: OPEN; the law laid and grounded: UNEARNED, CLASSICALLY FALSE",
         "   no answer, not needed today: EARNED; no answer, needed today: REFUTED; an answer on dirty facts: OPEN / OPEN",
-        "   the three words keep one value: REFUTED IF STABLE; only two of them, one or none do: ['OPEN']; cleaned, all 8 ways: ['REFUTED']",
-        "   three trusts and an order: REFUTED IF STABLE",
+        "   the three words keep one value: UNEARNED, CLASSICALLY FALSE; only two of them, one or none do: ['OPEN']; cleaned, all 8 ways: ['REFUTED']",
+        "   three trusts and an order: UNEARNED, CLASSICALLY FALSE",
         "   k impossible sentences, at most r rejections each: possible iff k*r >= n; 0 exceptions in 81"]),
     ("dilemmas/wason.py", [
         "WASON DONE",
@@ -709,7 +709,7 @@ STANDS = [
                         "the strict reading of the web IS the tower",
                         "retract the original: nothing falls"]),
     ("dilemmas/epoch_line.py", ["EPOCH-LINE GREEN",
-                        "the assertion, over all 9 markings: ['REFUTED', 'REFUTED IF STABLE']",
+                        "the assertion, over all 9 markings: ['REFUTED', 'UNEARNED, CLASSICALLY FALSE']",
                         "with earned costs FROZEN — no expire allowed: 1 distinct answers, [100]",
                         "moore            single-marking",
                         "surprise exam    verify-only",
@@ -723,13 +723,13 @@ STANDS = [
     ("dilemmas/avenger.py", ["AVENGER STAND GREEN"]),
     # 2026-11-09, the curator: "парадоксы какие нибудь новые" — three a scout picked outside the corpus
     ("dilemmas/knower.py", ["KNOWER GREEN", "designated markings: 0 of 9",
-                            "d=Z kd=Z: EARNED IF STABLE"]),
+                            "d=Z kd=Z: UNEARNED, CLASSICALLY TRUE"]),
     ("dilemmas/newcomb.py", ["NEWCOMB GREEN", "zero at p* = 1001/2000", "ev = Z: OPEN, the check named: ['ev']"]),
     ("dilemmas/raven.py", ["RAVEN GREEN", "r=T b=Z:  raven->black OPEN        non-black->non-raven ON CREDIT"]),
     ("dilemmas/moore.py", ["MOORE GREEN",
                            "'it is raining but I do not believe it'  : 1 of 9",
                            "'raining, and I do not believe it', asserted: 0 of 9",
-                           "omissive, over all 9 markings   : ['REFUTED', 'REFUTED IF STABLE']",
+                           "omissive, over all 9 markings   : ['REFUTED', 'UNEARNED, CLASSICALLY FALSE']",
                            "the surviving marking(s): [{'p': 'T', 'bp': 'T', 'bt': 'F'}]"]),
     ("dilemmas/lottery.py", ["LOTTERY GREEN", "the lower end IS the lottery",
                              "5 losses believed: 'some ticket wins' -> REFUTED",

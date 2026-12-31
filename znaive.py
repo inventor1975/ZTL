@@ -29,7 +29,7 @@ can repair it), UNDERDETERMINED (a stipulation is owed; it is consistent),
 INTRINSIC, INPUT (verify the given cell), DOWNSTREAM (inherits a quarantine).
 A CLAIM is a closed formula: its forced outcome gives EARNED / REFUTED; otherwise
 its dirty cells are completed every way (each cell one value), giving
-EARNED IF STABLE / REFUTED IF STABLE / OPEN — the ztljudge rule — and the
+UNEARNED, CLASSICALLY TRUE / UNEARNED, CLASSICALLY FALSE / OPEN — the ztljudge rule — and the
 cells it rests on are listed WITH their passports. For a universal claim the
 residue (the instances left undecided) is named.
 
@@ -263,7 +263,7 @@ def judge_claim(analysis, claim):
             if len(seen) > 1:
                 break
         only = seen.pop() if len(seen) == 1 else None
-        disp = {T: "EARNED IF STABLE", F: "REFUTED IF STABLE"}.get(only, "OPEN")
+        disp = {T: "UNEARNED, CLASSICALLY TRUE", F: "UNEARNED, CLASSICALLY FALSE"}.get(only, "OPEN")
     residue = None
     if claim[0] == "all":
         residue = []
@@ -353,7 +353,7 @@ def check(spec):
                        "INTRINSIC": "decided by consistency alone, though not grounded",
                        "INPUT": "a given cell left unknown: verify it",
                        "DOWNSTREAM": "inherits a quarantine from the cells it depends on",
-                       "EARNED IF STABLE": "true in every completion of the dirty cells it rests on",
+                       "UNEARNED, CLASSICALLY TRUE": "true in every completion of the dirty cells it rests on",
                        "OPEN": "not established: the completions disagree (or, with a note, were not searched)"}}
 
 
@@ -454,11 +454,11 @@ def oracle_check(trials=300, seed=20261105):
         g = u.ground(claim, {})
         for m in models:
             val = g if g in VALUES else forced(g, m)
-            if r["disposition"] in ("EARNED", "EARNED IF STABLE"):
+            if r["disposition"] in ("EARNED", "UNEARNED, CLASSICALLY TRUE"):
                 assert val == T, ("I4: EARNED but false in a full model", claim, r)
-            if r["disposition"] in ("REFUTED", "REFUTED IF STABLE"):
+            if r["disposition"] in ("REFUTED", "UNEARNED, CLASSICALLY FALSE"):
                 assert val == F, ("I4: REFUTED but true in a full model", claim, r)
-        if r["disposition"].endswith("IF STABLE"):
+        if r["disposition"] in ("UNEARNED, CLASSICALLY TRUE", "UNEARNED, CLASSICALLY FALSE"):
             stable_seen += 1
     return checked, paradox_seen, stable_seen
 
@@ -566,13 +566,13 @@ def _selftest():
     r0 = judge_claim(a, TRUST["claims"][0])
     assert r0["disposition"] == "EARNED", r0
     r1 = judge_claim(a, TRUST["claims"][1])
-    assert r1["disposition"] == "EARNED IF STABLE", r1
+    assert r1["disposition"] == "UNEARNED, CLASSICALLY TRUE", r1
     assert r1["residue"] == ["mallory1", "mallory2"], r1["residue"]
     assert set(r1["rests_on"].values()) == {"UNDERDETERMINED"}, r1
     r2 = judge_claim(a, TRUST["claims"][2])
     assert r2["disposition"] == "OPEN", r2
     print("  web of trust: root/alice/bob EARNED trusted, carol EARNED untrusted, the mutually signing "
-          "mallorys UNDERDETERMINED (a stipulation, not a fact); 'every key trusted or not' EARNED IF STABLE "
+          "mallorys UNDERDETERMINED (a stipulation, not a fact); 'every key trusted or not' UNEARNED, CLASSICALLY TRUE "
           "with residue [mallory1, mallory2]")
 
     # Policy bug
@@ -601,7 +601,7 @@ def _selftest():
     c = check(RUSSELL)
     assert c["ok"] and {"member": "R", "passport": "PARADOX"} in next(x for x in c["sets"] if x["set"] == "R")["quarantined"]
     c = check(TRUST)
-    assert c["ok"] and c["claims"][1]["disposition"] == "EARNED IF STABLE", c["claims"][1]
+    assert c["ok"] and c["claims"][1]["disposition"] == "UNEARNED, CLASSICALLY TRUE", c["claims"][1]
     deep = ["in", "x", "x"]
     for v_ in "abcdef":
         deep = ["all", v_, ["or", ["in", v_, "x"], deep]]
@@ -633,12 +633,12 @@ def _selftest():
 
     # the independent oracle: brute-force classical models of random universes
     # pure branch (2026-11-22): the stable step grounds more cells, so fewer random claims rest on dirty ones —
-    # MEASURED at 300 trials: IF STABLE seen 4 (was >= 5 under the Kleene register); 600 trials keep the teeth.
+    # MEASURED at 300 trials: CLASSICALLY TRUE seen 4 (was >= 5 under the Kleene register); 600 trials keep the teeth.
     checked, paradox_seen, stable_seen = oracle_check(trials=600)
     assert checked >= 150 and paradox_seen >= 10 and stable_seen >= 5, (checked, paradox_seen, stable_seen)
     print(f"  oracle: {checked} random universes checked against brute-force classical models "
           f"(lfp fixed; grounded cells absolute; PARADOX ⇒ no model, seen {paradox_seen}; "
-          f"EARNED/REFUTED [IF STABLE] hold in every model, IF STABLE seen {stable_seen})")
+          f"EARNED/REFUTED [CLASSICALLY TRUE] hold in every model, CLASSICALLY TRUE seen {stable_seen})")
     # the oracle has teeth: two sabotages it must catch
     g = globals()
     honest_judge, honest_analyse = g["judge_claim"], g["analyse"]
@@ -646,14 +646,14 @@ def _selftest():
     def open_as_stable(an, claim):
         r = honest_judge(an, claim)
         if r["disposition"] == "OPEN":
-            r["disposition"] = "EARNED IF STABLE"
+            r["disposition"] = "UNEARNED, CLASSICALLY TRUE"
         return r
 
     def all_paradox(spec):
         uu, ss, ll, kk = honest_analyse(spec)
         return uu, ss, ll, {c: (k if k == "GROUNDED" else "PARADOX") for c, k in kk.items()}
 
-    for label, key, bad in (("OPEN read as EARNED IF STABLE", "judge_claim", open_as_stable),
+    for label, key, bad in (("OPEN read as UNEARNED, CLASSICALLY TRUE", "judge_claim", open_as_stable),
                             ("every dirty cell PARADOX", "analyse", all_paradox)):
         g[key] = bad
         try:

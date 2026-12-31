@@ -16,7 +16,7 @@ THE CURATOR (2026-11-09): «Мы, люди, уже не будем писать 
      is written out — `decide(claim, earned=..., refuted=..., otherwise=..., if_stable=...)`, every branch and the
      path named — or reads the cautious default by name: `claim.earned()` is True only for EARNED.
   4. CONNECTIVES BY ZTL'S TABLES. `&`, `|`, `~`, `.implies()`, `.xor()` build the formula; the verdict is ztljudge's
-     (EARNED / ON CREDIT / OPEN / REFUTED / IF STABLE / E), computed by the kernel, not by this file.
+     (EARNED / ON CREDIT / OPEN / REFUTED / CLASSICALLY TRUE / E), computed by the kernel, not by this file.
 
 WHAT IS PROVED UNDER IT, AND WHAT IS NOT. Under the connectives: the kernel's theorems (ZTL agrees with classical
 logic on verified data — ClassicalAgreement.evalF_agrees; NoGift; ZReach). The layer's OWN rules — that `bool()`
@@ -145,7 +145,7 @@ class Claim:
 class Decision(str):
     """The outcome a decision returned (a str, so `== "approve"` works) AND the path that decided it:
     "ztl" — the judge's tables, each occurrence on its own (EARNED / REFUTED); "classical" — every completion of the
-    dirty facts, each one fact at all its occurrences (EARNED / REFUTED IF STABLE, taken by the author's word
+    dirty facts, each one fact at all its occurrences (EARNED / UNEARNED, CLASSICALLY FALSE, taken by the author's word
     `if_stable="classical"`); "check" — nothing settled it."""
     __slots__ = ("path", "disposition")
 
@@ -162,9 +162,9 @@ def decide(claim, *, earned, refuted, otherwise, if_stable):
     """THE BRANCHES, all required. Each of earned / refuted / otherwise is a value or a callable (it gets the verdict).
 
     TWO PATHS, NAMED (the curator, 2026-11-10: «если результат A и B EARNED, то атомарный оператор не нужен; а если
-    IF STABLE, то только классический путь»):
+    CLASSICALLY TRUE, то только классический путь»):
       EARNED / REFUTED            -> earned / refuted, path "ztl": ZTL's own tables settled it;
-      EARNED / REFUTED IF STABLE  -> ZTL did NOT settle it; only the classical path (every completion, each fact one
+      EARNED / UNEARNED, CLASSICALLY FALSE  -> ZTL did NOT settle it; only the classical path (every completion, each fact one
                                      fact at all its occurrences) does. `if_stable` says which way the author goes —
                                      "classical": earned / refuted, path "classical"; "check": otherwise, path "check".
                                      No default: the path is the author's word, not the layer's guess;
@@ -183,8 +183,8 @@ def decide(claim, *, earned, refuted, otherwise, if_stable):
         branch, path = earned, "ztl"
     elif d == "REFUTED":                                     # zpy: ok
         branch, path = refuted, "ztl"
-    elif d in ("EARNED IF STABLE", "REFUTED IF STABLE") and if_stable == "classical":     # zpy: ok
-        branch, path = (earned if d == "EARNED IF STABLE" else refuted), "classical"      # zpy: ok
+    elif d in ("UNEARNED, CLASSICALLY TRUE", "UNEARNED, CLASSICALLY FALSE") and if_stable == "classical":     # zpy: ok
+        branch, path = (earned if d == "UNEARNED, CLASSICALLY TRUE" else refuted), "classical"      # zpy: ok
     else:
         branch, path = otherwise, "check"
     out = branch(v) if callable(branch) else branch

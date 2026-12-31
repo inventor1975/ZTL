@@ -20,8 +20,8 @@ PROVED HERE:
    * The real CHSH value S = S'/(⟨Φ|Φ⟩·√2) has S² = 64/8 = 8 (`tsirelson`): S = 2√2 > 2. With P(win) = 1/2 + S/8,
      quantum wins with (2+√2)/4 ≈ 0.854.
    * Every one-sided correlator is 0: each side alone is a fair coin, so there is no signalling.
-3. The judge. With the answers as four dirty atoms, "win all four rounds" is REFUTED IF STABLE (`chsh_stable`) and
-   not REFUTED (`chsh_not_refuted`); "not all four" is EARNED IF STABLE. A played round is EARNED. So the envelope bound IS
+3. The judge. With the answers as four dirty atoms, "win all four rounds" is UNEARNED, CLASSICALLY FALSE (`chsh_stable`) and
+   not REFUTED (`chsh_not_refuted`); "not all four" is UNEARNED, CLASSICALLY TRUE. A played round is EARNED. So the envelope bound IS
    the judge's stability condition: each pre-written answer has one value in both rounds it plays in.
 
 WHAT THIS ADDS to `dilemmas/bell.py` (2026-10-02). Its B4 recorded a limit: "(PI ∧ OI ∧ MI) → CHSH ≤ 2" is only on credit,
@@ -185,10 +185,10 @@ def unverified : Nat → V := fun _ => Z
 
 theorem four : ∀ p q r t : Bool, (((!(p != r) && !(p != t)) && !(q != r)) && (q != t)) = false := by decide
 
-/-- REFUTED IF STABLE: false in every cleaning, i.e. each pre-written answer has one value in both rounds it plays in. -/
+/-- UNEARNED, CLASSICALLY FALSE: false in every cleaning, i.e. each pre-written answer has one value in both rounds it plays in. -/
 theorem chsh_stable : stableF unverified allFour := fun c _ => four (c 0) (c 1) (c 2) (c 3)
 
-/-- "Not all four": EARNED IF STABLE. This is the envelope bound as the judge's disposition. -/
+/-- "Not all four": UNEARNED, CLASSICALLY TRUE. This is the envelope bound as the judge's disposition. -/
 theorem chsh_bound_stable : stableT unverified (.neg allFour) := fun c h => by
   show (!clEval c allFour) = true
   rw [chsh_stable c h]; rfl
@@ -209,7 +209,7 @@ theorem round_earned : earned (.neg (.xor (.atom 0) (.atom 3))) played := forced
 
 /-- **THE THEOREM.** Envelopes win at most 3/4: every strategy wins 1 or 3 rounds, and mixtures win ≤ 3/4. The singlet with
 the CHSH settings has S² = 8, so S = 2√2 > 2, and it wins with (2+√2)/4 without signalling. The judge reads the envelope
-bound as stability: "all four" is REFUTED IF STABLE, not REFUTED, and a played round is EARNED. -/
+bound as stability: "all four" is UNEARNED, CLASSICALLY FALSE, not REFUTED, and a played round is EARNED. -/
 theorem chsh_verdict :
     (∀ p q r t : Bool, wins ⟨p, q, r, t⟩ ≤ 3) ∧ (∀ m : List (Nat × Strat), score m ≤ 3 * weight m) ∧
     S' = 8 ∧ S' * S' = 8 * (corr Id Id * corr Id Id * 2) ∧

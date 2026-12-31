@@ -93,8 +93,8 @@ def sec2_godel_cohen():
     print(f"   'ZFC decides neither' under the laws: {r_dec['verdict']} {r_dec['disposition']}, "
           f"checks {sorted(r_dec.get('unverified', []))}")
     tell("C2a", r_ch["disposition"] == "OPEN" and "u" in r_ch.get("unverified", []), f"CH -> {r_ch['disposition']}")
-    tell("C2b", r_bi["disposition"] == "EARNED IF STABLE", f"CH | ~CH -> {r_bi['disposition']}")
-    tell("C2c", r_ind["disposition"] == "EARNED IF STABLE", f"independence law -> {r_ind['disposition']}")
+    tell("C2b", r_bi["disposition"] == "UNEARNED, CLASSICALLY TRUE", f"CH | ~CH -> {r_bi['disposition']}")
+    tell("C2c", r_ind["disposition"] == "UNEARNED, CLASSICALLY TRUE", f"independence law -> {r_ind['disposition']}")
     tell("C2d", r_dec["disposition"] == "OPEN" and "con" in r_dec.get("unverified", []),
          f"decides neither -> {r_dec['disposition']} {sorted(r_dec.get('unverified', []))}")
     # AFTER THE PREDICTION (the C2d miss, read 16.12 21:55): the judge said ON CREDIT, not OPEN — the value is T now,

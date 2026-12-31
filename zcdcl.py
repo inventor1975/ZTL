@@ -2,7 +2,7 @@
 """zcdcl — OUR conflict-driven SAT solver, which writes its own refutation certificate (2026-11-30).
 
 WHY (the curator, 2026-11-30: «а вот тут мы же свой писали? Может можно в нашем доделать… Не хочется сторонне
-зависеть»). The judge's IF STABLE asks a classical question — is the claim T (F) in every completion of its dirty
+зависеть»). The judge's CLASSICALLY TRUE asks a classical question — is the claim T (F) in every completion of its dirty
 atoms, i.e. has its negation (the claim) no model. `zreach` answers it exactly by the claim's TREE, so its cost grows
 with the atoms that meet at one node, and past that it refuses. A conflict-driven search does not walk the tree: it
 assigns, propagates, and on a conflict LEARNS a clause that forbids the combination, jumping back past the decisions

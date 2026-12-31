@@ -1,5 +1,5 @@
 import ZTL
-/-! # ZRead — the dirty reading: EARNED / REFUTED / IF STABLE from ZTL alone. Zero axioms.
+/-! # ZRead — the dirty reading: EARNED / REFUTED / UNEARNED from ZTL alone. Zero axioms.
 
 Pure branch (curator 2026-11-22: "only ZTL, from the tables"). 
 
@@ -12,8 +12,11 @@ needs no third value: "both reachable" is the pair (true, true)).
 Dispositions, in the curator's words (2026-11-22):
   * EARNED   — T under every reading of every occurrence: forced.      `earnedR v φ`  ⇔ (rd v φ).2 = false
   * REFUTED  — F under every reading of every occurrence: forced.      `refutedR v φ` ⇔ (rd v φ).1 = false
-  * IF STABLE — classically true (false) — one value per atom, every completion — but not forced:
+  * UNEARNED, CLASSICALLY TRUE (FALSE) — true (false) in classical logic — one value per atom, every completion — but not forced:
                `stableT v φ` / `stableF v φ` over `Frame.beval`-style completions, below.
+Names (2026-12-31, the curator): until then the two were called EARNED IF STABLE and REFUTED IF STABLE, and readers took
+them for earned. Only the name changed; the definitions below did not. `stableT` / `stableF` say CLASSICALLY TRUE / FALSE;
+the judge adds UNEARNED when the value is not forced. Older papers and records keep the old names.
 The lines from `ok` to `over_grant` are moved verbatim from ZDirty.lean (2026-10-28), where they were
 proved first. -/
 
@@ -180,7 +183,7 @@ theorem earnedR_open {v w : Nat → V} {φ : Fm} (hr : refinesR v w) (h : earned
 theorem refutedR_open {v w : Nat → V} {φ : Fm} (hr : refinesR v w) (h : refutedR v φ) : refutedR w φ :=
   sub2_false1 _ _ (rd_mono hr φ) h
 
-/-! ## IF STABLE: one value per atom (a completion) — classical truth over every cleaning -/
+/-! ## CLASSICALLY TRUE / FALSE: one value per atom (a completion) — classical truth over every cleaning -/
 
 /-- classical evaluation under one value per atom -/
 def clEval (c : Nat → Bool) : Fm → Bool
@@ -197,9 +200,9 @@ def clEval (c : Nat → Bool) : Fm → Bool
 /-- `c` cleans `v`: a checked atom keeps its value, a dirty one gets either. -/
 def cleans (v : Nat → V) (c : Nat → Bool) : Prop := ∀ n, (subs (v n)).contains (c n) = true
 
-/-- classically true in every cleaning (the judge's EARNED IF STABLE, when not EARNED) -/
+/-- classically true in every cleaning (the judge's UNEARNED, CLASSICALLY TRUE, when not EARNED) -/
 def stableT (v : Nat → V) (φ : Fm) : Prop := ∀ c, cleans v c → clEval c φ = true
-/-- classically false in every cleaning (REFUTED IF STABLE, when not REFUTED) -/
+/-- classically false in every cleaning (UNEARNED, CLASSICALLY FALSE, when not REFUTED) -/
 def stableF (v : Nat → V) (φ : Fm) : Prop := ∀ c, cleans v c → clEval c φ = false
 
 theorem ok_atom (x : V) (b : Bool) (h : (subs x).contains b = true) :
@@ -234,7 +237,7 @@ theorem cleaning_is_reading {v : Nat → V} {c : Nat → Bool} (hc : cleans v c)
   | .xor φ ψ => ok_comb (fun a b => a != b) _ _ _ _ (cleaning_is_reading hc φ) (cleaning_is_reading hc ψ)
   | .xnor φ ψ => ok_comb (fun a b => a == b) _ _ _ _ (cleaning_is_reading hc φ) (cleaning_is_reading hc ψ)
 
-/-- EARNED ⇒ EARNED IF STABLE: forced truth is classical truth in every cleaning. -/
+/-- EARNED ⇒ CLASSICALLY TRUE: forced truth is classical truth in every cleaning. -/
 theorem earnedR_stable {v : Nat → V} {φ : Fm} (h : earnedR v φ) : stableT v φ := by
   intro c hc
   have k := cleaning_is_reading hc φ
@@ -242,7 +245,7 @@ theorem earnedR_stable {v : Nat → V} {φ : Fm} (h : earnedR v φ) : stableT v 
   | true => intro _; rfl
   | false => intro k; change (rd v φ).2 = true at k; rw [h] at k; exact Bool.noConfusion k
 
-/-- REFUTED ⇒ REFUTED IF STABLE. -/
+/-- REFUTED ⇒ CLASSICALLY FALSE. -/
 theorem refutedR_stable {v : Nat → V} {φ : Fm} (h : refutedR v φ) : stableF v φ := by
   intro c hc
   have k := cleaning_is_reading hc φ

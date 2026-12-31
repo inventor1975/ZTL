@@ -190,7 +190,7 @@
    "id": "qz-ks",
    "layer": "QZ",
    "title": "Kochen–Specker, read by the kernel",
-   "says": "the 18-vector set of Cabello, Estebaranz and García-Alcaine has no 0/1 colouring (proved, not assumed); with every atom dirty, the kernel's verdict REFUTED IF STABLE holds (refuted if each atom is read the same way at every occurrence) while its strict REFUTED does not (when each occurrence may be read on its own, nothing is refuted).",
+   "says": "the 18-vector set of Cabello, Estebaranz and García-Alcaine has no 0/1 colouring (proved, not assumed); with every atom dirty, the kernel's verdict UNEARNED, CLASSICALLY FALSE holds (refuted if each atom is read the same way at every occurrence) while its strict REFUTED does not (when each occurrence may be read on its own, nothing is refuted).",
    "lean": [
     {
      "repo": "ZTL",

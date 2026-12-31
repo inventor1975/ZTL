@@ -9,7 +9,7 @@ THE POINT OF THE LAYING.  "Must a way out have a principle" is several questions
 (in one language, or in some language), about a last way out, and about what "counts" is agreed to mean.  The judge does not say
 which reading is the right one; it says what each reading rests on.
 
-EARNED IF STABLE here and in the stands that import this one means TRUE IN CLASSICAL LOGIC, where each statement has one value
+UNEARNED, CLASSICALLY TRUE here and in the stands that import this one means TRUE IN CLASSICAL LOGIC, where each statement has one value
 at all its occurrences.  In ZTL a dirty statement is read anew at each occurrence, and the claim is not earned.
 
 WHAT THIS IS NOT.  Not a proof of the facts it cites (they are VR theorems, named as grounds) and not a new position.
@@ -85,19 +85,19 @@ def main():
         MISSES.append(f"S2b: {codes}")
     print("S3. EACH THING IN THE BOX, ONE READABLE LANGUAGE")
     listed = no("l", "a numbered list passes through all our ordinals", "VR.Ordinal.ord_not_enumerable")
-    check("S3a", "the law itself", [dirty("d", D), listed], "((d -> l) & ~l) -> ~d", "EARNED IF STABLE")
+    check("S3a", "the law itself", [dirty("d", D), listed], "((d -> l) & ~l) -> ~d", "UNEARNED, CLASSICALLY TRUE")
     check("S3b", "after the theorem", [D_NO], "d", "REFUTED")
     print("S4. EACH THING IN THE BOX, SOME LANGUAGE — as first laid; the mark 'no check possible' is a FAULT OF THE LAYING, see S8")
     w = dirty("w", W, uncheckable=True)
     check("S4a", "no proof, and a counterexample cannot be shown", [w], "w", "OPEN",
           lambda j: "UNREDEEMABLE" in str(j.get("credit")))
-    check("S4b", "'either so or not so'", [w], "w | ~w", "EARNED IF STABLE")
+    check("S4b", "'either so or not so'", [w], "w | ~w", "UNEARNED, CLASSICALLY TRUE")
     print("S5. THE LAST WAY OUT")
     check("S5", "one more step is always there", [LAST_NO], "last", "REFUTED")
     print("S6. WHAT 'COUNTS' MEANS")
     p = "the principle of this way out is presented"
     counts = {"name": "counts", "means": "this way out counts (agreed: = presented)", "status": "defined", "ground": "pr"}
-    check("S6a", "agreed: to count is to be presented; not presented yet", [dirty("pr", p), counts], "counts -> pr", "EARNED IF STABLE")
+    check("S6a", "agreed: to count is to be presented; not presented yet", [dirty("pr", p), counts], "counts -> pr", "UNEARNED, CLASSICALLY TRUE")
     check("S6a'", "the same, presented", [yes("pr", p, "the-rule"), counts], "counts -> pr", "EARNED")
     check("S6b", "'counts' on its own, as in ZFC", [dirty("pr", p), dirty("counts", "this way out exists")], "counts -> pr", "OPEN")
     print("S7. THE PACKAGE")
@@ -111,7 +111,7 @@ def main():
     w2 = dirty("w2", "one numbered language names each thing; which texts are good is not recognisable")
     em = "the excluded middle and choice hold"
     claim = "((em & w2) -> l) -> ~w2"
-    check("S8b", "em taken, as in ZFC", [yes("em", em, "zfc"), w2, listed], claim, "EARNED IF STABLE")
+    check("S8b", "em taken, as in ZFC", [yes("em", em, "zfc"), w2, listed], claim, "UNEARNED, CLASSICALLY TRUE")
     check("S8c", "em not taken, as in VR", [dirty("em", em), w2, listed], claim, "OPEN",
           lambda j: "em" in j.get("unverified", []))
     print("-" * 72)

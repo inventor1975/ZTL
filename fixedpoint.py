@@ -11,7 +11,7 @@ Two registers, both ZTL:
   * STABLE (the grounding step, Lean ZGround): an OWN sentence not yet determined is in the solver's phase N
     ("not yet computed", never a truth value); it becomes T (F) when its definition is T (F) — by ZTL's
     tables, a FOREIGN input read as the mark Z — under EVERY classical value of the still-undetermined own
-    sentences (one value per sentence: IF STABLE). No strong Kleene table, no ¬Z = Z.
+    sentences (one value per sentence: CLASSICALLY TRUE). No strong Kleene table, no ¬Z = Z.
 
 Hypotheses (checked by enumeration, MEASURED; H3 proved in Lean ZGround.evalS_mono / kt_fixed):
   H1. The greedy register is non-monotone in the information order (Z ⊑ T, Z ⊑ F);

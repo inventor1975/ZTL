@@ -14,7 +14,7 @@ become determined?" — is ZTL's own rule (curator, 2026-11-22), not a borrowed 
   * an OWN name (a sentence of the system) not yet determined is in the solver's phase `Ph.n` ("not yet
     computed", SPEC §N: present only under self-reference, never a truth value). It is ours: one value at all
     its occurrences. A name becomes determined T (F) when its definition is T (F) under EVERY classical value
-    of the still-undetermined names (`comps`: every completion) — the stable test, the judge's IF STABLE;
+    of the still-undetermined names (`comps`: every completion) — the stable test, the judge's CLASSICALLY TRUE / FALSE;
   * a FOREIGN input (an atom outside the system) is never determined by the system; the step reads it the
     same way — classically, one value per atom (curator 2026-11-22: "first classics; if classics gives no
     answer, then Z and ZTL's verdicts"). ZTL's tables give the VERDICT, not the grounding.

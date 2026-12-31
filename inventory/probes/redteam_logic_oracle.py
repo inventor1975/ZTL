@@ -165,16 +165,16 @@ def stable(phi, marking):
 
 
 def disposition(verdict, grade_, unverified, absent, every_read, stable_):
-    """ztljudge.judge's docstring, read literally (IF STABLE by completions since 2026-10-29, evening).
+    """ztljudge.judge's docstring, read literally (CLASSICALLY TRUE by completions since 2026-10-29, evening).
     `every_read`: the set `reads` gives; `stable_`: the set `stable` gives."""
     if every_read == {1}:
         return "EARNED"
     if every_read == {0}:
         return "REFUTED"
     if stable_ == {1}:
-        return "EARNED IF STABLE"
+        return "UNEARNED, CLASSICALLY TRUE"
     if stable_ == {0}:
-        return "REFUTED IF STABLE"
+        return "UNEARNED, CLASSICALLY FALSE"
     if verdict == T:
         return "ON CREDIT"
     if absent and not unverified:

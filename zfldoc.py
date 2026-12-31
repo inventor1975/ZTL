@@ -754,7 +754,7 @@ DISP_HELP = {
                "out to be",
                "истинно при каждом прочтении каждого вхождения грязных значений: решено, чем бы они ни "
                "оказались"),
-    "EARNED IF STABLE": ("not settled read by read, but true after every verification of the dirty values, to "
+    "UNEARNED, CLASSICALLY TRUE": ("not settled read by read, but true after every verification of the dirty values, to "
                          "either answer — provided each keeps one value until then; the judge names which",
                          "по прочтениям не решено, но истинно после любой проверки грязных значений, с любым "
                          "ответом, — если каждое держит одно значение до тех пор; судья называет какие"),
@@ -768,8 +768,8 @@ DISP_HELP = {
                    "не установлено, и ничего проверенного не говорит, как стоят проверки: слишком много повторных "
                    "грязных значений сходится в одном месте для точного прохода, а собственный поисковик судьи "
                    "в своём пределе не нашёл свидетельства ни туда, ни сюда; значение как написано всё равно дано"),
-    "REFUTED IF STABLE": ("the mirror of EARNED IF STABLE: false after every verification",
-                          "зеркало EARNED IF STABLE: ложно после любой проверки"),
+    "UNEARNED, CLASSICALLY FALSE": ("the mirror of UNEARNED, CLASSICALLY TRUE: false after every verification",
+                          "зеркало UNEARNED, CLASSICALLY TRUE: ложно после любой проверки"),
     "REFUTED": ("false under every reading of every occurrence: settled whatever the dirty values turn out to be",
                 "ложно при каждом прочтении каждого вхождения: решено, чем бы ни оказались грязные значения"),
     "E": ("unjudgeable: the claim rests on a name with no subject (an absent row, or an interval written backwards); "
@@ -829,6 +829,10 @@ REPORT_HELP = {
                      "as marked (no answers are given past the cap on their number)",
                      "строки, которые выбирают, а не проверяют, и ответ при каждом выборе, остальные строки — как "
                      "помечены (при слишком большом числе таких строк ответы не даются)"),
+    "judge.stipulation": ("the claim rests on names defined through one another, and only a stipulation settles them: the "
+                          "answer under each stipulation (at most 8 are listed)",
+                          "утверждение держится на именах, определённых друг через друга, и решить может только "
+                          "соглашение: ответ при каждом соглашении (перечисляется не больше 8)"),
     "judge.search_not_proof": ("rows marked verified on a search that found nothing: read as dirty, since a "
                                "search proves no 'none'",
                                "строки, помеченные проверенными по поиску, который ничего не нашёл: читаются как "
@@ -876,6 +880,12 @@ REPORT_HELP = {
                       "открытые сравнения с общими величинами, прочитанные вместе: расклады, невозможные ни при каком "
                       "значении в ящике, каждый вычеркнут проверенным сертификатом (строки и множители), оставшиеся "
                       "расклады и границы, на которых стоит вердикт"),
+    "numeric.joint_witnesses": ("too many shared comparisons to walk one by one, and the search found a point of the box "
+                                "where the claim is true and a point where it is false: both points, so the claim "
+                                "really can turn either way",
+                                "общих сравнений слишком много, чтобы пройти их по одному, и поиск нашёл в ящике точку, "
+                                "где утверждение верно, и точку, где неверно: обе точки, то есть утверждение и правда "
+                                "может повернуться в обе стороны"),
     "numeric.joint_note": ("said when every way of the shared comparisons is struck out: the box itself is "
                            "contradictory, and nothing is concluded from it",
                            "говорится, когда вычеркнуты все расклады общих сравнений: противоречив сам ящик, и из него "
@@ -918,9 +928,9 @@ REPORT_HELP = {
 }
 
 REPORT_ORDER = ["judge", "judge.why", "judge.classical_safe", "judge.credit", "judge.unredeemable",
-                "judge.search_not_proof", "judge.chance", "judge.choice", "what_to_check", "check_plan", "passport", "passport_rows",
+                "judge.search_not_proof", "judge.chance", "judge.choice", "judge.stipulation", "what_to_check", "check_plan", "passport", "passport_rows",
                 "numeric", "numeric.verdict", "numeric.grade", "numeric.unverified", "numeric.comparisons",
-                "numeric.polarity", "numeric.missing", "numeric.roots_left", "numeric.joint", "numeric.joint_note", "numeric.implicit",
+                "numeric.polarity", "numeric.missing", "numeric.roots_left", "numeric.joint", "numeric.joint_witnesses", "numeric.joint_note", "numeric.implicit",
                 "numeric.system", "bounds", "epoch", "ledger", "receipt", "on_stipulation", "demoted_grounds", "sets", "degree"]
 
 

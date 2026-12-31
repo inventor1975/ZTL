@@ -106,7 +106,9 @@ def probe_leaves(e, names, idx, boxes, a, b, tag):
                      f"(ivX (BoxOf A A {P}) E), (ivX (BoxOf B B {P}) E))\n")
     # the leaves in PARALLEL lean processes, in order (2026-11-09 MEASURED: the pump's 40 leaves in one process,
     # ~4 s each in the interpreter, were 164 s — run_all's long pole); the readings are the same, only split
-    k = max(1, min(len(evals), 8, (os.cpu_count() or 2) // 2))
+    # ZTL_JOBS caps this inner pool too: under run_all it multiplies the bridge's own (MEASURED 2026-12-31: 3 cases x 8 =
+    # 24 `lean` at once passed a 3 GB cap and stopped the suite twice). Default unchanged.
+    k = max(1, min(len(evals), 8, int(os.environ.get("ZTL_JOBS", "8")), (os.cpu_count() or 2) // 2))
     chunks = [evals[i::k] for i in range(k)]
     from concurrent.futures import ThreadPoolExecutor
     with ThreadPoolExecutor(max_workers=k) as pool:

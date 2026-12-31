@@ -69,7 +69,7 @@ def disposition_of(cur, refset, lazy=None, comp=None):
     """`lazy`: the strong Kleene value now (each occurrence read on its own); `comp`: the values over every
     completion of the open grounds (each read the same at all its occurrences). Both None on a claim where every
     dirty ground occurs once: there strong Kleene is exact, so Kleene T is (T, {T}), Kleene F is (F, {F}), and no
-    claim is settled by its completions alone (2026-10-29, IF STABLE by completions)."""
+    claim is settled by its completions alone (2026-10-29, CLASSICALLY TRUE by completions)."""
     if lazy is None:
         if cur == T and refset == frozenset((T,)):
             return "EARNED"
@@ -81,9 +81,9 @@ def disposition_of(cur, refset, lazy=None, comp=None):
     if lazy == F:
         return "REFUTED"
     if comp == frozenset((T,)):
-        return "EARNED IF STABLE"
+        return "UNEARNED, CLASSICALLY TRUE"
     if comp == frozenset((F,)):
-        return "REFUTED IF STABLE"
+        return "UNEARNED, CLASSICALLY FALSE"
     return "ON CREDIT" if cur == T else "OPEN"
 
 

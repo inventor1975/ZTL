@@ -13,7 +13,7 @@ MEASURED 2026-12-24 (prediction frozen first; 13 lines, 11 hold, 2 half-misses):
   A   rational at every node, four separate premises all granted: `t1` EARNED, "node 2 is reached" REFUTED.
   A'  any ONE of the four left dirty: `t1` OPEN (4 of 4).
   B   rational as a property of the player (one name for nodes 1 and 3, one for 2 and 4), both dirty:
-      "node 2 is reached -> the premise is false" is EARNED IF STABLE - true classically, not earned.
+      "node 2 is reached -> the premise is false" is UNEARNED, CLASSICALLY TRUE - true classically, not earned.
   C   at node 2, B's own ledger (rB granted, rA refuted by what B has just seen): `t2`, the induction's own step,
       is OPEN; it rests on w3 alone (X: w3 granted -> t2 EARNED, w3 refused -> ~t2 EARNED, w2 and w4 still dirty).
       HALF-MISS (L4): I predicted the "why" line would name w3; it lists every dirty name present (w2, w3, w4).

@@ -101,10 +101,11 @@ and **The Gettier Case File** — knowledge as an earned verdict
 [10.5281/zenodo.21877469](https://doi.org/10.5281/zenodo.21877469)).
 
 The specification and all design decisions are in `SPEC.md`; the
-preprint is `publications/ztl/ZTL-draft_2.1.7.md` (every publication has its
+preprint is `publications/ztl/ZTL-draft_2.1.8.md` (every publication has its
 folder under [`publications/`](publications/README.md)) —
-**published on Zenodo, latest v2.1.7
-([10.5281/zenodo.24729956](https://doi.org/10.5281/zenodo.24729956);
+**published on Zenodo, latest v2.1.8
+([10.5281/zenodo.25849371](https://doi.org/10.5281/zenodo.25849371);
+v2.1.7 [10.5281/zenodo.24729956](https://doi.org/10.5281/zenodo.24729956);
 v2.1.6 [10.5281/zenodo.23776523](https://doi.org/10.5281/zenodo.23776523);
 v2.1.5 [10.5281/zenodo.23740723](https://doi.org/10.5281/zenodo.23740723);
 v2.1.4 [10.5281/zenodo.23737470](https://doi.org/10.5281/zenodo.23737470);

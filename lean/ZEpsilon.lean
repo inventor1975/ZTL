@@ -18,7 +18,7 @@
   * `eps_which_open` — what the ε-term is, beyond what P fixes, is not earned: for X = [0, 1] and P true of both, "ε is
     0" holds at one admissible pick and fails at the other.
   * `eps_needs_stable` — two uses of one ε-term denote the same element only if the pick is read stably (the judge's
-    IF STABLE): read independently, two admissible picks can differ.
+    CLASSICALLY TRUE): read independently, two admissible picks can differ.
   NOT here: the epsilon theorems themselves (a proof-theoretic result about derivations); this file proves their
   semantic shadow on a finite domain — an ε-statement earned for every admissible pick says no more than an ε-free one.
 -/

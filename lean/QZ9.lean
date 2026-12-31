@@ -20,7 +20,7 @@ algebra of projections of QZ7, with one more law - multiplication is associative
   `comm_Splits`  a list of questions that commute with s and with one another: s splits along the whole list
                  (QZ4.Splits - the premise of QZ4's `stable_sound_under`)
   `meet_of_comm` for commuting projections the lattice's meet IS the product
-  `stable_sound_commuting`, `stableF_sound_commuting`   hence the kernel's IF STABLE verdicts are sound where the
+  `stable_sound_commuting`, `stableF_sound_commuting`   hence the kernel's CLASSICALLY TRUE / FALSE verdicts are sound where the
                  dirty questions of the claim commute with what is known and with one another
 
 So "the questions can be asked together" (they commute - one context, one measurement) and "the stable verdict is
@@ -181,7 +181,7 @@ theorem comm_Splits (hA : Assoc R) (E : Rep R L) (hcl : Closed E) :
 
 open V in
 /-- LAYER 2 FROM COMMUTATION: where the dirty questions of the claim commute with what is known and with one
-another, a verdict "EARNED IF STABLE" of the kernel is true in the lattice (QZ4.stable_sound_on with its splitting
+another, a verdict "UNEARNED, CLASSICALLY TRUE" of the kernel is true in the lattice (QZ4.stable_sound_on with its splitting
 premise discharged) -/
 theorem stable_sound_commuting (hA : Assoc R) (E : Rep R L) (hcl : Closed E) (s : α) (v : Nat → V) (val : Nat → α)
     (zs : List Nat) (φ : Fm) (ag : AgreesOn L s v val φ) (hz : QZ4.DirtyIn v zs φ)
@@ -190,7 +190,7 @@ theorem stable_sound_commuting (hA : Assoc R) (E : Rep R L) (hcl : Closed E) (s 
   QZ4.stable_sound_on L s v val zs φ ag hz (comm_Splits hA E hcl (zs.map val) s hc hp) st
 
 open V in
-/-- …and "REFUTED IF STABLE" is false in the lattice there -/
+/-- …and "UNEARNED, CLASSICALLY FALSE" is false in the lattice there -/
 theorem stableF_sound_commuting (hA : Assoc R) (E : Rep R L) (hcl : Closed E) (s : α) (v : Nat → V) (val : Nat → α)
     (zs : List Nat) (φ : Fm) (ag : AgreesOn L s v val φ) (hz : QZ4.DirtyIn v zs φ)
     (hc : CommAll E (E.e s) (zs.map val)) (hp : Pairwise E (zs.map val)) (st : stableF v φ) :

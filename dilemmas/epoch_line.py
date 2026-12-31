@@ -75,18 +75,18 @@ def sec1_moore_needs_no_event():
     verdicts = {judge(formula, dict(zip(["p", "bp"], c)))["disposition"]
                 for c in product(VALUES, repeat=2)}
     print(f"   the assertion, over all 9 markings: {sorted(verdicts)}")
-    # REFUTED where p and bp are settled; REFUTED IF STABLE where one is open (since 2026-10-29): refuted on the
+    # REFUTED where p and bp are settled; UNEARNED, CLASSICALLY FALSE where one is open (since 2026-10-29): refuted on the
     # condition that each open term is read ONCE — one moment, one index.
-    assert verdicts == {"REFUTED", "REFUTED IF STABLE"}
+    assert verdicts == {"REFUTED", "UNEARNED, CLASSICALLY FALSE"}
     # a defect that is present at EVERY marking cannot require reaching one
     still = judge(formula, {"p": Z, "bp": Z})
     print(f"   at the wholly dirty marking, before anything happens: "
           f"{still['disposition']} on {still['if_stable']}")
-    assert still["disposition"] == "REFUTED IF STABLE" and still["if_stable"] == ["bp", "p"]
+    assert still["disposition"] == "UNEARNED, CLASSICALLY FALSE" and still["if_stable"] == ["bp", "p"]
     print("   Refuted with nothing verified and nothing expired — the defect")
     print("   is already there in the starting position. That is a")
     print("   constraint inside ONE marking, and no notion of time is doing")
-    print("   any work. The condition the judge names (IF STABLE: each open")
+    print("   any work. The condition the judge names (CLASSICALLY TRUE: each open")
     print("   term read once) IS that coincidence: the same belief at the same")
     print("   index. The docket's own §5 says the same thing in its own")
     print("   words when it locates Moore in the coincidence of two indices;")

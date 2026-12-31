@@ -30,7 +30,7 @@ For EVERY ordered field of the kernel (`ZNet.OF`) with an inverse and a zero tes
 rA and must know whether rA = 0); `fine_full_Q` instantiates it on the kernel's rationals (`QOF.qOF`, `QZ13.qInv`), so
 the hypotheses are met. NOT CLAIMED: novelty — the theorem
 is Fine's (1982: Phys. Rev. Lett. 48, 291; J. Math. Phys. 23, 1306); the gluing along the chord is not claimed as new
-(the literature was not surveyed). What is ours: the reading (a mixture of STABLE readings = ZTL's "if stable"), the
+(the literature was not surveyed). What is ours: the reading (a mixture of STABLE readings = ZTL's "classically true"), the
 integer certificates of the elimination, and the proof on the empty axiom list.
 -/
 

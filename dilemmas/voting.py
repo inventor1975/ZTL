@@ -9,7 +9,7 @@ The prediction was frozen and committed BEFORE this file: dilemmas/voting.PREDIC
 THE SKELETON, IN WORDS. Three judges on p, q and p & q: TT, TF, FT. The majority says p, says q, denies p & q.
   Condorcet: the majority has a > b, b > c, c > a. One shape: k sentences that cannot all hold, and every voter
   rejects one of them. "The majority said p" is proved by the ballots; "p" is not.
-  REFUTED IF STABLE below is the classical verdict; what becomes of it when the words are dirty is V1++.
+  UNEARNED, CLASSICALLY FALSE below is the classical verdict; what becomes of it when the words are dirty is V1++.
 
 WHAT THIS IS NOT. Not new mathematics (List-Pettit 2002, Dietrich-List 2007, Dokow-Holzman 2010, Abramsky-Hardy 2012).
 The quantum half (V4) is QZ/calib/voting_qz.py; the theorems for any number of voters (V5) are lean/ZQuota.lean.
@@ -72,7 +72,7 @@ def sec1_court():
     trusts = ["(mp -> p)", "(mq -> q)", "(mn -> ~(p & q))"]
     d = disposition(COURT, " & ".join(trusts))
     print(f"   'the majority is right each time': {d}")
-    tell("V1b", d == "REFUTED IF STABLE", d)
+    tell("V1b", d == "UNEARNED, CLASSICALLY FALSE", d)
     two = [disposition(COURT, " & ".join(t for i, t in enumerate(trusts) if i != k)) for k in range(3)]
     print(f"   any two of the three trusts: {two}")
     tell("V1c", two == ["OPEN"] * 3, str(two))
@@ -119,7 +119,7 @@ def sec1b_grounds():
 
 def sec1c_dirty():
     """Added on the curator's correction of 2026-12-22, 16:45: Z is a DIRTY parameter (not ours, it may change between
-    two reads), not "one value we have not looked at". Not predicted. REFUTED IF STABLE above is the CLASSICAL verdict:
+    two reads), not "one value we have not looked at". Not predicted. UNEARNED, CLASSICALLY FALSE above is the CLASSICAL verdict:
     it takes "contract" to mean one thing where it is voted on and where the law is applied. Here that is measured."""
     print("-" * 72)
     print("V1++. ONE WORD READ TWICE — the vote says it, the law uses it")
@@ -150,7 +150,7 @@ def sec2_cycle():
     trusts = ["(mx -> x)", "(my -> y)", "(mz -> z)"]
     d = disposition(CYCLE, " & ".join(trusts + [ORDER]))
     print(f"   three trusts and an order: {d}")
-    tell("V2a", d == "REFUTED IF STABLE", d)
+    tell("V2a", d == "UNEARNED, CLASSICALLY FALSE", d)
     two = [disposition(CYCLE, " & ".join([t for i, t in enumerate(trusts) if i != k] + [ORDER])) for k in range(3)]
     print(f"   any two trusts and an order: {two}")
     tell("V2b", two == ["OPEN"] * 3, str(two))

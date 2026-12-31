@@ -663,7 +663,7 @@ _ZFL_HERE = os.path.dirname(os.path.abspath(__file__))
 # into ztlcore/. Never the PARENT of this folder (the shadow trap: on the server it holds old kernel modules).
 sys.path.insert(0, os.path.join(_ZFL_HERE, 'ztlcore') if os.path.isdir(os.path.join(_ZFL_HERE, 'ztlcore')) else _ZFL_HERE)
 
-from ztljudge import judge, formalize                            # noqa: E402
+from ztljudge import judge, formalize, side                            # noqa: E402
 from znumjudge import parse_quantities, judge_sheet_claim        # noqa: E402
 from znumjudge import extract_comparisons                       # noqa: E402
 from znumsolve import solve_claim                                # noqa: E402
@@ -1087,15 +1087,15 @@ def validate(doc):
     # целом и 1000 работает»). The count above is now only the TRIGGER: past it, the formula the judge will actually
     # read (the claim with its definitions written out, `inline_definitions`) and every defined ground are measured
     # by `zreach.width` — the most repeated atoms open at ONE node, where the exact guarantee branches. Within
-    # MAX_SHARED the judge decides IF STABLE through `zreach` (ztljudge._stable) and the grade through it too
+    # MAX_SHARED the judge decides CLASSICALLY TRUE through `zreach` (ztljudge._stable) and the grade through it too
     # (zverify._reach_exact). MEASURED 2026-11-30, every atom dirty: 100 conjuncts (x -> x) — width 1, refused here
     # before; "xor of all <-> xor of all" — width n, still refused. Where the form cannot be read (comparisons, a
     # cyclic definition, a parse failure) the old count refusal stands: conservative, never wider than before.
     # PAST THE FORM, THE JUDGE SEARCHES (2026-11-30, the curator: «пускай через zfl шире формы»). No refusal on
-    # repeated atoms any more: within MAX_SHARED atoms meeting at one node the judge decides IF STABLE exactly by
+    # repeated atoms any more: within MAX_SHARED atoms meeting at one node the judge decides CLASSICALLY TRUE exactly by
     # zreach; past it, by our solver zcdcl with checked evidence (a completion re-evaluated, an LRAT certificate
     # checked by zlrat), limited to ZFL_SEARCH_CONFLICTS conflicts per question; what it does not settle within
-    # that is UNSEARCHED, never OPEN. MEASURED the same day: Peres's 33 rays (width 25) REFUTED IF STABLE in 0.02 s;
+    # that is UNSEARCHED, never OPEN. MEASURED the same day: Peres's 33 rays (width 25) UNEARNED, CLASSICALLY FALSE in 0.02 s;
     # PHP(8,7) needs <= 2000 conflicts (0.5 s); a parity "xor of 14 <-> xor of 14" needs 20000 (6.6 s) and stays
     # UNSEARCHED here — parity is hard for resolution.
     if len(_used) > MAX_DISTINCT_ATOMS:
@@ -2608,15 +2608,15 @@ def inline_definitions(claim, rows, max_len=20000):
 
     WHY (2026-11-24, measured). Handing the judge a defined row as the passport's VALUE identifies the occurrences of
     the dirty atoms inside it: the stable step reads each name once. So `safe := ~ok | ok` with `ok` dirty came
-    back EARNED "grounded outright", while the same formula as the claim is EARNED IF STABLE; `ok & ~ok` came back
-    REFUTED for REFUTED IF STABLE, and `~~ok` OPEN for ON CREDIT. An identification ZTL requires to be earned was
+    back EARNED "grounded outright", while the same formula as the claim is UNEARNED, CLASSICALLY TRUE; `ok & ~ok` came back
+    REFUTED for UNEARNED, CLASSICALLY FALSE, and `~~ok` OPEN for ON CREDIT. An identification ZTL requires to be earned was
     made by the document layer. Written out, each occurrence is read on its own and the judge decides.
 
     Only where it is faithful: an acyclic chain of definitions (a self-referential system is the passport's own
     business — the stable step is the point there), no `Tr(...)` in a reached ground (the claim language has no Tr:
     it reads Z as F at each occurrence, so it is per-occurrence already), no comparison/numeric or integral row.
     Measured on 11,448 ZFL documents on 2026-11-24: 1 verdict changed - the book's chapter 02, the three laws over
-    a dirty atom (identity & excluded_middle & noncontradiction), EARNED -> EARNED IF STABLE, which is what the
+    a dirty atom (identity & excluded_middle & noncontradiction), EARNED -> UNEARNED, CLASSICALLY TRUE, which is what the
     same formulas give as a claim (chapter 07)."""
     by = {r.get("name"): r for r in rows if r.get("name")}
     cmp_names = set(compare_rows(rows))
@@ -2702,7 +2702,7 @@ def cyclic_stable(claim, rows):
 
     WHY (2026-11-24, measured; the curator: "if it touches the cyclic ones, maybe rightly so"). inline_definitions
     cannot write a cycle out, and the passport's stable step reads every input once: `A := (ok | ~ok) | A` came back
-    EARNED, while with each occurrence of `ok` its own input it is OPEN; the honest verdict is EARNED IF STABLE. The
+    EARNED, while with each occurrence of `ok` its own input it is OPEN; the honest verdict is UNEARNED, CLASSICALLY TRUE. The
     mirror loss exists too: `A := ok | B; B := ~ok | A` came back OPEN, and it is T in every completion of `ok`.
     The passport itself is NOT changed (the paradox kinds are about the defined names' own self-reference, which IS
     their definition, not an unearned identification); only the values the judge receives are.
@@ -2713,8 +2713,8 @@ def cyclic_stable(claim, rows):
     (inventory/zinputsubst_lean_bridge.py ties fixedpoint's lfp to the kernel's on 150 systems).
 
     The same rule as the judge's own: each occurrence of a dirty input read on its own decides EARNED / REFUTED;
-    otherwise every completion of the repeated dirty inputs (each fixed to one value) decides EARNED IF STABLE /
-    REFUTED IF STABLE; otherwise the per-occurrence verdict stands."""
+    otherwise every completion of the repeated dirty inputs (each fixed to one value) decides UNEARNED, CLASSICALLY TRUE /
+    UNEARNED, CLASSICALLY FALSE; otherwise the per-occurrence verdict stands."""
     defs = {r.get("name"): (r.get("ground") or "") for r in rows if r.get("status") == "defined" and r.get("name")}
     if not defs or re.search(r"(<=|>=|==|<|>)", claim.replace("<->", " ").replace("->", " ")):
         return None
@@ -2781,7 +2781,7 @@ def cyclic_stable(claim, rows):
             break
     if outs in ({"T"}, {"F"}):
         what = "true" if outs == {"T"} else "false"
-        return {**per_occ, "disposition": "EARNED IF STABLE" if outs == {"T"} else "REFUTED IF STABLE",
+        return {**per_occ, "disposition": "UNEARNED, CLASSICALLY TRUE" if outs == {"T"} else "UNEARNED, CLASSICALLY FALSE",
                 "if_stable": repeated,
                 "why": (f"{what} in CLASSICAL logic, NOT {'earned' if what == 'true' else 'refuted'} in ZTL while {repeated} "
                         f"{'is' if len(repeated) == 1 else 'are'} dirty: {what} in every completion (each read as one fact at all its occurrences in "
@@ -3240,7 +3240,7 @@ def run(doc, ground_registry=None):
             _f = inline_definitions(claim, rows) or claim
             def _settles(vals):
                 m = dict(_base, **dict(zip(_movable, vals)))
-                return judge(_f, m, search=ZFL_SEARCH_CONFLICTS)["disposition"].startswith(("EARNED", "REFUTED"))
+                return side(judge(_f, m, search=ZFL_SEARCH_CONFLICTS)["disposition"]) is not None
             if not any(_settles(v) for v in itertools.product(("T", "F"), repeat=len(_movable))):
                 touched = sorted(set(touched) | set(_closed))
         if touched and r["grade"] == "until-verification":

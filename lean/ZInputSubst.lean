@@ -8,7 +8,7 @@ import ZBackward
 Written 2026-11-27, the curator's audit «каждая деталь судьи — теорема». `zfl.cyclic_stable` (2026-11-24) reads a
 claim over a SELF-REFERENTIAL system in which a dirty input occurs more than once: first with every occurrence made its
 own input (per occurrence) — EARNED / REFUTED there is final; otherwise over every completion of the repeated inputs
-(each fixed to one value) — EARNED IF STABLE / REFUTED IF STABLE. Its first return was justified by measurement only.
+(each fixed to one value) — UNEARNED, CLASSICALLY TRUE / UNEARNED, CLASSICALLY FALSE. Its first return was justified by measurement only.
 
 PROVED HERE (`lfp_subst_mono`): for a system `d` (own names 0 … n-1) and a substitution τ that keeps every own name and
 sends every INPUT (an atom ≥ n) to a formula over inputs only, every name grounded in `lfp d` keeps its value in

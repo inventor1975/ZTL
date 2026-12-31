@@ -27,7 +27,7 @@ PROVED HERE:
    * R-commuting (an unasked but commuting atom keeps its certain-when-asked-alone value): "all three differ" is
      EARNED, a claim that every box record refutes.
    So the grounding criterion is being ASKED, not commutation. Hardy's verdicts stand under either reading.
-3. The judge's disposition of the pigeonhole itself: REFUTED IF STABLE, not REFUTED (`pigeonhole_stable`,
+3. The judge's disposition of the pigeonhole itself: UNEARNED, CLASSICALLY FALSE, not REFUTED (`pigeonhole_stable`,
    `pigeonhole_not_refuted`). It fails only if each particle is in one box at every place it is mentioned.
 
 NOT CLAIMED: new physics. That ABL should not be applied counterfactually has been argued before (Sharp & Shanks 1993; Kastner 1999,
@@ -150,7 +150,7 @@ theorem commuting_earns_the_impossible :
 /-! ## The pigeonhole itself, as the judge reads it
 
 Measured with zfl.run (2026-11-26). The three pair atoms are DEFINED from three dirty boxes, and the claim
-"d12 & d23 & d13" comes back REFUTED IF STABLE, not REFUTED. -/
+"d12 & d23 & d13" comes back UNEARNED, CLASSICALLY FALSE, not REFUTED. -/
 
 /-- Atoms 0, 1, 2 = the box of particle 1, 2, 3 (dirty). -/
 def boxesDiffer : Fm := .conj (.conj (.xor (.atom 0) (.atom 1)) (.xor (.atom 1) (.atom 2))) (.xor (.atom 0) (.atom 2))
@@ -159,7 +159,7 @@ def unverifiedBoxes : Nat → V := fun _ => Z
 
 theorem three : ∀ x y z : Bool, ((x != y && y != z) && x != z) = false := by decide
 
-/-- REFUTED IF STABLE: false in every cleaning, i.e. with each particle in ONE box at all the places it is mentioned. -/
+/-- UNEARNED, CLASSICALLY FALSE: false in every cleaning, i.e. with each particle in ONE box at all the places it is mentioned. -/
 theorem pigeonhole_stable : stableF unverifiedBoxes boxesDiffer := fun c _ => three (c 0) (c 1) (c 2)
 
 /-- …and NOT refuted: read occurrence by occurrence, it can come out true. -/
@@ -169,7 +169,7 @@ theorem pigeonhole_not_refuted : ¬ refutedR unverifiedBoxes boxesDiffer :=
 /-- **THE THEOREM.** Every pair question commutes with every other, each is certain when asked alone, and the
 conjunction is impossible in every record. Granting an unasked COMMUTING atom its certain value earns that impossible
 conjunction. Reading every unasked atom as Z leaves it OPEN and earns exactly the asked pair. So the grounding criterion
-is "asked", not "non-commuting". The pigeonhole itself is REFUTED IF STABLE, not REFUTED. -/
+is "asked", not "non-commuting". The pigeonhole itself is UNEARNED, CLASSICALLY FALSE, not REFUTED. -/
 theorem pigeonhole_verdict :
     weight (amp (fun _ _ _ => true)) = 8 ∧
     amp (fun x y _ => same x y) = g0 ∧ amp (fun _ y z => same y z) = g0 ∧ amp (fun x _ z => same x z) = g0 ∧

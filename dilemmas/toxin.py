@@ -13,11 +13,11 @@ readings that differ only in the GROUND of I and of D. Every reading is one ZFL 
 MEASURED 2026-12-24 (prediction frozen first; 7 of 8 hold, 1 miss):
   R1 act by act (D := gain, refuted; I := D): every name GROUNDED false, `~M` EARNED. No paradox.
   R2 resolute (D := I, I := D): {D, I} UNDERDETERMINED, 2 classical models, refusal until stipulation; `M` OPEN.
-     MISS (P4): I predicted `M <-> D` EARNED IF STABLE; the judge says OPEN, though the claim holds in both
+     MISS (P4): I predicted `M <-> D` EARNED IF STABLE (now UNEARNED, CLASSICALLY TRUE); the judge says OPEN, though the claim holds in both
      classical models and is EARNED under either stipulation (X1, X2). The judge has no "true under every
-     stipulation" disposition for an underdetermined component; EARNED IF STABLE is kept for dirty inputs.
+     stipulation" disposition for an underdetermined component; UNEARNED, CLASSICALLY TRUE is kept for dirty inputs.
   R3 intention for the reward (I := pays; D := gain): `I & ~D` EARNED, `I -> D` REFUTED.
-  R4 the act dirty (D unverified, I := D): `I -> D` EARNED IF STABLE - classical only.
+  R4 the act dirty (D unverified, I := D): `I -> D` UNEARNED, CLASSICALLY TRUE - classical only.
   R5 an unchecked disposition (D := I & keeps): `M` OPEN, check `keeps`; refuted -> `~M` EARNED;
      verified (X3) -> UNDERDETERMINED again: a record of kept plans does not settle it.
   R6 the commitment as a choice: `M` OPEN; commit gives EARNED, ~commit gives REFUTED.

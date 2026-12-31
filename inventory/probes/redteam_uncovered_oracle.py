@@ -74,7 +74,7 @@ def ev(phi, m):
 
 def reads(phi, m):
     """The classical values over every reading of every OCCURRENCE (each occurrence of a mark read on its own) —
-    a set, by brute force, without the Kleene tables (2026-10-29, the IF STABLE dispositions)."""
+    a set, by brute force, without the Kleene tables (2026-10-29, the CLASSICALLY TRUE dispositions)."""
     if isinstance(phi, str):
         x = phi if phi in CONSTS else m.get(phi, Z)
         return {True} if x == T else {False} if x == F else {True, False}
@@ -146,9 +146,9 @@ def disposition(phi, m):
     if rd == {False}:
         return "REFUTED"
     if cs == {True}:
-        return "EARNED IF STABLE"
+        return "UNEARNED, CLASSICALLY TRUE"
     if cs == {False}:
-        return "REFUTED IF STABLE"
+        return "UNEARNED, CLASSICALLY FALSE"
     if v == T:
         return "ON CREDIT"
     if gone and not unv:
@@ -528,15 +528,15 @@ def disposition_of(v, g, rd=None, cs=None):
     to the disposition (PR #5, E1) — written from the document, not imported.
     NOT named `disposition`: that name is this oracle's own (phi, m) function, and
     shadowing it broke the backward sweep (295 false disagreements, 2026-09-28)."""
-    if rd is not None:          # IF STABLE by completions (2026-10-29, evening)
+    if rd is not None:          # CLASSICALLY TRUE by completions (2026-10-29, evening)
         if rd == {True}:
             return "EARNED"
         if rd == {False}:
             return "REFUTED"
         if cs == {True}:
-            return "EARNED IF STABLE"
+            return "UNEARNED, CLASSICALLY TRUE"
         if cs == {False}:
-            return "REFUTED IF STABLE"
+            return "UNEARNED, CLASSICALLY FALSE"
         return "ON CREDIT" if v == T else "OPEN"
     if g == "hereditary":
         if v == T:

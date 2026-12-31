@@ -78,7 +78,7 @@ import sys
 _HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, _HERE)
 
-from ztljudge import judge                                  # noqa: E402
+from ztljudge import judge, side, classical_only                                  # noqa: E402
 import zfunc as _zfunc                                     # noqa: E402
 from znum import Integrand, names_in                       # noqa: E402
 from znum import (EARNED, CREDIT, INF, qty, compare, num,   # noqa: E402
@@ -540,7 +540,7 @@ def judge_sheet_claim(formula, quantities, marks, fixed=None):
     # envy-free up to any good" (18 comparisons, true for every valuation) came out OPEN. The search reaches the same
     # conclusion as the walk - one forced disposition on every way not proved impossible - with a checked certificate.
     joint, joint_note, joint_witnesses = None, None, None
-    if core["disposition"] in ("OPEN", "EARNED IF STABLE", "REFUTED IF STABLE", "ON CREDIT") and not fixed:
+    if (core["disposition"] in ("OPEN", "ON CREDIT") or classical_only(core["disposition"])) and not fixed:
         joint = znumjoint.joint(natoms, quantities, marking,
                                 lambda way: judge(core_formula, dict(marking, **way))["disposition"])
         if joint is None:
@@ -630,27 +630,26 @@ def judge_sheet_claim(formula, quantities, marks, fixed=None):
         bearing_credit = sorted(set(bearing_credit) | {q for q in joint["bounds_used"]
                                                        if quantities[q].get("prov") != "earned"})
         credit_quantities = sorted(set(credit_quantities) | set(bearing_credit))
-    # the cap covers the IF STABLE verdicts too (2026-10-31): the judge gained
+    # the cap covers the CLASSICALLY TRUE verdicts too (2026-10-31): the judge gained
     # them on 2026-10-29 and this line still read only the plain two, so
-    # `x <= 10 & (ok -> ok)` with x on credit came out EARNED IF STABLE while
+    # `x <= 10 & (ok -> ok)` with x on credit came out EARNED IF STABLE (now UNEARNED, CLASSICALLY TRUE) while
     # its truth rode x's unearned bounds — a forced verdict above ON CREDIT
-    if disposition in ("EARNED", "REFUTED", "EARNED IF STABLE", "REFUTED IF STABLE") \
-            and bearing_credit:
-        polarity = "toward T" if disposition.startswith("EARNED") else "toward F"
+    if side(disposition) is not None and bearing_credit:
+        polarity = "toward T" if side(disposition) == "T" else "toward F"
         disposition = "ON CREDIT"
 
     next_check = []
     # §21 discipline: once the verdict is hereditary, remaining checks buy
     # nothing — measure/verify cures are offered only while the claim is
     # still open or riding credit; document cures always accompany credit
-    # IF STABLE is settled by verification too (verifying a repeated atom
+    # CLASSICALLY TRUE is settled by verification too (verifying a repeated atom
     # removes the condition), so it earns the same measure/verify cures
     # ... but NOT when the core verdict is forced and only the provenance cap
     # holds it at ON CREDIT (2026-11-02, the materials judge: `(p == 0) |
     # (nc == 0)` with nc = 0 on credit was told "measure p" — a forced verdict
     # is hereditary, resolving p cannot move it; only documenting nc lifts the
     # cap). The test is the CORE disposition, before the cap.
-    if core["disposition"] in ("OPEN", "EARNED IF STABLE", "REFUTED IF STABLE") and not joint:
+    if (core["disposition"] == "OPEN" or classical_only(core["disposition"])) and not joint:
         for n in natoms:
             if numeric[n]["verdict"] == "Z" and n in core["unverified"]:
                 for q in _measurable(n):
@@ -708,7 +707,7 @@ def judge_sheet_claim(formula, quantities, marks, fixed=None):
                       + [c for c in next_check if not any(c.split(" ", 1)[-1] in numeric[n]["used"] for n in no_subject)])
     if joint:
         # the two-valued answer travels with the disposition: on every way left the claim has ONE value
-        _t = "T" if joint["disposition"].startswith("EARNED") else "F"
+        _t = "T" if side(joint["disposition"]) == "T" else "F"
         core = dict(core, verdict=_t, forced=_t, pending=[], joint_numeric=True)
     return {"formula": formula, "core_formula": core_formula.strip(),
             "numeric_atoms": numeric, "core": core,
@@ -945,11 +944,11 @@ if __name__ == "__main__":
     print("   has on it, and it is enough to name a source.")
     print()
     print("-" * 72)
-    print("IF STABLE ON A SHEET (2026-10-31) — the cap and the cures reach it")
+    print("CLASSICALLY TRUE ON A SHEET (2026-10-31) — the cap and the cures reach it")
     for f, sheet, want_disp, want_pol, want_cure in [
-            ("ok -> ok", "x=[1,5] credit, ok=Z", "EARNED IF STABLE", None, "verify ok"),
+            ("ok -> ok", "x=[1,5] credit, ok=Z", "UNEARNED, CLASSICALLY TRUE", None, "verify ok"),
             ("x <= 10 & (ok -> ok)", "x=[1,5] credit, ok=Z", "ON CREDIT", "toward T", "document x"),
-            ("x <= 10 & (ok -> ok)", "x=[1,5] earned:m1, ok=Z", "EARNED IF STABLE", None, "verify ok"),
+            ("x <= 10 & (ok -> ok)", "x=[1,5] earned:m1, ok=Z", "UNEARNED, CLASSICALLY TRUE", None, "verify ok"),
             ("x >= 10 | (ok & ~ok)", "x=[1,5] credit, ok=Z", "ON CREDIT", "toward F", "document x")]:
         q, m = parse_quantities(sheet)
         r = judge_sheet_claim(f, q, m)

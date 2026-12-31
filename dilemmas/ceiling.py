@@ -46,7 +46,7 @@ def ceiling_in_the_code():
                   for v in itertools.product("TF", repeat=len(dirty_atoms))}
         disp = ztljudge.judge(text, {a: marks[a] for a in used})["disposition"]
         want = values.pop() if len(values) == 1 else "open"
-        got = "T" if disp.startswith("EARNED") else "F" if disp.startswith("REFUTED") else "open"
+        got = ztljudge.side(disp) or "open"
         seen[want] += 1
         if want != got:
             bad.append((text, marks, disp, want))
@@ -72,9 +72,9 @@ def main():
            dirty("nosubject", "both answers fit the rules")], THESIS, "OPEN")
     print("C2. NEITHER YES NOR NO")
     p = dirty("p", "the matter is so")
-    check("C2", "it is neither so nor not so", [p], "~p & ~~p", "REFUTED IF STABLE")
+    check("C2", "it is neither so nor not so", [p], "~p & ~~p", "UNEARNED, CLASSICALLY FALSE")
     print("C3. THE THREE ACTS")
-    check("C3a", "no act: so or not so", [p], "p | ~p", "EARNED IF STABLE")
+    check("C3a", "no act: so or not so", [p], "p | ~p", "UNEARNED, CLASSICALLY TRUE")
     check("C3b", "switched on", [yes("p", p["means"], "act")], "p | ~p", "EARNED")
     check("C3c", "switched off", [no("p", p["means"], "act")], "p | ~p", "EARNED")
     print("C4. A CHOICE, SHOWN AS ONE")

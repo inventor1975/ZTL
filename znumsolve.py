@@ -1657,9 +1657,9 @@ def _root_standing(rq, w, some_root_holds):
         answer = "no"
     elif v == "T":
         answer = "now"
-    elif d == "REFUTED IF STABLE":
+    elif d == "UNEARNED, CLASSICALLY FALSE":
         answer = "not an answer in classical logic, not refuted in ZTL (false in every cleaning, if the dirty grounds are stable)"
-    elif d == "EARNED IF STABLE":
+    elif d == "UNEARNED, CLASSICALLY TRUE":
         answer = "an answer in classical logic, not earned in ZTL (true in every cleaning, if the dirty grounds are stable)"
     else:
         turns = [c for c in (w.get("next_check") or []) if not c.split(" ", 1)[-1].startswith("_lit")]
@@ -1712,14 +1712,14 @@ def solve_claim(formula, quantities, marks):
         # A ROOT IS AN ANSWER WHERE THE CLAIM'S VALUE IS T UNDER IT (2026-11-27, the curator, on
         # (x*x == 4) & ((x > 0) | p) with p dirty: «при −2, это (T) ∧ (F ∨ p) — отсюда (T) ∧ (F) — и получаем F»;
         # «p грязное — стремит значение к F»). Until then every root that was not REFUTED was kept and the
-        # disposition was "the weakest", with REFUTED IF STABLE outside the scale: `odd[0]` gave the whole claim the
-        # verdict of ONE root - MEASURED: (x*x == 4) & ((x > 0) | (p & ~p)) came back REFUTED IF STABLE although
+        # disposition was "the weakest", with UNEARNED, CLASSICALLY FALSE outside the scale: `odd[0]` gave the whole claim the
+        # verdict of ONE root - MEASURED: (x*x == 4) & ((x > 0) | (p & ~p)) came back REFUTED IF STABLE (now UNEARNED, CLASSICALLY FALSE) although
         # x = 2 earns it read by read; and the same claim with `| p` came back OPEN.
         # Now: the roots under which the value is T are the answers, and the disposition is the weakest of THEIRS.
         # A root whose value is F and that is not refuted is NOT an answer and is NOT lost: `roots_standing` says
         # what it is (not now - it turns on a dirty ground; not if stable; an answer if stable). Only when no root
-        # holds now does the disposition speak of the others: OPEN if one of them is open, else EARNED IF STABLE if
-        # one would hold in every cleaning, else (all of them false in every cleaning) REFUTED IF STABLE.
+        # holds now does the disposition speak of the others: OPEN if one of them is open, else UNEARNED, CLASSICALLY TRUE if
+        # one would hold in every cleaning, else (all of them false in every cleaning) UNEARNED, CLASSICALLY FALSE.
         holds_w = [w3 for w3 in alive_w if _root_value(w3[1]) == "T"]
         kept_w = holds_w or alive_w
         standing = {name: [_root_standing(rq, w, bool(holds_w)) for rq, w, _ in worlds]}
@@ -1753,13 +1753,13 @@ def solve_claim(formula, quantities, marks):
                                         discrete=qs[other]["discrete"],
                                         unit=qs[other]["unit"], sample=False)
                         qs[other]["grounds"] = sorted(g)
-            # EARNED IF STABLE sits between EARNED and ON CREDIT (2026-10-31; the
-            # judge gained it 2026-10-29). REFUTED IF STABLE is left out on
+            # UNEARNED, CLASSICALLY TRUE sits between EARNED and ON CREDIT (2026-10-31; the
+            # judge gained it 2026-10-29). UNEARNED, CLASSICALLY FALSE is left out on
             # purpose: a root that is false-if-stable beside a root that is true
             # is not "weaker" on one scale — it stays with `odd`, as before
             # (the roots kept: those that hold now - EARNED, ON CREDIT - or, when none does, the ones not refuted;
-            # a REFUTED IF STABLE root beside a ranked one is gone if stable and does not weigh on the ranked one)
-            rank = {"EARNED": 4, "EARNED IF STABLE": 3, "ON CREDIT": 2, "OPEN": 1}
+            # a UNEARNED, CLASSICALLY FALSE root beside a ranked one is gone if stable and does not weigh on the ranked one)
+            rank = {"EARNED": 4, "UNEARNED, CLASSICALLY TRUE": 3, "ON CREDIT": 2, "OPEN": 1}
             ranked = [w for _, w in alive if w["disposition"] in rank]
             r = min(ranked, key=lambda w: rank[w["disposition"]]) if ranked else alive[0][1]
             kept_roots[name] = [rq for rq, _ in alive]

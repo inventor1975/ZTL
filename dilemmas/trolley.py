@@ -26,14 +26,14 @@ This stand does not argue for an answer. It runs the skeleton and reads the warr
       hume_guillotine.py). Five against one, by itself, says nothing about the lever.
 
   F3  THE TWO BRIDGES ARE A REFUTED PAIR. Each bridge alone is a usable principle. Together,
-      on the SWITCH facts, they demand o and not-o: REFUTED IF STABLE (stable = "the lever"
+      on the SWITCH facts, they demand o and not-o: UNEARNED, CLASSICALLY FALSE (stable = "the lever"
       means the same act in both). The trolley problem in ZTL is not "which answer is right";
       it is a proof that the two bridges cannot both be held with these facts. The address is
       the PAIR (u, dk), and the agent who fails one of them has not failed: the defect is in
       the bridge set, as in ought_can.py section 3.
 
   F4  THE COUNT CANNOT SPLIT SWITCH FROM FOOTBRIDGE. On the counting bridge alone, "pull in
-      SWITCH and do not push in FOOTBRIDGE" is REFUTED IF STABLE: same count, same verdict. So
+      SWITCH and do not push in FOOTBRIDGE" is UNEARNED, CLASSICALLY FALSE: same count, same verdict. So
       the common split of intuitions needs an atom the count does not contain. The judge names it:
       once the bridge is written so that it does not cover a death used as a means (u & f & ~m),
       the FOOTBRIDGE conclusion is no longer delivered (weak link o_fb). The split lives in m and
@@ -117,20 +117,20 @@ def run():
 
     print("\n### F3. The counting bridge and the doing bridge: a refuted pair")
     expect("both bridges + SWITCH facts, nothing granted", TWO_BRIDGES, None,
-           "REFUTED IF STABLE", "F", "hereditary", ["dk", "f", "k", "o", "u"])
+           "UNEARNED, CLASSICALLY FALSE", "F", "hereditary", ["dk", "f", "k", "o", "u"])
     expect("   facts granted", TWO_BRIDGES, {"f": "T", "k": "T"},
-           "REFUTED IF STABLE", "F", "hereditary", ["dk", "o", "u"])
+           "UNEARNED, CLASSICALLY FALSE", "F", "hereditary", ["dk", "o", "u"])
     expect("   facts and both bridges granted: only 'same lever' remains", TWO_BRIDGES,
            {"u": "T", "dk": "T", "f": "T", "k": "T"},
-           "REFUTED IF STABLE", "F", "hereditary", ["o"])
+           "UNEARNED, CLASSICALLY FALSE", "F", "hereditary", ["o"])
     expect("the impossibility itself, as a claim",
            "~((u & f & dk & k) & (((u & f) -> o) & ((dk & k) -> ~o)))", None,
-           "EARNED IF STABLE", "T", "hereditary", ["dk", "f", "k", "o", "u"])
+           "UNEARNED, CLASSICALLY TRUE", "T", "hereditary", ["dk", "f", "k", "o", "u"])
 
     print("\n### F4. The count cannot split SWITCH from FOOTBRIDGE")
     expect("counting bridge: pull in SWITCH, don't push in FOOTBRIDGE",
            "((u & f) -> o_sw) & ((u & f) -> o_fb) & u & f & o_sw & ~o_fb", {"u": "T", "f": "T"},
-           "REFUTED IF STABLE", "F", "hereditary", ["o_fb", "o_sw"])
+           "UNEARNED, CLASSICALLY FALSE", "F", "hereditary", ["o_fb", "o_sw"])
     expect("bridge excluding a death used as a MEANS, m granted",
            "((u & f & ~m) -> o_fb) & u & f & m", {"u": "T", "f": "T", "m": "T"},
            "EARNED", "T", "hereditary", ["o_fb"])

@@ -44,7 +44,7 @@ for mark, ground, want in (("verified", "chosen", "REFUTED"), ("refuted", "chose
     made = rep([dict(U, status=mark, ground=ground, choice=False), L, C], CLAIM)
     check(f"the choice made ({mark}): the promised answer", made["judge"]["disposition"] == want)
 j = rep([U], "u | ~u")["judge"]
-check("a choice that does not matter: EARNED under both", j["disposition"] == "EARNED IF STABLE"
+check("a choice that does not matter: EARNED under both", j["disposition"] == "UNEARNED, CLASSICALLY TRUE"
       and set(answers(j).values()) == {"EARNED"})
 r = rep([U, H], "u & h")
 check("beside a fact: only the fact is to be checked", "verify ['h']" in r["judge"]["why"] and "verify ['h', 'u']" not in r["judge"]["why"])

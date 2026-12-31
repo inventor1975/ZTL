@@ -69,7 +69,7 @@ Each row names the machine-checked object it rests on. "Not claimed" is part of 
 - Agda twin: `Q.Born.born-nonneg`, `Q.Born.WithL.born-prob`
 - Not claimed: Gleason's theorem (that every such probability is a Born weight).
 
-**Kochen–Specker, read by the kernel** — the 18-vector set of Cabello, Estebaranz and García-Alcaine has no 0/1 colouring (proved, not assumed); with every atom dirty, the kernel's verdict REFUTED IF STABLE holds (refuted if each atom is read the same way at every occurrence) while its strict REFUTED does not (when each occurrence may be read on its own, nothing is refuted).
+**Kochen–Specker, read by the kernel** — the 18-vector set of Cabello, Estebaranz and García-Alcaine has no 0/1 colouring (proved, not assumed); with every atom dirty, the kernel's verdict UNEARNED, CLASSICALLY FALSE holds (refuted if each atom is read the same way at every occurrence) while its strict REFUTED does not (when each occurrence may be read on its own, nothing is refuted).
 
 - Lean: `QZCtx.ks18_uncolourable` ([ZTL lean/QZCtx.lean](https://github.com/inventor1975/ZTL/blob/main/lean/QZCtx.lean)); `QZCtx.ks18_refuted_if_stable` ([ZTL lean/QZCtx.lean](https://github.com/inventor1975/ZTL/blob/main/lean/QZCtx.lean)); `QZCtx.ctx_not_refuted` ([ZTL lean/QZCtx.lean](https://github.com/inventor1975/ZTL/blob/main/lean/QZCtx.lean))
 - Agda twin: `Q.CtxKS18.ks18-uncolourable`, `Q.CtxKS18.ks18-refuted-if-stable`, `Q.Ctx.Dirty.ctx-not-refuted`

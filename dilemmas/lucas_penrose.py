@@ -27,7 +27,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(HERE, ".."))
 
 from ztl import T, F, Z                                         # noqa: E402
-from ztljudge import judge                                      # noqa: E402
+from ztljudge import judge, side                                      # noqa: E402
 from zredeem import stamp, ceiling                              # noqa: E402
 
 MISSES = []
@@ -77,17 +77,17 @@ def sec2_lucas():
     print(f"   Lucas's conclusion, kc dirty: {r_luc['verdict']} {r_luc['disposition']}; "
           f"killing completions {len(k_luc)}, kc in them: {sorted({k['kc'] for k in k_luc})}")
     print(f"   Benacerraf 1967, 'not M, or does not know its consistency': {r_ben['verdict']} {r_ben['disposition']}")
-    tell("L2a", r_with["disposition"] == "EARNED IF STABLE", f"with kc -> {r_with['disposition']}")
+    tell("L2a", r_with["disposition"] == "UNEARNED, CLASSICALLY TRUE", f"with kc -> {r_with['disposition']}")
     tell("L2b", (r_luc["verdict"], r_luc["disposition"]) == ("T", "ON CREDIT") and k_luc
          and all(k["kc"] == "F" for k in k_luc),
          f"Lucas -> {r_luc['verdict']} {r_luc['disposition']}, killers' kc {sorted({k['kc'] for k in k_luc})}")
-    tell("L2c", r_ben["disposition"] == "EARNED IF STABLE", f"Benacerraf -> {r_ben['disposition']}")
+    tell("L2c", r_ben["disposition"] == "UNEARNED, CLASSICALLY TRUE", f"Benacerraf -> {r_ben['disposition']}")
     # CONTROL (added after the run, not a prediction): drop Gödel II from the laws — the knowledge kc no longer
     # forces "the mind is not M"; the law is what carries the argument, not the shape of the formula.
     no_g2 = LAWS.replace(" & ((eq & kc) -> ~con)", "")
     r_ctl = judge(f"({no_g2} & kc) -> ~eq", DIRTY)
     print(f"   control, Gödel II removed, with kc: {r_ctl['verdict']} {r_ctl['disposition']}")
-    assert no_g2 != LAWS and not r_ctl["disposition"].startswith("EARNED")
+    assert no_g2 != LAWS and side(r_ctl["disposition"]) != "T"
 
 
 # ------------------------------------------------------------------ L3: Gödel's disjunction
@@ -102,9 +102,9 @@ def sec3_godel_disjunction():
     print(f"   the disjunction: {r_dis['verdict']} {r_dis['disposition']}")
     print(f"   'the mind is no machine' alone: {r_mm['verdict']} {r_mm['disposition']}; "
           f"'absolutely undecidable problems exist' alone: {r_ab['verdict']} {r_ab['disposition']}")
-    tell("L3a", r_dis["disposition"] == "EARNED IF STABLE", f"disjunction -> {r_dis['disposition']}")
+    tell("L3a", r_dis["disposition"] == "UNEARNED, CLASSICALLY TRUE", f"disjunction -> {r_dis['disposition']}")
     tell("L3b", "EARNED" not in (r_mm["disposition"], r_ab["disposition"])
-         and not r_mm["disposition"].startswith("EARNED") and not r_ab["disposition"].startswith("EARNED"),
+         and side(r_mm["disposition"]) != "T" and side(r_ab["disposition"]) != "T",
          f"halves -> {r_mm['disposition']}, {r_ab['disposition']}")
 
 

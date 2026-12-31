@@ -16,7 +16,7 @@ Nothing is assumed about how it computes: not compositional, not a table, not mo
     earned_ceiling       a blind verdict with no credit says true only of what is EARNED
     refuted_ceiling      the same, dually, for false and REFUTED
     earned_attains       EARNED itself is blind and gives no credit — so the ceiling is reached
-    stable_takes_credit  IF STABLE (true in every cleaning) is not blind: it says true of p ∨ ¬p and
+    stable_takes_credit  CLASSICALLY TRUE (true in every cleaning) is not blind: it says true of p ∨ ¬p and
                          not of p ∨ ¬q with p, q both dirty — the credit it takes is the credit on identity
 
 Proof idea: give every occurrence of an atom its own fresh name with the same mark (`ap`, `back`).
@@ -25,8 +25,8 @@ reading of the occurrences; so a verdict with no credit there is true on every r
 
 WHAT THIS DOES NOT SAY. `Blind` is a premise, not a theorem: it is the reading of "the owner may change
 Z between two reads" (ZRead's header) as a condition on verdicts. Someone who allows a verdict to count
-on two occurrences agreeing gets IF STABLE instead, and this module does not refute that choice — it
-names it. Nor does this module derive IF STABLE, OPEN or ON CREDIT; only the top (and the bottom) of
+on two occurrences agreeing gets CLASSICALLY TRUE instead, and this module does not refute that choice — it
+names it. Nor does this module derive CLASSICALLY TRUE / FALSE, OPEN or ON CREDIT; only the top (and the bottom) of
 the scale. Related known facts (not checked as theorems here): Kleene's observation that the strong
 Kleene scheme is the strongest regular three-valued scheme (Fitting, "Kleene's three-valued logics and
 their children"), and EARNED's agreement in result with strong-Kleene forcing.
@@ -333,7 +333,7 @@ def c01 : Nat → Bool
   | 0 => false
   | _ + 1 => true
 
-/-- **IF STABLE takes the credit on identity**: p ∨ ¬p with p dirty is true in every cleaning,
+/-- **CLASSICALLY TRUE takes the credit on identity**: p ∨ ¬p with p dirty is true in every cleaning,
     p ∨ ¬q with p, q dirty is not — and the second merges into the first (σ = all names to 0). -/
 theorem stable_takes_credit :
     stableT (fun _ => Z) (.disj (.atom 0) (.neg (.atom 0))) ∧

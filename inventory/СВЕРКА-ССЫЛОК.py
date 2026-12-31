@@ -11,7 +11,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 LEAN = os.path.join(os.path.dirname(HERE), "lean")
 # 2026-11-23 (curator: «v1.4 — старая статья, если после неё есть новые, не важно»): the check reads the CURRENT
 # source, not the frozen v1.4 one — a frozen text documents its own tagged release, not today's corpus.
-PAPER = os.path.join(os.path.dirname(HERE), "publications", "ztl", "ZTL-draft_2.1.7.md")
+PAPER = os.path.join(os.path.dirname(HERE), "publications", "ztl", "ZTL-draft_2.1.8.md")
 
 модули = {f[:-5] for f in os.listdir(LEAN) if f.endswith(".lean")}
 имена = set()

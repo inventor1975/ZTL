@@ -14,14 +14,14 @@ MEASURED HERE (atoms: d — the sentence; kd — "d is known"):
   1. the three together have NO designated marking of nine — the paradox is real in the logic;
   2. the diagonal with (T) alone is satisfied in exactly one marking, d = T, kd = F: d true and unknown;
   3. the step (N) needs — "d is proved from the diagonal and (T)" — is EARNED outright only where d is CLEAN
-     (d = T or F with kd clean, and d = T with kd dirty); where d or kd is dirty it is EARNED IF STABLE: proved
+     (d = T or F with kd clean, and d = T with kd dirty); where d or kd is dirty it is UNEARNED, CLASSICALLY TRUE: proved
      only on the condition that each dirty atom is one fact at all its occurrences. Necessitation turns PROOFS
      into knowledge; a proof on a condition is not a proof outright. So (N) does not fire on a self-referential d
      whose value is not ours — the corpus's standing rule (no truth on credit) blocks the step, and the
      contradiction never forms.
 
 WHAT THIS IS NOT: news. "Restrict necessitation" is one of the standard resolutions (SEP, Epistemic Paradoxes).
-What the machine adds is that the restriction did not have to be installed: it is the IF STABLE line the judge
+What the machine adds is that the restriction did not have to be installed: it is the CLASSICALLY TRUE line the judge
 draws anyway. Said, not hidden: reading d as a DIRTY atom (its value set by a knower, not by us) is the modelling
 step; with d clean the derivation is earned and the classical contradiction stands (§1).
 
@@ -72,10 +72,10 @@ def sec3_necessitation_needs_a_proof():
     for k, v in disp.items():
         print(f"   d={k[0]} kd={k[1]}: {v}")
     outright = sorted(k for k, v in disp.items() if v == "EARNED")
-    cond = sorted(k for k, v in disp.items() if v == "EARNED IF STABLE")
+    cond = sorted(k for k, v in disp.items() if v == "UNEARNED, CLASSICALLY TRUE")
     assert set(outright) == {(T, T), (T, F), (T, Z), (F, T), (F, F)}
     assert set(cond) == {(F, Z), (Z, T), (Z, F), (Z, Z)}
-    print("   EARNED outright only where d is clean; wherever d or kd is dirty, EARNED IF STABLE —")
+    print("   EARNED outright only where d is clean; wherever d or kd is dirty, UNEARNED, CLASSICALLY TRUE —")
     print("   proved on the condition that each dirty atom is one fact at all its occurrences.")
     print("   Necessitation makes PROOFS into knowledge; a proof on a condition is not one outright.")
     print("   A self-referential d's value is set by the knower, not by us: d is dirty, and (N) has")
@@ -88,5 +88,5 @@ if __name__ == "__main__":
     sec3_necessitation_needs_a_proof()
     print("-" * 72)
     print("KNOWER: the contradiction is real (0 of 9); the step to K(d) is earned only on a clean d —")
-    print("on a dirty, self-referential d it is EARNED IF STABLE, and necessitation does not fire.")
+    print("on a dirty, self-referential d it is UNEARNED, CLASSICALLY TRUE, and necessitation does not fire.")
     print("KNOWER GREEN")

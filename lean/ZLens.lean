@@ -27,7 +27,7 @@ reading of every occurrence (`ZRead.earnedR` / `refutedR`). With that:
 5. `lens_no_new_truth` — CEILING. A formula earned when NOTHING is checked is a classical tautology.
 
 Hence, as theorems (scope: propositional formulas, independent atoms, checked values taken as given,
-the STRICT verdict only — EARNED IF STABLE is not covered):
+the STRICT verdict only — UNEARNED, CLASSICALLY TRUE is not covered):
 * "the strict verdict is never ahead of classical consequence": by 2 a strict verdict is a classical consequence of the checked atoms
   taken as premises, never more; by 5, with nothing checked, it is a classical tautology. By 4 it is
   sometimes LESS decisive (the stable reading grants `p → p`; the loss belongs to the strict verdict).
@@ -107,7 +107,7 @@ theorem lens_mono_F (v w : Nat → V) (hr : refinesR v w) (φ : Fm) (h : refuted
 /-! ## 4. Price: the converse of soundness fails -/
 
 /-- **Strictness.** `p → p` is true under every filling, and the judge does not earn it on a dirty `p`
-(a reading of its two occurrences makes it false: the judge says EARNED IF STABLE). -/
+(a reading of its two occurrences makes it false: the judge says UNEARNED, CLASSICALLY TRUE). -/
 theorem lens_strict :
     (∀ b : Nat → Bool, Fills (fun _ => Z) b → cval b (.imp (.atom 0) (.atom 0)) = true) ∧
     ¬ earnedR (fun _ => Z) (.imp (.atom 0) (.atom 0)) := by

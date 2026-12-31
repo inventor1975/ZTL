@@ -145,7 +145,7 @@ def sec3_unanimity_is_not_verification():
     print("   The count of accusers never reaches the step they all copied; the stamp alone makes 'guilty'.")
     # ANY COMPOSITION (a reader's question, 2026-11-05: can some way of combining copied accusations turn OPEN into
     # EARNED?). Random formulas over a1..a4 (T) and the copied step (Z), seed fixed: wherever guilt DEPENDS on the
-    # step (its two completions differ), the kernel never says EARNED or EARNED IF STABLE. It may say ON CREDIT —
+    # step (its two completions differ), the kernel never says EARNED or UNEARNED, CLASSICALLY TRUE. It may say ON CREDIT —
     # a T verdict that names the step a check can kill — which is the essay's word for it.
     import random
     rng = random.Random(5)
@@ -167,7 +167,7 @@ def sec3_unanimity_is_not_verification():
         dep += 1
         d = judge(f, {**base, "link": "Z"})["disposition"]
         seen[d] = seen.get(d, 0) + 1
-    assert dep > 100 and not seen.get("EARNED") and not seen.get("EARNED IF STABLE"), seen
+    assert dep > 100 and not seen.get("EARNED") and not seen.get("UNEARNED, CLASSICALLY TRUE"), seen
     print(f"   any composition: {dep} random formulas whose guilt depends on the copied step — EARNED 0; "
           + ", ".join(f"{k} {v}" for k, v in sorted(seen.items())))
 

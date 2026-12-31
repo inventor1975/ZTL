@@ -102,7 +102,7 @@ def stable(phi, v, cap=None):
 
 def settle(phi, v, cap=None):
     """The one decision: (forced, stable). forced = T/F/N by every reading of every occurrence (EARNED /
-    REFUTED); stable = T/F/N (or None over the cap) by every completion (IF STABLE). When both are N, classics
+    REFUTED); stable = T/F/N (or None over the cap) by every completion (CLASSICALLY TRUE). When both are N, classics
     has no answer and the VERDICT is ZTL's greedy table — not decided here."""
     return forced(phi, v), stable(phi, v, cap)
 

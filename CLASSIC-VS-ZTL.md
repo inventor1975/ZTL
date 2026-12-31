@@ -345,7 +345,7 @@ So the word may be used, with its sense named. The wording that survives:
 Two cautions belong to the claim (preprint §10). These are laws of the *matrix* —
 the tables; how far a T of the matrix may be relied on while its atoms are dirty
 is the judge's question: for non-contradiction on a dirty `p` the disposition is
-EARNED IF STABLE, not EARNED. And a logician may keep "stronger" for an extension
+UNEARNED, CLASSICALLY TRUE, not EARNED. And a logician may keep "stronger" for an extension
 that proves more about the *old* domain and call this one "conservative and more
 expressive"; that is a choice of word, the theorems are the same under either.
 

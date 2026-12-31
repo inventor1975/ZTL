@@ -45,7 +45,7 @@ def records():
            yes("endl", "some endless sequence has none on the list", "ZUnwritten.finite_ruled_endless_not")], "fin & endl", "EARNED")
     note("H2", f"an envelope fits each of the {len(kinds)} possible rounds: {fit}; so it fits every record, endless too", fit)
     two = [yes("all", "one of the two sides comes up, and nothing else can", "stipulated"), dirty("a", "heads"), dirty("b", "tails")]
-    check("H3a", "both variants are listed: one of them comes", two, "((all -> (a ^ b)) & all) -> (a ^ b)", "EARNED IF STABLE")
+    check("H3a", "both variants are listed: one of them comes", two, "((all -> (a ^ b)) & all) -> (a ^ b)", "UNEARNED, CLASSICALLY TRUE")
     check("H3b", "both variants are listed: it is heads", two, "((all -> (a ^ b)) & all) -> a", "OPEN")
 
 
@@ -88,8 +88,8 @@ def first():
     known = [yes("signs", "the signs of the lines", "computed-above"), yes("equal", "equal answers on a common cell", "computed-above"),
              yes("thm", "the law below", "ZFreeWill.rule_knows_who_was_first")]
     law = "((((((signs & equal) & freeA) & freeB) & noorder) -> ~rule) & (thm & (signs & equal)))"
-    for tag, granted, claim, want in (("F1", ("freeA", "freeB", "noorder"), "~rule", "EARNED IF STABLE"),
-                                      ("F2", (), "~(((freeA & freeB) & noorder) & rule)", "EARNED IF STABLE"),
+    for tag, granted, claim, want in (("F1", ("freeA", "freeB", "noorder"), "~rule", "UNEARNED, CLASSICALLY TRUE"),
+                                      ("F2", (), "~(((freeA & freeB) & noorder) & rule)", "UNEARNED, CLASSICALLY TRUE"),
                                       ("F3", (), "~noorder", "OPEN")):
         check(tag, f"granted: {', '.join(granted) or 'none of the four'}",
               known + [yes(n, t, "granted") if n in granted else dirty(n, t) for n, t in names.items()], f"{law} -> {claim}", want)
@@ -131,7 +131,7 @@ def judge():
     free, sep = "the question is free of the envelope", "the sides do not influence each other"
     check("J1a", "neither condition granted", base + [dirty("free", free), dirty("sep", sep), third], f"({law}) -> third", "OPEN")
     check("J1b", "both granted", base + [yes("free", free, "granted"), yes("sep", sep, "granted"), third], f"({law}) -> third",
-          "EARNED IF STABLE")
+          "UNEARNED, CLASSICALLY TRUE")
     check("J2", "and so the difference has no cause at all", base + [yes("free", free, "granted"), yes("sep", sep, "granted"), third,
           dirty("nocause", "the difference has no cause at all")], f"({law}) -> nocause", "OPEN")
 

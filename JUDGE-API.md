@@ -34,25 +34,30 @@ The report carries **two registers side by side**:
 | disposition | meaning |
 |---|---|
 | `EARNED` | T under every read of every occurrence (the forced T): true whatever the dirty atoms turn out to be, even if each occurrence is read on its own |
-| `EARNED IF STABLE` | **true in classical logic, not earned in ZTL** (true in ZTL is `EARNED` alone): not settled read by read, but T in every cleaning (every completion of the dirty atoms by T or F): true once they are verified, to either value; for a claim about the world, if each dirty atom stands for one fact at all its occurrences (between check and use; in premise and conclusion). On a formula about the mark itself the cleaning decides: `~(p = p)` (p is dirty) is `REFUTED IF STABLE`. `if_stable` names the repeated dirty atoms — enough to make every atom stable, not necessarily the fewest. Verify the dirty atoms to settle it. |
+| `UNEARNED, CLASSICALLY TRUE` | **true in classical logic, not earned in ZTL** (true in ZTL is `EARNED` alone): not settled read by read, but T in every cleaning (every completion of the dirty atoms by T or F): true once they are verified, to either value; for a claim about the world, if each dirty atom stands for one fact at all its occurrences (between check and use; in premise and conclusion). On a formula about the mark itself the cleaning decides: `~(p = p)` (p is dirty) is `UNEARNED, CLASSICALLY FALSE`. `if_stable` names the repeated dirty atoms — enough to make every atom stable, not necessarily the fewest. Verify the dirty atoms to settle it. |
 | `ON CREDIT` | T now, and the completions disagree: a verification can overturn it |
 | `OPEN` | not T now, and the completions disagree: not established |
 | `UNSEARCHED` | not established, and nothing checked says how the completions stand: the claim is past the exact pass's cap for repeated dirty atoms and the judge's own searcher `zcdcl` brought no evidence within its limit. The verdict is still given. |
-| `REFUTED IF STABLE` | **false in classical logic, not refuted in ZTL**: the mirror of `EARNED IF STABLE`: F in every completion |
+| `UNEARNED, CLASSICALLY FALSE` | **false in classical logic, not refuted in ZTL**: the mirror of `UNEARNED, CLASSICALLY TRUE`: F in every completion |
 | `REFUTED` | F under every read of every occurrence (the forced F) |
 | `E` | unjudgeable: what the claim rests on has no subject |
 
-`if_stable` is empty except on the two `IF STABLE` dispositions. Examples, all
-atoms dirty: `p -> p` and `p | ~p` are `EARNED IF STABLE` on `['p']`;
-`~(p -> p)` is `REFUTED IF STABLE`; `~~p` is `ON CREDIT`; `p` is `OPEN`; the Cogito,
-`(t & (t -> i)) -> i`, is `EARNED IF STABLE` on `['i', 't']` — valid if "I"
+`if_stable` is empty except on the two classical dispositions. Examples, all
+atoms dirty: `p -> p` and `p | ~p` are `UNEARNED, CLASSICALLY TRUE` on `['p']`;
+`~(p -> p)` is `UNEARNED, CLASSICALLY FALSE`; `~~p` is `ON CREDIT`; `p` is `OPEN`; the Cogito,
+`(t & (t -> i)) -> i`, is `UNEARNED, CLASSICALLY TRUE` on `['i', 't']` — valid if "I"
 means the same in premise and conclusion. A constant `Z` is not an atom: nothing
 completes it, so its occurrences stay free reads. The judge grants (`EARNED` or
-`EARNED IF STABLE`) exactly what classical evaluation over all completions
+`UNEARNED, CLASSICALLY TRUE`) exactly what classical evaluation over all completions
 grants; `EARNED` marks the part that also holds when each occurrence is read on
 its own. **Changes:** 2026-10-29 afternoon, what was `EARNED`/`REFUTED` split
-into the strict word and the `IF STABLE` one; 2026-10-29 evening, `IF STABLE` is
-decided by completions (see CHANGELOG).
+into the strict word and a classical one; 2026-10-29 evening, the classical one is
+decided by completions; 2026-12-31, the classical two were renamed: until then they were
+`EARNED IF STABLE` and `REFUTED IF STABLE` (see CHANGELOG).
+
+**Compare dispositions by equality.** `UNEARNED, CLASSICALLY TRUE` contains the word
+`EARNED` and a comma: `"EARNED" in disposition`, `startswith` or a list split by commas
+will read it wrongly. A gate lets through `disposition == "EARNED"` and nothing else.
 
 **Field names.** The list of dirty atoms is returned under BOTH names:
 `dirty` (the name from now on) and `unverified` (the older name, kept for

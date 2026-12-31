@@ -6,8 +6,8 @@
   2. van der Waerden W(3,3) = 9, W(3,4) = 18, W(3,5) = 22: SAT below, UNSAT at the number, certificates accepted
   3. the Lean kernel accepts our solver's certificates for W(3,3) and W(3,4) (lrat/lrat2lean.py -> `lake env lean`):
      the chain ends in a theorem on the empty axiom list, not in this file's word
-  4. the judge's IF STABLE past zreach's form: `_stable_by_search` equals the exact enumeration on random claims; "xor
-     of 14 <-> xor of 14" is EARNED IF STABLE, its mirror REFUTED IF STABLE (both were UNSEARCHED); xor of 40 stays
+  4. the judge's CLASSICALLY TRUE past zreach's form: `_stable_by_search` equals the exact enumeration on random claims; "xor
+     of 14 <-> xor of 14" is UNEARNED, CLASSICALLY TRUE, its mirror UNEARNED, CLASSICALLY FALSE (both were UNSEARCHED); xor of 40 stays
      UNSEARCHED (parity is hard for resolution — a searcher's limit, said, never a verdict)
 MEASURED before this test: 3,000 random CNF vs brute force, 0 wrong; 991,763 random claims, search == exact.
 """
@@ -103,7 +103,7 @@ if lake and os.path.exists(os.path.join(lean_dir, ".lake", "build", "lib", "lean
 else:
     print("  skip  the Lean kernel (lake or a built ZLrat not found here)")
 
-print("### 4. the judge's IF STABLE by our search")
+print("### 4. the judge's CLASSICALLY TRUE by our search")
 OPS = [" & ", " | ", " -> ", " <-> ", " ^ "]
 
 
@@ -122,10 +122,10 @@ while n < 3000:
     k = _kernel(_full(phi, {a: ("Z" if rg.random() < .75 else rg.choice("TF")) for a in _atoms(phi)}))
     n += 1
     same += ztljudge._stable_by_search(phi, k)[0] == zread_stable(phi, k)
-check(same == n, f"{n} random claims: the search's IF STABLE equals the exact enumeration ({n - same} differ)")
+check(same == n, f"{n} random claims: the search's CLASSICALLY TRUE equals the exact enumeration ({n - same} differ)")
 y = [f"y{i}" for i in range(14)]
-for f, want in (("(" + " ^ ".join(y) + ") <-> (" + " ^ ".join(reversed(y)) + ")", "EARNED IF STABLE"),
-                ("(" + " ^ ".join(y) + ") <-> ~(" + " ^ ".join(reversed(y)) + ")", "REFUTED IF STABLE")):
+for f, want in (("(" + " ^ ".join(y) + ") <-> (" + " ^ ".join(reversed(y)) + ")", "UNEARNED, CLASSICALLY TRUE"),
+                ("(" + " ^ ".join(y) + ") <-> ~(" + " ^ ".join(reversed(y)) + ")", "UNEARNED, CLASSICALLY FALSE")):
     d = ztljudge.judge(f, {a: "Z" for a in y})["disposition"]
     check(d == want, f"width 14 past zreach's cap: {d} (want {want}; was UNSEARCHED)")
 y = [f"y{i}" for i in range(40)]

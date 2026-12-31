@@ -6,8 +6,8 @@ authors:
     given-names: "Vitaly"
 type: software
 year: 2026
-version: "2.1.7"
-date-released: 2026-12-01
+version: "2.1.8"
+date-released: 2026-12-31
 repository-code: "https://github.com/inventor1975/ZTL"
 license:
   - Apache-2.0
@@ -26,6 +26,9 @@ identifiers:
   - type: doi
     value: 10.5281/zenodo.21318981
     description: "Concept DOI (resolves to the latest preprint version)"
+  - type: doi
+    value: 10.5281/zenodo.25849371
+    description: "Preprint v2.1.8 on Zenodo (two verdicts renamed; the judge says yes exactly where no check can overturn it)"
   - type: doi
     value: 10.5281/zenodo.24729956
     description: "Preprint v2.1.7 on Zenodo (the strength theorem; the Kleene register removed; the judge searches past the form)"

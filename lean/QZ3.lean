@@ -45,7 +45,7 @@ PRIOR WORK (read 2026-11-27; see the end of each item for how far it was read).
     (arXiv 2011.03064; read in full): partial Boolean algebras; no three-valued reading, no such statement.
 
 Boundary. That a physical system's propositions form such a lattice is the standard account of quantum logic, not
-proved here. IF STABLE is NOT covered and cannot be: the lattice can refute it (`QZ1.stable_refuted_by_lattice`).
+proved here. CLASSICALLY TRUE / FALSE is NOT covered and cannot be: the lattice can refute it (`QZ1.stable_refuted_by_lattice`).
 -/
 
 namespace QZ3

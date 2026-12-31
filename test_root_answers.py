@@ -7,7 +7,7 @@ the answers'; a root whose value is F and that is not refuted is not an answer a
 in ZFL `roots_left`). When no root holds now, the disposition speaks of the roots not refuted.
 
 THE DEFECT THIS REPLACES (MEASURED 2026-11-27, kernel 8417ec8): (x*x == 4) & ((x > 0) | (p & ~p)) came back REFUTED IF
-STABLE - the verdict of the root -2 given to the whole claim, although x = 2 earns it read by read.
+STABLE (now UNEARNED, CLASSICALLY FALSE) - the verdict of the root -2 given to the whole claim, although x = 2 earns it read by read.
 
 Both sides: claims with no dirty ground keep their answers; a refuted root goes as before; roots on credit stay
 answers on credit; a quantity that depends on the unknown follows the answer kept. Sabotage: the value of a root
@@ -46,21 +46,21 @@ BOTH = ("-2", "2")
 CASES = [
     # the two the curator worked by hand, and the defect
     ("(x*x == 4) & ((x > 0) | p)", "EARNED", ("2", "2"), {"-2": ("OPEN", "not settled: it turns on verify p"), "2": ("EARNED", NOW)}),
-    ("(x*x == 4) & ((x > 0) | (p & ~p))", "EARNED", ("2", "2"), {"-2": ("REFUTED IF STABLE", "not an answer in classical logic"), "2": ("EARNED", NOW)}),
-    ("(x*x == 4) & ((x < 0) | (p & ~p))", "EARNED", ("-2", "-2"), {"-2": ("EARNED", NOW), "2": ("REFUTED IF STABLE", "not an answer in classical logic")}),
-    ("(x*x == 4) & ((x > 0) | (p | ~p))", "EARNED", ("2", "2"), {"-2": ("EARNED IF STABLE", "an answer in classical logic"), "2": ("EARNED", NOW)}),
+    ("(x*x == 4) & ((x > 0) | (p & ~p))", "EARNED", ("2", "2"), {"-2": ("UNEARNED, CLASSICALLY FALSE", "not an answer in classical logic"), "2": ("EARNED", NOW)}),
+    ("(x*x == 4) & ((x < 0) | (p & ~p))", "EARNED", ("-2", "-2"), {"-2": ("EARNED", NOW), "2": ("UNEARNED, CLASSICALLY FALSE", "not an answer in classical logic")}),
+    ("(x*x == 4) & ((x > 0) | (p | ~p))", "EARNED", ("2", "2"), {"-2": ("UNEARNED, CLASSICALLY TRUE", "an answer in classical logic"), "2": ("EARNED", NOW)}),
     # the other side: no dirty ground - as it always was
     ("x*x == 4", "EARNED", BOTH, {"-2": ("EARNED", NOW), "2": ("EARNED", NOW)}),
     ("(x*x == 4) & (x > 0)", "EARNED", ("2", "2"), None),      # (-2 is cut by the narrowing itself: one root reaches the judge)
     ("(x*x == 4) & (x > 5)", "REFUTED", None, {}),
     # no root holds now: the disposition speaks of the roots not refuted
     ("(x*x == 4) & p", "OPEN", BOTH, {"-2": ("OPEN", "not settled"), "2": ("OPEN", "not settled")}),
-    ("(x*x == 4) & (p | ~p)", "EARNED IF STABLE", BOTH, {"-2": ("EARNED IF STABLE", "an answer in classical logic"), "2": ("EARNED IF STABLE", "an answer in classical logic")}),
-    ("(x*x == 4) & (p & ~p)", "REFUTED IF STABLE", BOTH, {"-2": ("REFUTED IF STABLE", "not an answer in classical logic"), "2": ("REFUTED IF STABLE", "not an answer in classical logic")}),
-    ("(x*x == 4) & ((x > 0) | (p & ~p)) & ((x < 0) | (p & ~p))", "REFUTED IF STABLE", BOTH, None),
-    ("(x*x == 4) & ((x > 0) | (p & ~p)) & ((x < 0) | p)", "OPEN", BOTH, {"-2": ("REFUTED IF STABLE", "not an answer in classical logic"), "2": ("OPEN", "not settled")}),
-    ("(x*x == 4) & ((x > 0) | (p | ~p)) & ((x < 0) | p)", "OPEN", BOTH, {"-2": ("EARNED IF STABLE", "an answer in classical logic"), "2": ("OPEN", "not settled")}),
-    ("(x*x == 4) & ((x > 0) | (p | ~p)) & ((x < 0) | (p & ~p))", "EARNED IF STABLE", BOTH, {"-2": ("EARNED IF STABLE", "an answer in classical logic"), "2": ("REFUTED IF STABLE", "not an answer in classical logic")}),
+    ("(x*x == 4) & (p | ~p)", "UNEARNED, CLASSICALLY TRUE", BOTH, {"-2": ("UNEARNED, CLASSICALLY TRUE", "an answer in classical logic"), "2": ("UNEARNED, CLASSICALLY TRUE", "an answer in classical logic")}),
+    ("(x*x == 4) & (p & ~p)", "UNEARNED, CLASSICALLY FALSE", BOTH, {"-2": ("UNEARNED, CLASSICALLY FALSE", "not an answer in classical logic"), "2": ("UNEARNED, CLASSICALLY FALSE", "not an answer in classical logic")}),
+    ("(x*x == 4) & ((x > 0) | (p & ~p)) & ((x < 0) | (p & ~p))", "UNEARNED, CLASSICALLY FALSE", BOTH, None),
+    ("(x*x == 4) & ((x > 0) | (p & ~p)) & ((x < 0) | p)", "OPEN", BOTH, {"-2": ("UNEARNED, CLASSICALLY FALSE", "not an answer in classical logic"), "2": ("OPEN", "not settled")}),
+    ("(x*x == 4) & ((x > 0) | (p | ~p)) & ((x < 0) | p)", "OPEN", BOTH, {"-2": ("UNEARNED, CLASSICALLY TRUE", "an answer in classical logic"), "2": ("OPEN", "not settled")}),
+    ("(x*x == 4) & ((x > 0) | (p | ~p)) & ((x < 0) | (p & ~p))", "UNEARNED, CLASSICALLY TRUE", BOTH, {"-2": ("UNEARNED, CLASSICALLY TRUE", "an answer in classical logic"), "2": ("UNEARNED, CLASSICALLY FALSE", "not an answer in classical logic")}),
 ]
 for claim, disp, kept, roots in CASES:
     d, x, st, r = solve(claim)
@@ -71,7 +71,7 @@ for claim, disp, kept, roots in CASES:
 
 # the defect, by name: never again the verdict of one root for the whole claim
 d, x, st, r = solve("(x*x == 4) & ((x > 0) | (p & ~p))")
-check(d != "REFUTED IF STABLE" and any("-2 is not an answer now" in ln for ln in r["log"]), "the defect of 8417ec8 is gone, and the log says what -2 is", (d, r["log"]))
+check(d != "UNEARNED, CLASSICALLY FALSE" and any("-2 is not an answer now" in ln for ln in r["log"]), "the defect of 8417ec8 is gone, and the log says what -2 is", (d, r["log"]))
 
 # roots on credit are answers on credit (their value is T): the weakest of the answers
 d, x, st, r = solve("(x*x == 4) & ((x > 0) | (b > 0))", "x=? credit, b=1 credit")
@@ -98,7 +98,7 @@ check(n["disposition"] == "EARNED" and n["solved"]["x"]["roots"] == ["2"] and n[
       and [t["root"] for t in n["roots_left"]["x"]] == ["-2"] and "turns on verify p" in n["roots_left"]["x"][0]["answer"],
       "ZFL: EARNED, x = 2, and -2 is said with what it turns on", n)
 n = numeric("(x*x == 4) & ((x > 0) | (p & ~p))")
-check(n["disposition"] == "EARNED" and n["roots_left"]["x"][0]["disposition"] == "REFUTED IF STABLE", "ZFL: the defect's claim - EARNED, -2 not an answer if stable", n)
+check(n["disposition"] == "EARNED" and n["roots_left"]["x"][0]["disposition"] == "UNEARNED, CLASSICALLY FALSE", "ZFL: the defect's claim - EARNED, -2 not an answer if stable", n)
 for claim in ("x*x == 4", "(x*x == 4) & (x > 0)", "x*x - 5*x + 6 == 0"):
     check("roots_left" not in numeric(claim), f"ZFL: nothing is left over for {claim} - no such field")
 

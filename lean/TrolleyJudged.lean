@@ -29,7 +29,7 @@ end ZJ_F2_no_delivery
 #print axioms ZJ_F2_no_delivery.reach_F
 
 /- judge: ((u & f) -> o) & ((dk & k) -> ~o) & u & dk & f & k   marking {}
-    -> REFUTED IF STABLE, verdict F, grade hereditary, dirty ['dk', 'f', 'k', 'o', 'u'] -/
+    -> UNEARNED, CLASSICALLY FALSE, verdict F, grade hereditary, dirty ['dk', 'f', 'k', 'o', 'u'] -/
 namespace ZJ_F3_pair
 open V
 
@@ -49,7 +49,7 @@ end ZJ_F3_pair
 #print axioms ZJ_F3_pair.not_outright
 
 /- judge: ((u & f) -> o) & ((dk & k) -> ~o) & u & dk & f & k   marking {'f': 'T', 'k': 'T'}
-    -> REFUTED IF STABLE, verdict F, grade hereditary, dirty ['dk', 'o', 'u'] -/
+    -> UNEARNED, CLASSICALLY FALSE, verdict F, grade hereditary, dirty ['dk', 'o', 'u'] -/
 namespace ZJ_F3_pair_facts
 open V
 
@@ -69,7 +69,7 @@ end ZJ_F3_pair_facts
 #print axioms ZJ_F3_pair_facts.not_outright
 
 /- judge: ((u & f) -> o) & ((dk & k) -> ~o) & u & dk & f & k   marking {'u': 'T', 'dk': 'T', 'f': 'T', 'k': 'T'}
-    -> REFUTED IF STABLE, verdict F, grade hereditary, dirty ['o'] -/
+    -> UNEARNED, CLASSICALLY FALSE, verdict F, grade hereditary, dirty ['o'] -/
 namespace ZJ_F3_pair_all_granted
 open V
 
@@ -89,7 +89,7 @@ end ZJ_F3_pair_all_granted
 #print axioms ZJ_F3_pair_all_granted.not_outright
 
 /- judge: ~((u & f & dk & k) & (((u & f) -> o) & ((dk & k) -> ~o)))   marking {}
-    -> EARNED IF STABLE, verdict T, grade hereditary, dirty ['dk', 'f', 'k', 'o', 'u'] -/
+    -> UNEARNED, CLASSICALLY TRUE, verdict T, grade hereditary, dirty ['dk', 'f', 'k', 'o', 'u'] -/
 namespace ZJ_F3_impossibility
 open V
 
@@ -109,7 +109,7 @@ end ZJ_F3_impossibility
 #print axioms ZJ_F3_impossibility.not_outright
 
 /- judge: ((u & f) -> o_sw) & ((u & f) -> o_fb) & u & f & o_sw & ~o_fb   marking {'u': 'T', 'f': 'T'}
-    -> REFUTED IF STABLE, verdict F, grade hereditary, dirty ['o_fb', 'o_sw'] -/
+    -> UNEARNED, CLASSICALLY FALSE, verdict F, grade hereditary, dirty ['o_fb', 'o_sw'] -/
 namespace ZJ_F4_count_no_split
 open V
 

@@ -12,14 +12,14 @@ exactly one atom is true": a disjunction of the atoms and every pair excluded, �
 Sasaki form ¬a ∨ (a ∧ ¬b) the lattice needs; here only classical readings are used).
 
   `exOne_eval`, `ctx_eval`   classically, `ctx B` is true exactly when every basis has exactly one true atom
-  `stableF_ctx_iff`          with every atom dirty, the kernel's REFUTED IF STABLE (`stableF`) holds for `ctx B`
+  `stableF_ctx_iff`          with every atom dirty, the kernel's CLASSICALLY FALSE (`stableF`) holds for `ctx B`
                              exactly when the family has NO assignment with exactly one true atom per basis — i.e.
                              when it is Kochen–Specker uncolourable
   `ctx_not_refuted`          but the kernel's strict REFUTED (`refutedR`: no reading of the OCCURRENCES makes it
                              true) never holds for it, if every basis is non-empty: read occurrence by occurrence,
                              each basis is satisfied on its own
   `ks18_refuted_if_stable`   the Cabello–Estebaranz–García-Alcaine 18-vector set (quant-ph/9706009, eqs. (1)–(9)):
-                             REFUTED IF STABLE, and not REFUTED — the kernel's own reading of the KS theorem
+                             UNEARNED, CLASSICALLY FALSE, and not REFUTED — the kernel's own reading of the KS theorem
 
 So non-contextuality is exactly the kernel's stability assumption (one value per question, whatever it is asked
 with), and the classical Kochen–Specker contradiction is a refutation that needs it.
@@ -127,7 +127,7 @@ theorem cleans_all {v : Nat → V} (hv : ∀ n, v n = Z) (c : Nat → Bool) : cl
   rw [hv n]
   cases c n <;> rfl
 
-/-- REFUTED IF STABLE ⟺ KOCHEN–SPECKER UNCOLOURABLE: false in every cleaning exactly when no assignment gives every
+/-- CLASSICALLY FALSE ⟺ KOCHEN–SPECKER UNCOLOURABLE: false in every cleaning exactly when no assignment gives every
 basis exactly one true atom -/
 theorem stableF_ctx_iff {v : Nat → V} (hv : ∀ n, v n = Z) (B : List (List Nat)) :
     stableF v (ctx B) ↔ ∀ c : Nat → Bool, allOne c B = false := by
@@ -402,7 +402,7 @@ theorem go18 : go 18 [] = true := g_root
 theorem ks18_uncolourable (c : Nat → Bool) : allOne c ks18 = false :=
   go_sound 18 [] go18 [c 0, c 1, c 2, c 3, c 4, c 5, c 6, c 7, c 8, c 9, c 10, c 11, c 12, c 13, c 14, c 15, c 16, c 17] rfl
 
-/-- THE KERNEL'S READING OF THE KOCHEN–SPECKER THEOREM: the 18-vector contexts are REFUTED IF STABLE, and not
+/-- THE KERNEL'S READING OF THE KOCHEN–SPECKER THEOREM: the 18-vector contexts are UNEARNED, CLASSICALLY FALSE, and not
 REFUTED — the contradiction needs one value per ray -/
 theorem ks18_refuted_if_stable {v : Nat → V} (hv : ∀ n, v n = Z) :
     stableF v (ctx ks18) ∧ ¬ refutedR v (ctx ks18) :=

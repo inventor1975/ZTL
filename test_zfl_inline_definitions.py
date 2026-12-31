@@ -3,7 +3,7 @@
 (2026-11-24).
 
 Before the fix, zfl.run handed the judge a defined row as the passport's stable-step value, so `safe := ~ok | ok` with
-`ok` dirty came back EARNED "grounded outright"; the same formula as the claim is EARNED IF STABLE. Each check
+`ok` dirty came back EARNED "grounded outright"; the same formula as the claim is UNEARNED, CLASSICALLY TRUE. Each check
 below is the claim-as-formula verdict, which the defined-row path must now equal; plus the cases that must NOT move
 (a Tr(...) definition, a self-referential system, rows of verified marks, the book's chapter 03).
 """
@@ -24,8 +24,8 @@ def check(name, got, want):
         fails.append(f"{name}: got {got}, want {want}")
 
 
-for g, want in [("~ok | ok", "EARNED IF STABLE"), ("ok & ~ok", "REFUTED IF STABLE"), ("~(ok & ~ok)", "EARNED IF STABLE"),
-                ("ok -> ok", "EARNED IF STABLE"), ("~~ok", "ON CREDIT"), ("ok", "OPEN")]:
+for g, want in [("~ok | ok", "UNEARNED, CLASSICALLY TRUE"), ("ok & ~ok", "UNEARNED, CLASSICALLY FALSE"), ("~(ok & ~ok)", "UNEARNED, CLASSICALLY TRUE"),
+                ("ok -> ok", "UNEARNED, CLASSICALLY TRUE"), ("~~ok", "ON CREDIT"), ("ok", "OPEN")]:
     rows = [ok, {"name": "safe", "status": "defined", "ground": g, "means": "m"}]
     check(f"defined {g}", disp(rows, "safe"), want)
     check(f"claim {g} (reference)", disp([ok], g), want)
@@ -33,11 +33,11 @@ for g, want in [("~ok | ok", "EARNED IF STABLE"), ("ok & ~ok", "REFUTED IF STABL
 # two defined rows sharing the dirty atom: the identification across rows is not free either
 rows = [ok, {"name": "a", "status": "defined", "ground": "ok", "means": "m"},
         {"name": "b", "status": "defined", "ground": "~ok", "means": "m"}]
-check("a | b across rows", disp(rows, "a | b"), "EARNED IF STABLE")
+check("a | b across rows", disp(rows, "a | b"), "UNEARNED, CLASSICALLY TRUE")
 # nested definitions
 rows = [ok, {"name": "a", "status": "defined", "ground": "ok", "means": "m"},
         {"name": "c", "status": "defined", "ground": "a | ~a", "means": "m"}]
-check("nested c := a | ~a", disp(rows, "c"), "EARNED IF STABLE")
+check("nested c := a | ~a", disp(rows, "c"), "UNEARNED, CLASSICALLY TRUE")
 # must NOT move: Tr reads Z as F at each occurrence already
 rows = [ok, {"name": "safe", "status": "defined", "ground": "Tr(ok) | ~Tr(ok)", "means": "m"}]
 check("Tr definition unchanged", disp(rows, "safe"), "EARNED")
@@ -55,9 +55,9 @@ check("claim_inlined reported", r["report"]["judge"].get("claim_inlined"), "(~ok
 
 # cycles (2026-11-24, second step): a dirty input repeated inside a self-referential system
 D = lambda n, g: {"name": n, "status": "defined", "ground": g, "means": "m"}
-check("cycle A := (ok | ~ok) | A", disp([ok, D("A", "(ok | ~ok) | A")], "A"), "EARNED IF STABLE")
-check("cycle A := ok | B; B := ~ok | A", disp([ok, D("A", "ok | B"), D("B", "~ok | A")], "A"), "EARNED IF STABLE")
-check("cycle A := (ok & ~ok) & A", disp([ok, D("A", "(ok & ~ok) & A")], "A"), "REFUTED IF STABLE")
+check("cycle A := (ok | ~ok) | A", disp([ok, D("A", "(ok | ~ok) | A")], "A"), "UNEARNED, CLASSICALLY TRUE")
+check("cycle A := ok | B; B := ~ok | A", disp([ok, D("A", "ok | B"), D("B", "~ok | A")], "A"), "UNEARNED, CLASSICALLY TRUE")
+check("cycle A := (ok & ~ok) & A", disp([ok, D("A", "(ok & ~ok) & A")], "A"), "UNEARNED, CLASSICALLY FALSE")
 check("cycle A := (ok & ~ok) | A (a truth-teller remains)", disp([ok, D("A", "(ok & ~ok) | A")], "A"), "OPEN")
 check("cycle, one occurrence: unchanged", disp([ok, D("A", "ok & A")], "A"), "OPEN")
 # self-reference with no dirty input: the passport's own business, unchanged

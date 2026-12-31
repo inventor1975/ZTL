@@ -140,7 +140,7 @@ W.use_fixed_lazy(True)
 t4, _ = W.timed(lambda: ztljudge.judge(claim4, {a: "Z" for a in names4}), BUDGET)
 W.use_fixed_lazy(False)
 # RESOLVED 2026-09-27 by the cap; RESOLVED AGAIN 2026-11-30 by the judge itself: past the old count of 10 repeated
-# atoms the grade takes its budget path (an exact zreach pass, or a refusal) and IF STABLE goes by zreach / zcdcl —
+# atoms the grade takes its budget path (an exact zreach pass, or a refusal) and CLASSICALLY TRUE goes by zreach / zcdcl —
 # so zfl no longer refuses this claim, and the whole run must stay under the bound (it took 64 s in the judge then).
 issues4, t4z = run_real({"claim": claim4, "rows": [{"name": a, "means": a, "status": "unverified"} for a in names4]})
 check(not issues4 and t4z is not None and t4z < BOUND,

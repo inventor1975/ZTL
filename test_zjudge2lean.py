@@ -23,9 +23,9 @@ def theorems(text):
     return sorted(l.split()[1] for l in text.splitlines() if l.startswith("theorem "))
 
 
-# REFUTED IF STABLE: verdict + stable + not_outright
+# UNEARNED, CLASSICALLY FALSE: verdict + stable + not_outright
 t, r = emit_claim("x", "((u & f) -> o) & ((dk & k) -> ~o) & u & dk & f & k", {"f": "T", "k": "T"})
-check(r["disposition"] == "REFUTED IF STABLE", r["disposition"])
+check(r["disposition"] == "UNEARNED, CLASSICALLY FALSE", r["disposition"])
 check(theorems(t) == ["not_outright", "stable", "verdict"], theorems(t))
 # OPEN (not hereditary): both outcomes reachable
 t, r = emit_claim("x", "f -> o", {"f": "T"})
@@ -33,9 +33,9 @@ check(r["disposition"] == "OPEN" and theorems(t) == ["reach_F", "reach_T", "verd
 # EARNED with no dirty atom: only the verdict
 t, r = emit_claim("x", "a & b", {"a": "T", "b": "T"})
 check(r["disposition"] == "EARNED" and theorems(t) == ["verdict"], (r["disposition"], theorems(t)))
-# EARNED IF STABLE where the core's own verdict under Z is F: 'stable' states the CLEANINGS' value (T)
+# UNEARNED, CLASSICALLY TRUE where the core's own verdict under Z is F: 'stable' states the CLEANINGS' value (T)
 t, r = emit_claim("x", "(a -> b) | ~b", {})
-check(r["disposition"] == "EARNED IF STABLE" and r["verdict"] == "F", (r["disposition"], r["verdict"]))
+check(r["disposition"] == "UNEARNED, CLASSICALLY TRUE" and r["verdict"] == "F", (r["disposition"], r["verdict"]))
 check("= T := by decide" in t.split("theorem stable")[1].split("\n")[0], "stable must state T")
 # EARNED, each dirty atom once: no per-occurrence statement (it would repeat 'stable')
 t, r = emit_claim("x", "~(a & ~b) | c", {"c": "T"})

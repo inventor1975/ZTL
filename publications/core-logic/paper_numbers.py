@@ -391,18 +391,18 @@ for f in POOL:
         _rj = _J.check(_J._show(phi), dict(e))
         _her = _rj["verdict"] == T and _rj["grade"] == "hereditary"
         _hg[(d, _her)] = _hg.get((d, _her), 0) + 1
-        right, grant = kk == "T", d in ("EARNED", "EARNED IF STABLE")
+        right, grant = kk == "T", d in ("EARNED", "UNEARNED, CLASSICALLY TRUE")
         for dflt in (F, T):
             sg = ev(CL, f, {a: (dflt if x == Z else x) for a, x in e.items()}) == T
             _dom[dflt][0] += grant == right and sg != right
             _dom[dflt][1] += sg == right and grant != right
-_exp = {("EARNED", "T"): 2450, ("REFUTED", "F"): 1274, ("EARNED IF STABLE", "U"): 2440,   # IF STABLE by completions
-        ("REFUTED IF STABLE", "U"): 1470, ("ON CREDIT", "U"): 2296, ("OPEN", "U"): 4600}  # since 2026-10-29 evening
+_exp = {("EARNED", "T"): 2450, ("REFUTED", "F"): 1274, ("UNEARNED, CLASSICALLY TRUE", "U"): 2440,   # CLASSICALLY TRUE by completions
+        ("UNEARNED, CLASSICALLY FALSE", "U"): 1470, ("ON CREDIT", "U"): 2296, ("OPEN", "U"): 4600}  # since 2026-10-29 evening
 check(_disp == _exp, f"judge vs strong Kleene: {dict(sorted(_disp.items()))}")
-check(_hg.get(("EARNED IF STABLE", True)) == 950 and _hg.get(("EARNED IF STABLE", False)) == 1490
+check(_hg.get(("UNEARNED, CLASSICALLY TRUE", True)) == 950 and _hg.get(("UNEARNED, CLASSICALLY TRUE", False)) == 1490
       and _hg.get(("EARNED", True)) == 2450,
-      f"EARNED IF STABLE split by the hereditary grade: {_hg.get(('EARNED IF STABLE', True))} hereditary, "
-      f"{_hg.get(('EARNED IF STABLE', False))} not (where the grant is wrong and the grade refuses)")
+      f"UNEARNED, CLASSICALLY TRUE split by the hereditary grade: {_hg.get(('UNEARNED, CLASSICALLY TRUE', True))} hereditary, "
+      f"{_hg.get(('UNEARNED, CLASSICALLY TRUE', False))} not (where the grant is wrong and the grade refuses)")
 check(_dom == {F: [2918, 0], T: [4148, 0]},
       f"judge's grant vs the uniform defaults (right / the default wrong, and the reverse): {_dom}")  # preprint 2.1.6 §10   # quoted in v7 §5 (section O)
 
@@ -463,7 +463,7 @@ if not PAPER:
 V8 = open(os.path.join(PAPER, "v8", "v8-draft.md"), encoding="utf-8").read() if PAPER else ""
 for n in () if not PAPER else ("82 binary functions", "generate 514", "only 18 binary functions", "eight of them hold",
           "twenty-one of the twenty-six", "validate 548 formulas of our pool to ZTL's 212", "EARNED 2 450",
-          "REFUTED 1 274", "EARNED IF STABLE 2 440", "REFUTED IF STABLE 1 470", "ON CREDIT 2 296", "OPEN 4 600",
+          "REFUTED 1 274", "UNEARNED, CLASSICALLY TRUE 2 440", "UNEARNED, CLASSICALLY FALSE 1 470", "ON CREDIT 2 296", "OPEN 4 600",
           "14 530", "2 918 cells", "4 148", "1 490 cells", "2 184 of the 14 530", "1 314", "870 the", "2 642",
           "1 632 and 1 010", "ZTL issues 3 738 T's", "(of 6 186)", "5 090 (of 7 538)", "5 358 (of 7 806)", "twelve hold", "fourteen are refuted", "same 2 448 right", "2 448 claims",
           ):

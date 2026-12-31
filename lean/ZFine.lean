@@ -3,7 +3,7 @@ import ZRound
 import QZ15
 
 /-!
-# ZFine — Fine's theorem in correlator form, read in ZTL: CHSH is exactly the boundary of "if stable". Zero axioms.
+# ZFine — Fine's theorem in correlator form, read in ZTL: CHSH is exactly the boundary of "classically true". Zero axioms.
 
 (2026-11-30, the curator: «Давай Файна, словами сначала» → «Да, делай». Written with AI, Logik2. Word form:
 QZ/THEOREMS-WORDFIRST.md T5; the measurement of 28.11: QZ/calib/fine_check.py; the formula: QZ/calib/fine_formula.py.)
@@ -25,7 +25,7 @@ h3 +−+−, h4 +−−+), mutually orthogonal. With d_k = <E, h_k> (the coordin
 For EVERY ordered field of the kernel (`ZNet.OF`). The mixture is stated with total weight 8 (8·E), so that no division
 is needed. NOT CLAIMED HERE: Fine's full theorem with marginals (here the correlator form, the form of the QZ judge's
 layer for averages; the full theorem is ZFineFull.lean); novelty — the mathematics is Fine's (1982) and the cross-polytope picture is known; what is ours is the
-reading (the mixture of STABLE readings = ZTL's "if stable") and the proof on the empty axiom list.
+reading (the mixture of STABLE readings = ZTL's "classically true") and the proof on the empty axiom list.
 -/
 
 namespace ZFine
@@ -791,7 +791,7 @@ theorem local_iff_chsh (E : Box α) : Local F E ↔ Cube F E ∧ CHSH F E :=
   ⟨fun h => cube_chsh_of_ineq16 F E (ineq16_of_local F E h), fun h => local_of_ineq16 F E (ineq16_of_cube_chsh F E h)⟩
 
 /-- **FINE'S THEOREM (correlator form) in ZTL's words**: a box is a mixture of STABLE readings — one value per
-question, ZTL's "if stable" — if and only if every correlator is in [−1, 1] and the eight CHSH inequalities hold -/
+question, ZTL's "classically true" — if and only if every correlator is in [−1, 1] and the eight CHSH inequalities hold -/
 theorem fine (E : Box α) :
     (∃ m : List (α × Reading), NonNeg F m ∧ tot F m = eight F ∧
       mixc F (c00 F) m = F.mul (eight F) E.e00 ∧ mixc F (c01 F) m = F.mul (eight F) E.e01 ∧

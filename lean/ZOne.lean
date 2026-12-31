@@ -24,7 +24,7 @@ how the logic reads it. `ZOrigin` showed Z, F, T born from ONE atom (¬p = F, ¬
      p ↔ p are F read independently and T read stably. The stable reading earns whatever the independent one earns
      (`two_earned_one_earned`): the independent reading is the cautious one. On clean values the two coincide
      (`clean_coincide`). Beyond p ⋆ p they part too: p ∨ ¬p is F independently and T stably (`beyond_pp`).
-     The judge's IF STABLE is this kind of reading (one value at every occurrence, `ZDirty`), mirrored, not imported;
+     The judge's CLASSICALLY TRUE / FALSE is this kind of reading (one value at every occurrence, `ZDirty`), mirrored, not imported;
      the link to `ZChoiceRead.same_pick` is an analogy.
 
   4. THE VALUE FLIPS — A CASE THE DIRTY READING ALREADY CONTAINS (2026-11-06, the curator: "а если грязный параметр будет стремить значение к

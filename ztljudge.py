@@ -551,6 +551,27 @@ def _no_subject(gone):
             "answer in either direction")
 
 
+# THE TWO CLASSICAL VERDICTS, named here and nowhere else (renamed 2026-12-31, the curator: everyone read the old names, which
+# began with EARNED and REFUTED and ended with "if stable", as earned and refuted). True (false) in
+# classical logic, where a dirty atom has one value at all its occurrences; in ZTL settled neither way. The new names CONTAIN the word EARNED and a comma: never test a disposition by startswith / endswith / `in`
+# a string, and never split a list of them by commas - ask `side` or `classical_only`.
+CLASSICALLY_TRUE = "UNEARNED, CLASSICALLY TRUE"
+CLASSICALLY_FALSE = "UNEARNED, CLASSICALLY FALSE"
+OLD_NAMES = {"EARNED IF" + " STABLE": CLASSICALLY_TRUE, "REFUTED IF" + " STABLE": CLASSICALLY_FALSE}   # in records before 2026-12-31
+
+
+def classical_only(disposition):
+    """Is this one of the two classical verdicts (true or false classically, earned neither way)? Old names are known."""
+    return OLD_NAMES.get(disposition, disposition) in (CLASSICALLY_TRUE, CLASSICALLY_FALSE)
+
+
+def side(disposition):
+    """Which way a disposition points: T for EARNED and CLASSICALLY TRUE, F for REFUTED and CLASSICALLY FALSE, else None.
+    It is a DIRECTION, not a warrant: only EARNED and REFUTED are settled in ZTL."""
+    d = OLD_NAMES.get(disposition, disposition)
+    return T if d in ("EARNED", CLASSICALLY_TRUE) else F if d in ("REFUTED", CLASSICALLY_FALSE) else None
+
+
 def judge(text, marking=None, budget=None, search=None):
     """Triage a claim by its WARRANT, not merely its truth. The verdict alone
     cannot tell 'earned' from 'true-on-credit', nor 'refuted' from 'not yet
@@ -560,14 +581,14 @@ def judge(text, marking=None, budget=None, search=None):
                 is T) — grounded outright.
       REFUTED   F under every read of every occurrence — false regardless of
                 the marks.
-      EARNED IF STABLE
+      UNEARNED, CLASSICALLY TRUE
                 not settled read by read, but T in every completion of the
                 dirty atoms (every cleaning): true once they are verified,
                 to either value; for a claim about the world, if each dirty
                 atom stands for one fact at all its
                 occurrences (`if_stable` names the repeated ones, which is
                 enough; not necessarily the fewest). Verifying settles it.
-      REFUTED IF STABLE
+      UNEARNED, CLASSICALLY FALSE
                 the mirror: F in every completion.
       ON CREDIT verdict T now, but some completion makes it F — a
                 verification can kill it.
@@ -626,13 +647,13 @@ def judge(text, marking=None, budget=None, search=None):
         why = f"not established — verify {unv} (it could still turn either way)"
         if gone:
             why += f"; {gone} is not on that list — it has no subject"
-    # IF STABLE, by completions (2026-10-29, evening; the curator's decision after two cloud reviews). A claim whose
+    # CLASSICALLY TRUE, by completions (2026-10-29, evening; the curator's decision after two cloud reviews). A claim whose
     # forced outcome is undecided (every occurrence read on its own) may still be settled
     # under the STABLE reading, where each atom reads the same at all its occurrences, i.e. in every completion of the
-    # dirty atoms by T or F. True in every completion: EARNED IF STABLE; false in every completion: REFUTED IF STABLE.
+    # dirty atoms by T or F. True in every completion: UNEARNED, CLASSICALLY TRUE; false in every completion: UNEARNED, CLASSICALLY FALSE.
     # The first definition (afternoon) used the grade's refinements, which keep Z among their values, and so tied the
-    # label to ZTL's own verdicts on dirty atoms: p -> p was OPEN while ~(p & ~p) was EARNED IF STABLE, though both are
-    # true in every completion. MEASURED on the regression pool (14,530 dirty cells): EARNED IF STABLE 950 -> 2,440,
+    # label to ZTL's own verdicts on dirty atoms: p -> p was OPEN while ~(p & ~p) was UNEARNED, CLASSICALLY TRUE, though both are
+    # true in every completion. MEASURED on the regression pool (14,530 dirty cells; under the old names): EARNED IF STABLE 950 -> 2,440,
     # REFUTED IF STABLE 1,014 -> 1,470; EARNED (2,450) and REFUTED (1,274) are the forced T and F, unchanged.
     # Cost: only REPEATED dirty atoms are enumerated. With them fixed, every other dirty atom occurs once, and on a
     # formula where each atom occurs once the forced outcome is exact (the reads of an atom that occurs once are its
@@ -658,7 +679,7 @@ def judge(text, marking=None, budget=None, search=None):
         if stable in (T, F):
             if_stable = repeated
             what = "true" if stable == T else "false"
-            disp = "EARNED IF STABLE" if stable == T else "REFUTED IF STABLE"
+            disp = CLASSICALLY_TRUE if stable == T else CLASSICALLY_FALSE
             # CLASSICAL FIRST (2026-12-22, the curator: "it means true in classical logic; true in ZTL is EARNED alone").
             why = (f"{what} in CLASSICAL logic, NOT {'earned' if stable == T else 'refuted'} in ZTL while {dirty} "
                    f"{'is' if len(dirty) == 1 else 'are'} dirty: {what} whichever value, true or false, each dirty atom has, "
@@ -671,7 +692,7 @@ def judge(text, marking=None, budget=None, search=None):
             if_stable = repeated
             what = "true" if disp == "EARNED" else "false"
             why = f"{what} in CLASSICAL logic, NOT {disp.lower()} in ZTL while {dirty} {'is' if len(dirty) == 1 else 'are'} dirty; {why}"
-            disp += " IF STABLE"
+            disp = CLASSICALLY_TRUE if disp == "EARNED" else CLASSICALLY_FALSE
         why += (f"; stability not searched: {stable[1]}" + ("; settled by the warranty grade instead" if if_stable else ""))
         # UNSEARCHED, NOT OPEN / ON CREDIT (2026-11-30, the curator's «да»). OPEN says "the completions disagree" and ON
         # CREDIT "some completion makes it F": both are statements about the completions, and here the completions
@@ -694,7 +715,7 @@ def judge(text, marking=None, budget=None, search=None):
             disp, why = "OPEN", "not established"
     # The declaration is billed, always — an absence that removes a settlement
     # is a claim about the world, and must be contestable as one.
-    joint = ([] if disp in ("EARNED", "REFUTED", "E", "UNSEARCHED") or disp.endswith("IF STABLE")
+    joint = ([] if disp in ("EARNED", "REFUTED", "E", "UNSEARCHED") or classical_only(disp)
              else _joint(phi, _full(phi, marking), unv))
     if joint:
         why += (f"; and NO SINGLE ground moves it — {joint} must be filled"
@@ -707,7 +728,7 @@ def _has_const_z(phi):
     return phi == Z if isinstance(phi, str) else any(_has_const_z(c) for c in phi[1:])
 
 
-_STABLE_CAP = 16   # repeated dirty atoms enumerated for IF STABLE on the OLD path only (a literal Z in the claim)
+_STABLE_CAP = 16   # repeated dirty atoms enumerated for CLASSICALLY TRUE on the OLD path only (a literal Z in the claim)
 _EXACT_REPEATED = 10   # repeated dirty atoms the grade walks exactly with no budget (zfl.MAX_ATOMS, the old gate)
 
 
@@ -720,7 +741,7 @@ def _past_count(phi, m):
 
 
 def _stable(phi, k, repeated, search=None):
-    """IF STABLE: one value per atom, every completion of the dirty atoms -> (T | F | N, None) or (None, why refused).
+    """CLASSICALLY TRUE: one value per atom, every completion of the dirty atoms -> (T | F | N, None) or (None, why refused).
 
     THE CAP IS ON THE FORM, NOT ON THE COUNT (2026-11-30, the curator: «определённые операторы подряд — да, не более
     10 атомов, но в целом и 1000 работает»). The old path (`zread.stable`) enumerated all 2^r completions of the r
@@ -838,7 +859,7 @@ def load_claims(path):
     return claims
 
 
-DISPOSITIONS = ("EARNED", "EARNED IF STABLE", "ON CREDIT", "OPEN", "UNSEARCHED", "REFUTED IF STABLE", "REFUTED", "E")
+DISPOSITIONS = ("EARNED", CLASSICALLY_TRUE, "ON CREDIT", "OPEN", "UNSEARCHED", CLASSICALLY_FALSE, "REFUTED", "E")
 
 
 def ledger(claims):

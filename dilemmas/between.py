@@ -52,7 +52,7 @@ def main():
           names("maze", "u"))
     print("B5. EITHER WAY")
     mid = dirty("mid", "an infinity in between exists")
-    check("B5", "there is one or there is none", [mid], "mid | ~mid", "EARNED IF STABLE")
+    check("B5", "there is one or there is none", [mid], "mid | ~mid", "UNEARNED, CLASSICALLY TRUE")
     print("-" * 72)
     print(f"PREDICTION CHECK: {len(MISSES)} miss(es)" + "".join("\n   " + m for m in MISSES))
     print("BETWEEN DONE")

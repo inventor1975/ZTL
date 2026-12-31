@@ -3,7 +3,7 @@ import ZRead
 import QZ3
 /-!
 # QZ, theorem 1 — on MO2, the smallest quantum lattice: what the lattice knows beyond the kernel's strict verdict,
-and where it refutes what the kernel earns only IF STABLE. Zero axioms.
+and where it refutes what the kernel leaves UNEARNED, CLASSICALLY TRUE. Zero axioms.
 
     lake build QZ1
 
@@ -22,10 +22,10 @@ is a.
   * `strict_sound`  — on MO2, EARNED lies above the state and REFUTED has its negation above it (QZ3 on `QZ3.mo2`).
   * `converse_fails` — the lattice refutes `a ∧ b` (its value is ⊥), the kernel neither earns nor refutes it: the
     lattice knows that the two contexts exclude each other, the reading of the dirty b does not.
-  * `stable_is_not_lattice` — `¬b ∨ (a ∧ b)` holds in every cleaning (IF STABLE) and is not EARNED; its lattice value
+  * `stable_is_not_lattice` — `¬b ∨ (a ∧ b)` holds in every cleaning (CLASSICALLY TRUE) and is not EARNED; its lattice value
     is b', which the state a neither lies under nor excludes.
   * `stable_refuted_by_lattice` — `((a ∧ b) ∨ ¬b) ∧ a` holds in every cleaning and is not EARNED, yet its lattice
-    value is ⊥: in the state a it is false. IF STABLE names the condition under which it would hold (one value of b
+    value is ⊥: in the state a it is false. CLASSICALLY TRUE is said under the condition on which it would hold (one value of b
     for every occurrence); the lattice denies the condition.
 -/
 

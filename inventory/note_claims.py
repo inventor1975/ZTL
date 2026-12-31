@@ -198,7 +198,8 @@ def _run_all_probes():
     a figure against another."""
     names = sorted(f.name for f in pathlib.Path(_ROOT, "db").glob("probe_*.py"))
     with concurrent.futures.ThreadPoolExecutor(
-            max_workers=min(8, len(names))) as ex:
+            # ZTL_JOBS caps this pool too (MEASURED 2026-12-31: its 8 `lean` beside three other stands passed a 3 GB cap)
+            max_workers=max(1, min(8, int(os.environ.get("ZTL_JOBS", "8")), len(names)))) as ex:
         return dict(ex.map(_run, names))
 
 

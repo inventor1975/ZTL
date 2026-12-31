@@ -8,7 +8,7 @@ Paper v7 §5.3, preprint 2.1.6 §19 (2026-10-29). Two steps, glued here into one
     completions (cleanings) of the dirty atoms of φ (`allC`), so it is a yes/no function of the values of the
     atoms of φ; (`allR`, the search over refinements, decides the hereditary grade: the judge's EARNED of 2.1.5);
 (2) every such function is a ZTL formula (`Cpl.ztl_expressively_complete`, the J-DNF).
-The six dispositions: EARNED, EARNED IF STABLE, ON CREDIT, OPEN, REFUTED IF STABLE, REFUTED.
+The six dispositions: EARNED; UNEARNED, CLASSICALLY TRUE; ON CREDIT; OPEN; UNEARNED, CLASSICALLY FALSE; REFUTED.
 Pure branch (2026-11-22): EARNED / REFUTED are the forced readings `earnedR` / `refutedR`.
 Expressible is not cheap: the J-DNF has 3^|atoms| leaves; this is about the language, not the cost.
 -/
@@ -190,7 +190,7 @@ theorem rd_congr (v w : Nat → V) : ∀ φ : Fm, (∀ n, occurs n φ = true →
 theorem earned_of_forced (v : Nat → V) (φ : Fm) (h : earnedR v φ) : Earned v φ :=
   fun w hr => earnedR_verdict (earnedR_open (w := w) hr h)
 
-/-! ## (1') The search over completions (IF STABLE, 2026-10-29 evening)
+/-! ## (1') The search over completions (CLASSICALLY TRUE / FALSE, 2026-10-29 evening)
 
 A completion of v fills every dirty atom with T or F (`total`, `refines`); `Enum` (ZDirty) is "T in every
 completion". `allC` decides it for the atoms of φ: it branches on each dirty atom with T and F only. -/
@@ -341,8 +341,8 @@ theorem allC_congr (t : V) (φ : Fm) (v w : Nat → V) (h : ∀ n, occurs n φ =
 
 /-! ## The six dispositions (the judge since 2026-10-29 evening)
 
-EARNED: T under every reading of every occurrence (`earnedR`). REFUTED: F likewise (`refutedR`). Otherwise EARNED IF STABLE: T in every completion (each dirty
-atom read the same at all its occurrences); REFUTED IF STABLE: F in every completion; ON CREDIT: T now, and the
+EARNED: T under every reading of every occurrence (`earnedR`). REFUTED: F likewise (`refutedR`). Otherwise UNEARNED, CLASSICALLY TRUE: T in every completion (each dirty
+atom read the same at all its occurrences); UNEARNED, CLASSICALLY FALSE: F in every completion; ON CREDIT: T now, and the
 completions disagree; OPEN: not T now, and the completions disagree. -/
 
 def StableF (v : Nat → V) (φ : Fm) : Prop := ∀ w, refines v w → total w → evalF w φ = F
@@ -457,7 +457,7 @@ theorem grant_strict : ¬ Enum (fun _ => Z) (.atom 0) ∧ ¬ Enum (fun _ => Z) (
   · have := h (fun _ => F) (hr F) (fun _ e => nomatch e); exact nomatch this
   · have := h (fun _ => T) (hr T) (fun _ e => nomatch e); exact nomatch this
 
-/-- ¬(p ∧ ¬p) on a dirty p: not forced, the judge says EARNED IF STABLE, and every completion
+/-- ¬(p ∧ ¬p) on a dirty p: not forced, the judge says UNEARNED, CLASSICALLY TRUE, and every completion
 (every classical substitution of p) grants it. -/
 theorem lnc_if_stable :
     ¬ earnedR (fun _ => Z) (.neg (.conj (.atom 0) (.neg (.atom 0)))) ∧
@@ -466,12 +466,12 @@ theorem lnc_if_stable :
 
 /-- **Dominance, in one statement.** Let w be any classical substitution of the dirty atoms of v (a completion).
 Wherever w answers right — it grants φ exactly when the dirty reading earns φ (forced T) — the judge's
-grant (EARNED or EARNED IF STABLE, i.e. T in every completion) is right too. -/
+grant (EARNED or "UNEARNED, CLASSICALLY TRUE", i.e. T in every completion) is right too. -/
 theorem grant_right_where_substitution_right (v w : Nat → V) (φ : Fm) (hr : refines v w) (ht : total w)
     (hw : evalF w φ = T ↔ earnedR v φ) : Enum v φ ↔ earnedR v φ :=
   ⟨fun h => hw.mp (h w hr ht), fun k => enum_of_earned v φ (earned_of_forced v φ k)⟩
 
-/-- The judge's grant is EARNED or EARNED IF STABLE, and that is exactly "T in every completion". -/
+/-- The judge's grant is EARNED or "UNEARNED, CLASSICALLY TRUE", and that is exactly "T in every completion". -/
 theorem grant_iff_enum (v : Nat → V) (φ : Fm) : (earnedR v φ ∨ EarnedIfStable v φ) ↔ Enum v φ :=
   ⟨fun h => h.elim (fun e => enum_of_earned v φ (earned_of_forced v φ e)) (fun e => e.2),
    fun h => by

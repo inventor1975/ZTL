@@ -5,7 +5,7 @@
 
 The bridge between ZTL's notion and the analyst's (2026-11-02).
 
-ZTL (ZDirty.lean): a dirty atom's occurrences are read each on its own; a verdict EARNED IF STABLE is true in every
+ZTL (ZDirty.lean): a dirty atom's occurrences are read each on its own; a verdict UNEARNED, CLASSICALLY TRUE is true in every
 COMPLETION — every assignment of ONE value to the atom at all its occurrences.
 Analysis: a summation method σ is invariant under a transformation T of series (a leading zero, inserted zeros)
 when σ (T a) = σ a.

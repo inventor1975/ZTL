@@ -2,6 +2,22 @@
 
 Changes to what a client of `ztljudge` receives. Announced here before anything is retired.
 
+## 2026-12-31 — the two classical dispositions are renamed
+
+| until now | from now on |
+|---|---|
+| `EARNED IF STABLE` | `UNEARNED, CLASSICALLY TRUE` |
+| `REFUTED IF STABLE` | `UNEARNED, CLASSICALLY FALSE` |
+
+- **Why.** The old name begins with EARNED, and it was read as earned, by people and by models. It never meant that: the claim
+  is true (false) in classical logic, where a dirty atom has one value at all its occurrences; in ZTL it is settled neither
+  way. The refusal now stands first (the curator, 2026-12-31).
+- **Nothing else moves**: not the definition, not a verdict, not a grade, not the field `if_stable`.
+- **BREAKING for a client that compares the string.** The new name CONTAINS the word EARNED and a comma. Compare by equality,
+  never by a part of the string. In this repository `ztljudge.side(d)` gives the direction and `ztljudge.classical_only(d)`
+  recognises the two; both know the old names, so old records can still be read.
+- Unchanged on purpose: frozen predictions, records of past runs, published versions of papers. They keep the names of their day.
+
 ## 2026-12-22 — Z is called dirty everywhere: "unverified" and "unchecked" leave the prose
 
 The canon of 2026-10-25: Z is a dirty parameter, not ours, its owner may change it between two reads, so each occurrence is

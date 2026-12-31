@@ -13,14 +13,14 @@ THE EMBEDDING, IN WORDS FIRST. A truth degree is an interval [lo, hi] in [0, 1]:
 A formula's degree is the range of P(formula) over every joint distribution of its events that keeps each event's own
 degree. Which occurrences are ONE event is the dirty rule (canon 25.10): a clean atom is one fact wherever it occurs;
 a dirty atom may be read differently at each occurrence (its owner can change it between two reads), so each
-occurrence is its own event — unless stability is ASSUMED (the judge's "IF STABLE"), when the occurrences co-refer.
+occurrence is its own event — unless stability is ASSUMED (the judge's "CLASSICALLY TRUE"), when the occurrences co-refer.
 
 MEASURED HERE (each section asserts what it prints):
   1. the 16 binary connectives on {T, F, Z}: the projection "T iff lo = 1, else F" of the interval output equals
      ZTL's lifted table (ztl.lift2: T only if forced under every classical reading) — 16 x 9 cells;
   2. formulas: random formulas over 3 atoms, every marking in {T, F, Z}^3: the interval with separate reads gives
-     EARNED exactly when lo = 1 and REFUTED exactly when hi = 0; with co-referring reads, EARNED IF STABLE /
-     REFUTED IF STABLE — against ztljudge.judge, every formula, every marking;
+     EARNED exactly when lo = 1 and REFUTED exactly when hi = 0; with co-referring reads, UNEARNED, CLASSICALLY TRUE /
+     UNEARNED, CLASSICALLY FALSE — against ztljudge.judge, every formula, every marking;
   3. fractional degrees, the curator's 0.3 and 0.7: the Fréchet interval of each connective, exactly (the joint of
      two events is one number p11, and every connective's probability is linear in it, so the ends are exact); the
      fuzzy min/max value is an END of the interval for and/or/nand/nor/imp, and lies inside for xor/xnor;
@@ -163,12 +163,12 @@ def sec2_formulas(n=400):
             d = judge(src, marking)["disposition"]
             sep, co = degree_01(phi, marking, True), degree_01(phi, marking, False)
             want = ("EARNED" if sep[0] == 1 else "REFUTED" if sep[1] == 0
-                    else "EARNED IF STABLE" if co[0] == 1 else "REFUTED IF STABLE" if co[1] == 0 else "OTHER")
-            got = d if d in ("EARNED", "REFUTED", "EARNED IF STABLE", "REFUTED IF STABLE") else "OTHER"
+                    else "UNEARNED, CLASSICALLY TRUE" if co[0] == 1 else "UNEARNED, CLASSICALLY FALSE" if co[1] == 0 else "OTHER")
+            got = d if d in ("EARNED", "REFUTED", "UNEARNED, CLASSICALLY TRUE", "UNEARNED, CLASSICALLY FALSE") else "OTHER"
             assert want == got, (src, marking, sep, co, d)
             checked += 1
     print(f"   {n} random formulas x 27 markings = {checked} judgments: EARNED <=> lo = 1 (separate reads),")
-    print("   REFUTED <=> hi = 0; IF STABLE <=> the same with co-referring reads — no difference anywhere")
+    print("   REFUTED <=> hi = 0; CLASSICALLY TRUE <=> the same with co-referring reads — no difference anywhere")
 
 
 # ------------------------------------------------------------------ 3. fractional degrees

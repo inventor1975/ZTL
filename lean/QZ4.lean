@@ -2,11 +2,11 @@ import ZTL
 import ZRead
 import QZ3
 /-!
-# QZ, theorem 4 — layer 2: IF STABLE holds wherever the state SPLITS along the dirty questions. With AI, 2026-11-27.
+# QZ, theorem 4 — layer 2: CLASSICALLY TRUE / FALSE holds wherever the state SPLITS along the dirty questions. With AI, 2026-11-27.
 
     sh research/qz/build.sh        (compiles QZ3 to a scratch folder, then checks this file against the public kernel)
 
-The kernel's IF STABLE (`V.stableT` / `V.stableF`, ZRead.lean): the formula is classically true (false) under every
+The kernel's CLASSICALLY TRUE / FALSE (`V.stableT` / `V.stableF`, ZRead.lean): the formula is classically true (false) under every
 cleaning — one value per atom. `QZ1.stable_refuted_by_lattice` shows a quantum lattice can refute it. This file says
 exactly when it cannot.
 
@@ -34,7 +34,7 @@ known fact: classical reasoning is sound inside a Boolean block. Bolotin (arXiv 
 prose that each block of commuting projections is a Boolean algebra and that conjunction can be proved only inside
 one; no theorem. Abramsky–Barbosa (arXiv 2011.03064, read in full): a pairwise commeasurable set extends to a Boolean
 subalgebra — a step of a construction there, not a soundness theorem, and no lattice identity for compatibility.
-What is ours here: the statement for the kernel's own IF STABLE, in lattices WITHOUT the orthomodular law, with the
+What is ours here: the statement for the kernel's own CLASSICALLY TRUE / FALSE, in lattices WITHOUT the orthomodular law, with the
 condition placed on the state and only on the formula's dirty atoms, checked by machine.
 
 Boundary. Dirty atoms the formula does not mention do not matter and need not split. The condition is exact in this

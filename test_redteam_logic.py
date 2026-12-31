@@ -210,7 +210,7 @@ for _ in range(8000):
     if r["disposition"] != d:
         wrong.append("disposition")
     want_if = (sorted(a for a, c in O.occurrences(phi).items() if c > 1 and a in unv + gone)
-               if d.endswith("IF STABLE") else [])
+               if ztljudge.classical_only(d) else [])
     if r["if_stable"] != want_if:
         wrong.append("if_stable")
     if r["forced"] != O.ev_forced(phi, kern) and not has_const:

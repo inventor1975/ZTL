@@ -10,7 +10,7 @@ import QZCtx
   `ctx_true_in_lattice`  in any lattice of QZ3 (`NLat`) with NON-CONTRADICTION (x ∧ ¬x ≤ ⊥ — QZ3 does not assume it;
                          the lattice of subspaces has it), if every basis's rays join to ⊤ and are pairwise
                          orthogonal (a ≤ ¬b), the formula `QZCtx.ctx B` is ⊤: true in every state. With QZCtx:
-                         the same formula that the kernel refutes IF STABLE (exactly for KS-uncolourable families)
+                         the same formula that the kernel calls CLASSICALLY FALSE (exactly for KS-uncolourable families)
                          is true in the lattice.
   `splits_pair`          QZ4's `Splits` of the full space along x then y contains "x is compatible with y"
                          (x ≤ (x ∧ y) ∨ (x ∧ ¬y)). That compatibility fails for non-commuting projections is QZ9

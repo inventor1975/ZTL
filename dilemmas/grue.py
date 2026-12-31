@@ -26,7 +26,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(HERE, ".."))
 
 from ztl import T, F, Z                                         # noqa: E402
-from ztljudge import judge                                      # noqa: E402
+from ztljudge import judge, side                                      # noqa: E402
 from zredeem import stamp, ceiling                              # noqa: E402
 
 MISSES = []
@@ -40,7 +40,7 @@ def tell(tag, ok, text):
 
 
 def earned(d):
-    return d.startswith("EARNED")
+    return side(d) == "T"
 
 
 # ------------------------------------------------------------------ G1: what the evidence earns

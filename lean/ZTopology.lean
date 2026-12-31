@@ -18,8 +18,8 @@ closed sets are the open sets of the Alexandrov (= Scott, on this order) topolog
 * `refuted φ v` — the same for F: the hereditary F.
 
 Vocabulary (2026-10-30). The identifiers `earned`/`refuted` predate the judge's vocabulary of
-2026-10-29, in which EARNED / REFUTED mean forced T / F — under every reading of every occurrence (stronger: item 3 below), EARNED IF
-STABLE means T in every cleaning, and ON CREDIT a T as written that is not earned. Below, the
+2026-10-29, in which EARNED / REFUTED mean forced T / F — under every reading of every occurrence (stronger: item 3 below), UNEARNED, CLASSICALLY
+TRUE means T in every cleaning, and ON CREDIT a T as written that is not earned. Below, the
 identifiers are kept (they are cited elsewhere); the prose says "hereditary T / F".
 
 Proved, all on the empty axiom list:
@@ -29,8 +29,8 @@ Proved, all on the empty axiom list:
 3. `forced_sub_earned`, `forced_sub_refuted` — forced T / F (the judge's EARNED / REFUTED: T / F under
    every reading of every occurrence, `ZRead.rd`) ⊆ hereditary T / F.
 4. Both inclusions are STRICT: `not_a_and_not_a` is hereditary T where it is not forced (the judge:
-   EARNED IF STABLE); `excluded_middle` is supervaluation-T and not hereditary T (F as written; the
-   judge: EARNED IF STABLE).
+   UNEARNED, CLASSICALLY TRUE); `excluded_middle` is supervaluation-T and not hereditary T (F as written; the
+   judge: UNEARNED, CLASSICALLY TRUE).
 
 So hereditary ZTL decides more than the forced reading and less than supervaluation, and what it decides
 is stable under new data. What it does NOT give (measured): its present value
@@ -118,7 +118,7 @@ def excludedMiddle : Fm := .disj (.atom 0) (.neg (.atom 0))
 
 theorem nc_value : ∀ a : V, znot (zand a (znot a)) = T := by decide
 
-/-- ¬(a ∧ ¬a) on no data: hereditary T (the judge: EARNED IF STABLE) ... -/
+/-- ¬(a ∧ ¬a) on no data: hereditary T (the judge: UNEARNED, CLASSICALLY TRUE) ... -/
 theorem not_a_and_not_a_earned : earned nonContradiction blank :=
   fun w _ => nc_value (w 0)
 
@@ -133,7 +133,7 @@ theorem excluded_middle_super : superT excludedMiddle blank :=
   fun w _ ht => em_total (w 0) (ht 0)
 
 /-- ... and not hereditary T: hereditary T ⊊ supervaluation. Truth is not granted as written
-for reasoning about what nobody checked (it is F as written; the judge: EARNED IF STABLE). -/
+for reasoning about what nobody checked (it is F as written; the judge: UNEARNED, CLASSICALLY TRUE). -/
 theorem excluded_middle_not_earned : ¬ earned excludedMiddle blank := by
   intro h
   have h0 : evalF blank excludedMiddle = T := earned_now h

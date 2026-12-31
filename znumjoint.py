@@ -249,7 +249,7 @@ def joint(natoms, quantities, marking, judge_with):
     if len(disps) != 1:
         return None
     d = disps.pop()
-    if d not in ("EARNED", "REFUTED", "EARNED IF STABLE", "REFUTED IF STABLE"):
+    if d not in ("EARNED", "REFUTED", "UNEARNED, CLASSICALLY TRUE", "UNEARNED, CLASSICALLY FALSE"):
         return None
     return {"disposition": d, "atoms": names, "struck": struck, "left": left, "bounds_used": sorted(bounds_used),
             "quantities": used}

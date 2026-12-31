@@ -4,7 +4,7 @@ zjudge2lean — the judge's verdict on a propositional claim, emitted as Lean th
 (2026-11-10; the curator: the stand, not its author, should produce the theorems).
 
 The judge (ztljudge.judge) reads a formula under a marking and says a verdict (T/F), a grade (hereditary or not) and a
-disposition (EARNED / REFUTED / ... IF STABLE / OPEN / ON CREDIT). This tool restates WHAT THE JUDGE SAID as Lean
+disposition (EARNED / REFUTED / ... CLASSICALLY TRUE / OPEN / ON CREDIT). This tool restates WHAT THE JUDGE SAID as Lean
 statements about the core's own connectives (lean/ZTL.lean: V, znot, zand, zor, zimp, zxor, zxnor) and leaves the proof
 to Lean's kernel: every statement is closed by `decide` (finite enumeration), so nobody writes a proof and nobody's
 reasoning is trusted. If Lean rejects a statement, the judge and the core disagree — that is a finding, not a typo.
@@ -12,19 +12,19 @@ reasoning is trusted. If Lean rejects a statement, the judge and the core disagr
 For a claim with dirty atoms d1..dk (marked Z, or unmarked) the statements are:
   verdict      phi(marking) = v            the ZTL value itself (dirty atoms read as Z; each occurrence of Z is read
                                            independently by the core's lift, exactly as the judge reads it)
-  stable       ∀ d1..dk : Bool, phi = t    for EARNED (t = T) / REFUTED (t = F), with or without IF STABLE: the claim
+  stable       ∀ d1..dk : Bool, phi = t    for EARNED (t = T) / REFUTED (t = F), with or without CLASSICALLY TRUE: the claim
                                            holds in every CLEANING of the dirty atoms, one value per atom at all its
                                            occurrences (note: the verdict v may differ from t — under Z the core can
                                            read F where every cleaning reads T; that gap is what "earned once
                                            verified" means)
   reach_T/F    ∃ cleaning with phi = T/F   for OPEN / ON CREDIT: the cleanings disagree, both outcomes are reachable
-  outright     ∀ per-OCCURRENCE cleanings  EARNED / REFUTED without IF STABLE, a dirty atom occurring twice: it holds
+  outright     ∀ per-OCCURRENCE cleanings  EARNED / REFUTED without CLASSICALLY TRUE, a dirty atom occurring twice: it holds
                                            even if each occurrence is cleaned on its own
-  not_outright ¬ ∀ per-occurrence ...      "... IF STABLE": some per-occurrence cleaning breaks it — stability is a
+  not_outright ¬ ∀ per-occurrence ...      "... CLASSICALLY TRUE": some per-occurrence cleaning breaks it — stability is a
                                            real premise, and Lean confirms it is needed
 
 MEASURED 2026-11-10: 300 random claims (4 atoms, depth 4, random markings; dispositions OPEN 156, ON CREDIT 55,
-EARNED 34, REFUTED 22, EARNED IF STABLE 17, REFUTED IF STABLE 16) -> 826 statements, Lean accepted all 826: the
+EARNED 34, REFUTED 22, UNEARNED, CLASSICALLY TRUE 17, UNEARNED, CLASSICALLY FALSE 16) -> 826 statements, Lean accepted all 826: the
 judge and the core agree on every one.
 
 Caps: at most 20 Boolean variables per statement (2^20 cases for decide); a claim above the cap is refused, never
@@ -118,16 +118,16 @@ def emit_claim(name, formula, marking=None):
         env_b = {a: (f"(b2v {_ident(a)})" if a in dirty else fixed[a]) for a in atoms}
         body = _lean(phi, env_b)
         disp = r["disposition"]
-        target = "T" if disp.startswith("EARNED") else "F" if disp.startswith("REFUTED") else None
+        target = ZJ.side(disp)
         term, names = _occ_env(phi, set(dirty))
         tb = term(phi, fixed)
         if target:
-            # EARNED / REFUTED (IF STABLE): the claim holds in EVERY stable cleaning of the dirty atoms
+            # EARNED / REFUTED, and the two CLASSICALLY verdicts: the claim holds in EVERY stable cleaning of the dirty atoms
             out.append(f"theorem stable : ∀ {binders} : Bool, {body} = {target} := by decide")
             if len(names) > len(dirty):
                 if len(names) > CAP:
                     out.append(f"-- per-occurrence statement refused: {len(names)} occurrences > cap {CAP}")
-                elif "IF STABLE" in disp:
+                elif ZJ.classical_only(disp):
                     out.append(f"theorem not_outright : ¬ ∀ {' '.join(names)} : Bool, {tb} = {target} := by decide")
                 else:
                     out.append(f"theorem outright : ∀ {' '.join(names)} : Bool, {tb} = {target} := by decide")

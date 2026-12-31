@@ -17,7 +17,7 @@ admissibility of a composition at runtime without enumerating all possible world
   1. `gate_sound`        — a pass is a hereditary T (no false pass);
   2. `gateC_steps`       — the gate's cost is exactly the formula's size: one step per node, the same for every
                            marking — independent of how many atoms are dirty (no 2^k search);
-  3. `gate_incomplete`   — the price: ¬(a ∧ ¬a) on no data is a hereditary T (the judge: EARNED IF STABLE)
+  3. `gate_incomplete`   — the price: ¬(a ∧ ¬a) on no data is a hereditary T (the judge: UNEARNED, CLASSICALLY TRUE)
                            and the gate does not pass it; such cases
                            go to a hold / to a human, never to a false pass;
   4. `rd_frozen`     — after one atom changes, every subformula that does not mention it keeps its value;
@@ -124,7 +124,7 @@ theorem gateC_steps (v : Nat → V) (φ : Fm) : gateC v φ = (gate v φ, size φ
   show (isT (rdC v φ).1, (rdC v φ).2) = (isT (rd v φ), size φ)
   rw [rdC_value, rdC_steps]
 
-/-- 3. **The price, stated**: ¬(a ∧ ¬a) on no data is a hereditary T (the judge: EARNED IF STABLE), and the
+/-- 3. **The price, stated**: ¬(a ∧ ¬a) on no data is a hereditary T (the judge: UNEARNED, CLASSICALLY TRUE), and the
 gate does not pass it. Incomplete, never unsound: what it cannot certify goes to a hold, not to a false pass. -/
 theorem gate_incomplete : gate blank nonContradiction = false ∧ earned nonContradiction blank :=
   ⟨rfl, not_a_and_not_a_earned⟩

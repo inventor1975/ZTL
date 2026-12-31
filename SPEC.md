@@ -496,8 +496,8 @@ and holds on clean ones — `lean/ZAxiomsRead.lean`, zero axioms:
   under any reading of its uses; "two uses denote the same element" holds at every stable reading and fails at some
   independent one (two elements); "the pick is this element" holds at one stable reading and fails at another; a
   choice function on finitely many non-empty lists is built, with no axiom. Reading, not proved: a pick no one can
-  exhibit is a dirty value used stably, so the axiom, whose content is infinite families, is the judge's IF
-  STABLE stipulated for infinitely many picks at once.
+  exhibit is a dirty value used stably, so the axiom, whose content is infinite families, is the judge's CLASSICALLY
+  TRUE stipulated for infinitely many picks at once.
 * Its ancestor, Hilbert's ε (introduced in the early 1920s; the epsilon theorems in Hilbert–Bernays 1939).
   Proved (`lean/ZEpsilon.lean`, a non-empty finite list, a computable property): with picks constrained by the
   critical axiom, "P(ε)" holds for every admissible pick exactly when a witness exists, found by search with no
@@ -558,7 +558,7 @@ set in Walley's sense.
   400 random formulas over 3 atoms × all 27 markings (10 800 judgments,
   `zfrechet.py`) the judge's EARNED is exactly "lower end of the whole
   formula's degree = 1", REFUTED exactly "upper end = 0", and EARNED /
-  REFUTED IF STABLE the same with a dirty atom's occurrences read as one.
+  UNEARNED, CLASSICALLY FALSE the same with a dirty atom's occurrences read as one.
   The judge is computed separately (`ztljudge`, all classical
   readings), but the agreement is EXPECTED, not a discovery: the extreme
   joints of the Fréchet set are exactly the classical readings, so
@@ -575,7 +575,7 @@ set in Walley's sense.
 * **The dirty rule is not independence.** A Z atom read at two places is
   two events whose joint is unknown (any joint is allowed) — its owner
   may change it between the two reads — not two independent events;
-  `stable=True` reads them as one (the judge's "IF STABLE").
+  `stable=True` reads them as one (the judge's "CLASSICALLY TRUE / FALSE").
 * **Independence is a stipulation**, never a default. Declared, it fixes
   the joint: a point when the degrees are points, an interval otherwise
   (computed exactly at the corners, the function being multilinear).

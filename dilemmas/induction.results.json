@@ -60,7 +60,7 @@
 {
 "tag": "B",
 "claim": "~t1 -> ~(rA & rB)",
-"disposition": "EARNED IF STABLE",
+"disposition": "UNEARNED, CLASSICALLY TRUE",
 "why": "true in CLASSICAL logic, NOT earned in ZTL while ['rA', 'rB', 'w1', 'w2', 'w3', 'w4'] are dirty: true whichever value, true or false, each dirty atom has, provided it has one value at all its occurrences (it is enough that ['rA', 'rB'] do); read each occurrence on its own and it is not established",
 "kinds": [
 "DOWNSTREAM",

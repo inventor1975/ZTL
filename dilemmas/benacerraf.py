@@ -111,7 +111,7 @@ def sec1_what_numbers_could_not_be():
     tell("P1b", (len(pairs), len(agree)) == (55, 10), f"{len(pairs)} pairs, {len(agree)} agree")
     tell("P1b-judge", r_mem["disposition"] == "OPEN" and "vn" in r_mem.get("unverified", []),
          f"'1 ∈ 3' with encoding dirty -> {r_mem['disposition']}")
-    # AFTER THE PREDICTION (the P1a-judge miss, read 16.12 15:25): the judge said EARNED IF STABLE, not EARNED —
+    # AFTER THE PREDICTION (the P1a-judge miss, read 16.12 15:25): the judge said EARNED IF STABLE (now UNEARNED, CLASSICALLY TRUE), not EARNED —
     # `vn` occurs twice, so "true in every encoding" holds only if ONE encoding is used at every occurrence. Measured:
     # compute in Zermelo, compare with von Neumann's numeral — the arithmetic itself breaks.
     tot = bad = 0
@@ -141,8 +141,8 @@ def sec2_mathematical_truth():
     print(f"   all four together: {pkg['verdict']} {pkg['disposition']}, checks {sorted(pkg.get('unverified', []))}")
     print(f"   'one of S, A, E must go': {drop['verdict']} {drop['disposition']}")
     print(f"   each alone: {alone}")
-    tell("P2a", pkg["disposition"] == "REFUTED IF STABLE", f"package -> {pkg['disposition']}")
-    tell("P2b", drop["disposition"] == "EARNED IF STABLE", f"'drop one' -> {drop['disposition']}")
+    tell("P2a", pkg["disposition"] == "UNEARNED, CLASSICALLY FALSE", f"package -> {pkg['disposition']}")
+    tell("P2b", drop["disposition"] == "UNEARNED, CLASSICALLY TRUE", f"'drop one' -> {drop['disposition']}")
     tell("P2c", alone == {"S": "OPEN", "A": "OPEN", "E": "OPEN", "K": "EARNED"}, f"alone -> {alone}")
     return pkg, drop, alone
 
@@ -193,7 +193,7 @@ def sec4_the_price():
           f"check named {sorted(r_vr.get('unverified', []))}")
     tell("P4a", w == 11 and r_ex["disposition"] == "EARNED", f"witness {w} -> {r_ex['disposition']}")
     tell("P4b", not fails and r_g["disposition"] == "OPEN", f"{len(fails)} failures, universal -> {r_g['disposition']}")
-    tell("P4c", (r_bi["verdict"], r_bi["disposition"]) == ("F", "EARNED IF STABLE"),
+    tell("P4c", (r_bi["verdict"], r_bi["disposition"]) == ("F", "UNEARNED, CLASSICALLY TRUE"),
          f"G | ~G -> {r_bi['verdict']} {r_bi['disposition']}")
     tell("P4d", r_vr["disposition"] == "OPEN" and r_vr.get("unverified") == ["sop"],
          f"undeclared reading -> {r_vr['disposition']} {r_vr.get('unverified')}")

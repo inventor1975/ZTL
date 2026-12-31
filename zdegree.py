@@ -7,7 +7,7 @@ THE QUESTION. Each atom has a degree — an interval [lo, hi] of [0, 1]: T = [1,
 joint distribution of its events that keeps each event's probability inside its interval: the least and the greatest.
 Which occurrences are one event is the dirty rule (canon 25.10): a clean atom is one fact wherever it occurs; a dirty
 atom (by default: a Z atom) is read anew at each occurrence — unless stability is assumed (`stable=True`), when its
-occurrences co-refer, as in the judge's "IF STABLE".
+occurrences co-refer, as in the judge's "CLASSICALLY TRUE".
 
 THE METHOD. A world is a 0/1 value for every event; a joint distribution is a weight p(w) >= 0 per world, summing to 1;
 event i's probability is the sum over the worlds where it is 1. The degree's ends are two linear programs:

@@ -239,7 +239,7 @@ of the same material is on the site:
   completion (cleaning) is a total refinement; \texttt{Enum} is ``$T$ in
   every completion''. The judge's dispositions (2026-10-29):
   EARNED / REFUTED = strong Kleene $T$ / $F$;
-  EARNED IF STABLE / REFUTED IF STABLE = not settled by Kleene, but $T$ / $F$
+  UNEARNED, CLASSICALLY TRUE / UNEARNED, CLASSICALLY FALSE = not settled by Kleene, but $T$ / $F$
   in every completion (each dirty atom read the same at all its
   occurrences);
   ON CREDIT = $T$ now, the completions disagree;
@@ -258,7 +258,7 @@ of the same material is on the site:
 
 \begin{theorem}[The grant is classical enumeration]\label{thm:grant}
   \uses{def:grades, thm:strictkleene, thm:conservative}\lean{V.Speak.grant_iff_enum, V.Speak.grant_strict}\leanok
-  The judge grants (EARNED or EARNED IF STABLE) exactly when the formula is
+  The judge grants (EARNED or UNEARNED, CLASSICALLY TRUE) exactly when the formula is
   $T$ in every completion of its dirty atoms. The grant is strict: on a dirty
   $p$ it grants neither $p$ nor $\neg p$.
 \end{theorem}
@@ -278,7 +278,7 @@ of the same material is on the site:
   \uses{thm:dominance}\lean{V.judge_can_err, V.Speak.lnc_earned, V.Speak.lnc_if_stable}\leanok
   The hereditary grade can be wrong under the criterion: $\neg(p\wedge\neg p)$
   is $T$ under every refinement of a dirty $p$, yet strong Kleene does not
-  give it $T$; the judge reports it as EARNED IF STABLE.
+  give it $T$; the judge reports it as UNEARNED, CLASSICALLY TRUE.
 \end{theorem}
 
 \begin{theorem}[The dispositions cover every case]\label{thm:partition}

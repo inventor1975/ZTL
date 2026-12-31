@@ -16,7 +16,7 @@ subject. Two claims are inside, and they part here.
 
 RELATION TO `ZCeiling` (2026-12-13). That module gives the ceiling of verdicts that take no credit on identity either (two
 occurrences of one dirty atom are not assumed to agree: its owner may change it between two reads): it is EARNED, and it is
-ZTL's own. Here that credit is allowed, and the ceiling is IF STABLE: classical truth, not truth earned in ZTL. Together: both levels of the judge are the best possible of their kind.
+ZTL's own. Here that credit is allowed, and the ceiling is CLASSICALLY TRUE: classical truth, not truth earned in ZTL. Together: both levels of the judge are the best possible of their kind.
 
 Elementary; not claimed as new (the ceiling is the supervaluation argument). The prediction, frozen first:
 `dilemmas/ceiling.PREDICTION.md`; the stand: `dilemmas/ceiling.py`.

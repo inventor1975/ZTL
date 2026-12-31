@@ -16,6 +16,10 @@ Changes to what a client of `ztljudge` receives. Announced here before anything 
 - **BREAKING for a client that compares the string.** The new name CONTAINS the word EARNED and a comma. Compare by equality,
   never by a part of the string. In this repository `ztljudge.side(d)` gives the direction and `ztljudge.classical_only(d)`
   recognises the two; both know the old names, so old records can still be read.
+- **Stored receipts keep their words and stay valid** (corrected 2027-01-01, found by Logic1): `ztljudgenode.audit` and
+  `warrant_receipt.verify_descent` compare by `ztljudge.present_name(d)`. Between 2026-12-31 and this fix an honest attestation
+  signed with an old name came back FAULT. The `verdict_hash` of a claim with one of these two verdicts covers the name, so
+  it differs from the hash computed before the rename; the other verdicts' hashes do not move.
 - Unchanged on purpose: frozen predictions, records of past runs, published versions of papers. They keep the names of their day.
 
 ## 2026-12-22 — Z is called dirty everywhere: "unverified" and "unchecked" leave the prose

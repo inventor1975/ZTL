@@ -1,0 +1,11 @@
+{
+ "zfl_sidecar": 1,
+ "file": "ZENODO-v1.2.2-description.md",
+ "sha256": "de76983e4e9f0bb8d773d5a40b07bdff188ea6b5162c12862ce07b9ad3fa5d2f",
+ "decision": {
+  "status": "waived",
+  "why": "Sonnet read the previous bytes in full (2027-01-01); this edit applies its findings (the guess sentence; the barber introduced, the strong liar dropped, 'the program').",
+  "at": "2026-12-31T22:30:06+00:00",
+  "operator": "undeclared"
+ }
+}

@@ -560,9 +560,15 @@ CLASSICALLY_FALSE = "UNEARNED, CLASSICALLY FALSE"
 OLD_NAMES = {"EARNED IF" + " STABLE": CLASSICALLY_TRUE, "REFUTED IF" + " STABLE": CLASSICALLY_FALSE}   # in records before 2026-12-31
 
 
+def present_name(disposition):
+    """The name a disposition has today. Whoever compares a STORED disposition with a recomputed one compares these: a receipt
+    signed before 2026-12-31 says the same thing in the old words. What was signed or hashed is never rewritten."""
+    return OLD_NAMES.get(disposition, disposition)
+
+
 def classical_only(disposition):
     """Is this one of the two classical verdicts (true or false classically, earned neither way)? Old names are known."""
-    return OLD_NAMES.get(disposition, disposition) in (CLASSICALLY_TRUE, CLASSICALLY_FALSE)
+    return present_name(disposition) in (CLASSICALLY_TRUE, CLASSICALLY_FALSE)
 
 
 def side(disposition):

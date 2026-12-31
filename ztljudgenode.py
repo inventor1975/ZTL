@@ -35,7 +35,7 @@ import sys
 from datetime import datetime, timezone
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from ztljudge import judge, formalize, _show, _atoms                # noqa: E402
+from ztljudge import judge, formalize, present_name, OLD_NAMES, _show, _atoms   # noqa: E402
 from ztl import T, F, Z, VALUES                                     # noqa: E402
 from cryptography.hazmat.primitives.asymmetric.ed25519 import (     # noqa: E402
     Ed25519PrivateKey, Ed25519PublicKey)
@@ -236,7 +236,9 @@ def audit(att: dict) -> dict:
     except (InvalidSignature, ValueError):
         return {"result": "BAD_SIG", "node": att["node_id"][:12]}
     r = judge(att["formula"], att["atoms"])
-    if att["verdict"] == r["verdict"] and att["disposition"] == r["disposition"]:
+    # an attestation signed before 2026-12-31 may carry an old NAME of the same disposition: compared by today's name, or an
+    # honest node would be accused of a fault (found by Logic1, 2027-01-01). The signature above is over the original words.
+    if att["verdict"] == r["verdict"] and present_name(att["disposition"]) == r["disposition"]:
         return {"result": "CONFIRMED", "verdict": r["verdict"]}
     return {"result": "FAULT", "node": att["node_id"][:12],
             "attested": att["verdict"], "true": r["verdict"],
@@ -328,6 +330,13 @@ def main():
     assert audit(attA)["result"] == "CONFIRMED"
     assert audit(lie)["result"] == "FAULT"               # liar caught by re-run
     assert audit(tampered)["result"] == "BAD_SIG"        # unsigned edit caught
+    # a receipt signed before 2026-12-31 carries the old name of the same disposition: honest is CONFIRMED, wrong is FAULT
+    old = Node(":memory:", seed=b"O" * 32)
+    for f_, v_, name in (("p | ~p", F, "EARNED IF"), ("p & ~p", F, "REFUTED IF")):
+        name = next(k for k in OLD_NAMES if k.startswith(name))
+        assert audit(old.forge(f_, v_, name))["result"] == "CONFIRMED", (f_, name)
+        assert audit(old.forge(f_, v_, next(k for k in OLD_NAMES if k != name)))["result"] == "FAULT", (f_, name)
+        assert audit(old.forge("p", Z, name))["result"] == "FAULT", ("p", name)
     print("\nZTLJUDGENODE GREEN — memory + hash-chained transitions + "
           "reproducible verdicts + signed attestations with proof-of-fault + "
           "expiry, over the ztljudge core.")

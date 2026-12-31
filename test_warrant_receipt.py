@@ -158,6 +158,15 @@ if __name__ == "__main__":
     r2 = wr.verify_descent(отец, dict(все, дед=чужой))
     check("ПОДМЕНА предка отличена от его ПАДЕНИЯ",
           r2["broken"][0]["reason"] == "ANCESTOR_SUBSTITUTED")
+    # names of 2026-12-31: a descendant that recorded its ancestor in the OLD words sees the same verdict, not a fall
+    dirty = кв({"claim": "p -> p", "rows": [{"name": "p", "means": "не проверено", "status": "unverified"}]})
+    old_name = next(k for k, v in wr._PRESENT.items() if v == dirty["verdict"]["disposition"])
+    kid = dict(отец, derived_from={"дед": {"digest": "0" * 64, "disposition": old_name}})
+    check("старое имя того же вердикта — не падение предка",
+          wr.verify_descent(kid, {"дед": dirty})["broken"][0]["reason"] == "ANCESTOR_SUBSTITUTED")
+    kid2 = dict(отец, derived_from={"дед": {"digest": "0" * 64, "disposition": "EARNED"}})
+    check("а другой вердикт — падение",
+          wr.verify_descent(kid2, {"дед": dirty})["broken"][0]["reason"] == "ANCESTOR_FELL")
     check("пропавший предок — отдельная причина",
           wr.verify_descent(отец, {})["broken"][0]["reason"] == "ANCESTOR_MISSING")
 

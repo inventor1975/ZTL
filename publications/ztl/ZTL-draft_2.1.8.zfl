@@ -1,0 +1,11 @@
+{
+ "zfl_sidecar": 1,
+ "file": "ZTL-draft_2.1.8.md",
+ "sha256": "b2dbe048848e14e572540878e984c2c339e0b441556562c577fe2d20aa155d2a",
+ "decision": {
+  "status": "waived",
+  "why": "Over the gate's size limit. Changed paragraphs read by three Sonnet readers on 2026-12-31; findings of this version fixed, the rest listed in ztl-private/notes/label-rename/sonnet-review-20261231.md. After the reading: counts re-measured (6,305 theorems, 317 modules), version notes moved to the end unchanged, DOIs.",
+  "at": "2026-12-31T22:28:45+00:00",
+  "operator": "undeclared"
+ }
+}

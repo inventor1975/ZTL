@@ -46,6 +46,15 @@ import json
 
 RECEIPT_VERSION = "warrant-receipt-0.1"
 
+# Two dispositions were renamed on 2026-12-31 (ztljudge.OLD_NAMES). A stored receipt keeps the words it was hashed with; a
+# comparison goes by today's name, or the same verdict in old words reads as a fallen ancestor.
+_PRESENT = {"EARNED IF" + " STABLE": "UNEARNED, CLASSICALLY TRUE", "REFUTED IF" + " STABLE": "UNEARNED, CLASSICALLY FALSE"}
+
+
+def _present(disposition):
+    return _PRESENT.get(disposition, disposition)
+
+
 
 def _canon(obj) -> str:
     """Один байтовый вид на один смысл: сортировка ключей, без ASCII-эскейпов,
@@ -207,7 +216,7 @@ def verify_descent(rec: dict, ancestors_now: dict, _seen=None) -> dict:
             # ДВЕ РАЗНЫЕ БОЛЕЗНИ ПОД ОДНИМ СИМПТОМОМ, и путать их нельзя:
             # предка ПОДМЕНИЛИ (расположение то же, отпечаток другой) — это
             # атака; предок ПАЛ (расположение уехало) — это жизнь.
-            то_же = (сейчас["verdict"]["disposition"] == было["disposition"])
+            то_же = (_present(сейчас["verdict"]["disposition"]) == _present(было["disposition"]))
             беды.append({"ancestor": имя,
                          "reason": "ANCESTOR_SUBSTITUTED" if то_же
                                    else "ANCESTOR_FELL",

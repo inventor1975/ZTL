@@ -1,6 +1,6 @@
-Which of the famous paradoxes are really paradoxes? This paper runs the classical collection, the liar, Russell, Curry, Yablo, the crocodile, the Ship of Theseus and others, through one program that counts the consistent answers each of them has. None: a true paradox. One: the answer is forced. Several: a question waiting for a decision. The liar, the barber and Russell come out as true paradoxes; the truth-teller, the Ship of Theseus and the "strong" liar do not.
+Which of the famous paradoxes are really paradoxes? This paper runs the classical collection, the liar, the barber, Russell, Curry, Yablo, the crocodile, the Ship of Theseus and others, through one program that counts the consistent answers each of them has. None: a true paradox. One: the answer is forced. Several: a question waiting for a decision. The liar, the barber and Russell come out as true paradoxes; the Ship of Theseus does not: it has two answers and waits for a decision.
 
-Every verdict can be recomputed by the reader. New in this version: two verdicts of the judge have clearer names; no result changes.
+Every verdict can be recomputed by the reader. New in this version: two verdicts of the program have clearer names; no result changes.
 
 Code: https://github.com/inventor1975/ZTL. Try it: https://studio.ztljudge.com
 

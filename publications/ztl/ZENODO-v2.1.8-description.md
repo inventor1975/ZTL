@@ -2,7 +2,7 @@ ZTL (Zero-Trust Logic) is a logic for data that is not yours: someone else owns 
 
 A judge built on it says what a claim is worth: for example earned, refuted, still open, or true only classically, that is, if "it is still the same thing"; and it names what has to be checked. The theorems of the repository are checked in Lean 4 and use no axioms.
 
-New in this version: two verdicts have clearer names, and a new theorem compares the judge with a program that guesses what it does not know: every such guess can be overturned by a check somewhere, where the judge does not say yes.
+New in this version: two verdicts have clearer names, and a new theorem compares the judge with a program that guesses what it does not know: every such program somewhere says yes where a check can overturn it, and the judge there does not.
 
 Code and proofs: https://github.com/inventor1975/ZTL. Try it: https://studio.ztljudge.com
 

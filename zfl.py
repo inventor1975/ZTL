@@ -549,7 +549,7 @@ DOC_FIELDS = [
         "eg": ['{"a": {"list": []}, "R": {"abs": ["not", ["in", "x", "x"]]}}'],
     },
     {
-        # LOOKING BACK (2027-01-01, zretro.py): the claim's result is known from outside - what were its dirty inputs?
+        # LOOKING BACK (2027-01-01, zdetective.py): the claim's result is known from outside - what were its dirty inputs?
         # ONE field with two parts, so that the source can not be left out: a fact and a verdict leave different traces.
         "key": "observed", "type": "text", "required": False, "advanced": True,
         "en": ("the claim's result, already known",
@@ -693,7 +693,7 @@ import zbook                                                     # noqa: E402
 import zbackward                                                 # noqa: E402
 import zplan                                                     # noqa: E402 (the plan of checks by cost, 2026-11-27)
 import zbackward_tree                                            # noqa: E402
-import zretro                                                    # noqa: E402 (the result is known, what were the inputs)
+import zdetective                                                    # noqa: E402 (the result is known, what were the inputs)
 import zcertify                                                  # noqa: E402,F401 (zflcert's kernel)
 
 NAME_RE = re.compile(r"^[A-Za-zА-Яа-яЁё_][\w А-Яа-яЁё-]*$")
@@ -2397,21 +2397,21 @@ def what_to_check(claim, marking, unverified, hold=()):
 
 # MEASURED 2027-01-01, one core, 325 random statements of 4-20 dirty inputs up to 2000 characters, the section alone: worst
 # 0.85 s at 4000 node evaluations a pass, 0.66 s at 1500; 64 inputs used once 0.22 s. Past it the section is refused, said.
-RETRO_CAP, RETRO_WORK = 6, 1500    # the public door's share of zreach's caps
+DETECTIVE_CAP, DETECTIVE_WORK = 6, 1500    # the public door's share of zreach's caps
 
 
 def parse_observed(text):
     """'world:T' | 'judge:F' … -> (source, result), or raise ValueError with the reason"""
     source, _, result = (x.strip() for x in str(text or "").partition(":"))
     source, result = source.lower(), result.upper()
-    if source not in zretro.SOURCES or result not in ("T", "F"):
+    if source not in zdetective.SOURCES or result not in ("T", "F"):
         raise ValueError(f"'{text}' does not say where the result comes from and what it was: write world:T or world:F "
                          "for a fact seen in the world, judge:T or judge:F for a verdict of ZTL")
     return source, result
 
 
 def inputs_from_result(claim, rows, observed, numeric):
-    """LOOKING BACK (zretro.py): the claim's result is known from outside, so what were its dirty inputs? The other
+    """LOOKING BACK (zdetective.py): the claim's result is known from outside, so what were its dirty inputs? The other
     direction of time from `what_to_check`, which orders checks not yet made. No status moves."""
     source, result = parse_observed(observed)
     if numeric:
@@ -2421,8 +2421,8 @@ def inputs_from_result(claim, rows, observed, numeric):
     if left:
         return {"refused": f"{left} are defined rows that cannot be written out in place, so they are no inputs; write "
                            "the claim over the inputs themselves"}
-    r = zretro.retro(f, resolved_marking(rows), result, source, cap=RETRO_CAP, max_work=RETRO_WORK)
-    r["read_as"] = zretro.read_as(r)
+    r = zdetective.detective(f, resolved_marking(rows), result, source, cap=DETECTIVE_CAP, max_work=DETECTIVE_WORK)
+    r["read_as"] = zdetective.read_as(r)
     if r.get("inputs"):
         r["not_a_check"] = "what the inputs were, given this result; no status moves, do not mark them verified"
     return r

@@ -57,5 +57,5 @@ theorems add, the first objection to answer.
 
 **Carried into v1.2.3 (2027-01-01), to be merged here before v1.3 is issued:** GROUNDED trio and Curry with ⊥ := s∧¬s (already in the
 draft); the passport office's check of a loop under open sentences (§2.3); Curry with an open s read together with it (§4.5); whom a loop
-can blame (§4.6); a decree disturbs nothing already settled (§2.3, §4.2, §4.8). Start the next edit of the draft from v1.2.3, not
+can blame (§4.6); a decree disturbs nothing already settled (§2.3, §4.2, §4.8). Start the next edit from `paradox-docket-EN-next-draft.md` (v1.2.3 with the new file names), not
 from the old text: v1.2.2 was issued from the wrong one.

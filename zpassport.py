@@ -29,7 +29,7 @@ per strongly connected component of the dependency graph:
                    here, "the component itself is fine" — false for
                    L ≡ ¬(L ∧ (u ∨ ¬u)), a liar whatever u is: the refusal was
                    called conditional and the reader sent to check u. Found by
-                   reading the docket backwards (zretro.py). Such a component
+                   reading the docket backwards (zdetective.py). Such a component
                    is now PARADOX.
 
 Operational meaning (the stipulation theorem — MEASURED here on the zoos; PROVED for every finite system in

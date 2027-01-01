@@ -21,7 +21,7 @@ Changes to what a client of `ztljudge` receives. Announced here before anything 
   (`E_OBSERVED`).
 - **A new section of the report, `inputs_from_result`**, only when the field is filled: the values each dirty input could have had,
   pairs of values that exclude each other, and an outcome (RECOVERED, PARTLY RECOVERED, NARROWED, NO TRACE, CHANGED BETWEEN READS,
-  IMPOSSIBLE). The module is `zretro.py`; its theorems are in `lean/ZRetro.lean`, and
+  IMPOSSIBLE). The module is `zdetective.py` (for some hours `zretro.py`: a signpost is left at that name, docket v1.2.3 cites it); its theorems are in `lean/ZDetective.lean`, and
   `zjudge2lean.py --observed world:T` hands over a Lean proof of a single answer.
 - **Nothing else moves**: no verdict, no status, no other section. A value found this way is not a check.
 - In the repository; the public API and the studio are updated separately.

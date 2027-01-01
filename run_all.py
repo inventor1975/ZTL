@@ -35,7 +35,7 @@ STANDS = [
     ("inventory/zimplicit_lean_bridge.py", ["ZIMPLICIT LEAN BRIDGE GREEN", "the kernel refuses"]),
     ("inventory/zsystem_lean_bridge.py", ["ZSYSTEM LEAN BRIDGE GREEN", "the kernel refuses"]),
     ("inventory/zbound_lean_bridge.py", ["ZBOUND LEAN BRIDGE GREEN", "the kernel refuses"]),
-    ("inventory/zretro_lean_bridge.py", ["ZRETRO LEAN BRIDGE GREEN", "caught"]),
+    ("inventory/zdetective_lean_bridge.py", ["ZDETECTIVE LEAN BRIDGE GREEN", "caught"]),
     ("inventory/zbackward_lean_bridge.py", ["ZBACKWARD LEAN BRIDGE GREEN", "caught"]),
     ("test_zplan.py", ["ZPLAN GREEN", "plans compared with the independent listing: 94 of 94"]),
     ("test_root_answers.py", ["ROOT ANSWERS GREEN", "37 checks, 0 failed"]),
@@ -209,7 +209,7 @@ STANDS = [
     ("test_zlin.py", ["ZLIN GREEN"]),
     ("zenergy.py", ["ZENERGY GREEN", "bit-identical to the Fraction reference", "batch path:", "pd_ieee_float:", "certify_cases:", "certify_general (second order", "mutation caught", "floating path: 15 random systems", "agrees with the exact interval one 4/4"]),     # 2026-10-31: energy-norm bound, PSD-sum stiffness
     ("test_zintegral.py", ["ZINTEGRAL GREEN"]),
-    ("test_zretro.py", ["ZRETRO GREEN", "105624 cases agree with the enumeration", "of them the result tells something: 0",
+    ("test_zdetective.py", ["ZDETECTIVE GREEN", "105624 cases agree with the enumeration", "of them the result tells something: 0",
                         "3 of 3 caught"]),     # 2027-01-01: looking back from a known result to the dirty inputs
     ("test_zdiagnose.py", ["ZDIAGNOSE GREEN", "consistent, no suspect",
                            "the only single-premise diagnosis is the LAW",

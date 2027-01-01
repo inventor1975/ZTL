@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """ZFL, 2027-01-01: the document's `observed` field - the claim's result is already known, so what were its dirty inputs?
-(zretro.py; the curator's question.) Both sides: what is said, and what must not move or be said."""
+(zdetective.py; the curator's question.) Both sides: what is said, and what must not move or be said."""
 import json
 
 import zfl

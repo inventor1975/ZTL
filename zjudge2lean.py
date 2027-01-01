@@ -28,7 +28,7 @@ EARNED 34, REFUTED 22, UNEARNED, CLASSICALLY TRUE 17, UNEARNED, CLASSICALLY FALS
 judge and the core agree on every one.
 
 LOOKING BACK (2027-01-01, the curator: the new instrument must hand over its Lean proof as the judge does). With `--observed`
-the claim's RESULT is known from outside and zretro.py says what the dirty inputs were; `emit_retro` restates that answer:
+the claim's RESULT is known from outside and zdetective.py says what the dirty inputs were; `emit_detective` restates that answer:
   possible       ∃ values, phi = r             the result can come out at all (so the statements below are not empty)
   a_was_x        ∀ values, phi = r → a = x     a recovered input ("pinned")
   a_not_x        ∀ values, phi = r → a ≠ x     a value struck out of an input that keeps more than one
@@ -38,7 +38,7 @@ the claim's RESULT is known from outside and zretro.py says what the dirty input
   no_single_value, reads_give_it, read_i, moved_a, a_may_have_stayed      CHANGED BETWEEN READS, read by read
   impossible     ∀ …, phi ≠ r                  for the world also with every read on its own
 A fact of the world ranges over T and F (Bool), a verdict of ZTL over the marks T, F, Z (V). Again `decide` closes all (an ∃
-over the marks is given its filling, and Lean checks it): if Lean rejects one, zretro.py and the core disagree. That the result is right is not proved: it is the premise.
+over the marks is given its filling, and Lean checks it): if Lean rejects one, zdetective.py and the core disagree. That the result is right is not proved: it is the premise.
 
 Caps: at most 20 Boolean variables per statement (2^20 cases for decide); a claim above the cap is refused, never
 truncated. A mark E (no subject) is refused: it has no Lean value here.
@@ -57,7 +57,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import ztljudge as ZJ          # noqa: E402
 
 CAP = 20
-RETRO_CAP = {"world": 10, "judge": 6}    # variables in one statement of emit_retro: 2^10 and 3^6 cases, several dozen statements
+DETECTIVE_CAP = {"world": 10, "judge": 6}    # variables in one statement of emit_detective: 2^10 and 3^6 cases, several dozen statements
 _OP = {"and": "zand", "or": "zor", "imp": "zimp", "xor": "zxor", "xnor": "zxnor"}
 
 
@@ -156,14 +156,14 @@ def emit_claim(name, formula, marking=None):
     return "\n".join(out) + "\n".join(prints) + "\n", r
 
 
-def emit_retro(name, formula, marking, observed):
-    """The answer of zretro.py as Lean statements. observed: "world:T" | "world:F" | "judge:T" | "judge:F".
-    -> (lean text of one namespace, zretro's answer)"""
-    import zretro
+def emit_detective(name, formula, marking, observed):
+    """The answer of zdetective.py as Lean statements. observed: "world:T" | "world:F" | "judge:T" | "judge:F".
+    -> (lean text of one namespace, zdetective's answer)"""
+    import zdetective
     source, _, result = (x.strip() for x in observed.partition(":"))
-    r = zretro.retro(formula, marking, result, source)
+    r = zdetective.detective(formula, marking, result, source)
     if "refused" in r:
-        raise ValueError(f"zretro gives no answer: {r['refused']}")
+        raise ValueError(f"zdetective gives no answer: {r['refused']}")
     phi = ZJ.formalize(formula)
     atoms = sorted(ZJ._atoms(phi))
     dirty = [a for a in atoms if (marking or {}).get(a, "Z") == "Z"]
@@ -171,7 +171,7 @@ def emit_retro(name, formula, marking, observed):
     idents = {a: _ident(a) for a in dirty}
     if len(set(idents.values())) != len(dirty):
         raise ValueError("two inputs get the same Lean name: rename one")
-    world, cap = source == "world", RETRO_CAP[source]
+    world, cap = source == "world", DETECTIVE_CAP[source]
     leaf = (lambda n: f"(b2v {n})") if world else (lambda n: n)
     typ = "Bool" if world else "V"
     if len(dirty) > cap:
@@ -182,14 +182,14 @@ def emit_retro(name, formula, marking, observed):
     every = f"∀ {' '.join(idents[a] for a in dirty)} : {typ}, " if dirty else ""
     some = f"∃ {' '.join(idents[a] for a in dirty)} : {typ}, " if dirty else ""
     out, names = [], []
-    zretro_caps = {"cap": zretro.zreach.CAP, "max_work": zretro.zreach.MAX_WORK}
+    zdetective_caps = {"cap": zdetective.zreach.CAP, "max_work": zdetective.zreach.MAX_WORK}
 
     def say(t, statement, held=()):
         names.append(t)
         proof = "by decide"
         if not world and statement.startswith("∃"):
             # over the marks Lean is handed the filling itself and checks it: V has no decision procedure for ∃
-            w = zretro._filling(phi, {a: (marking or {}).get(a, "Z") for a in atoms}, result, "refinement", zretro_caps, held)
+            w = zdetective._filling(phi, {a: (marking or {}).get(a, "Z") for a in atoms}, result, "refinement", zdetective_caps, held)
             w = {**w, **dict(held)}
             proof = "⟨" + ", ".join(w[a] for a in dirty) + ", by decide⟩"
         out.append(f"theorem {t} : {statement} := {proof}")
@@ -239,9 +239,9 @@ def emit_retro(name, formula, marking, observed):
                     say(f"{i}_not_{y}", f"{every}{came} → {val[a]} ≠ {y}")
         for k, d in enumerate(r["links"] + ([r["excluded_example"]] if "excluded_example" in r else []), 1):
             say(f"tie_{k}", f"{every}{came} → ¬({both(d)})")
-    ns = "ZR_" + re.sub(r"[^A-Za-z0-9_]", "_", name)
+    ns = "ZD_" + re.sub(r"[^A-Za-z0-9_]", "_", name)
     head = [f"/- looking back: {formula}   marking {marking or '{}'}   observed {source}:{result}",
-            f"    -> {r['outcome']}: {zretro.read_as(r)} -/", f"namespace {ns}", "open V",
+            f"    -> {r['outcome']}: {zdetective.read_as(r)} -/", f"namespace {ns}", "open V",
             "set_option synthInstance.maxSize 4096     -- a tie among ten inputs is a long condition",
             "set_option synthInstance.maxHeartbeats 0", "set_option maxRecDepth 20000", ""]
     if world:
@@ -263,10 +263,10 @@ open V
 
 def emit_file(claims, title=""):
     """claims: [(name, formula, marking)], or with a fourth item, `observed` ("world:T" …), for what its known result says of the
-    inputs -> (lean text, [the judge's results, or zretro's answers])"""
+    inputs -> (lean text, [the judge's results, or zdetective's answers])"""
     parts, results = [HEADER.replace("{title}", title)], []
     for name, formula, marking, *observed in claims:
-        text, r = emit_retro(name, formula, marking, observed[0]) if observed else emit_claim(name, formula, marking)
+        text, r = emit_detective(name, formula, marking, observed[0]) if observed else emit_claim(name, formula, marking)
         parts.append(text)
         results.append(r)
     return "\n".join(parts), results

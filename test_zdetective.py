@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""Stand: zretro — the result is known, what were the dirty inputs? (2027-01-01)
+"""Stand: zdetective — the result is known, what were the dirty inputs? (2027-01-01)
 
 The reference here shares nothing with the module's way of computing: it lists EVERY filling of the dirty inputs, evaluates
 the formula with `ztl.ev`, and keeps the fillings that give the result. For "changed between reads" it lists the fillings of
@@ -10,7 +10,7 @@ import os
 import random
 import time
 
-import zretro
+import zdetective
 from ztl import T, F, Z, ev, OPS2
 from ztljudge import judge, classical_only, side, _show
 
@@ -77,9 +77,9 @@ def reference(phi, marks, result, source):
 TALLY = {}
 
 
-def compare(phi, marks, result, source, module=zretro):
+def compare(phi, marks, result, source, module=zdetective):
     """None if the module agrees with the reference, else what differs."""
-    r = module.retro(phi, marks, result, source)
+    r = module.detective(phi, marks, result, source)
     if "refused" in r:
         return f"refused: {r['refused']}"
     (fits, of), dom, links, moved = reference(phi, marks, result, source)
@@ -136,7 +136,7 @@ def small(shapes=SHAPES):
         for phi in trees(leaves, ops):
             for v in itertools.product((T, F, Z), repeat=len(set(leaves))):
                 for result in (T, F):
-                    for source in zretro.SOURCES:
+                    for source in zdetective.SOURCES:
                         yield phi, dict(zip(sorted(set(leaves)), v)), result, source
 
 
@@ -163,7 +163,7 @@ def one_shape(task):
             raise SystemExit(f"FAIL: {bad}: {(phi, marks, result, source)}")
         if source != "world":
             continue
-        r = zretro.retro(phi, marks, result, source)
+        r = zdetective.detective(phi, marks, result, source)
         if result == T and Z in marks.values() and judge(_show(phi), marks)["disposition"] == "EARNED":
             forced += 1
             told += r["outcome"] != "NO TRACE"
@@ -186,7 +186,7 @@ def jobs():
 def main():
     print("1. every formula of up to three leaves, every marking, both results, both sources")
     with multiprocessing.Pool(jobs()) as pool:
-        parts = pool.map(one_shape, [(s, r, w) for s in SHAPES for w in zretro.SOURCES for r in (T, F)], chunksize=1)
+        parts = pool.map(one_shape, [(s, r, w) for s in SHAPES for w in zdetective.SOURCES for r in (T, F)], chunksize=1)
     TALLY.clear()
     for tally, _f, _t, _g in parts:
         for k, v in tally.items():
@@ -201,12 +201,12 @@ def main():
     for _ in range(3000):
         phi = grow(rng, rng.randint(4, 9), "abcde")
         marks = {a: rng.choice((T, F, Z, Z)) for a in sorted(set(occurrences(phi, [])))}
-        case = phi, marks, rng.choice((T, F)), rng.choice(zretro.SOURCES)
+        case = phi, marks, rng.choice((T, F)), rng.choice(zdetective.SOURCES)
         bad = compare(*case)
         check(f"{bad}: {case}", bad is None)
     for k in sorted(TALLY):
         print(f"   {k[0]:5} {k[1]:22} {TALLY[k]}")
-    check("every outcome was met", {k[1] for k in TALLY} == set(zretro.OUTCOMES))
+    check("every outcome was met", {k[1] for k in TALLY} == set(zdetective.OUTCOMES))
     check("a mark never moves: the judge's reading has no CHANGED", ("judge", "CHANGED BETWEEN READS") not in TALLY)
 
     print("3. what ZTL itself computed says nothing about the inputs it computed it from")
@@ -223,7 +223,7 @@ def main():
     check("the judge calls it classical only", set(grades) == {"UNEARNED, CLASSICALLY TRUE"})
 
     print("5. the examples of the head of the file")
-    R = zretro.retro
+    R = zdetective.detective
     r = R("key | pick", {"key": F}, T, "world")
     check("the door", r["outcome"] == "RECOVERED" and r["inputs"]["pick"]["could_be"] == [T] and not r["assumes_one_value"])
     check("the same F: a fact is sharp", R("a & b", {"a": T}, F, "world")["inputs"]["b"]["could_be"] == [F])
@@ -234,12 +234,12 @@ def main():
           and {k: v["could_be"] for k, v in r["reads"].items()} == {"a@1": [T], "a@2": [F]})
     r = R("(a & ~a) | (b & ~b)", {}, T, "world")
     check("one of two moved, which is not known", r["moved"] == {"surely": [], "alone_explains": ["a", "b"]}
-          and "at least one of a, b" in zretro.read_as(r))
+          and "at least one of a, b" in zdetective.read_as(r))
     check("a clean contradiction is not blamed on dirt", R("a & ~a", {"a": T}, T, "world")["outcome"] == "IMPOSSIBLE")
     r = R("(a | b | c) & d", {}, T, "world")
     check("a tie left beside a found value is said", r["outcome"] == "PARTLY RECOVERED"
           and r["excluded_example"] == {"a": F, "b": F, "c": F})
-    check("no dirty input", zretro.read_as(R("a", {"a": T}, T, "world")) == "no dirty input: nothing to recover")
+    check("no dirty input", zdetective.read_as(R("a", {"a": T}, T, "world")) == "no dirty input: nothing to recover")
     for wrong in (lambda: R("a", {}, T, None), lambda: R("a", {}, Z, "world"), lambda: R("a", {"a": "U"}, T, "world")):
         try:
             wrong()
@@ -250,19 +250,19 @@ def main():
     print("6. past the caps a refusal, never a guess")
     wide = "(" + " <-> ".join(f"x{i}" for i in range(14)) + ") <-> (" + " <-> ".join(f"x{i}" for i in range(14)) + ")"
     r = R(wide, {}, T, "world")
-    check("fourteen inputs shared at one node", "refused" in r and "not computed" in zretro.read_as(r))
+    check("fourteen inputs shared at one node", "refused" in r and "not computed" in zdetective.read_as(r))
     t0 = time.process_time()
     r = R(" & ".join(f"(p{i} | q{i})" for i in range(100)), {f"p{i}": F for i in range(100)}, T, "world")
     dt = time.process_time() - t0
     print(f"   100 dirty inputs used once: {r['outcome']} in {dt:.2f} s")
     check("a long read-once claim is answered", r["outcome"] == "RECOVERED" and dt < 20)
     r = R(" | ".join(f"p{i}" for i in range(20)), {}, T, "world")
-    check("pairs not tried are said", "links_not_searched" in r and "not searched" in zretro.read_as(r))
+    check("pairs not tried are said", "links_not_searched" in r and "not searched" in zdetective.read_as(r))
     check("twenty inputs, one of them T: NOT 'no trace'", r["outcome"] == "NARROWED"
           and set(r["excluded_example"].values()) == {F})
 
     print("7. sabotage: a broken module is caught")
-    real = zretro._possible
+    real = zdetective._possible
     caught = 0
     for name, broken in (("says everything is possible", lambda *a, **k: True),
                          ("forgets that a verdict F may stand on Z",
@@ -270,15 +270,15 @@ def main():
                           else real(p, m, res, mode, caps, held)),
                          ("reads a verdict as a fact",
                           lambda p, m, res, mode, caps, held=(): real(p, m, res, "completion", caps, held))):
-        zretro._possible = broken
+        zdetective._possible = broken
         try:
             hit = next((c for c in small() if compare(*c) is not None), None)
         finally:
-            zretro._possible = real
+            zdetective._possible = real
         check(f"caught: {name}", hit is not None)
         caught += 1
     print(f"   {caught} of 3 caught")
-    print(f"ZRETRO GREEN — {N['checks']} checks")
+    print(f"ZDETECTIVE GREEN — {N['checks']} checks")
 
 
 if __name__ == "__main__":

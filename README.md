@@ -95,7 +95,7 @@ clients without MCP, lives at the same address: `/language`, `/examples`,
 
 **Two directions from a claim to its inputs — do not mix them up.**
 
-| | `zbackward.py` | `zretro.py` |
+| | `zbackward.py` | `zdetective.py` |
 |---|---|---|
 | looks | ahead, to checks not yet made | back, to inputs already read |
 | you give | a claim with dirty inputs | the claim **and its result, known from outside** |
@@ -107,10 +107,10 @@ clients without MCP, lives at the same address: `/language`, `/examples`,
 vouched", so an input behind it may have been F **or Z**).
 
 ```python
-from zretro import retro, read_as
-r = retro("key | pick", {"key": "F", "pick": "Z"}, "T", "world")   # the door is open, the key was not used
+from zdetective import detective, read_as
+r = detective("key | pick", {"key": "F", "pick": "Z"}, "T", "world")   # the door is open, the key was not used
 r["outcome"], r["inputs"]["pick"]["could_be"]                      # 'RECOVERED', ['T']
-read_as(retro("a & ~a", {}, "T", "world"))   # … a changed between two reads: read 1 of a was T; read 2 of a was F
+read_as(detective("a & ~a", {}, "T", "world"))   # … a changed between two reads: read 1 of a was T; read 2 of a was F
 ```
 
 **With a Lean proof.** `zjudge2lean.py` restates the judge's verdict as Lean theorems that Lean closes by itself; with
@@ -128,8 +128,8 @@ not the result itself.
 Three rules for whoever uses it, a person or an AI. (1) The result must come from outside: a forced result ZTL computed from
 these same dirty inputs says nothing about them. (2) What is recovered is **not a check**: it stands on the result and the
 clean inputs being right, so no mark moves and it must not be written down as verified. (3) Where nothing can be said the
-input stays Z, and past the size caps the answer is a refusal, not a guess. Stands: `test_zretro.py` (every formula of
-up to three leaves against plain enumeration), `test_zfl_observed.py`. Proved in `lean/ZRetro.lean`, zero axioms: a recovered
+input stays Z, and past the size caps the answer is a refusal, not a guess. Stands: `test_zdetective.py` (every formula of
+up to three leaves against plain enumeration), `test_zfl_observed.py`. Proved in `lean/ZDetective.lean`, zero axioms: a recovered
 value is right if the result is; and **a result that comes out in more than half of the cases pins no input**. So the pass is
 for the rare event, an alarm, a failure; the usual "all is well" tells it next to nothing.
 

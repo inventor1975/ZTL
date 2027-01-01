@@ -317,7 +317,7 @@ EXAMPLES = [
      "uk": "та сама людина? (корекурсія)", "he": "אותו אדם? (קורקורסיה)", "de": "dieselbe Person? (Korekursion)", "fr": "la même personne ? (corécursion)", "es": "¿la misma persona? (corecursión)",
      "doc": {
          "rows": [{"name": "obs", "means": "every observation so far matches", "status": "verified", "ground": "the-story"}, {"name": "S", "means": "сказанное Смитом истинно", "status": "defined", "ground": "(Tr(obs) &  Tr(S))"}]}},
-    # LOOKING BACK (2027-01-01, zretro): the result is known, the question is what was there
+    # LOOKING BACK (2027-01-01, zdetective): the result is known, the question is what was there
     {"kind": "everyday",
      "ask_en": "The alarm went off. It goes off if the door is opened or the window is broken. The door log shows the door stayed shut. What happened?",
      "ask_ru": "Сработала сигнализация. Она срабатывает, если открыли дверь или разбили окно. По журналу дверь не открывали. Что произошло?",

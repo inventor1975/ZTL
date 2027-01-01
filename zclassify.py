@@ -65,7 +65,7 @@ THE CERTIFIED VERDICTS (each pinned as an assert below):
       DOWNSTREAM "conditional" — yet every stipulation of s left γ a
       paradox (measured). A genuinely suspended ⊥ (⊥ := s) does give
       DOWNSTREAM: s = T grounds γ, s = F leaves the paradox. Taken
-      together (2027-01-01, zretro.py) the two sentences have ONE
+      together (2027-01-01, zdetective.py) the two sentences have ONE
       solution, and s is true in it: Curry's paradox proper. The judge
       does not grant s: UNEARNED, CLASSICALLY TRUE.
 
@@ -120,7 +120,7 @@ Run:  python3 zclassify.py        (asserts every row and every verdict)
 
 from zpassport import passports, stipulation_theorem, component_models, \
     oscillation_period, deps  # noqa: F401
-from zretro import retro
+from zdetective import detective
 from ztl import T, F, Z
 from ztljudge import judge
 
@@ -299,7 +299,7 @@ def run():
     assert why.endswith("a PARADOX where s=F")
     print(f"ok  ⊥ := s, s open ⇒ DOWNSTREAM, culprit s; a PARADOX where s=F")
     # both sentences at once (2027-01-01): the definitions are kept — what were the sentences?
-    both = retro("(g <-> (g -> s)) & (s <-> s)", {}, "T", "world")
+    both = detective("(g <-> (g -> s)) & (s <-> s)", {}, "T", "world")
     assert both["outcome"] == "RECOVERED" and {x: v["could_be"] for x, v in both["inputs"].items()} == {"g": [T], "s": [T]}
     granted = judge("(g <-> (g -> s)) -> s", {})["disposition"]
     assert granted == "UNEARNED, CLASSICALLY TRUE"
@@ -313,7 +313,7 @@ def run():
     print("ok  liar 2 vs carousel 4 under one passport; one flipped negation")
     print("    moves the carousel across the parity line")
 
-    moved = {nm: retro(claim, {}, "T", "world")["moved"] for nm, claim in
+    moved = {nm: detective(claim, {}, "T", "world")["moved"] for nm, claim in
              (("liar", "L <-> ~L"), ("crocodile", "(R <-> M) & (M <-> ~R)"))}
     assert moved["liar"]["surely"] == ["L"] and moved["crocodile"] == {"surely": [], "alone_explains": ["M", "R"]}
     print("ok  if the definitions were kept all the same, some sentence changed between")

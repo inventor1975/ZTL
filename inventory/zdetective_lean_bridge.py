@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""The answers of zretro.py, handed to Lean (zjudge2lean.emit_retro): every outcome, both sources, random claims. Lean closes
+"""The answers of zdetective.py, handed to Lean (zjudge2lean.emit_detective): every outcome, both sources, random claims. Lean closes
 every statement by `decide`, on the empty axiom list. The other side: an answer with one value changed is rejected.
 (2027-01-01, the curator: the new instrument must hand over its proof at once, as the judge does.)"""
 import os
@@ -12,8 +12,8 @@ _HERE = os.path.dirname(os.path.abspath(__file__))
 _ROOT = os.path.dirname(_HERE)
 sys.path.insert(0, _ROOT)
 
-import zretro                                        # noqa: E402
-from zjudge2lean import emit_file, emit_retro        # noqa: E402
+import zdetective                                        # noqa: E402
+from zjudge2lean import emit_file, emit_detective        # noqa: E402
 from ztljudge import _show                           # noqa: E402
 
 LEAN = os.path.join(_ROOT, "lean")
@@ -45,12 +45,12 @@ def grow(rng, n, names):
 
 def sample():
     rng, kinds, out = random.Random(20270101), {}, []
-    want = {(s, o) for s in zretro.SOURCES for o in zretro.OUTCOMES} - {("judge", "CHANGED BETWEEN READS")}
+    want = {(s, o) for s in zdetective.SOURCES for o in zdetective.OUTCOMES} - {("judge", "CHANGED BETWEEN READS")}
     while any(kinds.get(k, 0) < PER_KIND for k in want):
         phi = grow(rng, rng.randint(2, 6), "abcd"[:rng.randint(1, 4)])
         marks = {a: rng.choice("TFZZZ") for a in "abcd" if a in _show(phi)}
-        source, result = rng.choice(zretro.SOURCES), rng.choice("TF")
-        k = source, zretro.retro(phi, marks, result, source)["outcome"]
+        source, result = rng.choice(zdetective.SOURCES), rng.choice("TF")
+        k = source, zdetective.detective(phi, marks, result, source)["outcome"]
         if kinds.get(k, 0) < PER_KIND:
             kinds[k] = kinds.get(k, 0) + 1
             out.append((f"r{len(out)}", _show(phi), marks, f"{source}:{result}"))
@@ -78,12 +78,12 @@ def flip(text):
 
 def main():
     claims, kinds = sample()
-    text, answers = emit_file(NAMED + claims, title="inventory/zretro_lean_bridge.py")
+    text, answers = emit_file(NAMED + claims, title="inventory/zdetective_lean_bridge.py")
     stated = len(re.findall(r"^theorem ", text, re.M))
     print(f"claims: {len(answers)} ({len(NAMED)} named, {len(claims)} random), statements: {stated}")
     for k in sorted(kinds):
         print(f"   {k[0]:5} {k[1]:22} {kinds[k]}")
-    code, out = lean(text, "ZRetroBridge.lean")
+    code, out = lean(text, "ZDetectiveBridge.lean")
     clean = out.count("does not depend on any axioms")
     if code or "error" in out or clean != stated:
         print(out[:3000])
@@ -92,7 +92,7 @@ def main():
 
     recovered = [c for c, r in zip(NAMED + claims, answers) if "RECOVERED" in r["outcome"]]
     bad, flips = flip(emit_file(recovered, title="sabotage")[0])
-    code, out = lean(bad, "ZRetroSabotage.lean")
+    code, out = lean(bad, "ZDetectiveSabotage.lean")
     refused = len(re.findall(r"error:", out))
     print(f"sabotage: {flips} recovered values turned over, {refused} refused by Lean")
     if not flips or refused != flips:
@@ -102,11 +102,11 @@ def main():
     for what, args in (("a claim past the cap", ("x", " | ".join(f"p{i}" for i in range(12)), {}, "world:T")),
                        ("two inputs under one Lean name", ("x", "a_b | a-b", {}, "world:T"))):
         try:
-            emit_retro(*args)
+            emit_detective(*args)
             raise SystemExit(f"RED: {what} was not refused")
         except ValueError:
             print("ok  refused:", what)
-    print("ZRETRO LEAN BRIDGE GREEN")
+    print("ZDETECTIVE LEAN BRIDGE GREEN")
 
 
 if __name__ == "__main__":

@@ -578,7 +578,7 @@ def side(disposition):
     return T if d in ("EARNED", CLASSICALLY_TRUE) else F if d in ("REFUTED", CLASSICALLY_FALSE) else None
 
 
-def judge(text, marking=None, budget=None, search=None):
+def judge(text, marking=None, budget=None, search=None, will=None):
     """Triage a claim by its WARRANT, not merely its truth. The verdict alone
     cannot tell 'earned' from 'true-on-credit', nor 'refuted' from 'not yet
     established' — the warranty GRADE does, and it names the weak link.
@@ -619,7 +619,10 @@ def judge(text, marking=None, budget=None, search=None):
     that can never be filled.
 
     This is the sort a plain truth-check and a proof kernel do NOT give: which
-    conclusions ride on something dirty, and exactly which link that is."""
+    conclusions ride on something dirty, and exactly which link that is.
+
+    `will` = {name: owner} (DRAFT, 2027-01-01, the curator) names the dirty atoms that are not facts waiting for a check but
+    somebody's decision. It changes NO verdict; it adds the field `will` and takes those names off the list to verify: `_with_will`."""
     r = check(text, marking, budget)
     v, g, unv, gone = (r["verdict"], r["grade"],
                        r["unverified"], r["absent"])
@@ -726,8 +729,63 @@ def judge(text, marking=None, budget=None, search=None):
     if joint:
         why += (f"; and NO SINGLE ground moves it — {joint} must be filled"
                 f" together, so a one-at-a-time order would be empty work")
-    return {**r, "disposition": disp, "why": why, "joint": joint, "if_stable": if_stable,
-            "forgone": _forgone(text, marking, gone, disp) if gone else []}
+    out = {**r, "disposition": disp, "why": why, "joint": joint, "if_stable": if_stable,
+           "forgone": _forgone(text, marking, gone, disp) if gone else []}
+    return _with_will(out, text, marking, will, budget) if will else out
+
+
+_WILL_CAP = 6   # wills whose deeds are tried together: 2^6 = 64 passes; past it the deeds are not examined, and it says so
+
+
+def _with_will(out, text, marking, will, budget=None):
+    """W, THE WILL (DRAFT, 2027-01-01; the curator: "a parameter that answers true or false, one only does not know when which"; "it belongs
+    not in the tables but in the judge"). A dirty atom may be a fact nobody has checked, or a decision somebody has yet to make. The old
+    advice, "verify it", is empty for the second: there is nothing there to check.
+
+    WHAT IT MAY SAY, and nothing else. Each line is computed from the same tables, or is the definition of the mark:
+      definition   a will may answer anew at every occurrence, so no check settles it; a deed done is a fact and is entered as T or F;
+      `powerless`  the claim is EARNED or REFUTED: whatever it answers, each time, the verdict is the same (the forced outcome);
+      `promise`    the claim is UNEARNED, CLASSICALLY TRUE or FALSE: these wills occur more than once, and it is enough that each answers the
+                   same every time, whatever the answer (they are the wills among `if_stable`);
+      `deeds`      for every way the wills in the claim can act: EARNED, REFUTED, or still open because of something else.
+    IT CANNOT HELP A CLAIM. Verdict, grade and disposition are those of the plain dirty atom (test_will.py compares them on the whole pool), so to call a
+    fact a will in order not to check it gains nothing. It says nothing of motives, of who ought to do what, or of whether a promise will be kept."""
+    m = dict(marking or {})
+    occ = {}
+    _occurrences(formalize(text), occ)
+    for a, who in will.items():
+        if not (isinstance(who, str) and who.strip()):
+            raise ValueError(f"will: whose decision is {a!r}? a will has an owner, and it must be named")
+        if a not in occ:
+            raise ValueError(f"will: {a!r} does not occur in the claim")
+        if m.get(a, Z) != Z:
+            raise ValueError(f"will: {a!r} is marked {m[a]}: a deed done is a fact, not a will; only a dirty name can be one")
+    names = sorted(will)
+    facts = [a for a in out["unverified"] if a not in will]
+    settled = out["disposition"] in ("EARNED", "REFUTED")
+    w = {"owners": {a: will[a].strip() for a in names}, "verify": [] if settled else facts, "powerless": settled,
+         "promise": [a for a in out["if_stable"] if a in will] if classical_only(out["disposition"]) else None, "deeds": None}
+    whose = ", ".join(f"{a} ({w['owners'][a]})" for a in names)
+    one = len(names) == 1
+    if settled:
+        say = f"{whose}: whatever is decided, and however often it changes, the verdict stands"
+    else:
+        say = f"{whose}: {'a decision' if one else 'decisions'} still to be made, so no check settles {'it' if one else 'them'}; only the deed does"
+        if len(names) <= _WILL_CAP:
+            w["deeds"] = []
+            for c in itertools.product((T, F), repeat=len(names)):
+                f = check(text, {**m, **dict(zip(names, c))}, budget)["forced"]
+                w["deeds"].append({**dict(zip(names, c)), "then": "EARNED" if f == T else "REFUTED" if f == F else "still open"})
+        else:
+            say += f"; what each deed would settle was not examined ({len(names)} wills, the cap is {_WILL_CAP})"
+        if w["promise"]:
+            also = [a for a in out["if_stable"] if a not in will]
+            say += (f"; or a promise is enough: {w['promise']} answered the same every time, whatever the answer"
+                    + (f", provided {also} too has one value throughout" if also else ""))
+        elif w["promise"] == []:
+            say += f"; no promise is needed: each is asked once, and it is enough that {out['if_stable']} has one value throughout"
+    why = out["why"].replace(f"verify {out['unverified']}", f"verify {facts}" if facts else "there is nothing to verify")
+    return {**out, "why": f"{why}; {say}", "will": w}
 
 
 def _has_const_z(phi):

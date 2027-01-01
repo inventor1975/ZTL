@@ -8,7 +8,7 @@ Concept DOI:
 [10.5281/zenodo.21318981](https://doi.org/10.5281/zenodo.21318981)**
 
 **WORKING DRAFT of the next version, not issued** (from v2.1.8, whose DOI stands above until this one has its own). Changed so far, and to be extended as more gathers: §9 on the quarantine passport
-(a refusal is permanent sentence by sentence), two new paragraphs there on known results, and some twenty corrections an adversarial reader of the whole text made on 2027-01-01. Counts in the text are those of v2.1.8 and are to be
+(a refusal is permanent sentence by sentence), two new paragraphs there on known results, and some twenty corrections an adversarial reader of the whole text made on 2027-01-01; at the end of §19, a dirty name that is somebody's decision (W). Counts in the text are those of v2.1.8 and are to be
 measured again before it is issued.
 
 The tag MEASURED means "verified by machine enumeration" (code in this
@@ -2921,6 +2921,18 @@ non-tautology entries and undefined on the 588 tautology entries (584 as a
 set); on 600 random
 formulas of depth ≤ 3 over three atoms, 3 on 544 and undefined on 56 —
 zero divergences from the theorem.
+
+**Somebody's will: a dirty name that is a decision (MEASURED + Lean, 2027-01-01).** "Verify it" is the right advice for a fact nobody has checked and an empty one for a
+decision nobody has made: "the supplier delivers on Friday". Write W for such a name. W is not a fourth value: it answers T or F at each occurrence, as its owner decides, and never
+appears at the output; nor does it have tables of its own, since what it can make of a formula is exactly the dirty reading of §2 (`says_iff`). The judge therefore keeps the verdict and
+changes the advice. The theorems (`ZWill.lean`, zero axioms, for every propositional formula): the mark moves neither the verdict nor EARNED, REFUTED or the classical reading
+(`mark_moves_nothing`); a formula without constants whose every name is a will can come out true and can come out false, a classical law or not (`breaks_every_law`); an earned side
+settles a disjunction and a refuted side settles "not both", whatever the will answers (`fact_binds_or`, `fact_binds_nand`); and a claim classically true in every completion is EARNED
+once the names that occur in it more than once are answered the same throughout, whatever the answer (`a_promise_settles`), and not before (`promise_is_needed`). So a mark of this kind is
+cleaned not by a check but by a deed; and a promise, if kept, settles what was open only because the answer could change between two reads. Two limits. To call an unchecked fact a will silences the request to check it, though it
+does not get the claim through: the owner is named in every answer, and which names are decisions is said by whoever lays the document. And the judge does not assume that a promise is kept. In the table of §11
+the crocodile becomes plain: his deed is free, his word is broken by either deed (`crocodile_breaks_his_word`), while the liar has no deed at all. Near by: logics of agency (Belnap, Perloff and
+Xu 2001) reason about the choices themselves; non-deterministic matrices (Avron and Lev 2005) let a table leave the answer open. To be added to the references.
 
 ## 20. Evidence combination: conflict is not laundered (MEASURED + Lean)
 

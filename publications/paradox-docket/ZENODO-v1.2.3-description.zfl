@@ -1,0 +1,11 @@
+{
+ "zfl_sidecar": 1,
+ "file": "ZENODO-v1.2.3-description.md",
+ "sha256": "956c47ab3812e421cab7640864af9c66ff5336fd87fd46c18f7b11de371bef35",
+ "decision": {
+  "status": "waived",
+  "why": "The description of v1.2.2, read by Sonnet, with one sentence changed: what this version corrects.",
+  "at": "2027-01-01T11:44:35+00:00",
+  "operator": "undeclared"
+ }
+}

@@ -285,6 +285,41 @@ def greedy_period(comp, system, env, steps=64):
     return None
 
 
+def own_paradox(comp, system, lfp):
+    """("PARADOX", period or None) if what stands above `comp` can be satisfied and never together with `comp`; else None."""
+    above, todo = set(), list(comp)
+    while todo:
+        for n in deps(system[todo.pop()]) & set(system):
+            if n not in above and n not in comp and lfp[n] not in (T, F):
+                above.add(n)
+                todo.append(n)
+    free = [0]
+
+    def freed(f):
+        if f == Z:
+            free[0] += 1
+            return f"free{free[0]}"
+        return f if isinstance(f, str) else (f[0],) + tuple(freed(x) for x in f[1:])
+    ups, defs = sorted(above), {n: freed(system[n]) for n in sorted(above) + sorted(comp)}
+    base = {n: v for n, v in lfp.items() if v in (T, F)}
+    loose = [f"free{i + 1}" for i in range(free[0])]
+    seen, alive = set(), False
+    for combo in product((T, F), repeat=len(ups) + len(loose)):
+        w = {**base, **dict(zip(ups + loose, combo))}
+        if any(ev(defs[n], w) != w[n] for n in ups):
+            continue
+        seen.add(tuple(w[n] for n in ups))
+        for c in product((T, F), repeat=len(comp)):
+            full = {**w, **dict(zip(comp, c))}
+            if all(ev(defs[s], full) == full[s] for s in comp):
+                alive = True
+    if not seen or alive:
+        return None
+    env_names = {n for s in comp for n in deps(system[s]) & set(system)} - set(comp)
+    periods = {greedy_period(comp, system, {n: ({**base, **dict(zip(ups, u))})[n] for n in env_names}) for u in seen}
+    return "PARADOX", (periods.pop() if len(periods) == 1 else None)
+
+
 def passports(system):
     """name -> (kind, detail) with detail = period / model count / permanence."""
     lfp = lfp_stable(system)
@@ -304,6 +339,10 @@ def passports(system):
             perm = any(kind[c][0] == "PARADOX" or kind[c] == ("DOWNSTREAM", "permanent")
                        for c in culprits)
             k = ("DOWNSTREAM", "permanent" if perm else "conditional")
+            if not perm:
+                # a loop of its own under open parents (zpassport's docstring, 2027-01-01): the WHOLE table above it and it,
+                # every literal Z a free value, every classical assignment
+                k = own_paradox(comp, system, lfp) or k
         elif len(comp) == 1 and not (deps(system[comp[0]]) & cs):
             k = ("INPUT", None)
         else:

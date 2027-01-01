@@ -2730,7 +2730,10 @@ def stipulation_answers(claim, rows, system, lfp, reports, names):
     The disposition does not move. For every classical model of every underdetermined component the claim rests on
     (zpassport.component_models - the stipulations the stipulation theorem covers, lean/ZStipulate.lean), the
     component's rows are laid as stipulated facts and the SAME judge reads the claim. Past STIPULATION_CAP models
-    nothing is listed, and the section says so. None when the claim rests on no underdetermined name."""
+    nothing is listed, and the section says so. None when the claim rests on no underdetermined name.
+
+    WHAT A STIPULATION BREAKS ELSEWHERE (2027-01-01): g := (g -> s), s := s. Nothing above s objects to s = F, but under
+    it g is the liar. Each answer names the rows that become a paradox by it (`breaks`)."""
     comps = [list(c) for c, kind, _ in reports if kind == "UNDERDETERMINED" and set(c) & set(names)]
     if not comps:
         return None
@@ -2753,8 +2756,14 @@ def stipulation_answers(claim, rows, system, lfp, reports, names):
         inl = inline_definitions(claim, rows2)
         r2 = judge(inl, resolved_marking(rows2), search=ZFL_SEARCH_CONFLICTS) if inl else (
             cyclic_stable(claim, rows2) or judge(claim, resolved_marking(rows2), search=ZFL_SEARCH_CONFLICTS))
-        out["answers"].append({"stipulation": {k: ("T" if m[k] == zpassport.T else "F") for k in sorted(m)},
-                               "disposition": r2["disposition"]})
+        answer = {"stipulation": {k: ("T" if m[k] == zpassport.T else "F") for k in sorted(m)},
+                  "disposition": r2["disposition"]}
+        was = {n for c, kind, _ in reports if kind == "PARADOX" for n in c}
+        breaks = sorted({n for c, kind, _ in zpassport.passports(zpassport.stipulate(system, m))[1] if kind == "PARADOX"
+                         for n in c} - was)
+        if breaks:
+            answer["breaks"] = breaks
+        out["answers"].append(answer)
     return out
 
 
@@ -3185,12 +3194,17 @@ def run(doc, ground_registry=None):
         if r["disposition"] == "OPEN" and _defs & set(r["unverified"]):
             _by = {x["name"]: x for x in rows}
             _inputs, _seen, _todo = [], set(), sorted(r["unverified"])
+            # what stands above a paradox is not sent to be checked FOR IT: no answer there helps (2027-01-01, found by reading
+            # the docket backwards: "check ['u']" for L := ~(L & (u | ~u)), a liar whatever u is)
+            _dead = {n for n, x in (report.get("passport_rows") or {}).items() if x.get("kind") == "PARADOX"}
             while _todo:
                 _n = _todo.pop(0)
                 if _n in _seen:
                     continue
                 _seen.add(_n)
                 _row = _by.get(_n) or {}
+                if _n in _dead:
+                    continue
                 if _row.get("status") == "defined":
                     _todo += sorted(names_in(_row.get("ground")) & set(_by))
                 elif _row.get("status") == "unverified":
@@ -3218,7 +3232,8 @@ def run(doc, ground_registry=None):
                     if "answers" in _st:
                         _why += "; under each stipulation: " + ", ".join(
                             " & ".join(k if x == "T" else f"~{k}" for k, x in a["stipulation"].items())
-                            + f" gives {a['disposition']}" for a in _st["answers"])
+                            + f" gives {a['disposition']}"
+                            + (f" (and makes {a['breaks']} a paradox)" if a.get("breaks") else "") for a in _st["answers"])
             report["judge"]["why"] = _why
         # CHANCE IS NOT A WEAK LINK TO CHECK (2026-11-05, the curator: "да, делай оба"): a verified row whose degree
         # lies strictly inside (0, 1) enters the judge as Z (_row_mark), but no document settles it — only its

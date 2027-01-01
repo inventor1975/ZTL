@@ -1,0 +1,11 @@
+{
+ "zfl_sidecar": 1,
+ "file": "paradox-docket-EN-v1.2.3.md",
+ "sha256": "02b0d435f80189cbd8f749939f0e3e4e7b80c5678e8274c5fcd724f7cbcae42c",
+ "decision": {
+  "status": "waived",
+  "why": "Over the gate's size limit. Changed paragraphs read twice by fresh Sonnet readers on 2027-01-01 (18 + 15 findings); the accepted ones applied after the second reading, the edits after it are those fixes, the nested list and the theorem count. Table 1 and Appendix A are compared with the program by inventory/docket_claims.py.",
+  "at": "2027-01-01T11:44:35+00:00",
+  "operator": "undeclared"
+ }
+}

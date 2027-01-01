@@ -54,3 +54,8 @@ theorems add, the first objection to answer.
 - "§§21-23" does not match the paper's section numbering; "the eighth, acquitting verdict" is never defined.
 - §7 "holds this paper's entire collection" — the no-loop cases (sorites, surprise, lottery, Moore, Berry) are not in the studio list; qualify.
 - Moore: the 1-of-27 past-tense count and the Wittgenstein–Shoemaker–Heal attribution want a reference line.
+
+**Carried into v1.2.3 (2027-01-01), to be merged here before v1.3 is issued:** GROUNDED trio and Curry with ⊥ := s∧¬s (already in the
+draft); the passport office's check of a loop under open sentences (§2.3); Curry with an open s read together with it (§4.5); whom a loop
+can blame (§4.6); a decree disturbs nothing already settled (§2.3, §4.2, §4.8). Start the next edit of the draft from v1.2.3, not
+from the old text: v1.2.2 was issued from the wrong one.

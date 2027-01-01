@@ -2,6 +2,18 @@
 
 Changes to what a client of `ztljudge` receives. Announced here before anything is retired.
 
+## 2027-01-01 — the passport office: a loop under open rows is examined, not presumed sound
+
+- **What was wrong.** A loop that reads an open row was always DOWNSTREAM, "the component itself is fine, refusal conditional".
+  `L := ~(L & (u | ~u))` is a liar whatever u is; the report called it conditional and said "check ['u']". Found by reading
+  the docket backwards.
+- **Now** the office walks every way the open rows above can turn out. None leaves the loop a model: **PARADOX**, permanent, and
+  nobody is sent to check anything for it. Some do: DOWNSTREAM as before, and the text names the values that would make
+  it a paradox (`g := g -> s` over an open s: "a PARADOX where s=F"). Too many ways: "was not examined", said.
+- `judge.stipulation`: an answer may carry `breaks`, the rows that the stipulation makes a paradox.
+- **What can change for a client:** the kind of such a row, DOWNSTREAM -> PARADOX, and with it `credit` -> UNREDEEMABLE; the words of
+  `why` and of the passport's detail. No verdict and no disposition moves.
+
 ## 2027-01-01 — looking back: `observed` and `inputs_from_result` (ZFL)
 
 - **A new optional field of the document, `observed`**: the claim's result is already known from outside. `world:T` / `world:F` is
@@ -9,7 +21,8 @@ Changes to what a client of `ztljudge` receives. Announced here before anything 
   (`E_OBSERVED`).
 - **A new section of the report, `inputs_from_result`**, only when the field is filled: the values each dirty input could have had,
   pairs of values that exclude each other, and an outcome (RECOVERED, PARTLY RECOVERED, NARROWED, NO TRACE, CHANGED BETWEEN READS,
-  IMPOSSIBLE). The module is `zretro.py`; its theorems are in `lean/ZRetro.lean`.
+  IMPOSSIBLE). The module is `zretro.py`; its theorems are in `lean/ZRetro.lean`, and
+  `zjudge2lean.py --observed world:T` hands over a Lean proof of a single answer.
 - **Nothing else moves**: no verdict, no status, no other section. A value found this way is not a check.
 - In the repository; the public API and the studio are updated separately.
 

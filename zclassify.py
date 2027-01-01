@@ -64,7 +64,10 @@ THE CERTIFIED VERDICTS (each pinned as an assert below):
       register read the two occurrences of s apart and called γ's refusal
       DOWNSTREAM "conditional" — yet every stipulation of s left γ a
       paradox (measured). A genuinely suspended ⊥ (⊥ := s) does give
-      DOWNSTREAM: s = T grounds γ, s = F leaves the paradox.
+      DOWNSTREAM: s = T grounds γ, s = F leaves the paradox. Taken
+      together (2027-01-01, zretro.py) the two sentences have ONE
+      solution, and s is true in it: Curry's paradox proper. The judge
+      does not grant s: UNEARNED, CLASSICALLY TRUE.
 
   V6  PERIOD IS A REAL SECOND AXIS. The liar and the Jourdain/crocodile
       carousel share the PARADOX passport but differ in revision
@@ -117,7 +120,9 @@ Run:  python3 zclassify.py        (asserts every row and every verdict)
 
 from zpassport import passports, stipulation_theorem, component_models, \
     oscillation_period, deps  # noqa: F401
+from zretro import retro
 from ztl import T, F, Z
+from ztljudge import judge
 
 n = lambda x: ("not", x)  # noqa: E731
 
@@ -228,8 +233,9 @@ def run():
 
     # the second axis, computed per case rather than declared once
     kinds = {g for n, g in genres.items() if rows[n][0] != "GROUNDED"}
-    print(f"\n### V0. The second axis: every classified case is a LOOP")
+    print(f"\n### V0. The second axis: every case that is not grounded is a LOOP")
     print(f"ok  genres present among the classified cases: {sorted(kinds)}")
+    print("    (classified: left open by its own definition, and so counted)")
     assert kinds == {"loop"}
     print("    every case NAMES something, so its models can be counted and")
     print("    the count reported; the other genre — an expression that")
@@ -289,7 +295,16 @@ def run():
     assert kinds2["γ"][0] == "DOWNSTREAM"
     print(f"ok  grounded ⊥ ⇒ PARADOX (Curry IS the liar in arrow costume)")
     print(f"ok  ⊥ := s∧¬s is F for every s ⇒ the same PARADOX (pure branch; was DOWNSTREAM)")
-    print(f"ok  a genuinely suspended ⊥ := s ⇒ DOWNSTREAM, culprit s")
+    why = [d for c, _k, d in passports({"γ": ("imp", "γ", "s"), "s": "s"})[1] if c == ["γ"]][0]
+    assert why.endswith("a PARADOX where s=F")
+    print(f"ok  ⊥ := s, s open ⇒ DOWNSTREAM, culprit s; a PARADOX where s=F")
+    # both sentences at once (2027-01-01): the definitions are kept — what were the sentences?
+    both = retro("(g <-> (g -> s)) & (s <-> s)", {}, "T", "world")
+    assert both["outcome"] == "RECOVERED" and {x: v["could_be"] for x, v in both["inputs"].items()} == {"g": [T], "s": [T]}
+    granted = judge("(g <-> (g -> s)) -> s", {})["disposition"]
+    assert granted == "UNEARNED, CLASSICALLY TRUE"
+    print("ok  the two sentences together have one solution, γ = T and s = T: s was")
+    print(f"    forced by a sentence about it; the judge, asked to grant s: {granted}")
 
     print("\n### V6. Period: the second axis is real")
     assert rows["liar            L ≡ ¬L"][2] == 2
@@ -297,6 +312,13 @@ def run():
     assert rows["optimistic crocodile R≡M,M≡R"][0] == "UNDERDETERMINED"
     print("ok  liar 2 vs carousel 4 under one passport; one flipped negation")
     print("    moves the carousel across the parity line")
+
+    moved = {nm: retro(claim, {}, "T", "world")["moved"] for nm, claim in
+             (("liar", "L <-> ~L"), ("crocodile", "(R <-> M) & (M <-> ~R)"))}
+    assert moved["liar"]["surely"] == ["L"] and moved["crocodile"] == {"surely": [], "alone_explains": ["M", "R"]}
+    print("ok  if the definitions were kept all the same, some sentence changed between")
+    print("    two readings: in the liar it is L; in the carousel R alone or M alone")
+    print("    explains it, and neither is named")
 
     print("\n### V7. The dilemma series files into the docket")
     lfp, reports, kinds = passports(AGRIPPA_DOGMA)

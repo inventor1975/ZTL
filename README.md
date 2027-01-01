@@ -113,6 +113,18 @@ r["outcome"], r["inputs"]["pick"]["could_be"]                      # 'RECOVERED'
 read_as(retro("a & ~a", {}, "T", "world"))   # … a changed between two reads: read 1 of a was T; read 2 of a was F
 ```
 
+**With a Lean proof.** `zjudge2lean.py` restates the judge's verdict as Lean theorems that Lean closes by itself; with
+`--observed` it does the same for the pass back:
+
+```
+python3 zjudge2lean.py --name door --formula "key | pick" --mark key=F --observed world:T --out lean/gen/Door.lean
+cd lean && lake env lean gen/Door.lean
+```
+
+The file says `a_pick_was_T : ∀ …, (the claim = T) → pick = T` and, for every value left standing, a filling where it occurs.
+Up to 10 dirty inputs (or reads of them) for a fact, 6 for a verdict; past that it refuses. Lean proves the step from the result to the inputs,
+not the result itself.
+
 Three rules for whoever uses it, a person or an AI. (1) The result must come from outside: a forced result ZTL computed from
 these same dirty inputs says nothing about them. (2) What is recovered is **not a check**: it stands on the result and the
 clean inputs being right, so no mark moves and it must not be written down as verified. (3) Where nothing can be said the

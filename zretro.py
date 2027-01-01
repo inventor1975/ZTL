@@ -51,7 +51,8 @@ together did not occur together (`excluded_right`, `recovered_right`, `tie_right
 nothing (`forced_says_nothing`, `earned_says_nothing`); A RESULT THAT COMES OUT IN MORE THAN HALF OF THE FILLINGS PINS NO
 INPUT (`common_result_pins_nothing`), so ask about the rare result, not the usual one; in CHANGED BETWEEN READS two reads of
 one input did differ (`someone_moved`). Not proved but checked each time or by enumeration: that a value left standing can
-occur (a filling re-evaluated by `ztl.ev`), and that this Python is that pass (test_zretro.py).
+occur (a filling re-evaluated by `ztl.ev`), and that this Python is that pass (test_zretro.py). For ONE answer the proof can be had at once: `zjudge2lean.py --observed world:T` writes
+it out as Lean theorems (inventory/zretro_lean_bridge.py).
 
     >>> retro("open_by_key | open_by_pick", {"open_by_key": "F", "open_by_pick": "Z"}, "T", "world")["inputs"]
     {'open_by_pick': {'could_be': ['T'], 'state': 'pinned'}}

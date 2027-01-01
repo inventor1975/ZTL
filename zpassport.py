@@ -20,9 +20,17 @@ per strongly connected component of the dependency graph:
                    UNTIL STIPULATION — an external choice grounds it.
   INPUT            a plain dirty input imported into the system:
                    the refusal stands until verification (E12).
-  DOWNSTREAM       inherited quarantine: the component itself is fine,
-                   but it reads quarantined sentences below; culprits
-                   are listed — the provenance of refusal (E7 again).
+  DOWNSTREAM       inherited quarantine: the component reads open
+                   sentences, and for SOME way they can turn out it has a
+                   classical model; culprits are listed — the provenance of
+                   refusal (E7 again), and so are their values under which
+                   the component is a paradox, if there are any.
+                   Until 2027-01-01 every component with an open culprit came
+                   here, "the component itself is fine" — false for
+                   L ≡ ¬(L ∧ (u ∨ ¬u)), a liar whatever u is: the refusal was
+                   called conditional and the reader sent to check u. Found by
+                   reading the docket backwards (zretro.py). Such a component
+                   is now PARADOX.
 
 Operational meaning (the stipulation theorem — MEASURED here on the zoos; PROVED for every finite system in
 lean/ZStipulate.lean, `V.stipulation`, zero axioms, 2026-11-27; tied by inventory/zpassport_lean_bridge.py):
@@ -114,6 +122,91 @@ def component_models(comp, system, env):
     return models
 
 
+WORLDS_WORK = 1 << 13   # assignments tried in ONE call of `passports` while walking the ways open sentences can turn out (its
+                        # components share it); past it a component is not examined, and its report says so
+
+
+def named(system, comp):
+    """The definitions of `comp` with every LITERAL Z inside them given a name of its own, and those names. A literal Z is a dirty
+    input nobody named: in `u ∨ Z` a cleaning may put T there. (A paradox "whatever turns out above" must hold for that too.)"""
+    names = []
+
+    def walk(f):
+        if f == Z:
+            names.append(f"{comp[0]}#Z{len(names)}")
+            return names[-1]
+        return f if isinstance(f, str) else (f[0],) + tuple(walk(x) for x in f[1:])
+    return {s: walk(system[s]) for s in comp}, names
+
+
+def models_cleaned(comp, system, env, spent):
+    """The classical models of `comp` in the classical environment `env`, over every cleaning of its literal Zs."""
+    defs, zs = named(system, comp)
+    spent["left"] -= 1 << (len(comp) + len(zs))
+    if spent["left"] < 0:
+        return []
+    out = []
+    for v in product((T, F), repeat=len(zs)):
+        for m in component_models(comp, defs, {**env, **dict(zip(zs, v))}):
+            if m not in out:
+                out.append(m)
+    return out
+
+
+def worlds_above(comp, system, lfp, comps, spent):
+    """Every way the open sentences that `comp` rests on can turn out TOGETHER: an input T or F, a loop any of its classical
+    models, a defined sentence its value there. The worlds are a list of {name: T | F}, None past WORLDS_WORK. Joint, not name by name:
+    u and w ≡ ¬u are never both T. A paradox above has no world, so none is left."""
+    need, todo = set(), sorted({n for s in comp for n in deps(system[s])} - set(comp))
+    while todo:
+        n = todo.pop()
+        if n in need or lfp[n] in (T, F):
+            continue
+        need.add(n)
+        todo += sorted(deps(system[n]))
+    worlds, key = [{}], frozenset(need)
+    if key in spent["worlds"]:
+        return spent["worlds"][key]
+    spent["worlds"][key] = None
+    for c in comps:                                     # dependencies first
+        c = sorted(need & set(c))                       # the open part: a loop may have sentences already settled
+        if not c:
+            continue
+        reads = {n for s in c for n in deps(system[s])}
+        out = []
+        for w in worlds:
+            env = {n: (lfp[n] if lfp[n] in (T, F) else w.get(n)) for n in reads - set(c)}
+            out += [{**w, **m} for m in models_cleaned(c, system, env, spent)]      # a plain dirty input: T and F
+            if spent["left"] < 0:
+                return None
+        worlds = out
+    spent["worlds"][key] = worlds
+    return worlds
+
+
+def own_fate(comp, system, lfp, comps, culprits, spent):
+    """Has the component a classical model in the worlds above it? -> ("never", period or None) | ("always", []) |
+    ("sometimes", [culprit values under which it has none]) | ("not examined", [])."""
+    worlds = worlds_above(comp, system, lfp, comps, spent)
+    if not worlds:
+        return "not examined", []
+    reads = {n for s in comp for n in deps(system[s])} - set(comp)
+    fate, periods = {}, set()
+    for w in worlds:
+        key = tuple((c, w[c]) for c in culprits)        # the component reads the open part of a world through its culprits
+        if key not in fate:
+            env = {n: (lfp[n] if lfp[n] in (T, F) else w[n]) for n in reads}
+            fate[key] = bool(models_cleaned(comp, system, env, spent))
+            if spent["left"] < 0:
+                return "not examined", []
+            if not fate[key]:
+                periods.add(oscillation_period(comp, system, env))
+    dead = [dict(k) for k, alive in fate.items() if not alive]
+    if len(dead) == len(fate):
+        return "never", (periods.pop() if len(periods) == 1 else None)
+    return ("sometimes", dead) if dead else ("always", [])
+
+
 def oscillation_period(comp, system, env, steps=32):
     v = {s: Z for s in comp}
     trace = [v]
@@ -135,7 +228,8 @@ def passports(system):
     lfp = least_fp_stable(system)
     comp_kind = {}
     reports = []
-    for comp in sccs(system):
+    comps, spent = sccs(system), {"left": WORLDS_WORK, "worlds": {}}
+    for comp in comps:
         names = set(comp)
         if all(lfp[s] in (T, F) for s in comp):
             for s in comp:
@@ -151,9 +245,20 @@ def passports(system):
                             or (comp_kind[c][0] == "DOWNSTREAM"
                                 and comp_kind[c][1] == "permanent")
                             for c in culprits)
-            kind = ("DOWNSTREAM", "permanent" if permanent else "conditional")
-            reports.append((comp, kind[0],
-                            f"culprits {culprits}, refusal {kind[1]}"))
+            fate, what = ("inherited", []) if permanent else own_fate(comp, system, lfp, comps, culprits, spent)
+            if fate == "never":
+                kind = ("PARADOX", what)
+                reports.append((comp, "PARADOX",
+                                f"no classical models whatever {culprits} turn out to be"
+                                + (f"; oscillation period {what}" if what else "") + "; refusal PERMANENT"))
+            else:
+                kind = ("DOWNSTREAM", "permanent" if permanent else "conditional")
+                reports.append((comp, kind[0],
+                                f"culprits {culprits}, refusal {kind[1]}"
+                                + ("; a PARADOX where " + " or ".join(
+                                    ", ".join(f"{k}={v}" for k, v in d.items()) for d in what[:4])
+                                   + (f" (and {len(what) - 4} more)" if len(what) > 4 else "") if what else "")
+                                + ("; whether it is a paradox of its own was not examined" if fate == "not examined" else "")))
         else:
             self_ref = any(names & deps(system[s]) for s in comp)
             if not self_ref and len(comp) == 1:

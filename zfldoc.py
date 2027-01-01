@@ -834,8 +834,10 @@ PASSPORT_HELP = {
                 "классической модели нет: отказ навсегда, никакой акт его не снимет"),
     "INPUT": ("a dirty input brought into the system: open until verified",
               "грязный вход, внесённый в систему: открыто до проверки"),
-    "DOWNSTREAM": ("sound itself, but it reads quarantined rows below; the culprits are named",
-                   "сама по себе в порядке, но читает строки в карантине ниже; виновники названы"),
+    "DOWNSTREAM": ("open because of the rows it reads; the culprits are named, and so are their values under which this row "
+                   "would be a paradox, if there are any",
+                   "открыта из-за строк, которые читает; виновники названы, и названы их значения, при которых сама эта "
+                   "строка стала бы парадоксом, если такие есть"),
 }
 
 REPORT_HELP = {
@@ -860,9 +862,11 @@ REPORT_HELP = {
                      "строки, которые выбирают, а не проверяют, и ответ при каждом выборе, остальные строки — как "
                      "помечены (при слишком большом числе таких строк ответы не даются)"),
     "judge.stipulation": ("the claim rests on names defined through one another, and only a stipulation settles them: the "
-                          "answer under each stipulation (at most 8 are listed)",
+                          "answer under each stipulation (at most 8 are listed); `breaks` names the rows a stipulation makes "
+                          "a paradox",
                           "утверждение держится на именах, определённых друг через друга, и решить может только "
-                          "соглашение: ответ при каждом соглашении (перечисляется не больше 8)"),
+                          "соглашение: ответ при каждом соглашении (перечисляется не больше 8); `breaks` называет "
+                          "строки, которые соглашение делает парадоксом"),
     "judge.search_not_proof": ("rows marked verified on a search that found nothing: read as dirty, since a "
                                "search proves no 'none'",
                                "строки, помеченные проверенными по поиску, который ничего не нашёл: читаются как "

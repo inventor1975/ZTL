@@ -16,6 +16,8 @@ fails if the paper and the machine disagree by one cell.
 
 Run:  python3 inventory/docket_claims.py
 """
+import contextlib
+import io
 import os
 import re
 import sys
@@ -23,9 +25,33 @@ import sys
 _ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, _ROOT)
 
-from zclassify import DOCKET, measure                          # noqa: E402
+from zclassify import DOCKET, measure, run as zclassify_run    # noqa: E402
 
-PAPER = os.path.join(_ROOT, "publications", "paradox-docket", "paradox-docket-EN-draft.md")
+_DIR = os.path.join(_ROOT, "publications", "paradox-docket")
+
+
+def latest():
+    """The newest ISSUED version, by its number. Until 2027-01-01 this stand read paradox-docket-EN-draft.md, a file nobody
+    publishes: version 1.2.2 went out with three stale rows and a stale Appendix A while the stand was green."""
+    found = []
+    for f in os.listdir(_DIR):
+        m = re.fullmatch(r"paradox-docket-EN-v(\d+(?:\.\d+)*)\.md", f)
+        if m:
+            found.append((tuple(int(x) for x in m.group(1).split(".")), f))
+    return os.path.join(_DIR, max(found)[1])
+
+
+PAPER = latest()
+
+
+def appendix_matches(path):
+    """Appendix A is printed as the full output of zclassify.py: is it, line for line?"""
+    text = open(path, encoding="utf-8").read()
+    printed = re.search(r"```\n(E35\. THE DOCKET.*?)\n```", text, re.S).group(1)
+    out = io.StringIO()
+    with contextlib.redirect_stdout(out):
+        zclassify_run()
+    return [x.rstrip() for x in printed.split("\n")] == [x.rstrip() for x in out.getvalue().rstrip("\n").split("\n")]
 
 
 def paper_rows(path):
@@ -48,6 +74,7 @@ def main():
     print("=" * 78)
     print("THE DOCKET TABLE — every published row, re-measured")
     print("=" * 78)
+    print(f"\n  the version read: {os.path.basename(PAPER)}")
     rows = paper_rows(PAPER)
     print(f"\n  rows printed in the paper: {len(rows)}")
     print(f"  cases encoded in zclassify: {len(DOCKET)}")
@@ -82,6 +109,11 @@ def main():
             print(f"        {p}")
             bad.append((row["n"], row["case"], p))
     print()
+    if appendix_matches(PAPER):
+        print("  ok  Appendix A is the output of zclassify.py, line for line")
+    else:
+        print("  !!  Appendix A is not what zclassify.py prints")
+        bad.append(("A", "Appendix A", "differs from the program's output"))
     if bad:
         print(f"RED — {len(bad)} cell(s) of the published table do not match")
         print("      the machine. This is the Frege case: fix the paper or")

@@ -135,7 +135,7 @@ for the rare event, an alarm, a failure; the usual "all is well" tells it next t
 
 Companion papers, both built on this core: **The Paradox Docket** — a
 computable classification of the classical paradoxes (`zclassify.py`, E35;
-DOI [10.5281/zenodo.21864082](https://doi.org/10.5281/zenodo.21864082)),
+DOI [10.5281/zenodo.21864081](https://doi.org/10.5281/zenodo.21864081), always the latest version),
 and **The Gettier Case File** — knowledge as an earned verdict
 (`zgettier.py`, E36; DOI
 [10.5281/zenodo.21877469](https://doi.org/10.5281/zenodo.21877469)).

@@ -549,6 +549,25 @@ DOC_FIELDS = [
         "eg": ['{"a": {"list": []}, "R": {"abs": ["not", ["in", "x", "x"]]}}'],
     },
     {
+        # LOOKING BACK (2027-01-01, zretro.py): the claim's result is known from outside - what were its dirty inputs?
+        # ONE field with two parts, so that the source can not be left out: a fact and a verdict leave different traces.
+        "key": "observed", "type": "text", "required": False, "advanced": True,
+        "en": ("the claim's result, already known",
+               "where the result comes from and what it was: 'world:T' / 'world:F' - a fact seen in the world; "
+               "'judge:T' / 'judge:F' - a verdict of ZTL over marks you do not see (its F says only 'not vouched', so "
+               "an input behind it may have been F or Z). The report then says what each dirty input must have been, in "
+               "the section inputs_from_result. Never write here the answer this same table gives: it says nothing about "
+               "its own inputs. No row's status moves, and a value found this way is not a check: do not mark it "
+               "verified"),
+        "ru": ("результат утверждения уже известен",
+               "откуда результат и какой он: «world:T» / «world:F» - факт, увиденный в мире; «judge:T» / «judge:F» - "
+               "вердикт ZTL по пометкам, которых мы не видим (его F значит только «не ручаюсь», поэтому вход за ним мог "
+               "быть F или Z). Отчёт скажет, чем должен был быть каждый грязный вход, в разделе inputs_from_result. Не "
+               "пишите сюда ответ этой же таблицы: о своих входах он ничего не говорит. Статусы строк не меняются, "
+               "и найденное так значение - не проверка: не помечайте его проверенным"),
+        "eg": ["world:T", "judge:F"],
+    },
+    {
         # ZTL degrees: the threshold a claim's degree must clear (zdegree.py)
         "key": "need", "type": "text", "required": False, "advanced": True,
         "en": ("need", "the probability the claim must have at least, e.g. 0.95: EARNED when its whole degree is at "
@@ -674,6 +693,7 @@ import zbook                                                     # noqa: E402
 import zbackward                                                 # noqa: E402
 import zplan                                                     # noqa: E402 (the plan of checks by cost, 2026-11-27)
 import zbackward_tree                                            # noqa: E402
+import zretro                                                    # noqa: E402 (the result is known, what were the inputs)
 import zcertify                                                  # noqa: E402,F401 (zflcert's kernel)
 
 NAME_RE = re.compile(r"^[A-Za-zА-Яа-яЁё_][\w А-Яа-яЁё-]*$")
@@ -823,7 +843,7 @@ def expand_sets(field, own_rows, claim):
 # meant for another reader - the QZ judge's `functional` - passed without a word, as its `observable` did on rows
 # until W_QZ_FIELD. A second patch of one rule means the rule had the wrong form: not "warn of this field and that",
 # but "say every field that is not read" (W_UNREAD_FIELD). The verdict never depended on such a field and does not now.
-TOP_FIELDS = ("rows", "claim", "grounds", "ask", "need", "independent", "laws", "sets", "bounds")
+TOP_FIELDS = ("rows", "claim", "grounds", "ask", "need", "independent", "laws", "sets", "bounds", "observed")
 _TOP_CARRIED = ("sets_refused", "_unread", "_type_errors")   # written by coerce itself; coerce runs more than once
 # THE CELLS THAT ARE READ AS TEXT: every column of a row that is not a yes/no flag. A truth value there is a wrong
 # TYPE (see coerce): `true` cannot be turned into text without inventing the text.
@@ -901,6 +921,8 @@ def coerce(doc):
                            if isinstance(x, dict) else x for x in lw]
         elif lw not in (None, "", []):
             out["laws"] = lw                               # unreadable: E_LAW, not a silent "no laws"
+    if doc.get("observed") not in (None, "", False):
+        out["observed"] = str(doc.get("observed")).strip()     # the known result, read by validate (E_OBSERVED) and run
     cert = doc.get("bounds")
     if isinstance(cert, dict):
         out["bounds"] = [cert]
@@ -1377,6 +1399,13 @@ def validate(doc):
             parse_degree(doc["need"])
         except ValueError as exc:
             issues.append(_issue("error", "E_NEED", "need", str(exc)))
+    if doc.get("observed"):
+        try:
+            parse_observed(doc["observed"])
+            if not (doc.get("claim") or "").strip():
+                raise ValueError("a known result needs the claim it is the result of")
+        except ValueError as exc:
+            issues.append(_issue("error", "E_OBSERVED", "observed", str(exc)))
     _ig = doc.get("independent")
     if isinstance(_ig, list):
         _names = {r.get("name") for r in rows}
@@ -2364,6 +2393,39 @@ def what_to_check(claim, marking, unverified, hold=()):
                     o[flag] = True
                 o[fam] = kept
     return out
+
+
+# MEASURED 2027-01-01, one core, 325 random statements of 4-20 dirty inputs up to 2000 characters, the section alone: worst
+# 0.85 s at 4000 node evaluations a pass, 0.66 s at 1500; 64 inputs used once 0.22 s. Past it the section is refused, said.
+RETRO_CAP, RETRO_WORK = 6, 1500    # the public door's share of zreach's caps
+
+
+def parse_observed(text):
+    """'world:T' | 'judge:F' … -> (source, result), or raise ValueError with the reason"""
+    source, _, result = (x.strip() for x in str(text or "").partition(":"))
+    source, result = source.lower(), result.upper()
+    if source not in zretro.SOURCES or result not in ("T", "F"):
+        raise ValueError(f"'{text}' does not say where the result comes from and what it was: write world:T or world:F "
+                         "for a fact seen in the world, judge:T or judge:F for a verdict of ZTL")
+    return source, result
+
+
+def inputs_from_result(claim, rows, observed, numeric):
+    """LOOKING BACK (zretro.py): the claim's result is known from outside, so what were its dirty inputs? The other
+    direction of time from `what_to_check`, which orders checks not yet made. No status moves."""
+    source, result = parse_observed(observed)
+    if numeric:
+        return {"refused": "the claim compares numbers; the pass back reads statements only"}
+    f = inline_definitions(claim, rows) or claim
+    left = sorted(names_in(f) & {r.get("name") for r in rows if r.get("status") == "defined"})
+    if left:
+        return {"refused": f"{left} are defined rows that cannot be written out in place, so they are no inputs; write "
+                           "the claim over the inputs themselves"}
+    r = zretro.retro(f, resolved_marking(rows), result, source, cap=RETRO_CAP, max_work=RETRO_WORK)
+    r["read_as"] = zretro.read_as(r)
+    if r.get("inputs"):
+        r["not_a_check"] = "what the inputs were, given this result; no status moves, do not mark them verified"
+    return r
 
 
 # MEASURED 2026-11-27 (zplan.plan, every ground dirty; a 60-100 character claim / a 1900-character one):
@@ -3418,6 +3480,11 @@ def run(doc, ground_registry=None):
         # на непредъявленных основаниях, — иначе понижение неотличимо от
         # честного «не проверено», и ворота работают молча.
         report["demoted_grounds"] = sorted(demoted)
+    if doc.get("observed"):
+        try:
+            report["inputs_from_result"] = inputs_from_result(claim, rows, doc["observed"], bool(what["numeric"]))
+        except Exception as exc:                          # the invariant: a validated document never raises
+            report["inputs_from_result"] = {"refused": f"the pass back could not read this claim ({type(exc).__name__})"}
     if doc.get("sets") and not doc.get("sets_refused"):
         # THE NAIVE VIEW of the same universe (znaive.check): each set's earned members and non-members, a passport
         # for every cell left undecided, and the quantified claims the table's claim cannot state.

@@ -29,6 +29,9 @@ so the studio can vendor it and show what to check after a verdict.)
 а распоряжение — нет»: вердикт верен, а наряд невыполним. Наряд выписывают
 по ГАРАНТИИ; ВОЗМОЖНОСТЬ — это только «не безнадёжно».
 
+NOT TO BE CONFUSED WITH `zretro.py` (2027-01-01): this file looks AHEAD - which checks would bring a target about. There the
+result is already known, and the question is what the dirty inputs WERE.
+
 Минимальность: в семействе нет набора, у которого собственное подмножество
 тоже подходит (антицепь).
 """

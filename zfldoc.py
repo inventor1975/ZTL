@@ -105,6 +105,10 @@ CODE_HELP = {
                        "сказано, а не молча отброшено; вердикт от него не зависит"),
     "E_CHECK_COST": ("a cost of checking that is not a non-negative number, or on a defined row",
                      "цена проверки — не неотрицательное число, либо стоит на определённой строке"),
+    "E_OBSERVED": ("the known result does not say where it comes from and what it was (world:T, world:F, judge:T, judge:F), "
+                   "or there is no claim it is the result of",
+                   "у известного результата не сказано, откуда он и какой (world:T, world:F, judge:T, judge:F), либо нет "
+                   "утверждения, чей это результат"),
     "E_NEED": ("a threshold that is not a degree inside [0, 1]", "порог — не степень внутри [0, 1]"),
     "W_SEARCH_NOT_PROOF": ("a verified row whose ground is a search that found nothing: it proves no 'none' and no "
                            "'for all', so the row is read as dirty — prove it, or ground the bound the search "
@@ -256,6 +260,19 @@ PROSE = {
          "for a defined name it holds `~Tr(L)`, a formula the machine reads "
          "and evaluates. The status decides which, and the form asks again "
          "whenever you change it."),
+        ("Two directions in time: what to check, and what was there",
+         "The report can read a claim towards its inputs in two ways, and they are not the same. WHAT_TO_CHECK looks "
+         "ahead and needs nothing from you: the checks that would settle the claim. INPUTS_FROM_RESULT looks back, and "
+         "it comes only if you fill `observed`: the claim's result is already known from outside, so what were its "
+         "dirty inputs? The door is open (`key | pick`, observed `world:T`) and the key was not used (key refuted): "
+         "then it was the pick. Say where the result comes from. A fact seen in the world is `world:`, and then every "
+         "input was T or F. A verdict of ZTL over marks you do not see is `judge:`: its T says vouched, its F only not "
+         "vouched, so behind that F an input may have been F or Z. Do not put there the answer of this same table: "
+         "a result computed from dirty inputs and forced says nothing about them. Each input comes back with the "
+         "values it could have had: one value (pinned), fewer than all (narrowed), or all of them (open: it stays Z). "
+         "If no single value fits and the input is read twice, `a & ~a` seen true, the answer is CHANGED BETWEEN READS. "
+         "What is found this way is not a check: it stands on the result and the clean inputs being right, no status "
+         "moves, and it must not be written down as verified."),
     ],
     "ru": [
         ("Почему таблица, а не синтаксис",
@@ -285,6 +302,19 @@ PROSE = {
          "у определённого — `~Tr(L)`, формула, которую машина читает и "
          "вычисляет. Что именно там ждут, решает статус, и форма "
          "переспрашивает, как только вы его меняете."),
+        ("Два направления во времени: что проверить и что там было",
+         "От утверждения к его входам отчёт умеет идти двумя путями, и это не одно и то же. WHAT_TO_CHECK смотрит "
+         "вперёд и ничего от вас не просит: какие проверки решат утверждение. INPUTS_FROM_RESULT смотрит назад и "
+         "появляется, только если заполнить `observed`: результат утверждения уже известен со стороны, так чем были его "
+         "грязные входы? Дверь открыта (`key | pick`, observed `world:T`), ключом не пользовались (key опровергнуто), - "
+         "значит, отмычка. Скажите, откуда результат. Факт, увиденный в мире, - `world:`, тогда каждый вход был T или "
+         "F. Вердикт ZTL по пометкам, которых вы не видите, - `judge:`: его T значит «ручаюсь», а F только «не "
+         "ручаюсь», и за таким F вход мог быть F или Z. Не пишите туда ответ этой же таблицы: результат, который "
+         "вычислен из грязных входов и вынужден, ничего о них не говорит. О каждом входе сказано, какие значения он "
+         "мог иметь: одно (pinned), не все (narrowed) или любое (open: остаётся Z). Если не подходит ни одно значение, "
+         "а вход читается дважды, как в `a & ~a`, которое оказалось истинным, ответ - CHANGED BETWEEN READS: вход "
+         "изменился между чтениями. Найденное так - не проверка: оно держится на том, что верны результат и чистые "
+         "входы, статусы не меняются, и записывать его как проверенное нельзя."),
     ],
     "uk": [
         ("Чому таблиця, а не синтаксис",
@@ -843,6 +873,15 @@ REPORT_HELP = {
                       "(SETTLED)",
                       "наименьшие наборы проверок, после которых утверждение EARNED, REFUTED или решено в любую "
                       "сторону (SETTLED)"),
+    "inputs_from_result": ("looking back, only if `observed` is filled: the values each dirty input could have had, given "
+                           "the claim's known result (pinned / narrowed / open), pairs of values that exclude each "
+                           "other, and the outcome: RECOVERED, PARTLY RECOVERED, NARROWED, NO TRACE, CHANGED BETWEEN "
+                           "READS, IMPOSSIBLE. `read_as` says it in words. Not a check: no status moves",
+                           "взгляд назад, только если заполнено `observed`: какие значения мог иметь каждый грязный вход "
+                           "при известном результате утверждения (pinned / narrowed / open), пары значений, которые "
+                           "исключают друг друга, и итог: RECOVERED, PARTLY RECOVERED, NARROWED, NO TRACE, CHANGED "
+                           "BETWEEN READS, IMPOSSIBLE. `read_as` говорит то же словами. Это не проверка: статусы не "
+                           "меняются"),
     "check_plan": ("the cheapest order of checks, each next one chosen by the last answer (given a cost of checking "
                    "on every dirty input; the optimum is a theorem, lean/ZPlan.lean)",
                    "самый дешёвый порядок проверок, где следующая выбирается по ответу предыдущей (если у каждого "
@@ -928,7 +967,7 @@ REPORT_HELP = {
 }
 
 REPORT_ORDER = ["judge", "judge.why", "judge.classical_safe", "judge.credit", "judge.unredeemable",
-                "judge.search_not_proof", "judge.chance", "judge.choice", "judge.stipulation", "what_to_check", "check_plan", "passport", "passport_rows",
+                "judge.search_not_proof", "judge.chance", "judge.choice", "judge.stipulation", "what_to_check", "check_plan", "inputs_from_result", "passport", "passport_rows",
                 "numeric", "numeric.verdict", "numeric.grade", "numeric.unverified", "numeric.comparisons",
                 "numeric.polarity", "numeric.missing", "numeric.roots_left", "numeric.joint", "numeric.joint_witnesses", "numeric.joint_note", "numeric.implicit",
                 "numeric.system", "bounds", "epoch", "ledger", "receipt", "on_stipulation", "demoted_grounds", "sets", "degree"]

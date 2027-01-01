@@ -93,6 +93,33 @@ Other MCP clients take the same URL as a remote server. Plain HTTP, for
 clients without MCP, lives at the same address: `/language`, `/examples`,
 `/judge` (POST), `/health`.
 
+**Two directions from a claim to its inputs — do not mix them up.**
+
+| | `zbackward.py` | `zretro.py` |
+|---|---|---|
+| looks | ahead, to checks not yet made | back, to inputs already read |
+| you give | a claim with dirty inputs | the claim **and its result, known from outside** |
+| it answers | what to check | what each dirty input must have been |
+| in a ZFL report | `what_to_check`, always | `inputs_from_result`, only if the document says `observed` |
+
+`observed` is one field, and it must name the source of the result: `world:T` / `world:F` for a fact seen in the world
+(every input was T or F), `judge:T` / `judge:F` for a verdict of ZTL over marks you do not see (its F says only "not
+vouched", so an input behind it may have been F **or Z**).
+
+```python
+from zretro import retro, read_as
+r = retro("key | pick", {"key": "F", "pick": "Z"}, "T", "world")   # the door is open, the key was not used
+r["outcome"], r["inputs"]["pick"]["could_be"]                      # 'RECOVERED', ['T']
+read_as(retro("a & ~a", {}, "T", "world"))   # … a changed between two reads: read 1 of a was T; read 2 of a was F
+```
+
+Three rules for whoever uses it, a person or an AI. (1) The result must come from outside: a forced result ZTL computed from
+these same dirty inputs says nothing about them. (2) What is recovered is **not a check**: it stands on the result and the
+clean inputs being right, so no mark moves and it must not be written down as verified. (3) Where nothing can be said the
+input stays Z, and past the size caps the answer is a refusal, not a guess. Stands: `test_zretro.py` (every formula of
+up to three leaves against plain enumeration), `test_zfl_observed.py`. There is no Lean module for `zretro` itself; that an
+excluded value is rightly excluded rests on `lean/ZReach.lean`.
+
 Companion papers, both built on this core: **The Paradox Docket** — a
 computable classification of the classical paradoxes (`zclassify.py`, E35;
 DOI [10.5281/zenodo.21864082](https://doi.org/10.5281/zenodo.21864082)),

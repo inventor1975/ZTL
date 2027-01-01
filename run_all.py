@@ -208,6 +208,8 @@ STANDS = [
     ("test_zlin.py", ["ZLIN GREEN"]),
     ("zenergy.py", ["ZENERGY GREEN", "bit-identical to the Fraction reference", "batch path:", "pd_ieee_float:", "certify_cases:", "certify_general (second order", "mutation caught", "floating path: 15 random systems", "agrees with the exact interval one 4/4"]),     # 2026-10-31: energy-norm bound, PSD-sum stiffness
     ("test_zintegral.py", ["ZINTEGRAL GREEN"]),
+    ("test_zretro.py", ["ZRETRO GREEN", "105624 cases agree with the enumeration", "of them the result tells something: 0",
+                        "3 of 3 caught"]),     # 2027-01-01: looking back from a known result to the dirty inputs
     ("test_zdiagnose.py", ["ZDIAGNOSE GREEN", "consistent, no suspect",
                            "the only single-premise diagnosis is the LAW",
                            "unreachable measurement (negative effective neutrino sum): no diagnosis among the premises"]),
@@ -316,6 +318,7 @@ STANDS = [
     ("test_zfl.py", ["ZFL FOUNDATION GREEN"]),
     ("test_zfl_laws_closed.py", ["ZFL LAWS AND UNCHECKABLE GREEN — 37 checks"]),   # 2026-12-09: laws in degrees; uncheckable
     ("test_zfl_choice.py", ["ZFL CHOICE GREEN — 28 checks"]),   # 2026-12-22: OPEN for want of a choice, not of a check
+    ("test_zfl_observed.py", ["ZFL OBSERVED GREEN — 33 checks"]),   # 2027-01-01: the result is known, what were the inputs
     ("test_zfl_stipulation.py", ["ZFL STIPULATION GREEN — 33 checks"]),   # 2026-12-24: the answer under each stipulation; what_to_check reads the claim the judge read
     ("zfldoc.py", ["ZFL DOC GREEN",
                    "every code the validator raises is documented"]),

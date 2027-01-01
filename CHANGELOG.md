@@ -2,6 +2,17 @@
 
 Changes to what a client of `ztljudge` receives. Announced here before anything is retired.
 
+## 2027-01-01 — looking back: `observed` and `inputs_from_result` (ZFL)
+
+- **A new optional field of the document, `observed`**: the claim's result is already known from outside. `world:T` / `world:F` is
+  a fact seen in the world, `judge:T` / `judge:F` a verdict of ZTL over marks one does not see. Without a source it is refused
+  (`E_OBSERVED`).
+- **A new section of the report, `inputs_from_result`**, only when the field is filled: the values each dirty input could have had,
+  pairs of values that exclude each other, and an outcome (RECOVERED, PARTLY RECOVERED, NARROWED, NO TRACE, CHANGED BETWEEN READS,
+  IMPOSSIBLE). The module is `zretro.py`.
+- **Nothing else moves**: no verdict, no status, no other section. A value found this way is not a check.
+- In the repository; the public API and the studio are updated separately.
+
 ## 2026-12-31 — the two classical dispositions are renamed
 
 | until now | from now on |

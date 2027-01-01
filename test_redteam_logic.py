@@ -219,13 +219,14 @@ for _ in range(8000):
         new.append(("judge", text, marks, wrong))
 
 # passports, catalogue and parity
+same_kind = lambda o, c: o == c or (o == ("PARADOX", None) and c[0] == "PARADOX")      # the oracle gives no period under open parents
 for _ in range(4000):
     names = [f"s{i}" for i in range(rnd.randint(1, 4))]
     system = {s: O.random_formula(rnd, rnd.randint(0, 3), names + ["T", "F", "Z"], 0.0)
               for s in names}
     lfp, kind = O.passports(system)
     lfp2, _, ck = zpassport.passports(system)
-    if lfp2 != lfp or {s: ck[s] for s in names} != kind:
+    if lfp2 != lfp or not all(same_kind(kind[s], ck[s]) for s in names):
         new.append(("passport", system))
 
 for rec in new[:20]:

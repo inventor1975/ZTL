@@ -285,77 +285,64 @@ def greedy_period(comp, system, env, steps=64):
     return None
 
 
-def own_paradox(comp, system, lfp):
-    """("PARADOX", period or None) if what stands above `comp` can be satisfied and never together with `comp`; else None."""
-    above, todo = set(), list(comp)
-    while todo:
-        for n in deps(system[todo.pop()]) & set(system):
-            if n not in above and n not in comp and lfp[n] not in (T, F):
-                above.add(n)
-                todo.append(n)
-    free = [0]
+def _open_part(system, lfp):
+    """what the fixed point left open, the settled names written in as constants, every literal Z under a free name"""
+    free = []
 
-    def freed(f):
-        if f == Z:
-            free[0] += 1
-            return f"free{free[0]}"
-        return f if isinstance(f, str) else (f[0],) + tuple(freed(x) for x in f[1:])
-    ups, defs = sorted(above), {n: freed(system[n]) for n in sorted(above) + sorted(comp)}
-    base = {n: v for n, v in lfp.items() if v in (T, F)}
-    loose = [f"free{i + 1}" for i in range(free[0])]
-    seen, alive = set(), False
-    for combo in product((T, F), repeat=len(ups) + len(loose)):
-        w = {**base, **dict(zip(ups + loose, combo))}
-        if any(ev(defs[n], w) != w[n] for n in ups):
-            continue
-        seen.add(tuple(w[n] for n in ups))
-        for c in product((T, F), repeat=len(comp)):
-            full = {**w, **dict(zip(comp, c))}
-            if all(ev(defs[s], full) == full[s] for s in comp):
-                alive = True
-    if not seen or alive:
-        return None
-    env_names = {n for s in comp for n in deps(system[s]) & set(system)} - set(comp)
-    periods = {greedy_period(comp, system, {n: ({**base, **dict(zip(ups, u))})[n] for n in env_names}) for u in seen}
-    return "PARADOX", (periods.pop() if len(periods) == 1 else None)
+    def walk(f):
+        if isinstance(f, str):
+            if f == Z:
+                free.append(f"#{len(free)}")
+                return free[-1]
+            return lfp[f] if lfp.get(f) in (T, F) else f
+        return (f[0],) + tuple(walk(x) for x in f[1:])
+    return {s: walk(d) for s, d in system.items() if lfp[s] not in (T, F)}, free
+
+
+def settleable(system, lfp):
+    """Names some act settles (zpassport's docstring, 2027-01-01), said WITHOUT any walk: the unnamed inputs get T or F; then any
+    assignment to SOME of the open sentences will do in which each of them has the value its definition gives whatever the others
+    are. (Cleaning and stipulating is all an act can do, and both only ever lead to such an assignment.)"""
+    defs, free = _open_part(system, lfp)
+    names, out = sorted(defs), set()
+    for v in product((T, F), repeat=len(free)):
+        w = dict(zip(free, v))
+        for p in product((T, F, None), repeat=len(names)):
+            have = {n: x for n, x in zip(names, p) if x is not None}
+            if set(have) <= out:
+                continue
+            rest = [n for n in names if n not in have]
+            if all(ev(defs[n], {**w, **have, **dict(zip(rest, r))}) == x for r in product((T, F), repeat=len(rest)) for n, x in have.items()):
+                out |= set(have)
+    return out
 
 
 def passports(system):
-    """name -> (kind, detail) with detail = period / model count / permanence."""
+    """name -> (kind, detail) with detail = period / model count / permanence; the period only of a loop that reads nothing else."""
     lfp = lfp_stable(system)
-    kind = {}
-    for comp in components(system):
+    kind = {s: ("GROUNDED", None) for s in system if lfp[s] in (T, F)}
+    defs, free = _open_part(system, lfp)
+    can = settleable(system, lfp)
+    for comp in components(defs):
         cs = set(comp)
-        if all(lfp[s] in (T, F) for s in comp):
-            for s in comp:
-                kind[s] = ("GROUNDED", None)
+        reads = set().union(*(deps(defs[s]) for s in comp))
+        culprits, zs = reads & set(defs) - cs, reads & set(free)
+        loop = bool(reads & cs)
+        if len(comp) == 1 and not reads & set(defs):
+            kind[comp[0]] = ("INPUT", None)
             continue
-        env_names = set()
+        if not culprits and not zs:
+            models = sum(all(ev(defs[s], dict(zip(comp, v))) == x for s, x in zip(comp, v)) for v in product((T, F), repeat=len(comp)))
+            if models:
+                kind.update({s: ("INTRINSIC", 1) if models == 1 else ("UNDERDETERMINED", models) for s in comp})
+                continue
         for s in comp:
-            env_names |= (deps(system[s]) & set(system)) - cs
-        env = {n: lfp[n] for n in env_names}
-        culprits = sorted(n for n in env_names if lfp[n] in (Z, N))
-        if culprits:
-            perm = any(kind[c][0] == "PARADOX" or kind[c] == ("DOWNSTREAM", "permanent")
-                       for c in culprits)
-            k = ("DOWNSTREAM", "permanent" if perm else "conditional")
-            if not perm:
-                # a loop of its own under open parents (zpassport's docstring, 2027-01-01): the WHOLE table above it and it,
-                # every literal Z a free value, every classical assignment
-                k = own_paradox(comp, system, lfp) or k
-        elif len(comp) == 1 and not (deps(system[comp[0]]) & cs):
-            k = ("INPUT", None)
-        else:
-            models = 0
-            for combo in product((T, F), repeat=len(comp)):
-                vc = dict(zip(comp, combo))
-                if all(ev(system[s], {**env, **vc}) == vc[s] for s in comp):
-                    models += 1
-            p = greedy_period(comp, system, env)
-            k = (("PARADOX", p) if models == 0 else ("INTRINSIC", 1) if models == 1
-                 else ("UNDERDETERMINED", models))
-        for s in comp:
-            kind[s] = k
+            if s in can:
+                kind[s] = ("DOWNSTREAM", "conditional")
+            elif loop and culprits <= can:
+                kind[s] = ("PARADOX", greedy_period(comp, defs, {}) if not culprits and not zs else None)
+            else:
+                kind[s] = ("DOWNSTREAM", "permanent")
     return lfp, kind
 
 

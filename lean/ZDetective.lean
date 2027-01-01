@@ -19,10 +19,10 @@ PROVED HERE.
    together did not occur together.
 2. `forced_says_nothing`, `earned_says_nothing` - a result that comes out whatever the dirty inputs are tells nothing about
    them: each value of each input still fits. In particular a claim ZTL grants over its dirty inputs.
-3. `common_result_pins_nothing` - a result that comes out in MORE THAN HALF of the fillings pins no input. So one can know in
-   advance when it is useless to ask. (Seen first as a zero in a table: 8,909 rules, 31,911 inputs, none returned.)
+3. `common_result_pins_nothing` - a result that comes out in MORE THAN HALF of the fillings pins no SINGLE input. So one can know
+   in advance when it is useless to ask for one; a pair of values may still be struck out (`common_result_may_strike_a_pair`). (Seen first as a zero in a table: 8,909 rules, 31,911 inputs, none returned.)
 4. `someone_moved` - if no single value per input gives the result, and the reads gave it all the same, then two reads
-   of ONE input had different values: a pair of reads is found, not only shown to be impossible to lack.
+   of ONE input had different values: such a pair is found among the reads of the formula.
 And `mark_recovered`: a verdict can give away the mark Z itself.
 
 NOT CLAIMED. That the result is right: `recovered_right` takes it as a premise, and a wrong result gives wrong inputs. That a
@@ -315,16 +315,16 @@ def pick (ρ : Nat → Nat) (s : Nat → V) (n : Nat) : Fm → Option V
 
 /-- what `pick` says: a value some read of n had, or nothing, and then no read of n occurs -/
 def Says (ρ : Nat → Nat) (s : Nat → V) (n : Nat) (P : Nat → Prop) : Option V → Prop
-  | some x => ∃ j, ρ j = n ∧ s j = x
+  | some x => ∃ j, P j ∧ ρ j = n ∧ s j = x
   | none => ∀ i, P i → ρ i ≠ n
 
 theorem says_or (ρ : Nat → Nat) (s : Nat → V) (n : Nat) (P Q : Nat → Prop) (o o' : Option V)
     (h : Says ρ s n P o) (h' : Says ρ s n Q o') : Says ρ s n (fun i => P i ∨ Q i) (orElse o o') := by
   cases o with
-  | some x => exact h
+  | some x => obtain ⟨j, p, e⟩ := h; exact ⟨j, .inl p, e⟩
   | none =>
     cases o' with
-    | some y => exact h'
+    | some y => obtain ⟨j, p, e⟩ := h'; exact ⟨j, .inr p, e⟩
     | none => exact fun i hi => hi.elim (h i) (h' i)
 
 theorem pick_says (ρ : Nat → Nat) (s : Nat → V) (n : Nat) (ψ : Fm) :
@@ -333,7 +333,7 @@ theorem pick_says (ρ : Nat → Nat) (s : Nat → V) (n : Nat) (ψ : Fm) :
   | atom i =>
     show Says ρ s n (fun k => i = k) (if ρ i = n then some (s i) else none)
     by_cases h : ρ i = n
-    · rw [if_pos h]; exact ⟨i, h, rfl⟩
+    · rw [if_pos h]; exact ⟨i, rfl, h, rfl⟩
     · rw [if_neg h]; exact fun k hk => hk ▸ h
   | top => exact fun _ h => h.elim
   | bot => exact fun _ h => h.elim
@@ -373,10 +373,11 @@ def getOr : Option V → V → V
   | none, y => y
 
 /-- **someone moved**: no value per input gives the result r, yet the reads s gave it - so two reads of one input had
-different values. (`base` only says that the inputs can have some allowed values at all.) -/
+different values, and both reads are reads of this formula. (`base` only says that the inputs can have some allowed
+values at all.) Since 2027-01-01 `Occ i ψ` and `Occ j ψ` stand in the conclusion; before, the pair could lie outside ψ. -/
 theorem someone_moved (ρ : Nat → Nat) (ψ : Fm) (L : Nat → V → Bool) (r : V) (base s : Nat → V)
-    (hno : ∀ w, Allowed L w → evalF w (ren ρ ψ) ≠ r) (hb : Allowed L base) (hs : ∀ i, L (ρ i) (s i) = true)
-    (hr : evalF s ψ = r) : ∃ i j, ρ i = ρ j ∧ s i ≠ s j := by
+    (hno : ∀ w, Allowed L w → evalF w (ren ρ ψ) ≠ r) (hb : Allowed L base) (hs : ∀ i, Occ i ψ → L (ρ i) (s i) = true)
+    (hr : evalF s ψ = r) : ∃ i j, Occ i ψ ∧ Occ j ψ ∧ ρ i = ρ j ∧ s i ≠ s j := by
   have hw : Allowed L (fun n => getOr (pick ρ s n ψ) (base n)) := by
     intro n
     have h := pick_says ρ s n ψ
@@ -385,9 +386,9 @@ theorem someone_moved (ρ : Nat → Nat) (ψ : Fm) (L : Nat → V → Bool) (r :
     | none => exact hb n
     | some x =>
       rw [hp] at h
-      obtain ⟨j, hj, e⟩ := h
+      obtain ⟨j, o, hj, e⟩ := h
       show L n x = true
-      rw [← e, ← hj]; exact hs j
+      rw [← e, ← hj]; exact hs j o
   rcases same_or_differs ρ s (fun n => getOr (pick ρ s n ψ) (base n)) ψ with e | ⟨i, oi, d⟩
   · exact absurd (e.symm.trans hr) (hno _ hw)
   · have h := pick_says ρ s (ρ i) ψ
@@ -395,8 +396,8 @@ theorem someone_moved (ρ : Nat → Nat) (ψ : Fm) (L : Nat → V → Bool) (r :
     | none => rw [hp] at h; exact absurd rfl (h i oi)
     | some x =>
       rw [hp] at h
-      obtain ⟨j, hj, e⟩ := h
-      refine ⟨i, j, hj.symm, fun k => d ?_⟩
+      obtain ⟨j, oj, hj, e⟩ := h
+      refine ⟨i, j, oi, oj, hj.symm, fun k => d ?_⟩
       show s i = getOr (pick ρ s (ρ i) ψ) (base (ρ i))
       rw [hp]
       exact k.trans e
@@ -430,6 +431,11 @@ theorem or_pins_nothing (w : Nat → V) (n : Nat) (hn : has n [0, 1] = true) (x 
     ¬ ∀ u, Fill [0, 1] w u → evalF u (.disj (.atom 0) (.atom 1)) = T → u n = x :=
   common_result_pins_nothing _ T [0, 1] w (by show 1 < 3; exact Nat.le_succ 2) n hn x
 
+/-- the same common result still strikes out a pair: a and b were not F together. "Pins no single input" is not "says nothing" -/
+theorem common_result_may_strike_a_pair (w : Nat → V) (hw : Allowed (fun _ x => x == T || x == F) w)
+    (h : evalF w (.disj (.atom 0) (.atom 1)) = T) : ¬ (w 0 = F ∧ w 1 = F) :=
+  tie_right (.disj (.atom 0) (.atom 1)) _ T 0 1 F F rfl w hw h
+
 end Detective
 end V
 
@@ -445,3 +451,4 @@ end V
 #print axioms V.Detective.mark_recovered
 #print axioms V.Detective.door
 #print axioms V.Detective.or_pins_nothing
+#print axioms V.Detective.common_result_may_strike_a_pair

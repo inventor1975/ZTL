@@ -2427,7 +2427,8 @@ def inputs_from_result(claim, rows, observed, numeric):
     r["read_as"] = zdetective.read_as(r)
     # WHAT IS STILL TO BE CHECKED, AND WHAT CAN BE COMPUTED (2027-01-01, the curator; zdetective_plan.py, lean/ZPlanKnown.lean): the
     # order of checks with the least worst case after which every dirty input is known, given the result
-    if source == "world" and any(x["state"] != "pinned" for x in (r.get("inputs") or {}).values()):
+    if source == "world" and r.get("outcome") != "CHANGED BETWEEN READS" and any(
+            x["state"] != "pinned" for x in (r.get("inputs") or {}).values()):
         by = {x.get("name"): x for x in rows}
         marks = resolved_marking(rows)
         mine = _formula_atoms(formalize(f))
@@ -2435,7 +2436,7 @@ def inputs_from_result(claim, rows, observed, numeric):
                                                                 or by.get(a, {}).get("status") == "verified")]
         p = zdetective_plan.plan([(f, result)], marks, {a: by.get(a, {}).get("check_cost") for a in mine}, hold=hold, cap=STILL_TO_CHECK_CAP)
         if (p.get("worst_case") or {}).get("plan"):
-            p["worst_case"]["read_as"] = zdetective_plan.show(p["worst_case"]["plan"])
+            p["worst_case"]["read_as"] = zdetective_plan.show(p["worst_case"]["plan"]) + f"\n({p['rests_on']})"
         r["still_to_check"] = p
     if r.get("inputs"):
         r["not_a_check"] = "what the inputs were, given this result; no status moves, do not mark them verified"
@@ -2461,10 +2462,18 @@ def _occurrences(phi, acc):
     return acc
 
 
+COST_CHARS, COST_POWER = 40, 30
+
+
 def parse_cost(text):
     """'3' | '0.5' | '1/2' -> a non-negative Fraction, or raise ValueError with the reason"""
     from fractions import Fraction as _Fr
     t = re.sub(r"\s+", "", str(text or ""))
+    power = re.search(r"[eE][+-]?(\d+)$", t)
+    if len(t) > COST_CHARS or (power and int(power.group(1)) > COST_POWER):
+        # MEASURED 2027-01-01 (adversarial review): "1e30000000" held the judge for 36 s, "1e4300" cost it the whole answer
+        raise ValueError(f"'{t[:20]}…' is too long for a cost: at most {COST_CHARS} characters and a power of ten up to {COST_POWER}"
+                         if len(t) > 20 else f"'{t}' is too large for a cost: a power of ten up to {COST_POWER}")
     try:
         c = _Fr(t)
     except (ValueError, ZeroDivisionError):
@@ -2734,6 +2743,20 @@ _CYCLE_STABLE_CAP = 10   # repeated dirty inputs enumerated in a self-referentia
 STIPULATION_CAP = 8     # 2026-12-24: stipulations listed for one claim; past it the section says how many there are
 
 
+def claim_fate(claim, system):
+    """Can any act settle the CLAIM? The passport office answers for a sentence, so the claim is given to it as one more sentence that
+    nobody reads. -> True: none can; False: some can, or it was not examined, or the claim is not a plain formula. (Until 2027-01-01 a claim
+    was called UNREDEEMABLE as soon as it named a sentence that is: false of `L | u` under the liar L, which u settles.)"""
+    try:
+        phi = formalize(claim)
+        atoms_ = zpassport.deps(phi)
+    except Exception:
+        return None
+    name = "the claim itself"
+    asked = {**{a: "Z" for a in atoms_ if a not in system}, **system, name: phi}
+    return zpassport.passports(asked)[2][name] == ("DOWNSTREAM", "permanent")
+
+
 def stipulation_answers(claim, rows, system, lfp, reports, names):
     """THE ANSWER UNDER EACH STIPULATION (2026-12-24; the curator: "если шероховатость, то подправь судью").
 
@@ -2772,9 +2795,8 @@ def stipulation_answers(claim, rows, system, lfp, reports, names):
             cyclic_stable(claim, rows2) or judge(claim, resolved_marking(rows2), search=ZFL_SEARCH_CONFLICTS))
         answer = {"stipulation": {k: ("T" if m[k] == zpassport.T else "F") for k in sorted(m)},
                   "disposition": r2["disposition"]}
-        was = {n for c, kind, _ in reports if kind == "PARADOX" for n in c}
-        breaks = sorted({n for c, kind, _ in zpassport.passports(zpassport.stipulate(system, m))[1] if kind == "PARADOX"
-                         for n in c} - was)
+        lost = lambda sys_: {n for n, (kind, _) in zpassport.passports(sys_)[2].items() if kind == "PARADOX"}      # sentence by sentence
+        breaks = sorted(lost(zpassport.stipulate(system, m)) - lost(system))
         if breaks:
             answer["breaks"] = breaks
         out["answers"].append(answer)
@@ -2833,7 +2855,11 @@ def cyclic_stable(claim, rows):
         for m in re.findall(r"[A-Za-zА-Яа-яЁё_][\wА-Яа-яЁё]*", re.sub(r"\bTr\s*\(\s*([^)]+?)\s*\)", r"\1", defs[n])):
             if m in dirty:
                 occ[m] = occ.get(m, 0) + 1
-    repeated = sorted(m for m, k in occ.items() if k > 1)
+    # a read in the claim counts too, beside one in a definition (2027-01-01: `a | ~b` with b := a & b is true for either a)
+    said = {}
+    for m in re.findall(r"[A-Za-zА-Яа-яЁё_][\wА-Яа-яЁё]*", claim):
+        said[m] = said.get(m, 0) + 1
+    repeated = sorted(m for m, k in occ.items() if k + said.get(m, 0) > 1)
     if not repeated or len(repeated) > _CYCLE_STABLE_CAP:
         return None
     # each occurrence of a repeated dirty input inside the reached definitions becomes its own dirty input
@@ -3210,7 +3236,7 @@ def run(doc, ground_registry=None):
             _inputs, _seen, _todo = [], set(), sorted(r["unverified"])
             # what stands above a paradox is not sent to be checked FOR IT: no answer there helps (2027-01-01, found by reading
             # the docket backwards: "check ['u']" for L := ~(L & (u | ~u)), a liar whatever u is)
-            _dead = {n for n, x in (report.get("passport_rows") or {}).items() if x.get("kind") == "PARADOX"}
+            _dead = {n for n, x in (report.get("passport_rows") or {}).items() if x.get("kind") == "PARADOX"} | dead
             while _todo:
                 _n = _todo.pop(0)
                 if _n in _seen:
@@ -3230,9 +3256,15 @@ def run(doc, ground_registry=None):
             _why = "not established"
             if _inputs:
                 _why += f" — check {sorted(set(_inputs))} (it could still turn either way)"
-            _dd = [n for n in sorted(r["unverified"]) if n in _defs and n not in _px + _ud]
+            _one = [n for n in sorted(r["unverified"]) if _kinds.get(n) == "INTRINSIC"]
+            _pm = [n for n in sorted(r["unverified"]) if n in dead and n not in _px]
+            _dd = [n for n in sorted(r["unverified"]) if n in _defs and n not in _px + _ud + _one + _pm]
             if _dd:
-                _why += f"; {_dd} are defined rows: they settle when their inputs do"
+                _why += f"; {_dd} are defined rows: they can settle only through what they read"
+            if _one:
+                _why += f"; {_one} is a loop with one way to agree with itself: no check settles it, only that stipulation"
+            if _pm:
+                _why += f"; {_pm} rests on what no act can settle: its refusal is permanent too"
             if _px:
                 _why += f"; {_px} is a paradox: no check can settle it, the refusal is permanent"
             if _ud:
@@ -3280,7 +3312,9 @@ def run(doc, ground_registry=None):
                                       "outcome (the row then verified or refuted, without a degree) makes it T or F")
         _closed = sorted(n for n in r["unverified"] if n in _byn and _byn[n].get("uncheckable"))
         _choice = sorted(n for n in r["unverified"] if n in _byn and _byn[n].get("choice"))
-        _checkable = sorted(set(r["unverified"]) - set(_chance) - set(_closed) - set(_choice))
+        # a sentence of a loop, or one no act settles, is nothing a person can check (2027-01-01: for the liar L the sets to check said [["L"]])
+        _no_check = {n for n, x in (report.get("passport_rows") or {}).items() if x["kind"] in ("PARADOX", "INTRINSIC", "UNDERDETERMINED")} | dead
+        _checkable = sorted(set(r["unverified"]) - set(_chance) - set(_closed) - set(_choice) - _no_check)
         if _choice:
             # A CHOICE IS NOT A CHECK (2026-12-22): the disposition stays as the core computed it; the answer under each
             # choice is the judge's own, the other rows as they are marked. Above the cap nothing is claimed.
@@ -3315,13 +3349,15 @@ def run(doc, ground_registry=None):
             # claim with its definitions written out names the one input that decides it ([w3]). The judge above
             # already reads the written-out claim where that is faithful (inline_definitions); so does this section.
             _wc = inlined or claim
-            report["what_to_check"] = what_to_check(_wc, resolved_marking(rows), _checkable, hold=sorted(_chance + _choice))
-            _cp = check_plan(_wc, resolved_marking(rows), _checkable, rows, hold=sorted(_chance + _choice))
+            _held = sorted(set(_chance + _choice) | (_no_check & names_in(_wc) & set(r["unverified"])))
+            report["what_to_check"] = what_to_check(_wc, resolved_marking(rows), _checkable, hold=_held)
+            _cp = check_plan(_wc, resolved_marking(rows), _checkable, rows, hold=_held)
             if _cp is not None:
                 report["check_plan"] = _cp
         # The grade stands as the core computed it; what the marking could
         # not say is added beside it rather than folded into it.
-        touched = sorted(dead & names_in(claim))
+        _fate = claim_fate(inline_definitions(claim, rows) or claim, system) if dead & names_in(claim) else None
+        touched = sorted(dead & names_in(claim)) if _fate is None or _fate else []
         # A CLOSED INPUT makes the claim unredeemable only if no check still possible can settle it: `g | h` with g
         # closed is still earned by checking h true, `g & h` still refuted by h false. Every outcome of the checkable
         # inputs is tried (at most CLOSED_CAP of them, 2^k judges); above the cap nothing is claimed.

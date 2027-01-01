@@ -117,6 +117,8 @@ def emit_claim(name, formula, marking=None):
     if any(v == "E" for v in m.values()):
         raise ValueError("a mark E (no subject) has no Lean value here — refused")
     dirty = [a for a in atoms if m.get(a, "Z") == "Z"]
+    if len({_ident(a) for a in dirty}) != len(dirty):       # two binders of one name state something about ONE input
+        raise ValueError("two inputs get the same Lean name: rename one")
     fixed = {a: m[a] for a in atoms if a not in dirty}
     v = r["verdict"]
     ns = "ZJ_" + re.sub(r"[^A-Za-z0-9_]", "_", name)
@@ -164,7 +166,7 @@ def emit_detective(name, formula, marking, observed):
     r = zdetective.detective(formula, marking, result, source)
     if "refused" in r:
         raise ValueError(f"zdetective gives no answer: {r['refused']}")
-    phi = ZJ.formalize(formula)
+    phi = zdetective.as_judged(ZJ.formalize(formula), source, result)       # a bare input under judge:F is read as `a & a`
     atoms = sorted(ZJ._atoms(phi))
     dirty = [a for a in atoms if (marking or {}).get(a, "Z") == "Z"]
     fixed = {a: marking[a] for a in atoms if a not in dirty}
@@ -213,6 +215,16 @@ def emit_detective(name, formula, marking, observed):
                 a, i = n.rsplit("@", 1)
                 if x["state"] == "pinned":
                     say(f"read_{i}_of_{idents[a]}", f"{ev}{by_read} = {result} → (b2v {idents[a]}_{i}) = {x['could_be'][0]}")
+                else:
+                    for y in x["could_be"]:
+                        say(f"read_{i}_of_{idents[a]}_could_be_{y}", f"{so}{by_read} = {result} ∧ (b2v {idents[a]}_{i}) = {y}")
+            for a, x in r["inputs"].items():                       # read once, so it did not change
+                once = f"(b2v {of[a][0]})"
+                if x["state"] == "pinned":
+                    say(f"{idents[a]}_was_{x['could_be'][0]}", f"{ev}{by_read} = {result} → {once} = {x['could_be'][0]}")
+                else:
+                    for y in x["could_be"]:
+                        say(f"{idents[a]}_could_be_{y}", f"{so}{by_read} = {result} ∧ {once} = {y}")
             for a in dirty:
                 if len(of[a]) < 2:
                     continue
@@ -220,9 +232,11 @@ def emit_detective(name, formula, marking, observed):
                     say(f"{idents[a]}_moved", f"{ev}{by_read} = {result} → ¬({steady(a)})")
                 else:
                     say(f"{idents[a]}_may_have_stayed", f"{so}{by_read} = {result} ∧ {steady(a)}")
+                others = [steady(b) for b in dirty if b != a and len(of[b]) > 1]
                 if a in r["moved"]["alone_explains"]:
-                    others = [steady(b) for b in dirty if b != a and len(of[b]) > 1]
                     say(f"{idents[a]}_alone_explains", f"{so}{' ∧ '.join([by_read + ' = ' + result] + others)}")
+                else:
+                    say(f"{idents[a]}_alone_does_not_explain", f"{ev}{by_read} = {result} → ¬({' ∧ '.join(others)})")
     else:
         say("possible", some + came)
         if r["outcome"] == "NO TRACE":
@@ -289,6 +303,9 @@ def main(argv):
     ap.add_argument("--observed", help="the claim's result, known from outside: world:T, world:F, judge:T or judge:F")
     ap.add_argument("--out")
     a = ap.parse_args(argv)
+    stray = sorted(set(_parse_mark(a.mark)) - set(ZJ._atoms(ZJ.formalize(a.formula))))
+    if stray:
+        raise SystemExit(f"a mark on what the formula does not name: {stray}")
     claims = [(a.name, a.formula, _parse_mark(a.mark))]
     if a.observed:                        # the judge's verdict on the claim, and what the known result says of its inputs
         claims.append((a.name, a.formula, _parse_mark(a.mark), a.observed))

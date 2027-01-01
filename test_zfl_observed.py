@@ -61,6 +61,18 @@ check("the cheap one is checked, the dear one computed", b["worst_case"]["cost"]
       and b["never_asked"] == ["roof"] and b["without_the_result"]["cost"] == "51" and "no check needed: roof" in b["worst_case"]["read_as"])
 b = back([row("roof", uncheckable=True), row("log")], "roof | log", "world:T")["still_to_check"]
 check("one that can not be checked and not computed is not asked for", b["worst_case"]["plan"]["check"] == "log")
+b = back([row("a", uncheckable=True), row("b", uncheckable=True)], "a | b", "world:T")["still_to_check"]
+check("nothing that can be checked: both stay unknown, neither is called computed", b["never_asked"] == [] and b["left_unknown"] == ["a", "b"]
+      and "stays unknown: a, b" in b["worst_case"]["read_as"])
+check("the premise stands in the plan's own words", "one value of each input" in b["worst_case"]["read_as"])
+BCD = [row("b"), row("c"), row("d")]
+check("an input moved: no plan is made for it", back(BCD, "(b & ~b) & (c | d)", "world:T")["outcome"] == "CHANGED BETWEEN READS"
+      and "still_to_check" not in back(BCD, "(b & ~b) & (c | d)", "world:T"))
+check("the judge's F of a bare input leaves the mark", back([row("a")], "a", "judge:F")["inputs"]["a"]["could_be"] == ["F", "Z"])
+for dear in ("1e4300", "1e30000000", "9" * 60):
+    r = run([row("a", check_cost=dear), row("b")], "a | b", "world:T")
+    check(f"a monstrous cost is refused at the door: {dear[:12]}", not r["ok"])
+check("a large one is read", back([row("a", check_cost="1e30"), row("b")], "a | b", "world:T")["still_to_check"]["worst_case"]["plan"]["check"] == "b")
 check("everything recovered: nothing to check, no plan", "still_to_check" not in back(DOOR, "key | pick", "world:T"))
 check("a verdict is no fact about the inputs: no plan", "still_to_check" not in back(ROOF, "roof | log", "judge:F"))
 

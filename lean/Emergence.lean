@@ -67,8 +67,9 @@ theorem twin_refutes_all (b₁ b₂ : Nat → V) (q₁ q₂ : V) (same : ∀ n, 
 theorem zombie_on_credit (b₁ b₂ : Nat → V) : leqb Z T = true ∧ fixes .top b₁ T ∧ fixes .top b₂ T :=
   ⟨rfl, rfl, rfl⟩
 
-/-- (4) Emergence is relative to the declared base: cases that agree everywhere but at one atom k are separated by
-`atom k`. -/
+/-- (4) Emergence is relative to the declared base: if the quantity is the atom k itself, `atom k` fixes it in both cases, so
+over a base that has k they are no twins. That the cases agree everywhere else is the situation, not a premise the proof
+needs. -/
 theorem emergence_relative (e₁ e₂ : Nat → V) (k : Nat) (_agree : ∀ n, n ≠ k → e₁ n = e₂ n)
     (q₁ q₂ : V) (h₁ : q₁ = e₁ k) (h₂ : q₂ = e₂ k) : fixes (.atom k) e₁ q₁ ∧ fixes (.atom k) e₂ q₂ :=
   ⟨h₁.symm, h₂.symm⟩

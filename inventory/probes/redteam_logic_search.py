@@ -276,7 +276,7 @@ def s_passport(seed, n):
             continue
         got = {s: ck[s] for s in names}
         # zpassport records the period in PARADOX's slot only
-        if lfp2 != lfp or got != kind:
+        if lfp2 != lfp or not all(kind[s] == got[s] or (kind[s] == ("PARADOX", None) and got[s][0] == "PARADOX") for s in names):
             bad += 1
             ex.append((system, lfp, kind, lfp2, got))
     rec("passport: lfp / kind / period", n, bad, ex)

@@ -111,7 +111,7 @@ def _types(phi, marking, grounds):
     """{type: minimal sets} for the subformula. A type is a frozenset of
     (value now, frozenset of values over refinements) pairs over the fillings."""
     if isinstance(phi, str):
-        v = marking.get(phi)
+        v = marking.get(phi, phi if phi in VALS else None)      # a constant in the formula is its own value
         if phi in grounds:
             open_ = frozenset([(Z, frozenset(VALS))])
             filled = frozenset([(T, frozenset((T,))), (F, frozenset((F,)))])
@@ -157,7 +157,7 @@ def _types_w(phi, marking, grounds, worlds):
             filled = frozenset([tuple((T, frozenset((T,)), T, frozenset((T,))) for _ in range(W)),
                                 tuple((F, frozenset((F,)), F, frozenset((F,))) for _ in range(W))])
             return {open_: [frozenset()], filled: [frozenset((phi,))]}
-        v = marking.get(phi)
+        v = marking.get(phi, phi if phi in VALS else None)      # a constant in the formula is its own value
         return {frozenset([tuple((v, frozenset((v,)), v, frozenset((v,))) for _ in range(W))]): [frozenset()]}
     op = phi[0]
     if op in TABLE1:

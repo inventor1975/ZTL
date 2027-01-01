@@ -2,6 +2,23 @@
 
 Changes to what a client of `ztljudge` receives. Announced here before anything is retired.
 
+## 2027-01-01, evening — mended after an adversarial review (five readers, one afternoon)
+
+- **PERMANENT and UNREDEEMABLE are said sentence by sentence, and only when no act at all can settle it.** The morning's repair (below) asked for
+  a joint model of everything above, and so called permanent what one check settles: `a` in `a := b | u`, `b := a -> ~b`; `x := L | u` beside the liar
+  `L := ~L`; the claim `L | u` itself. An act cleans a dirty input (a literal Z too) or stipulates a loop, or a part of it, by values its definitions agree
+  with; every way the acts can end is tried. Compared with an oracle that says by definition what can be settled: 412,000 random systems, no difference.
+- **What can change for a client:** rows of one component may have different kinds (the component says PARADOX "PERMANENT for ['b']; ['a'] can still
+  be settled"); a settled row is GROUNDED, whatever loop it stands beside; `credit: UNREDEEMABLE` is no longer given to a claim some check settles; a
+  sentence of a loop is not offered in `what_to_check`.
+- **A claim with a constant** (`a & T`) raised instead of answering. It answers.
+- **A read in the claim counts beside a read in a loop**: `a | ~b` with `b := a & b` was OPEN; it is UNEARNED, CLASSICALLY TRUE.
+- **`observed: judge:F` of a bare input** said "a was F"; a judge's F means F or Z, and the answer now leaves both.
+- **`still_to_check`** says what stays unknown (`left_unknown`) instead of "done" when an input can no longer be checked; `never_asked` are only
+  those that are computed. CHANGED BETWEEN READS also gives the values of the inputs read once.
+- **A `check_cost`** has at most 40 characters and a power of ten up to 30: a monstrous one held the judge for half a minute.
+- **The axiom audit reads Lean's environment**, not only the text, and plants eight cases on itself before every run. No theorem was affected.
+
 ## 2027-01-01 — the passport office: a loop under open rows is examined, not presumed sound
 
 - **What was wrong.** A loop that reads an open row was always DOWNSTREAM, "the component itself is fine, refusal conditional".

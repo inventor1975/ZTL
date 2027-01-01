@@ -42,11 +42,14 @@ def split_all(phi, k):
 def reference(phi, marks, result, source):
     """(how many fillings fit, of how many; domains; links; who moved) by enumeration."""
     vals = (T, F) if source == "world" else (T, F, Z)
+    # the judge's F is "not vouched": anything but T (a bare input can be Z; the oracle repeated the program's mistake here until
+    # an adversarial reader found it, 2027-01-01)
+    fit = (lambda x: x != T) if (source, result) == ("judge", F) else (lambda x: x == result)
     dirty = sorted(a for a in marks if marks[a] == Z)
     fits = []
     for v in itertools.product(vals, repeat=len(dirty)):
         w = dict(zip(dirty, v))
-        if ev(phi, dict(marks, **w)) == result:
+        if fit(ev(phi, dict(marks, **w))):
             fits.append(w)
     dom = {a: {w[a] for w in fits} for a in dirty}
     links = {frozenset(((a, x), (b, y))) for a, b in itertools.combinations(dirty, 2)
@@ -70,7 +73,8 @@ def reference(phi, marks, result, source):
         if marks[a] == Z and occ.count(a) > 1:
             seen[a] = seen.get(a, 0) + 1
             dom_reads[f"{a}@{seen[a]}"] = {v[i] for v in reads}
-    return count, dom, links, {"reads": dom_reads, "surely": set.intersection(*movers),
+    once = {a: {v[i] for v in reads} for i, a in enumerate(occ) if marks[a] == Z and occ.count(a) == 1}
+    return count, dom, links, {"reads": dom_reads, "once": once, "surely": set.intersection(*movers),
                                "alone": {next(iter(m)) for m in movers if len(m) == 1}}
 
 
@@ -106,6 +110,8 @@ def compare(phi, marks, result, source, module=zdetective):
         want = "CHANGED BETWEEN READS"
         if {n: set(x["could_be"]) for n, x in r.get("reads", {}).items()} != moved["reads"]:
             return "reads"
+        if {a: set(x["could_be"]) for a, x in r["inputs"].items()} != moved["once"]:
+            return "an input read once"
         if set(r["moved"]["surely"]) != moved["surely"] or set(r["moved"]["alone_explains"]) != moved["alone"]:
             return "who moved"
     else:
@@ -228,6 +234,14 @@ def main():
     check("the door", r["outcome"] == "RECOVERED" and r["inputs"]["pick"]["could_be"] == [T] and not r["assumes_one_value"])
     check("the same F: a fact is sharp", R("a & b", {"a": T}, F, "world")["inputs"]["b"]["could_be"] == [F])
     check("the same F: a verdict is blurred", R("a & b", {"a": T}, F, "judge")["inputs"]["b"]["could_be"] == [F, Z])
+    r = R("a", {}, F, "judge")
+    check("the judge's F of a bare input: F or dirty, not F", r["inputs"]["a"]["could_be"] == [F, Z] and "a was F or Z" in zdetective.read_as(r))
+    check("as a fact it is F", R("a", {}, F, "world")["inputs"]["a"]["could_be"] == [F])
+    r = R("b | (b -> c)", {}, F, "world")
+    check("beside the one that moved, what the other was", r["moved"]["surely"] == ["b"] and r["inputs"] == {"c": {"could_be": [F], "state": "pinned"}}
+          and "c was F" in zdetective.read_as(r))
+    check("no trace, and the premise it stands on", "one value for every read of a" in zdetective.read_as(R("a | ~a", {}, T, "world")))
+    check("pairs are listed, ties of three are said not to be", "three or more" in zdetective.read_as(R("(a | b) & (c | d | e)", {}, T, "world")))
     check("Z itself recovered", R("~~a & ~(a & a)", {}, T, "judge")["inputs"]["a"]["could_be"] == [Z])
     r = R("a & ~a", {}, T, "world")
     check("the dirt caught", r["moved"] == {"surely": ["a"], "alone_explains": ["a"]}

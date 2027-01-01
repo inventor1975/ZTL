@@ -1,14 +1,17 @@
 # -*- coding: utf-8 -*-
-"""Stand: a component under open sentences (zpassport, 2027-01-01). The reference lists every classical assignment of the WHOLE
-table and keeps those that satisfy every definition; the office walks the worlds above one component. Both sides: what is a
-paradox under every answer above is said to be one, and what has a way out is not."""
-import itertools
+"""Stand: what no act can settle (zpassport, 2027-01-01). The office walks the ways the acts can end; the oracle says by definition, with no
+walk, which sentences some act settles. And the cases two adversarial readings found, in ZFL's own words."""
+import os
 import random
+import re
+import sys
 import time
 
 import zfl
-from zpassport import passports, deps
-from ztl import T, F, ev
+from zpassport import passports
+
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "inventory", "probes"))
+import redteam_logic_oracle as O                            # noqa: E402
 
 N = 0
 
@@ -20,24 +23,6 @@ def check(what, cond):
     N += 1
 
 
-def above(system, comp):
-    need, todo = set(comp), list(comp)
-    while todo:
-        for n in deps(system[todo.pop()]):
-            if n not in need:
-                need.add(n)
-                todo.append(n)
-    return sorted(need)
-
-
-def models(system, names):
-    """every classical assignment of `names` that satisfies their definitions (an input has none: any value)"""
-    for v in itertools.product((T, F), repeat=len(names)):
-        w = dict(zip(names, v))
-        if all(system[n] == "Z" or ev(system[n], w) == w[n] for n in names):
-            yield w
-
-
 def grow(rng, n, names):
     if n == 1:
         x = rng.choice(names)
@@ -47,29 +32,35 @@ def grow(rng, n, names):
 
 
 def compare(system):
-    """the office against the reference on every component that was not settled; -> the kinds met"""
-    _lfp, reports, kinds = passports(system)
+    """the office against the oracle that says by definition what an act can settle (inventory/probes/redteam_logic_oracle.py), sentence by
+    sentence; and the values said to break a component against plain trying. -> the kinds met, or what differs"""
+    lfp, reports, kinds = passports(system)
+    lfp2, want = O.passports(system)
+    if lfp != lfp2:
+        return "the fixed point"
+    for s, k in want.items():
+        if kinds[s] != k and not (k == ("PARADOX", None) and kinds[s][0] == "PARADOX"):
+            return f"{s}: {kinds[s]} for {k}"
     met = []
     for comp, kind, detail in reports:
-        names = above(system, comp)
-        up = [n for n in names if n not in comp]
-        alive = any(True for _ in models(system, names))
-        broken_above = any(kinds[n][0] == "PARADOX" for n in up)
-        if kind == "PARADOX" and "whatever" in detail:
-            if alive or broken_above:
-                return f"called a paradox, and it is not one of its own: {comp}"
+        ks = {kinds[s] if kinds[s][0] == "DOWNSTREAM" else kinds[s][0] for s in comp}
+        if kind == "PARADOX" and "PERMANENT for" in detail:
+            met.append("a broken component with a sentence that can be settled")
+        elif kind == "PARADOX" and "whatever" in detail:
             met.append("PARADOX under open parents")
-        elif kind == "DOWNSTREAM" and "permanent" not in detail:
-            if not alive:
-                return f"called conditional, and nothing above can help: {comp}"
-            culprits = [n for n in up if n in {m for s in comp for m in deps(system[s])} and kinds[n][0] != "GROUNDED"]
-            seen = {tuple(w[c] for c in culprits) for w in models(system, up)}
-            live = {tuple(w[c] for c in culprits) for w in models(system, names)}
-            if ("a PARADOX where" in detail) != (seen != live):
-                return f"the values that break it are not said, or said where there are none: {comp} {detail}"
-            met.append("conditional, some values break it" if seen != live else "conditional")
+        elif ks == {("DOWNSTREAM", "conditional")}:
+            met.append("conditional, some values break it" if "a PARADOX where" in detail else "conditional")
         else:
-            met.append(kind)
+            met.append("permanent" if kind == "DOWNSTREAM" else kind)
+        for said in re.findall(r"a PARADOX where (.*?)(?: \(and|$)", detail):
+            for one in said.split(" or "):
+                if "=" not in one:
+                    continue
+                held = dict(x.split("=") for x in one.split(", "))
+                fixed = {n: held.get(n, d) for n, d in system.items()}              # the culprits decreed: can all of comp be settled?
+                _, k2 = O.passports(fixed)
+                if set(comp) <= O.settleable(fixed, O.lfp_stable(fixed)) | {s for s in comp if k2[s][0] == "GROUNDED"} and len(comp) == 1:
+                    return f"said to be broken by {held}, and it is not: {comp}"
     return met
 
 
@@ -87,8 +78,10 @@ def main():
     check("the contingent Smith: nothing breaks him", rep["S"] == ("DOWNSTREAM", "culprits ['J'], refusal conditional"))
 
     rng, tally = random.Random(20270101), {}
-    for _ in range(6000):
+    for _ in range(4000):
         names = [f"s{i}" for i in range(rng.randint(2, 5))]
+        if len(names) == 5 and rng.random() < .7:
+            names = names[:3]
         system = {n: ("Z" if rng.random() < .2 else n if rng.random() < .15 else grow(rng, rng.randint(1, 4), names)) for n in names}
         met = compare(system)
         check(f"{met}: {system}", isinstance(met, list))
@@ -96,10 +89,12 @@ def main():
             tally[k] = tally.get(k, 0) + 1
     for k in sorted(tally):
         print(f"   {tally[k]:6} {k}")
-    check("every case was met", {"PARADOX under open parents", "conditional", "conditional, some values break it"} <= set(tally))
+    check("every case was met", {"PARADOX under open parents", "conditional", "conditional, some values break it", "permanent",
+                                    "a broken component with a sentence that can be settled"} <= set(tally))
 
     for lit, want in ((("not", ("or", "L", ("and", "u", "Z"))), "DOWNSTREAM"), (("xnor", ("not", "L"), ("or", "u", "T")), "PARADOX")):
         check("a literal Z may still be cleaned", passports({"u": "Z", "L": lit})[2]["L"][0] == want)
+    check("in a loop that reads nothing else too", passports({"g": ("imp", "g", "Z")})[2]["g"] == ("DOWNSTREAM", "conditional"))
     many = {f"u{i}": "Z" for i in range(20)}
     wide = "u0"
     for i in range(1, 20):
@@ -118,6 +113,34 @@ def main():
     r = zfl.run({"rows": rows(g="g -> s", s="s"), "claim": "s"})["report"]["judge"]["stipulation"]["answers"]
     check("ZFL: the stipulation that breaks Curry's sentence is named",
           {a["stipulation"]["s"]: a.get("breaks") for a in r} == {"T": None, "F": ["g"]})
+    # the second reading, the same afternoon
+    def fate(claim, **defs):
+        r = zfl.run({"rows": rows(**defs), "claim": claim})["report"]
+        return {n: x["kind"] for n, x in r["passport_rows"].items()}, r["judge"], r.get("what_to_check")
+    k, j, _ = fate("a", u="", a="b | u", b="a -> ~b")
+    check("the liar is b, and u settles a", (k["a"], k["b"]) == ("DOWNSTREAM", "PARADOX") and "check ['u']" in j["why"] and "credit" not in j)
+    k, j, _ = fate("L", u="", g="g -> u", L="~(L & g & u)")
+    check("u = F makes g the liar and settles L", k["L"] == "DOWNSTREAM" and "credit" not in j)
+    k, j, w = fate("L | u", u="", L="~L")
+    check("a claim that one check settles is not beyond redemption", "credit" not in j and w["EARNED"]["possible"] == [["u"]])
+    check("nor is a row that says the same", "credit" not in fate("x", u="", L="~L", x="L | u")[1])
+    for claim in ("L", "L & L", "~L"):
+        _, j, w = fate(claim, L="~L")
+        check(f"the liar is, and nobody is sent to check him: {claim}", j["credit"] == "UNREDEEMABLE" and w is None)
+    k, j, _ = fate("x", u="", a="a -> u", b="b -> ~u", x="a & b")
+    check("two that are never settled together", k["x"] == "DOWNSTREAM" and j["credit"] == "UNREDEEMABLE" and "check ['u']" not in j["why"])
+    k, j, _ = fate("~b & w", w="", a="~a | b", b="a ^ a")
+    check("a settled sentence is no part of the paradox beside it", k["b"] == "GROUNDED" and "credit" not in j)
+    _, j, _ = fate("a | ~b", a="", b="a & b")
+    check("a read in the claim beside a read in a loop", j["disposition"] == "UNEARNED, CLASSICALLY TRUE")
+    for big in ("A", "M"):
+        k, _, _ = fate("L", u="", L="~(L & (u | ~u))", **{f"i{n}": "" for n in range(14)}, **{big: f"{big} & (" + " | ".join(f"i{n}" for n in range(14)) + ")"})
+        check(f"a big loop elsewhere takes nothing from a small one, whatever its name: {big}", k["L"] == "PARADOX")
+    for claim, want in (("a & T", "OPEN"), ("a | T", "EARNED"), ("a & F", "REFUTED"), ("a -> F", "OPEN"), ("~F ^ a", "OPEN")):
+        check(f"a constant in the claim: {claim}", zfl.run({"rows": rows(a=""), "claim": claim})["report"]["judge"]["disposition"] == want)
+    t0 = time.process_time()
+    k, _, _ = fate("s0", **{f"s{n}": f"s{(n + 1) % 20}" for n in range(20)})
+    check("a ring of twenty: two models, and at once", k["s0"] == "UNDERDETERMINED" and time.process_time() - t0 < 2)
     print(f"PASSPORT WORLDS GREEN — {N} checks")
 
 

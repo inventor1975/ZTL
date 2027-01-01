@@ -29,6 +29,14 @@ never carries a second, drifting copy of the number. For the record, on
 modules, every one on the empty axiom list; `inventory/list_theorems.py`
 dumps the full names, and CI re-checks on every push.
 
+Since 2027-01-01 there are TWO readings, and both must be clean. The first is the one above: names taken from the TEXT. An
+adversarial review planted theorems it does not see: behind `@[simp]` or a docstring on the same line, with a name that starts
+with a non-ASCII letter, a `def` whose type is a proposition, and a whole module that is imported but is not in
+`defaultTargets`. So the second reading does not parse anything: it walks Lean's ENVIRONMENT, every constant of every module of
+ours that the targets reach. RED on an axiom of our own, and on a theorem (or a `def` of a proposition) that reaches an
+axiom. Not red, but listed: what Lean itself generates (`injEq`, which uses propext) and definitions of data (tactic and
+printing code). `--self-test` plants those cases and demands that the walk catches them; it runs before every audit.
+
 Run:  python3 inventory/axiom_audit.py
 Exit 0 = every theorem in the corpus is on the empty axiom list.
 """
@@ -54,16 +62,153 @@ def build_targets():
     return re.findall(r'"([^"]+)"', m.group(1))
 
 
+def sources():
+    """module name -> file: every .lean of the repository under lean/, subfolders too. What git ignores (proofs the bridges
+    write out, folders left by an interrupted run, VR's checkout) is not part of the corpus."""
+    try:
+        listed = subprocess.run(["git", "ls-files", "-co", "--exclude-standard", "--", "."], cwd=_LEAN, capture_output=True,
+                                text=True, check=True).stdout.splitlines()
+    except (OSError, subprocess.CalledProcessError):        # an export without git: the top folder, as it always was
+        listed = os.listdir(_LEAN)
+    return {f[:-5].replace("/", "."): os.path.join(_LEAN, f) for f in listed
+            if f.endswith(".lean") and not f.startswith(("_axiom_audit_", "vr/"))}
+
+
+def reached(targets):
+    """Our modules the targets reach through imports, the targets included."""
+    files, seen, todo = sources(), set(), list(targets)
+    while todo:
+        m = todo.pop()
+        if m in seen or m not in files:
+            continue
+        seen.add(m)
+        src = open(files[m], encoding="utf-8").read()
+        todo += re.findall(r"^(?:public\s+)?import\s+(?:all\s+)?(\S+)", src, re.M)
+    return seen
+
+
 def orphans(targets):
     """Modules present in lean/ but built by nobody — the F2 class of bug."""
-    on_disk = {f[:-5] for f in os.listdir(_LEAN) if f.endswith(".lean")}
-    reachable = set(targets)
-    for m in list(on_disk):
-        src = open(os.path.join(_LEAN, m + ".lean"), encoding="utf-8").read()
-        for imp in re.findall(r"^import\s+(\S+)", src, re.M):
-            if m in reachable:
-                reachable.add(imp)
-    return sorted(on_disk - reachable)
+    return sorted(set(sources()) - reached(targets))
+
+
+# The walk. `mods` are the modules to read; an empty list means: the constants of the file itself (the self-test).
+WALK = r"""
+open Lean Meta in
+def auditReach (env : Environment) (c : Name) : StateM (Std.HashMap Name Bool) Bool := do
+  -- depth first without recursion: a constant is dirty when it reaches an axiom
+  let mut order : Array Name := #[]
+  let mut todo : Array Name := #[c]
+  let mut seen : Std.HashSet Name := {}
+  let uses := fun (d : Name) => match env.find? d with
+    | none => #[]
+    | some ci => ci.type.getUsedConstants ++ (match ci.value? (allowOpaque := true) with | some v => v.getUsedConstants | none => #[])
+        ++ (match ci with | .inductInfo v => v.ctors.toArray | _ => #[])
+  while todo.size > 0 do
+    let d := todo.back!
+    todo := todo.pop
+    if seen.contains d || (← get).contains d then continue
+    seen := seen.insert d
+    order := order.push d
+    todo := todo ++ uses d
+  -- a reached constant that is known dirty, or an axiom, makes everything that reaches it dirty: repeat until nothing changes
+  let mut bad : Std.HashSet Name := {}
+  for d in order do
+    if let some (.axiomInfo _) := env.find? d then bad := bad.insert d
+  let mut more := true
+  while more do
+    more := false
+    for d in order.reverse do
+      if !bad.contains d then
+        let st ← get
+        if (uses d).any (fun e => bad.contains e || st.getD e false) then
+          bad := bad.insert d
+          more := true
+  for d in order do modify (·.insert d (bad.contains d))
+  return (← get).getD c false
+
+open Lean Meta in
+def auditWalk (mods : List Name) : MetaM Unit := do
+  let env ← getEnv
+  let mut names : Array (Name × Name) := #[]
+  if mods.isEmpty then
+    names := env.constants.map₂.foldl (fun a c _ => a.push (`here, c)) #[]
+  else
+    for i in [0:env.header.moduleNames.size] do
+      if mods.contains env.header.moduleNames[i]! then
+        for c in env.header.moduleData[i]!.constNames do names := names.push (env.header.moduleNames[i]!, c)
+  let mut st : Std.HashMap Name Bool := {}
+  let mut thms := 0
+  for (m, c) in names do
+    let some ci := env.find? c | continue
+    if let .axiomInfo _ := ci then IO.println s!"WALK RED axiom-declared {m} {c}"
+    let prop ← match ci with
+      | .thmInfo _ => pure true
+      | .defnInfo _ | .opaqueInfo _ => (try isProp ci.type catch _ => pure false)
+      | _ => pure false
+    if prop then thms := thms + 1
+    let (dirty, st') := (auditReach env c).run st
+    st := st'
+    if dirty then
+      let own := match c with
+        | .str _ s => s == "injEq" || s == "eq_def" || s.startsWith "eq_" && (s.drop 3).all Char.isDigit || s.startsWith "match_"
+        | _ => false
+      if prop && !(own || c.isInternal) then IO.println s!"WALK RED proposition-on-an-axiom {m} {c}"
+      else if let .axiomInfo _ := ci then pure ()
+      else IO.println s!"WALK NOTE {if prop then "generated" else "data"} {m} {c}"
+  IO.println s!"WALK DONE {names.size} constants, {thms} propositions, {mods.length} modules"
+"""
+
+PLANT = r"""
+/-- documented on one line -/ theorem oneLine (p q : Prop) (h : p ↔ q) : p = q := propext h
+@[simp] theorem attrLine (p : Prop) : p ∨ ¬p := Classical.em p
+theorem φ_law (p : Prop) : p ∨ ¬p := Classical.em p
+def defThm : ∀ p : Prop, p ∨ ¬p := Classical.em
+axiom cheat : (1 : Nat) = 2
+theorem through : (1 : Nat) = 2 := cheat
+theorem twice : (1 : Nat) = 2 := through
+theorem unfinished : (1 : Nat) = 3 := sorry
+theorem fine (p : Prop) (h : p) : p := h
+def fineData : Nat := 3
+inductive Two | a (n : Nat) | b
+"""
+PLANTED = {"oneLine", "attrLine", "φ_law", "defThm", "cheat", "through", "twice", "unfinished"}
+
+
+def run_lean(name, text):
+    path = os.path.join(_LEAN, name)
+    open(path, "w", encoding="utf-8").write(text)
+    try:
+        env = dict(os.environ, LEAN_PATH=os.path.join(_LEAN, ".lake/build/lib/lean"))
+        r = subprocess.run(["lean", name], cwd=_LEAN, capture_output=True, text=True, timeout=1800, env=env)
+    finally:
+        os.remove(path)
+    return r.stdout + r.stderr
+
+
+def walk(mods):
+    """The second reading: (red lines, note lines, the closing line or None)."""
+    if mods is None:
+        text = "import Lean\n" + PLANT + "def plantedNames := 0\n" + WALK + "\n#eval auditWalk []\n"
+    else:
+        listed = ", ".join("`" + m for m in sorted(mods))
+        text = "import Lean\n" + "".join(f"import {m}\n" for m in sorted(mods)) + WALK + f"\n#eval auditWalk [{listed}]\n"
+    out = run_lean("_axiom_audit_walk.lean", text).split("\n")
+    done = [ln for ln in out if "WALK DONE" in ln]
+    return ([ln[ln.index("WALK RED") + 9:] for ln in out if "WALK RED" in ln],
+            [ln[ln.index("WALK NOTE") + 10:] for ln in out if "WALK NOTE" in ln], done[0] if done else None, out)
+
+
+def self_test():
+    red, _, done, out = walk(None)
+    caught = {ln.split()[-1] for ln in red}
+    if done is None or caught != PLANTED:
+        print("\n  RED: the walk does not catch what was planted: missed", sorted(PLANTED - caught), "extra", sorted(caught - PLANTED))
+        print("\n".join("    " + ln for ln in out[:12]))
+        return False
+    print(f"\n  self-test: {len(PLANTED)} planted theorems and axioms caught, the clean ones left alone")
+    return True
+
 
 CLEAN = "does not depend on any axioms"
 
@@ -75,7 +220,7 @@ _END = re.compile(r"^end\s+([A-Za-z_][\w.]*)")
 
 def theorem_names(module):
     """Fully qualified theorem names of a module, in source order."""
-    src = open(os.path.join(_LEAN, module + ".lean"), encoding="utf-8").read()
+    src = open(os.path.join(_LEAN, module.replace(".", os.sep) + ".lean"), encoding="utf-8").read()
     stack, names = [], []
     depth = 0                      # глубина блочного комментария /- ... -/
     for line in src.split("\n"):
@@ -167,7 +312,29 @@ if __name__ == "__main__":
               "defaultTargets in lean/lakefile.toml.")
         sys.exit(1)
 
-    n1, o1 = audit(targets, targets)
+    if not self_test():
+        sys.exit(1)
+    mods = reached(targets)
+    extra = sorted(mods - set(targets))
+    if extra:
+        print("  note: imported by a target but not listed in defaultTargets:", ", ".join(extra))
+    red, notes, done, out = walk(mods)
+    if done is None:
+        print("\n  RED: the walk of the environment did not finish:")
+        print("\n".join("    " + ln for ln in out[:12]))
+        sys.exit(1)
+    data = [n for n in notes if n.startswith("data")]
+    print("  environment walk:", done[done.index("WALK DONE") + 10:])
+    print(f"    reach an axiom, not propositions of ours: {len(notes) - len(data)} generated by Lean, {len(data)} definitions of data")
+    if "--notes" in sys.argv:
+        print("\n".join("      " + n for n in notes))
+    if red:
+        print(f"\n  RED: {len(red)} in the environment:")
+        print("\n".join("    " + ln for ln in red))
+        sys.exit(1)
+
+    order = list(targets) + extra
+    n1, o1 = audit(order, order)
     d1, t1, c1 = report("build targets", n1, o1)
 
     print("\n" + "=" * 72)
@@ -180,5 +347,5 @@ if __name__ == "__main__":
         print(f"RED: {missed} theorem(s) produced no axiom line "
               "(name extraction out of step with the sources)")
         sys.exit(1)
-    print(f"ALL CLEAN: {t1} theorems across {len(targets)} modules, "
+    print(f"ALL CLEAN: {t1} theorems across {len(order)} modules, "
           "every one on the empty axiom list.")

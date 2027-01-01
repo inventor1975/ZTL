@@ -55,12 +55,17 @@ def _num(x):
     return str(x.numerator) if x.denominator == 1 else f"{x.numerator}/{x.denominator}"
 
 
+def _reads(phi):
+    return [phi] if isinstance(phi, str) else [x for g in phi[1:] for x in _reads(g)]
+
+
 def plan(known, marking=None, costs=None, goals=None, hold=(), cap=PLAN_CAP):
     """-> {"computed_already": {input: value}, "worst_case": {"cost", "checks_at_most", "plan"}, "without_the_result": {...},
-    "never_asked": [...]} | {"impossible": why} | {"refused": why}.
+    "never_asked": [...], "left_unknown": [...]} | {"impossible": why} | {"refused": why}.
     known: [(text or AST, "T" | "F")]; marking: {atom: T/F/Z}, an atom not named is dirty; costs: {input: number}, 1 where not said
     (said in the answer); goals: formulas, default every dirty input that can be checked; hold: inputs no check can settle - never
-    asked, though they may come out computed. If they stand in the way, "no_plan" says so."""
+    asked, though they may come out computed. If they stand in the way of a goal, "no_plan" says so; where only they are left, the
+    plan ends and names them (`left_unknown`)."""
     as_phi = lambda f: formalize(f) if isinstance(f, str) else f
     facts = [(as_phi(f), r) for f, r in known]
     if any(r not in (T, F) for _, r in facts):
@@ -73,9 +78,9 @@ def plan(known, marking=None, costs=None, goals=None, hold=(), cap=PLAN_CAP):
     dirty = [a for a in atoms if m[a] == Z]
     if len(dirty) > cap:
         return {"refused": f"{len(dirty)} dirty inputs; the plan is computed exactly up to {cap} and is not approximated beyond"}
-    c = {}
+    c, given = {}, {a: "" if x is None else str(x).strip() for a, x in (costs or {}).items()}      # a price of 0 is a price
     for a in dirty:
-        x = str((costs or {}).get(a, "") or "").strip()
+        x = given.get(a, "")
         c[a] = Fr(x) if x else Fr(1)
         if c[a] < 0:
             raise ValueError(f"the cost of {a!r} is negative")
@@ -88,7 +93,10 @@ def plan(known, marking=None, costs=None, goals=None, hold=(), cap=PLAN_CAP):
     hold = set(hold)
     wanted = [(a, yes[a]) for a in dirty if a not in hold] if want is None else [(i, bits(lambda w, g=g: ev(g, w) == T)) for i, g in enumerate(want)]
     if not fits:
-        return {"impossible": "no values of the dirty inputs give the known results: one of them, or an input marked clean, is wrong"}
+        reads = [x for f, _ in facts for x in _reads(f)]
+        twice = sorted(a for a in dirty if reads.count(a) > 1)
+        return {"impossible": "no values of the dirty inputs give the known results: one of them, or an input marked clean, is wrong"
+                + (f", or an input had different values at two reads ({', '.join(twice)})" if twice else "")}
 
     def best_from(start):
         memo = {}
@@ -122,6 +130,10 @@ def plan(known, marking=None, costs=None, goals=None, hold=(), cap=PLAN_CAP):
             if i is None:
                 got = {a: T if left & yes[a] == left else F for j, a in enumerate(dirty) if not asked >> j & 1 and left & yes[a] in (0, left)}
                 leaf = {"done": True, "computed": got}
+                # what neither a check on this path nor the known results settle: an input no check can reach, or one not wanted
+                unknown = [a for j, a in enumerate(dirty) if not asked >> j & 1 and a not in got]
+                if unknown:
+                    leaf["left_unknown"] = unknown
                 if want is not None:
                     leaf["goals"] = [T if left & g == left else F for _, g in wanted]
                 return leaf
@@ -136,9 +148,11 @@ def plan(known, marking=None, costs=None, goals=None, hold=(), cap=PLAN_CAP):
     out = {"computed_already": {a: T if fits & yes[a] == fits else F for a in dirty if fits & yes[a] in (0, fits)},
            "worst_case": best_from(every if MUTANT.get("forgets_the_result") else fits),
            "without_the_result": {k: v for k, v in (best_from(every) or {}).items() if k != "plan"} or None}
-    asked = set()
+    out["rests_on"] = "a computed value stands on the known results being right and on one value of each input for all its reads; it is not a check"
+    asked, unknown = set(), set()
 
     def walk(t):
+        unknown.update(t.get("left_unknown", ()))
         if "check" in t:
             asked.add(t["check"])
             walk(t["if_true"])
@@ -147,11 +161,12 @@ def plan(known, marking=None, costs=None, goals=None, hold=(), cap=PLAN_CAP):
         out["no_plan"] = f"no checks settle it whatever they show: it rests on inputs no check can settle ({', '.join(sorted(hold & set(dirty)))})"
         return out
     walk(out["worst_case"]["plan"])
-    out["never_asked"] = [a for a in dirty if a not in asked]
-    priced = [a for a in dirty if str((costs or {}).get(a, "") or "").strip()]
+    out["never_asked"] = [a for a in dirty if a not in asked and a not in unknown]       # computed, whatever the checks show
+    if unknown:
+        out["left_unknown"] = sorted(unknown)                                             # in some case neither checked nor computed
+    priced = [a for a in dirty if given.get(a)]
     if len(priced) < len(dirty):
         out["cost_taken_as_1"] = [a for a in dirty if a not in priced]
-    out["rests_on"] = "a computed value stands on the known results being right and on one value of each input for all its reads; it is not a check"
     return out
 
 
@@ -162,7 +177,9 @@ def show(tree, indent=0):
         return f"{pad}-> cannot happen with the known result: if it does, that result or a clean mark is wrong"
     if "done" in tree:
         said = ", ".join(f"{a} = {x}" for a, x in tree["computed"].items())
-        return f"{pad}-> done" + (f"; computed, no check needed: {said}" if said else "")
+        open_ = ", ".join(tree.get("left_unknown", ()))
+        return (f"{pad}-> " + ("no more checks" if open_ else "done") + (f"; computed, no check needed: {said}" if said else "")
+                + (f"; stays unknown: {open_}" if open_ else ""))
     return (f"{pad}check {tree['check']} (cost {tree['cost']})\n{pad}  if it holds:\n{show(tree['if_true'], indent + 1)}\n"
             f"{pad}  if it fails:\n{show(tree['if_false'], indent + 1)}")
 

@@ -86,6 +86,13 @@ def _put(phi, atom, value):
     return (phi[0],) + tuple(_put(c, atom, value) for c in phi[1:])
 
 
+def as_judged(phi, source, result):
+    """The judge's F means "not vouched": F, or the mark Z. A compound formula never comes out Z, so there the two are one; a claim
+    that is a BARE INPUT does, and "F" of it must leave the mark Z possible. `a & a` is T exactly when a is, and F otherwise.
+    (Found 2027-01-01 by an adversarial review: "a was F" was said of an input that could as well be dirty.)"""
+    return ("and", phi, phi) if source == "judge" and result == F and isinstance(phi, str) and phi not in VALUES else phi
+
+
 def _count(phi, acc):
     if isinstance(phi, str):
         if phi not in VALUES:
@@ -150,6 +157,7 @@ def detective(claim, marking, result, source, cap=zreach.CAP, max_work=zreach.MA
         phi = formalize(claim)
     else:
         phi = claim
+    phi = as_judged(phi, source, result)
     occ = _count(phi, {})
     marks = {a: (marking or {}).get(a, Z) for a in occ}
     bad = sorted(a for a, v in marks.items() if v not in VALUES)
@@ -223,6 +231,9 @@ def _no_single_value(phi, marks, dirty, occ, result, source, caps, out):
             out["outcome"] = "CHANGED BETWEEN READS"
             dom = _domains(p, m, names, result, "completion", (T, F), caps)
             out["reads"] = {n: {"could_be": dom[n], "state": _state(dom[n], (T, F))} for n in names}
+            # an input read once did not change: what the result says of it stands here too
+            single = _domains(p, m, [a for a in dirty if occ[a] == 1], result, "completion", (T, F), caps)
+            out["inputs"] = {a: {"could_be": v, "state": _state(v, (T, F))} for a, v in single.items()}
             # which input moved: `alone` — its moving by itself explains the result; `surely` — no explanation
             # leaves it in place
             alone, surely = [], []
@@ -253,11 +264,13 @@ def read_as(r):
                else f"at least one of {', '.join(sorted({n.split('@')[0] for n in r['reads']}))} changed between two reads")
         reads = "; ".join(f"read {n.split('@')[1]} of {n.split('@')[0]} was {x['could_be'][0]}"
                           for n, x in r["reads"].items() if x["state"] == "pinned")
-        return f"{head}, {who}" + (f": {reads}" if reads else "")
+        once = "; ".join(f"{a} was {x['could_be'][0]}" for a, x in r["inputs"].items() if x["state"] == "pinned")
+        return f"{head}, {who}" + (f": {reads}" if reads else "") + (f"; and {once}" if once else "")
     if not r["inputs"]:
         return "no dirty input: nothing to recover"
     if r["outcome"] == "NO TRACE":
-        return f"{src} {r['result']} fits every filling of the dirty inputs: nothing is learned, they stay Z"
+        return (f"{src} {r['result']} fits every filling of the dirty inputs: nothing is learned, they stay Z"
+                + (f" (taking one value for every read of {', '.join(r['assumes_one_value'])})" if r.get("assumes_one_value") else ""))
     say = []
     for a, x in r["inputs"].items():
         if x["state"] == "pinned":
@@ -271,6 +284,8 @@ def read_as(r):
         say.append(f"not both {a} = {x} and {b} = {y}")
     if "excluded_example" in r:
         say.append("but not " + ", ".join(f"{a} = {x}" for a, x in r["excluded_example"].items()) + " all at once")
+    elif sum(x["state"] != "pinned" for x in r["inputs"].values()) > 2 and "links_not_searched" not in r:
+        say.append("a tie that only shows among three or more inputs is not listed")
     if "links_not_searched" in r:
         say.append("ties between pairs were not searched")
     tail = (f"; taking one value for every read of {', '.join(r['assumes_one_value'])}"

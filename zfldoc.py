@@ -881,14 +881,15 @@ REPORT_HELP = {
                            "the claim's known result (pinned / narrowed / open), pairs of values that exclude each "
                            "other, and the outcome: RECOVERED, PARTLY RECOVERED, NARROWED, NO TRACE, CHANGED BETWEEN "
                            "READS, IMPOSSIBLE. `read_as` says it in words. `still_to_check` (for a fact seen) is the cheapest "
-                           "order of checks after which every dirty input is known; it names those that need no check because "
-                           "they can be computed, and the price without the result. Not a check: no status moves",
+                           "order of checks after which every dirty input that a check can reach is known; `never_asked` need no check, they "
+                           "are computed; `left_unknown` is what no check can settle; and the price without the result. Not a check: no status moves",
                            "взгляд назад, только если заполнено `observed`: какие значения мог иметь каждый грязный вход "
                            "при известном результате утверждения (pinned / narrowed / open), пары значений, которые "
                            "исключают друг друга, и итог: RECOVERED, PARTLY RECOVERED, NARROWED, NO TRACE, CHANGED "
                            "BETWEEN READS, IMPOSSIBLE. `read_as` говорит то же словами. `still_to_check` (для увиденного факта) - "
-                           "самый дешёвый порядок проверок, после которого известен каждый грязный вход; в нём названо, что "
-                           "проверять не надо, потому что это можно вычислить, и цена без известного результата. Это не "
+                           "самый дешёвый порядок проверок, после которого известен каждый грязный вход, который можно проверить; "
+                           "`never_asked` проверять не надо, они вычисляются; `left_unknown` не решит никакая проверка; и цена "
+                           "без известного результата. Это не "
                            "проверка: статусы не меняются"),
     "check_plan": ("the cheapest order of checks, each next one chosen by the last answer (given a cost of checking "
                    "on every dirty input; the optimum is a theorem, lean/ZPlan.lean)",

@@ -7,8 +7,9 @@ subject. Two claims are inside, and they part here.
 
 1. THE CEILING HOLDS FOR THE LAYING. Let a judge be ANY function of the marking and the formula. If it is never wrong IN
    CLASSICAL LOGIC, where an atom has one value at all its occurrences — its "yes" is true in every completion of the marks,
-   its "no" false in every completion — then whatever it says, `best` says too (`ceiling`), and `best` is never wrong itself (`best_sound`). Where `best` is silent there are two completions, one
-   where the claim is not true and one where it is not false (`open_has_two_worlds`).
+   its "no" false in every completion — then whatever it says, `best` says too (`ceiling`), and `best` is never wrong itself (`best_sound`). Where `best` is silent there is a completion
+   where the claim is not true and one where it is not false (`open_has_two_worlds`). They are two different ones, unless the
+   formula has the constant Z in it: then one completion can give Z and serve as both.
 2. SILENCE IS NOT YET "WITHOUT A SUBJECT". `any_truth_laid_bare_is_open`: any statement laid as one dirty atom is OPEN,
    a proved one too; the ceiling is the laying's, not the problem's. `never_neither`: of a proposition it can never be shown
    that it is neither so nor not so. `no_lamp_is_an_answer`: once "a lamp is lit" is ruled out, that is the answer "none is".
@@ -112,7 +113,7 @@ theorem ceiling (J : (Nat → V) → Fm → Option Bool) (hJ : NeverWrong J) (m 
               obtain ⟨w, hw, hne⟩ := always_complete hf
               exact absurd ((hJ m φ).2 h w hw) hne
 
-/-- Silence has two witnesses. -/
+/-- Silence has two witnesses (one and the same world, if the claim is Z in it: `cst Z`). -/
 theorem open_has_two_worlds {m : Nat → V} {φ : Fm} (h : best m φ = none) :
     (∃ w, Completion m w ∧ evalF w φ ≠ T) ∧ (∃ w, Completion m w ∧ evalF w φ ≠ F) := by
   have h' : cond (always T m φ) (some true) (cond (always F m φ) (some false) none) = none := h
@@ -127,7 +128,8 @@ theorem open_has_two_worlds {m : Nat → V} {φ : Fm} (h : best m φ = none) :
 /-- Before any verification. -/
 def untouched : Nat → V := fun _ => Z
 
-/-- Any statement, a proved one too, laid as one dirty atom is OPEN: the silence is about the laying. -/
+/-- Any statement, a proved one too, laid as one dirty atom is OPEN: the silence is about the laying. `P` does not occur in
+the conclusion, and that is the whole point: the judge sees an atom, and nothing of what it stands for. -/
 theorem any_truth_laid_bare_is_open (P : Prop) (_proved : P) : best untouched (.atom 0) = none := rfl
 
 /-- Of a proposition it can never be shown that it is neither so nor not so. -/

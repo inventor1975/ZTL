@@ -22,7 +22,7 @@ def check(what, cond):
 
 
 def all_costs(names, left, cost, goals):
-    """the worst costs of ALL plans that settle the goals from the fillings `left` (each plan as its cost)"""
+    """the worst costs of ALL plans that settle the goals from the fillings `left` (each plan as its cost); none: an empty set"""
     out = set()
     if all(len({ev(g, w) for w in left}) <= 1 for g in goals):
         out.add(Fr(0))
@@ -42,7 +42,11 @@ def grow(rng, n, names):
     return (rng.choice(tuple(OPS2)), grow(rng, k, names), grow(rng, n - k, names))
 
 
-def confirm(tree, left, goals, cost, dirty):
+def leaves(tree):
+    return leaves(tree["if_true"]) + leaves(tree["if_false"]) if "check" in tree else [tree]
+
+
+def confirm(tree, left, goals, cost, dirty, hold=()):
     """walk a plan: every leaf is settled and what it calls computed is; -> its worst cost"""
     if "cannot_happen" in tree:
         check("a branch said impossible has no filling", not left)
@@ -51,10 +55,13 @@ def confirm(tree, left, goals, cost, dirty):
     if "done" in tree:
         check("done means done", all(len({ev(g, w) for w in left}) == 1 for g in goals))
         check("a computed value is the value", all({w[a] for w in left} == {x} for a, x in tree["computed"].items()))
+        check("what is called unknown is unknown, and nothing unknown is passed over",
+              {a for a in dirty if len({w[a] for w in left}) == 2} == set(tree.get("left_unknown", ())))
         return Fr(0)
     a = tree["check"]
     check("what is asked is open there", len({w[a] for w in left}) == 2)
-    return cost[a] + max(confirm(tree[k], [w for w in left if w[a] == x], goals, cost, dirty) for k, x in (("if_true", T), ("if_false", F)))
+    check("what no check can settle is not asked", a not in hold)
+    return cost[a] + max(confirm(tree[k], [w for w in left if w[a] == x], goals, cost, dirty, hold) for k, x in (("if_true", T), ("if_false", F)))
 
 
 def one(rng, mutant=None):
@@ -63,32 +70,41 @@ def one(rng, mutant=None):
     marks = {a: rng.choice((Z, Z, Z, Z, T, F)) for a in names}
     goals = None if rng.random() < .6 else [grow(rng, rng.randint(1, 3), names)]
     cost = {a: Fr(rng.randint(0, 5), rng.choice((1, 2))) for a in names}
+    hold = [] if mutant else [a for a in names if rng.random() < .25]
     atoms = sorted({x for f, _ in known for x in zdetective._count(f, {})} | {x for g in goals or [] for x in zdetective._count(g, {})})
     dirty = [a for a in atoms if marks[a] == Z]
     P.MUTANT.clear()
     if mutant:
         P.MUTANT[mutant] = True
     try:
-        r = P.plan(known, marks, {a: str(cost[a]) for a in names}, goals)
+        r = P.plan(known, marks, {a: str(cost[a]) if rng.random() < .5 else cost[a] for a in names}, goals, hold=hold)
     finally:
         P.MUTANT.clear()
     fills = [dict(marks, **dict(zip(dirty, v))) for v in itertools.product((T, F), repeat=len(dirty))]
     fit = [w for w in fills if all(ev(f, w) == x for f, x in known)]
     if not fit:
         return "impossible" in r, "impossible"
-    want = goals if goals is not None else dirty
-    least = min(all_costs(dirty, fit, cost, want))
+    want, can = goals if goals is not None else [a for a in dirty if a not in hold], [a for a in dirty if a not in hold]
+    least = min(all_costs(can, fit, cost, want), default=None)
+    if least is None:
+        check("no plan can settle it, and that is said", r["worst_case"] is None and r["no_plan"] and "rests_on" in r)
+        return True, "no plan"
     if mutant:
         return Fr(r["worst_case"]["cost"]) == least, "mutant"
     check("the cost is the least over all plans", Fr(r["worst_case"]["cost"]) == least)
-    check("and the plan given has it", confirm(r["worst_case"]["plan"], fit, want, cost, dirty) == least)
-    free = min(all_costs(dirty, fills, cost, want))
-    check("the price without the result", Fr(r["without_the_result"]["cost"]) == free and least <= free)
+    check("and the plan given has it", confirm(r["worst_case"]["plan"], fit, want, cost, dirty, hold) == least)
+    ends = [t for t in leaves(r["worst_case"]["plan"]) if "done" in t]
+    unknown = {a for t in ends for a in t.get("left_unknown", ())}
+    check("left unknown, as the leaves say", set(r.get("left_unknown", ())) == unknown)
+    check("never asked means computed at every end", all(all(a in t["computed"] for t in ends) for a in r["never_asked"]))
+    free = min(all_costs(can, fills, cost, want), default=None)
+    check("the price without the result", (r["without_the_result"] is None) if free is None else
+          (Fr(r["without_the_result"]["cost"]) == free and least <= free))
     check("computed already", r["computed_already"] == {a: fit[0][a] for a in dirty if len({w[a] for w in fit}) == 1})
     if len(known) == 1 and goals is None:
         d = zdetective.detective(known[0][0], marks, known[0][1], "world")
         check("the detective says the same", {a: x["could_be"][0] for a, x in d["inputs"].items() if x["state"] == "pinned"} == r["computed_already"])
-    return True, "cheaper" if least < free else "the same"
+    return True, "only with the result" if free is None else "cheaper" if least < free else "the same"
 
 
 def main():
@@ -116,6 +132,12 @@ def main():
     check("one that can no longer be checked is computed from the other", r["worst_case"]["plan"]["check"] == "log")
     r = P.plan([("roof | log", T)], goals=["roof"], hold=["roof"])
     check("and if it can not be, that is said", r["worst_case"] is None and "roof" in r["no_plan"])
+    r = P.plan([("a | b", T)], hold=["a", "b"])
+    check("nothing can be checked: not `done`, both named", r["never_asked"] == [] and r["left_unknown"] == ["a", "b"]
+          and P.show(r["worst_case"]["plan"]) == "-> no more checks; stays unknown: a, b")
+    r = P.plan([("roof <-> log", T)], costs={"roof": 0, "log": "1/2"})
+    check("a price of nought is a price", r["worst_case"]["plan"]["check"] == "roof" and r["worst_case"]["cost"] == "0" and "cost_taken_as_1" not in r)
+    check("an input that may have moved is named among the culprits", "two reads (a)" in P.plan([("a", T), ("~a", T)])["impossible"])
     check("past the cap a refusal", "refused" in P.plan([(" | ".join(f"p{i}" for i in range(10)), T)]))
     check("against the clean marks", "impossible" in P.plan([("a & b", T)], {"a": F}))
     caught = sum(not one(random.Random(s), "forgets_the_result")[0] for s in range(200))

@@ -136,8 +136,9 @@ these same dirty inputs says nothing about them. (2) What is recovered is **not 
 clean inputs being right, so no mark moves and it must not be written down as verified. (3) Where nothing can be said the
 input stays Z, and past the size caps the answer is a refusal, not a guess. Stands: `test_zdetective.py` (every formula of
 up to three leaves against plain enumeration), `test_zfl_observed.py`. Proved in `lean/ZDetective.lean`, zero axioms: a recovered
-value is right if the result is; and **a result that comes out in more than half of the cases pins no input**. So the pass is
-for the rare event, an alarm, a failure; the usual "all is well" tells it next to nothing.
+value is right if the result is; and **a result that comes out in more than half of the cases pins no input**. What
+counts is how many combinations of the inputs give the result, not how often it happens in life: of an alarm with a thousand possible
+causes the silence excludes every one, and the ringing names none.
 
 Companion papers, both built on this core: **The Paradox Docket** — a
 computable classification of the classical paradoxes (`zclassify.py`, E35;

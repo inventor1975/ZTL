@@ -52,7 +52,8 @@ possible iff the result is still reachable with the input held at x. Past the ca
 PROVED (lean/ZDetective.lean, zero axioms): a value struck out was not there, a recovered value is right, two values struck out
 together did not occur together (`excluded_right`, `recovered_right`, `tie_right`; held at Z as well); a forced result says
 nothing (`forced_says_nothing`, `earned_says_nothing`); A RESULT THAT COMES OUT IN MORE THAN HALF OF THE FILLINGS PINS NO
-INPUT (`common_result_pins_nothing`), so ask about the rare result, not the usual one; in CHANGED BETWEEN READS two reads of
+INPUT (`common_result_pins_nothing`), so ask about a result that FEW combinations of the inputs give (of an
+alarm with many causes the silence says more than the ringing); in CHANGED BETWEEN READS two reads of
 one input did differ (`someone_moved`). Not proved but checked each time or by enumeration: that a value left standing can
 occur (a filling re-evaluated by `ztl.ev`), and that this Python is that pass (test_zdetective.py). For ONE answer the proof can be had at once: `zjudge2lean.py --observed world:T` writes
 it out as Lean theorems (inventory/zdetective_lean_bridge.py).

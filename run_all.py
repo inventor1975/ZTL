@@ -129,7 +129,7 @@ STANDS = [
       "12 hold on a marked atom", "undecided outcomes: 0",
       "0 of 45 cells differ", "ZTL vs external Bochvar: 7 cells",
       "ZTL vs the substitution: 8 cells", "ZTL 212 validities, Bochvar 548",
-      "both PASS", "no conservative default", "1840 of 2924"]),
+      "both PASS", "no uniform default is conservative", "1840 of 2924"]),
     ("zfo.py",         ["ALL verdicts cross-checked ✓", "guarded drinker"]),
     ("zeq.py",         ["ZEQ GREEN", "grounded: T total; marked: Z total",
                         "0 violations of 24 licensed substitutions"]),

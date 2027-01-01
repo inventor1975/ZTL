@@ -109,6 +109,6 @@ if __name__ == "__main__":
     print("  worlds: every operator carries its own □-collapse. Bochvar's")
     print("  translations (our → = ◇A⊃□B, ¬ = □¬) are its modal notation,")
     print("  now with world semantics. Tableau signs = {□, □¬, ◇, ◇¬}.")
-    print("  The theoretical relative: Hintikka's epistemic S5 (□ = \"known\") —")
+    print("  The theoretical relative: epistemic S5 (□ = \"known\"; after Hintikka, his own system is S4) —")
     print("  ZTL asserts only the known, but its modality is per-operator,")
     print("  not propositional.")

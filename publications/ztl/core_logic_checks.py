@@ -10,7 +10,7 @@ not make. Wired into run_all.py (2026-09-19) so that the text and the numbers
 cannot drift apart silently — the 2.0.0 frame (588 = 588 over the 2926-entry list, 584 = 584 as a set;
 26 laws = 12 + 14 refuted, 0 undecided; the default is external Bochvar on the
 binary connectives (as logics they differ at ¬, clone 2+16 vs 2+512),
-0 of 45; 7 and 8 cells; the sink; no conservative default) stands on it.
+0 of 45; 7 and 8 cells; the sink; no uniform conservative default) stands on it.
 
 Sections, in the order the paper uses them:
   1. the ten tables have no Z cell; the six operators output only T/F
@@ -31,7 +31,7 @@ Sections, in the order the paper uses them:
      with p→p, p↔p, q→(p→q) in the difference
   7. THE SINK CASE: safe := ¬tainted ∨ sanitized — ZTL refuses on the unverified
      case, both classical defaults grant a pass; in (¬t∨s)∧(t∨l) no value of t
-     avoids a free truth in one conjunct — no conservative default exists
+     avoids a free truth in one conjunct — no uniform default is conservative
   8. the Suszko discriminator on the 90-compound regression pool
   9. Tomova's criteria: (1) yes (2) yes (3) broken in exactly one cell (Z,Z)
 
@@ -315,7 +315,7 @@ for t in (T, F):
     c2 = all(CL["or"](t, l) == T for l in (T, F))               # true whatever logged is
     free[t] = (c1, c2)
 check(free[T] == (False, True) and free[F] == (True, False),
-      "(¬t∨s)∧(t∨l): t := T makes the second conjunct true for free, t := F the first — no conservative default")
+      "(¬t∨s)∧(t∨l): t := T makes the second conjunct true for free, t := F the first — no uniform default is conservative")
 
 # --- 8. Suszko discriminator on the regression pool ---------------------------
 print("8. compounds that take the middle value on the depth-2 regression pool (audit.py's)")

@@ -140,8 +140,8 @@ theorem unname_val : ∀ s : Stand, s.unname.val = s.val
   | .dirty => rfl
   | .will _ => rfl
 
-/-- **the mark moves nothing**: verdict, EARNED, REFUTED and the classical reading are those of the plain dirty names.  So nobody gains by calling a fact
-a will in order not to check it. -/
+/-- **the mark moves nothing**: verdict, EARNED, REFUTED and the classical reading are those of the plain dirty names.  To call an unchecked
+fact a will silences the request to check it, and does not get the claim through. -/
 theorem mark_moves_nothing (m : Nat → Stand) (φ : Fm) :
     evalF (fun n => (m n).val) φ = evalF (fun n => (m n).unname.val) φ ∧
     (earnedR (fun n => (m n).val) φ ↔ earnedR (fun n => (m n).unname.val) φ) ∧

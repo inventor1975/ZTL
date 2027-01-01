@@ -6,7 +6,8 @@ Changes to what a client of `ztljudge` receives. Announced here before anything 
 
 - **New in a ZFL row: `whose`**, the name of whoever decides a statement that is still dirty because nobody has done it yet ("the supplier delivers on Friday").
   Until now the judge said "verify it", and there is nothing there to verify. `choice` stays what it was: a stipulation the reader makes once.
-- **No verdict, disposition, grade or credit moves.** To call a fact a will in order not to check it gains nothing (`lean/ZWill.lean`, `mark_moves_nothing`).
+- **No verdict, disposition, grade or credit moves.** To call an unchecked fact a will silences the request to check it, and does not get the claim through
+  (`lean/ZWill.lean`, `mark_moves_nothing`); the owner is named in every answer.
 - **What comes back:** `judge.will`: `owners`; `deeds`, what each way of deciding would settle (up to 6 wills); `promise`, the rows for which it is enough to be
   answered the same every time, WHATEVER the answer (a theorem, `a_promise_settles`); `powerless`, when the verdict stands whatever is decided. The row is not
   in `what_to_check`.

@@ -749,7 +749,9 @@ def _with_will(out, text, marking, will, budget=None):
                    same every time, whatever the answer (they are the wills among `if_stable`);
       `deeds`      for every way the wills in the claim can act: EARNED, REFUTED, or still open because of something else.
     IT CANNOT HELP A CLAIM. Verdict, grade and disposition are those of the plain dirty atom (test_will.py compares them on the whole pool), so to call a
-    fact a will in order not to check it gains nothing. Theorems, zero axioms, lean/ZWill.lean: `mark_moves_nothing`, `a_promise_settles`. It says nothing of motives, of who ought to do what, or of whether a promise will be kept."""
+    fact a will does not get the claim through. It does silence the request to check it, which is why the owner is named in every answer.
+    Theorems, zero axioms, lean/ZWill.lean: `mark_moves_nothing`, `a_promise_settles`. It says nothing of motives, of who ought to do what, or of
+    whether a promise will be kept: `promise` says where a kept one would be enough, and the claim stays unearned."""
     m = dict(marking or {})
     occ = {}
     _occurrences(formalize(text), occ)

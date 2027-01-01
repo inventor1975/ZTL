@@ -317,6 +317,23 @@ EXAMPLES = [
      "uk": "та сама людина? (корекурсія)", "he": "אותו אדם? (קורקורסיה)", "de": "dieselbe Person? (Korekursion)", "fr": "la même personne ? (corécursion)", "es": "¿la misma persona? (corecursión)",
      "doc": {
          "rows": [{"name": "obs", "means": "every observation so far matches", "status": "verified", "ground": "the-story"}, {"name": "S", "means": "сказанное Смитом истинно", "status": "defined", "ground": "(Tr(obs) &  Tr(S))"}]}},
+    # LOOKING BACK (2027-01-01, zretro): the result is known, the question is what was there
+    {"kind": "everyday",
+     "ask_en": "The alarm went off. It goes off if the door is opened or the window is broken. The door log shows the door stayed shut. What happened?",
+     "ask_ru": "Сработала сигнализация. Она срабатывает, если открыли дверь или разбили окно. По журналу дверь не открывали. Что произошло?",
+     "ask_uk": "Спрацювала сигналізація. Вона спрацьовує, якщо відчинили двері або розбили вікно. За журналом дверей не відчиняли. Що сталося?",
+     "ask_he": "האזעקה פעלה. היא פועלת אם הדלת נפתחה או החלון נשבר. לפי היומן הדלת לא נפתחה. מה קרה?",
+     "ask_de": "Der Alarm ging los. Er geht los, wenn die Tür geöffnet oder das Fenster eingeschlagen wird. Laut Protokoll blieb die Tür zu. Was ist passiert?",
+     "ask_fr": "L'alarme s'est déclenchée. Elle se déclenche si la porte est ouverte ou la fenêtre brisée. Selon le journal, la porte est restée fermée. Que s'est-il passé ?",
+     "ask_es": "Sonó la alarma. Suena si se abre la puerta o se rompe la ventana. Según el registro, la puerta no se abrió. ¿Qué pasó?",
+     "en": "the alarm: the result is known, what happened?", "ru": "сигнализация: результат известен, что произошло?",
+     "uk": "сигналізація: результат відомий, що сталося?", "he": "האזעקה: התוצאה ידועה, מה קרה?",
+     "de": "der Alarm: das Ergebnis ist bekannt, was ist passiert?", "fr": "l'alarme : le résultat est connu, que s'est-il passé ?",
+     "es": "la alarma: el resultado es conocido, ¿qué pasó?",
+     "doc": {
+         "rows": [{"name": "door", "means": "the door was opened", "status": "refuted", "ground": "door-log"},
+                  {"name": "window", "means": "the window was broken", "status": "unverified"}],
+         "claim": "door | window", "observed": "world:T"}},
     {"kind": "everyday", "paper": "Sensor",
      "ask_en": "An unverified sensor reports overheating; if overheating, the shutdown fires. Will it fire? (Also try the one-line human syntax: assert overheat impl shutdown)",
      "ask_ru": "Датчик показывает перегрев — должно ли сработать отключение?",

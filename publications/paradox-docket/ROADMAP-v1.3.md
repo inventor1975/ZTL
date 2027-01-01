@@ -9,7 +9,7 @@ theorems. Status: LEAN = theorems exist (named), STAND = only an executable stan
 |---|---|---|
 | Liar, barber, Grelling, Russell's cell (one equation) | LEAN | `Facts.lean` liar_period2; `ZTime.lean` liar_not_completable |
 | Jourdain / crocodile (period 4) | LEAN | `Facts.lean` carousel_no_fp, carousel_period4, crocodile_deal_void |
-| Odd 3-cycle / even 2-cycle (the parity law) | LEAN for n = 2, 3 | `Facts.lean` odd3_no_model, even2_has_model — the general parity law: TODO |
+| Odd 3-cycle / even 2-cycle (the parity law) | LEAN for every n (2027-01-01) | `ZSettle.lean` odd_ring_has_none, even_ring_has_two, ring_from_first; `Facts.lean` odd3_no_model, even2_has_model |
 | Curry | LEAN | `Facts.lean` curry_homeless |
 | Truth-teller, Russell's twin, sameness | check | `Agrippa.lean` (truth-teller as a chosen stop) — verify it covers the docket row |
 | Strong liar, revenge, Henkin (INTRINSIC) | check | `ZTL.lean` mentions revenge — verify; Henkin: TODO |

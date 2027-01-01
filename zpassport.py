@@ -28,11 +28,10 @@ per strongly connected component of the dependency graph:
                    it is a paradox are named, if there are any.
 
 WHAT "NO ACT CAN LIFT IT" MEANS (2027-01-01, and it is computed, `endings`). An act cleans a dirty input (a literal Z too), or
-stipulates a loop, or a part of it, by values its definitions agree with whatever the rest turns out to be (a loop of more than
-PART_CAP sentences: as a whole only). What no act settles stays down, and the rest goes on.
+stipulates a loop, or a part of it, by values its definitions agree with whatever the rest turns out to be. What no act settles stays down, and the rest goes on.
 So the kind is
 given SENTENCE BY SENTENCE: PERMANENT is said of a sentence that no way of acting settles. Two earlier readings were wrong, both found
-by reading against the grain. Until that morning every component with an open culprit was "fine in itself": false for L ≡ ¬(L ∧ (u ∨ ¬u)),
+by reading against the grain. Theorems: lean/ZSettle.lean (`liar_never`, `beside_the_liar`, `largest`, the parity law `odd_ring_has_none`). Until that morning every component with an open culprit was "fine in itself": false for L ≡ ¬(L ∧ (u ∨ ¬u)),
 a liar whatever u is. The first repair then asked for a JOINT model of everything above, and called permanent what one check settles:
 a ≡ b ∨ u beside b ≡ a → ¬b (let u be T), x ≡ L ∨ u under the liar L. An adversarial reader found both the same afternoon.
 
@@ -170,7 +169,6 @@ def component_models(comp, system, env):
 WORLDS_WORK = 15_000    # definitions evaluated for ONE component while every way its inputs can turn out is walked; past it the
                         # component is not examined, and its report says so. MEASURED 2027-01-01: about 7 microseconds each
 WORLDS_ALL = 45_000     # and in one whole system (components that need little go first, so a big one takes nothing from a small one)
-PART_CAP = 5            # a loop of at most so many sentences is tried for a stipulation of a PART of it too: 3^5
 DOWN = "down"           # a sentence no act settles in this world; its readers see an open value
 
 
@@ -242,9 +240,24 @@ def endings(defs, left):
     return out
 
 
+def _parity(f):
+    """is f a chain of denials and (non-)equivalences in which every sentence stands once? Then its value turns on each of them"""
+    names = []
+
+    def walk(g):
+        if isinstance(g, str):
+            if g not in VALUES:
+                names.append(g)
+            return g != Z
+        return g[0] in ("not", "xor", "xnor") and all(walk(x) for x in g[1:])
+    return walk(f) and len(names) == len(set(names))
+
+
 def _settlements(c, defs, left):
     """The ways a component can be stipulated so that every definition agrees, whatever the sentences that are down may be: the largest
-    ones, which may leave a part of it down; [{}] if nothing can be. Past PART_CAP sentences only whole models."""
+    ones, which may leave a part of it down; [{}] if nothing can be. For every assignment of the whole component the largest part of it that
+    agrees is found by dropping what does not, until nothing is dropped. Exact, or _Past when the budget is not enough: then the
+    component is reported as not examined, never as settled or lost."""
     if not any(set(c) & deps(defs[s]) for s in c):
         return [{}]
     below = sorted({n for s in c for n in deps(defs[s])} - set(c))
@@ -253,22 +266,25 @@ def _settlements(c, defs, left):
         left[0] -= n
         if left[0] < 0:
             raise _Past
-    if len(c) > PART_CAP:
-        if below:
-            pay(len(c) << min(len(c), 30))
-            return [m for m in (dict(zip(c, v)) for v in product((T, F), repeat=len(c)))
-                    if all(stable_eval(defs[s], {**{n: Z for n in below}, **m}, defs) == m[s] for s in c)] or [{}]
+    if not below:
         cut, _ = _cut(c, defs)
-        pay(len(c) << min(len(cut), 30))
-        return component_models(c, defs, {}) or [{}]
-    pay(len(c) * 3 ** len(c))
-    parts = []
-    for v in product((T, F, Z), repeat=len(c)):
-        w = dict(zip(c, v))
-        m = {s: x for s, x in w.items() if x != Z}
-        if m and all(stable_eval(defs[s], {**{n: Z for n in below}, **w}, defs) == x for s, x in m.items()):
-            parts.append(m)
-    return [m for m in parts if not any(m.items() < o.items() for o in parts)] or [{}]
+        if all(_parity(defs[s]) for s in c) and len(cut) <= LOOP_CAP:       # no part without the whole: each one turns on what it reads
+            pay(len(c) << len(cut))
+            return component_models(c, defs, {}) or [{}]
+    if len(c) > LOOP_CAP:
+        raise _Past
+    parts = set()
+    for v in product((T, F), repeat=len(c)):
+        m, moved = dict(zip(c, v)), True
+        while m and moved:
+            pay(len(m))
+            now = {**{n: Z for n in below}, **{s: m.get(s, Z) for s in c}}
+            agree = {s: x for s, x in m.items() if stable_eval(defs[s], now, None) == x}
+            m, moved = agree, len(agree) < len(m)
+        if m:
+            parts.add(tuple(sorted(m.items())))
+    parts = [dict(p) for p in parts]
+    return sorted((m for m in parts if not any(m.items() < o.items() for o in parts)), key=lambda m: sorted(m.items()), reverse=True) or [{}]
 
 
 def fate(comp, system):
@@ -430,7 +446,10 @@ def _closed(comp, system):
         return {s: ("UNDERDETERMINED", len(models)) for s in comp}, (comp, "UNDERDETERMINED", f"{len(models)} classical models; "
                                                                      f"oscillation period {p}; refusal until stipulation")
     f = fate(comp, system)
-    saved = sorted(f["settles"]) if f else []
+    if f is None:                                   # no model of the whole: that is known; of a part, it is not: so nothing is called lost
+        return ({s: ("DOWNSTREAM", "conditional") for s in comp}, (comp, "PARADOX", f"no classical models; oscillation period {p}; refusal "
+                "PERMANENT for the loop as a whole; whether a part of it can be stipulated was not examined"))
+    saved = sorted(f["settles"])
     lost = [s for s in comp if s not in saved]
     return ({s: ("PARADOX", p) if s in lost else ("DOWNSTREAM", "conditional") for s in comp},
             (comp, "PARADOX", f"no classical models; oscillation period {p}; refusal PERMANENT"
@@ -481,7 +500,8 @@ MIXED = {
     "τ":  "τ",                                # truth-teller — 2 models
     "A":  "B", "B": ("not", "A"),             # carousel — paradox, period 4
     "E1": ("not", "E2"), "E2": ("not", "E1"),  # even cycle — 2 models
-    "I":  ("xnor", "I", "I"),                 # intrinsic: unique model T
+    "I":  ("xnor", "I", "I"),                 # one model, T: grounded by its form
+    "K":  ("or", "K", "M"), "M": ("not", "K"),  # intrinsic: one model, K = T and M = F, which no grounding reaches
     "m":  "Z",                                # dirty input
     "g0": "T",                                # grounded
     "g1": ("not", "λ"),                       # downstream of the liar

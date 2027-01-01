@@ -125,6 +125,12 @@ The file says `a_pick_was_T : ∀ …, (the claim = T) → pick = T` and, for ev
 Up to 10 dirty inputs (or reads of them) for a fact, 6 for a verdict; past that it refuses. Lean proves the step from the result to the inputs,
 not the result itself.
 
+**What need not be checked.** With the result known, part of what was to be checked can be computed. `zdetective_plan.py` gives the
+cheapest order of checks after which every dirty input is known, and names what it computed (in a ZFL report:
+`inputs_from_result.still_to_check`, with the prices of `check_cost`). Exactly one of three took the key: two checks, not three; the
+roof and the log agree: read the log, and nobody climbs. Proved in `lean/ZPlanKnown.lean`, zero axioms: no order is cheaper in the worst
+case, and knowing a result never makes the checking dearer. A computed value is weaker than a checked one: it stands on the result.
+
 Three rules for whoever uses it, a person or an AI. (1) The result must come from outside: a forced result ZTL computed from
 these same dirty inputs says nothing about them. (2) What is recovered is **not a check**: it stands on the result and the
 clean inputs being right, so no mark moves and it must not be written down as verified. (3) Where nothing can be said the

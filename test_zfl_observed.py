@@ -55,6 +55,15 @@ check("a claim about numbers: refused, said",
 b = back([row("a", "refuted"), row("g", uncheckable=True)], "a | g", "world:T")
 check("what can no longer be checked can still be found from the result", b["inputs"]["g"]["could_be"] == ["T"])
 
+ROOF = [row("roof", check_cost="50"), row("log", check_cost="1")]
+b = back(ROOF, "roof <-> log", "world:T")["still_to_check"]
+check("the cheap one is checked, the dear one computed", b["worst_case"]["cost"] == "1" and b["worst_case"]["plan"]["check"] == "log"
+      and b["never_asked"] == ["roof"] and b["without_the_result"]["cost"] == "51" and "no check needed: roof" in b["worst_case"]["read_as"])
+b = back([row("roof", uncheckable=True), row("log")], "roof | log", "world:T")["still_to_check"]
+check("one that can not be checked and not computed is not asked for", b["worst_case"]["plan"]["check"] == "log")
+check("everything recovered: nothing to check, no plan", "still_to_check" not in back(DOOR, "key | pick", "world:T"))
+check("a verdict is no fact about the inputs: no plan", "still_to_check" not in back(ROOF, "roof | log", "judge:F"))
+
 for bad in ("T", "world", "world:Z", "me:T", "world:T:F", True):
     r = run(DOOR, "key | pick", bad)
     check(f"refused at the door: {bad!r}", not r["ok"] and [i["code"] for i in r["issues"] if i["level"] == "error"] == ["E_OBSERVED"])

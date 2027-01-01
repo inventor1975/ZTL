@@ -693,6 +693,7 @@ import zbook                                                     # noqa: E402
 import zbackward                                                 # noqa: E402
 import zplan                                                     # noqa: E402 (the plan of checks by cost, 2026-11-27)
 import zbackward_tree                                            # noqa: E402
+import zdetective_plan                                           # noqa: E402 (what need not be checked: it can be computed)
 import zdetective                                                    # noqa: E402 (the result is known, what were the inputs)
 import zcertify                                                  # noqa: E402,F401 (zflcert's kernel)
 
@@ -2397,6 +2398,7 @@ def what_to_check(claim, marking, unverified, hold=()):
 
 # MEASURED 2027-01-01, one core, 325 random statements of 4-20 dirty inputs up to 2000 characters, the section alone: worst
 # 0.85 s at 4000 node evaluations a pass, 0.66 s at 1500; 64 inputs used once 0.22 s. Past it the section is refused, said.
+STILL_TO_CHECK_CAP = 8      # MEASURED 2027-01-01: 8 dirty inputs 0.09 s, 9 0.32 s (3^n states)
 DETECTIVE_CAP, DETECTIVE_WORK = 6, 1500    # the public door's share of zreach's caps
 
 
@@ -2423,6 +2425,18 @@ def inputs_from_result(claim, rows, observed, numeric):
                            "the claim over the inputs themselves"}
     r = zdetective.detective(f, resolved_marking(rows), result, source, cap=DETECTIVE_CAP, max_work=DETECTIVE_WORK)
     r["read_as"] = zdetective.read_as(r)
+    # WHAT IS STILL TO BE CHECKED, AND WHAT CAN BE COMPUTED (2027-01-01, the curator; zdetective_plan.py, lean/ZPlanKnown.lean): the
+    # order of checks with the least worst case after which every dirty input is known, given the result
+    if source == "world" and any(x["state"] != "pinned" for x in (r.get("inputs") or {}).values()):
+        by = {x.get("name"): x for x in rows}
+        marks = resolved_marking(rows)
+        mine = _formula_atoms(formalize(f))
+        hold = [a for a in mine if marks.get(a, "Z") == "Z" and (by.get(a, {}).get("uncheckable") or by.get(a, {}).get("choice")
+                                                                or by.get(a, {}).get("status") == "verified")]
+        p = zdetective_plan.plan([(f, result)], marks, {a: by.get(a, {}).get("check_cost") for a in mine}, hold=hold, cap=STILL_TO_CHECK_CAP)
+        if (p.get("worst_case") or {}).get("plan"):
+            p["worst_case"]["read_as"] = zdetective_plan.show(p["worst_case"]["plan"])
+        r["still_to_check"] = p
     if r.get("inputs"):
         r["not_a_check"] = "what the inputs were, given this result; no status moves, do not mark them verified"
     return r

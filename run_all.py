@@ -211,6 +211,7 @@ STANDS = [
     ("test_zintegral.py", ["ZINTEGRAL GREEN"]),
     ("test_zdetective.py", ["ZDETECTIVE GREEN", "105624 cases agree with the enumeration", "of them the result tells something: 0",
                         "3 of 3 caught"]),     # 2027-01-01: looking back from a known result to the dirty inputs
+    ("test_zdetective_plan.py", ["ZDETECTIVE PLAN GREEN"]),     # 2027-01-01: what need not be checked when a result is known
     ("test_zdiagnose.py", ["ZDIAGNOSE GREEN", "consistent, no suspect",
                            "the only single-premise diagnosis is the LAW",
                            "unreachable measurement (negative effective neutrino sum): no diagnosis among the premises"]),
@@ -319,7 +320,7 @@ STANDS = [
     ("test_zfl.py", ["ZFL FOUNDATION GREEN"]),
     ("test_zfl_laws_closed.py", ["ZFL LAWS AND UNCHECKABLE GREEN — 37 checks"]),   # 2026-12-09: laws in degrees; uncheckable
     ("test_zfl_choice.py", ["ZFL CHOICE GREEN — 28 checks"]),   # 2026-12-22: OPEN for want of a choice, not of a check
-    ("test_zfl_observed.py", ["ZFL OBSERVED GREEN — 33 checks"]),   # 2027-01-01: the result is known, what were the inputs
+    ("test_zfl_observed.py", ["ZFL OBSERVED GREEN — 41 checks"]),   # 2027-01-01: the result is known, what were the inputs
     ("test_passport_worlds.py", ["PASSPORT WORLDS GREEN — 6012 checks"]),   # 2027-01-01: a loop under open parents, by plain enumeration
     ("test_zfl_stipulation.py", ["ZFL STIPULATION GREEN — 33 checks"]),   # 2026-12-24: the answer under each stipulation; what_to_check reads the claim the judge read
     ("zfldoc.py", ["ZFL DOC GREEN",

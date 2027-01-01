@@ -23,6 +23,8 @@ Changes to what a client of `ztljudge` receives. Announced here before anything 
   pairs of values that exclude each other, and an outcome (RECOVERED, PARTLY RECOVERED, NARROWED, NO TRACE, CHANGED BETWEEN READS,
   IMPOSSIBLE). The module is `zdetective.py` (for some hours `zretro.py`: a signpost is left at that name, docket v1.2.3 cites it); its theorems are in `lean/ZDetective.lean`, and
   `zjudge2lean.py --observed world:T` hands over a Lean proof of a single answer.
+- **`inputs_from_result.still_to_check`** (for a fact seen): the cheapest order of checks after which every dirty input is known, what
+  need not be checked because it can be computed, and the price without the result (`zdetective_plan.py`, `lean/ZPlanKnown.lean`).
 - **Nothing else moves**: no verdict, no status, no other section. A value found this way is not a check.
 - In the repository; the public API and the studio are updated separately.
 

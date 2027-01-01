@@ -44,11 +44,14 @@ It is NOT a check: no mark moves, and a recovered T must not be written down as 
 `claim -> input` UNEARNED, CLASSICALLY TRUE, not EARNED, when the input is dirty and recovered from a dirty claim.
 
 HOW. Up, then down. `zreach.reach` goes up the tree and gives every value a node can take; a value x of an input is
-possible iff the result is still reachable with the input held at x. That an EXCLUDED value is rightly excluded rests on
-`reach` never missing a value (lean/ZReach.lean, `not_reached`); a POSSIBLE one carries a filling re-evaluated by `ztl.ev`. Two places
-are outside that theorem and rest on the enumeration in test_zreach.py / test_zretro.py: an input held at the mark Z
-(source "judge"), and the wording of the outcomes here. There is no Lean module for this file.
-Past the caps of `zreach` the answer is a refusal, never a guess.
+possible iff the result is still reachable with the input held at x. Past the caps of `zreach` the answer is a refusal, never a guess.
+
+PROVED (lean/ZRetro.lean, zero axioms): a value struck out was not there, a recovered value is right, two values struck out
+together did not occur together (`excluded_right`, `recovered_right`, `tie_right`; held at Z as well); a forced result says
+nothing (`forced_says_nothing`, `earned_says_nothing`); A RESULT THAT COMES OUT IN MORE THAN HALF OF THE FILLINGS PINS NO
+INPUT (`common_result_pins_nothing`), so ask about the rare result, not the usual one; in CHANGED BETWEEN READS two reads of
+one input did differ (`someone_moved`). Not proved but checked each time or by enumeration: that a value left standing can
+occur (a filling re-evaluated by `ztl.ev`), and that this Python is that pass (test_zretro.py).
 
     >>> retro("open_by_key | open_by_pick", {"open_by_key": "F", "open_by_pick": "Z"}, "T", "world")["inputs"]
     {'open_by_pick': {'could_be': ['T'], 'state': 'pinned'}}

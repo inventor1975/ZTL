@@ -117,8 +117,9 @@ Three rules for whoever uses it, a person or an AI. (1) The result must come fro
 these same dirty inputs says nothing about them. (2) What is recovered is **not a check**: it stands on the result and the
 clean inputs being right, so no mark moves and it must not be written down as verified. (3) Where nothing can be said the
 input stays Z, and past the size caps the answer is a refusal, not a guess. Stands: `test_zretro.py` (every formula of
-up to three leaves against plain enumeration), `test_zfl_observed.py`. There is no Lean module for `zretro` itself; that an
-excluded value is rightly excluded rests on `lean/ZReach.lean`.
+up to three leaves against plain enumeration), `test_zfl_observed.py`. Proved in `lean/ZRetro.lean`, zero axioms: a recovered
+value is right if the result is; and **a result that comes out in more than half of the cases pins no input**. So the pass is
+for the rare event, an alarm, a failure; the usual "all is well" tells it next to nothing.
 
 Companion papers, both built on this core: **The Paradox Docket** — a
 computable classification of the classical paradoxes (`zclassify.py`, E35;

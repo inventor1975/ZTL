@@ -24,7 +24,7 @@ Sasaki form ¬a ∨ (a ∧ ¬b) the lattice needs; here only classical readings 
 So non-contextuality is exactly the kernel's stability assumption (one value per question, whatever it is asked
 with), and the classical Kochen–Specker contradiction is a refutation that needs it.
 Not here: the quantum side — that the same formula is TRUE in the lattice of subspaces (measured, calib/ks18_lattice.py;
-in an ortholattice it is the short lemma x ≤ ¬y → ¬x ∨ (x ∧ ¬y) = 1, not written); that the QZ judge withdraws the
+in an ortholattice it is the short lemma x ≤ ¬y → ¬x ∨ (x ∧ ¬y) = 1, `QZCtxL.sasaki_pair_top`; the formula in that form, `QZCtxL.ctxS_true_in_lattice`); that the QZ judge withdraws the
 stable verdict (QZ4 Splits fails for non-commuting rays; a corollary of QZ9's split_comm, sketched in the word-first
 page, not written).
 -/

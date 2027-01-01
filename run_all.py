@@ -320,8 +320,8 @@ STANDS = [
     ("test_zfl.py", ["ZFL FOUNDATION GREEN"]),
     ("test_zfl_laws_closed.py", ["ZFL LAWS AND UNCHECKABLE GREEN — 37 checks"]),   # 2026-12-09: laws in degrees; uncheckable
     ("test_zfl_choice.py", ["ZFL CHOICE GREEN — 28 checks"]),   # 2026-12-22: OPEN for want of a choice, not of a check
-    ("test_zfl_observed.py", ["ZFL OBSERVED GREEN — 41 checks"]),   # 2027-01-01: the result is known, what were the inputs
-    ("test_passport_worlds.py", ["PASSPORT WORLDS GREEN — 6012 checks"]),   # 2027-01-01: a loop under open parents, by plain enumeration
+    ("test_zfl_observed.py", ["ZFL OBSERVED GREEN — 54 checks"]),   # 2027-01-01: the result is known, what were the inputs
+    ("test_passport_worlds.py", ["PASSPORT WORLDS GREEN — 4031 checks"]),   # 2027-01-01: a loop under open parents, against an oracle that says by definition what an act can settle
     ("test_zfl_stipulation.py", ["ZFL STIPULATION GREEN — 33 checks"]),   # 2026-12-24: the answer under each stipulation; what_to_check reads the claim the judge read
     ("zfldoc.py", ["ZFL DOC GREEN",
                    "every code the validator raises is documented"]),

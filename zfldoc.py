@@ -127,6 +127,8 @@ CODE_HELP = {
                       "«проверить уже нельзя» у утверждения, которое не unverified"),
     "E_CHOICE": ("'chosen, not checked' on a statement that is not unverified, or together with 'no check possible any more'",
                  "«выбирают, а не проверяют» у утверждения, которое не unverified, или вместе с «проверить уже нельзя»"),
+    "E_WHOSE": ("'whose decision' on a statement that is not unverified, on a quantity, or together with 'chosen, not checked' or 'no check possible any more'",
+                "«чьё решение» у утверждения, которое не unverified, у величины, или вместе с «выбирают, а не проверяют» или «проверить уже нельзя»"),
     "E_COMPARE_ROW": ("a comparison row that leads back to itself, or a statement definition leaning on a comparison row",
                       "строка-сравнение, ведущая сама к себе, или определение-высказывание, опирающееся на строку-сравнение"),
     "E_TYPE_EQ": ("a statement set equal to a number with `=` — no reading makes a truth value equal to a number",
@@ -861,6 +863,12 @@ REPORT_HELP = {
                      "as marked (no answers are given past the cap on their number)",
                      "строки, которые выбирают, а не проверяют, и ответ при каждом выборе, остальные строки — как "
                      "помечены (при слишком большом числе таких строк ответы не даются)"),
+    "judge.will": ("rows that are somebody's decision still to be made, with the owner of each; `powerless`: whatever is decided, the verdict "
+                   "stands; `deeds`: what each way of deciding would settle; `promise`: the rows for which it is enough to be answered the same "
+                   "every time, whatever the answer. No verdict moves",
+                   "строки, которые кто-то ещё должен решить, и кто именно; `powerless`: что ни решат, вердикт стоит; `deeds`: что решит каждый "
+                   "поступок; `promise`: строки, для которых достаточно каждый раз отвечать одинаково, каким бы ответ ни был. Вердикт от этого "
+                   "не меняется"),
     "judge.stipulation": ("the claim rests on names defined through one another, and only a stipulation settles them: the "
                           "answer under each stipulation (at most 8 are listed); `breaks` names the rows a stipulation makes "
                           "a paradox",
@@ -976,7 +984,7 @@ REPORT_HELP = {
 }
 
 REPORT_ORDER = ["judge", "judge.why", "judge.classical_safe", "judge.credit", "judge.unredeemable",
-                "judge.search_not_proof", "judge.chance", "judge.choice", "judge.stipulation", "what_to_check", "check_plan", "inputs_from_result", "passport", "passport_rows",
+                "judge.search_not_proof", "judge.chance", "judge.choice", "judge.will", "judge.stipulation", "what_to_check", "check_plan", "inputs_from_result", "passport", "passport_rows",
                 "numeric", "numeric.verdict", "numeric.grade", "numeric.unverified", "numeric.comparisons",
                 "numeric.polarity", "numeric.missing", "numeric.roots_left", "numeric.joint", "numeric.joint_witnesses", "numeric.joint_note", "numeric.implicit",
                 "numeric.system", "bounds", "epoch", "ledger", "receipt", "on_stipulation", "demoted_grounds", "sets", "degree"]

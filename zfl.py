@@ -465,6 +465,30 @@ COLUMNS = [
                                              "кожного вибору"),
         "he": ("נבחר, לא נבדק", "זו בחירה (אילו כללים, איזו משמעות), לא עובדה: הדוח נותן את התשובה לכל בחירה"),
     },
+    {
+        # SOMEBODY'S WILL (2027-01-01, the curator: "W ... belongs not in the tables but in the judge"). `choice` is a stipulation the reader makes
+        # once, like the rules of a game. This is the decision of somebody else, not yet made and free to change: "the supplier delivers on
+        # Friday". Nothing is there to be checked, and an answer given today does not bind tomorrow. The row stays dirty and NO VERDICT MOVES
+        # (lean/ZWill.lean, `mark_moves_nothing`); the report names the owner, says what each deed would settle, and where a promise to answer the
+        # same every time is enough (`a_promise_settles`). The owner is required, because the cell IS the owner's name.
+        "key": "whose", "type": "text", "required": False, "advanced": True,
+        "en": ("whose decision",
+               "the name of whoever decides this, if it is a decision still to be made and not a fact to check (the supplier delivers, the "
+               "guest comes): the report says what each deed would settle and whether a promise is enough; only on a dirty statement"),
+        "ru": ("чьё решение",
+               "имя того, кто это решает, если это ещё не принятое решение, а не факт (поставщик привезёт, гость придёт): отчёт скажет, что "
+               "решит каждый поступок и хватит ли обещания; только для грязного утверждения"),
+        "de": ("wessen Entscheidung", "der Name dessen, der dies entscheidet, wenn es eine noch offene Entscheidung ist und keine Tatsache: der "
+                                      "Bericht sagt, was jede Tat klärt und ob ein Versprechen genügt"),
+        "fr": ("décision de qui", "le nom de celui qui en décide, si c'est une décision encore à prendre et non un fait : le rapport dit ce que "
+                                  "chaque acte réglerait et si une promesse suffit"),
+        "es": ("decisión de quién", "el nombre de quien lo decide, si es una decisión aún por tomar y no un hecho: el informe dice qué resolvería "
+                                    "cada acto y si basta una promesa"),
+        "uk": ("чиє рішення", "ім'я того, хто це вирішує, якщо це ще не прийняте рішення, а не факт: звіт скаже, що вирішить кожен вчинок і чи "
+                              "досить обіцянки"),
+        "he": ("החלטה של מי", "שם מי שמחליט על כך, אם זו החלטה שטרם התקבלה ולא עובדה: הדוח אומר מה יכריע כל מעשה ואם די בהבטחה"),
+        "eg": ["the supplier", "Ivan"],
+    },
 ]
 
 DOC_FIELDS = [
@@ -1194,6 +1218,12 @@ def validate(doc):
                                  "'chosen, not checked' is said of a DIRTY statement still to be chosen, and not "
                                  "together with 'no check possible any more': once the choice is made, mark the row "
                                  "verified or refuted and name the choice as its ground"))
+        if (r.get("whose") or "").strip() and ((r.get("status") or "").strip() != "unverified" or r.get("uncheckable") or r.get("choice")
+                                               or (r.get("value") or "").strip()):
+            issues.append(_issue("error", "E_WHOSE", f"{at} / whose",
+                                 "'whose decision' is said of a DIRTY statement somebody has still to decide, not of a quantity, and not together "
+                                 "with 'chosen, not checked' or 'no check possible any more': once the deed is done, clear this cell, mark the "
+                                 "row verified or refuted and name the deed as its ground"))
         status = (r.get("status") or "").strip()
         if status not in STATUSES:
             issues.append(_issue("error", "E_STATUS", f"{at} / status",
@@ -2432,7 +2462,7 @@ def inputs_from_result(claim, rows, observed, numeric):
         by = {x.get("name"): x for x in rows}
         marks = resolved_marking(rows)
         mine = _formula_atoms(formalize(f))
-        hold = [a for a in mine if marks.get(a, "Z") == "Z" and (by.get(a, {}).get("uncheckable") or by.get(a, {}).get("choice")
+        hold = [a for a in mine if marks.get(a, "Z") == "Z" and (by.get(a, {}).get("uncheckable") or by.get(a, {}).get("choice") or by.get(a, {}).get("whose")
                                                                 or by.get(a, {}).get("status") == "verified")]
         p = zdetective_plan.plan([(f, result)], marks, {a: by.get(a, {}).get("check_cost") for a in mine}, hold=hold, cap=STILL_TO_CHECK_CAP)
         if (p.get("worst_case") or {}).get("plan"):
@@ -3312,9 +3342,10 @@ def run(doc, ground_registry=None):
                                       "outcome (the row then verified or refuted, without a degree) makes it T or F")
         _closed = sorted(n for n in r["unverified"] if n in _byn and _byn[n].get("uncheckable"))
         _choice = sorted(n for n in r["unverified"] if n in _byn and _byn[n].get("choice"))
+        _whose = {n: _byn[n]["whose"].strip() for n in sorted(r["unverified"]) if n in _byn and (_byn[n].get("whose") or "").strip()}
         # a sentence of a loop, or one no act settles, is nothing a person can check (2027-01-01: for the liar L the sets to check said [["L"]])
         _no_check = {n for n, x in (report.get("passport_rows") or {}).items() if x["kind"] in ("PARADOX", "INTRINSIC", "UNDERDETERMINED")} | dead
-        _checkable = sorted(set(r["unverified"]) - set(_chance) - set(_closed) - set(_choice) - _no_check)
+        _checkable = sorted(set(r["unverified"]) - set(_chance) - set(_closed) - set(_choice) - set(_whose) - _no_check)
         if _choice:
             # A CHOICE IS NOT A CHECK (2026-12-22): the disposition stays as the core computed it; the answer under each
             # choice is the judge's own, the other rows as they are marked. Above the cap nothing is claimed.
@@ -3332,11 +3363,29 @@ def run(doc, ground_registry=None):
                                       ": " + ", ".join(" & ".join(k if x == "T" else f"~{k}" for k, x in a["choice"].items())
                                                        + f" gives {a['disposition']}" for a in _ch["answers"])
                                       if "answers" in _ch else ""))
+        if _whose:
+            # SOMEBODY'S WILL (2027-01-01): every sentence here is ztljudge._with_will's, asked about the claim the judge read
+            _wf = inline_definitions(claim, rows) or claim
+            _wm = resolved_marking(rows)
+            _in = {n: w for n, w in _whose.items() if n in names_in(_wf) and _wm.get(n, "Z") == "Z"}
+            _out = {n: w for n, w in _whose.items() if n not in _in}
+            _wr = {"owners": dict(_whose)}
+            _say = []
+            if _in:
+                _w = judge(_wf, _wm, search=ZFL_SEARCH_CONFLICTS, will=_in)["will"]
+                _wr.update({k: _w[k] for k in ("powerless", "promise", "deeds")})
+                _say.append(_w["says"])
+            if _out:
+                _wr["not_examined"] = sorted(_out)
+                _say.append(", ".join(f"{n} ({w})" for n, w in _out.items()) + ": a decision still to be made, reached only through rows that "
+                            "could not be written out in place, so what the deeds would settle was not examined")
+            report["judge"]["will"] = _wr
+            report["judge"]["why"] = "; ".join(x for x in [report["judge"].get("why") or ""] + _say if x)
         if _closed:
             report["judge"]["why"] = ((report["judge"].get("why") or "") + ("; " if report["judge"].get("why")
                                       else "") + f"{_closed} can no longer be checked: what rests on them stays on "
                                       "credit for good")
-        if _chance or _closed or _choice:
+        if _chance or _closed or _choice or _whose:
             # the core's reason names every Z input to verify; a chance row is not one to verify, nor a closed one
             _w = report["judge"].get("why") or ""
             _w = _w.replace(f"verify {sorted(r['unverified'])} (it could still turn either way)",
@@ -3349,7 +3398,7 @@ def run(doc, ground_registry=None):
             # claim with its definitions written out names the one input that decides it ([w3]). The judge above
             # already reads the written-out claim where that is faithful (inline_definitions); so does this section.
             _wc = inlined or claim
-            _held = sorted(set(_chance + _choice) | (_no_check & names_in(_wc) & set(r["unverified"])))
+            _held = sorted(set(_chance + _choice) | set(_whose) | (_no_check & names_in(_wc) & set(r["unverified"])))
             report["what_to_check"] = what_to_check(_wc, resolved_marking(rows), _checkable, hold=_held)
             _cp = check_plan(_wc, resolved_marking(rows), _checkable, rows, hold=_held)
             if _cp is not None:
@@ -3361,7 +3410,7 @@ def run(doc, ground_registry=None):
         # A CLOSED INPUT makes the claim unredeemable only if no check still possible can settle it: `g | h` with g
         # closed is still earned by checking h true, `g & h` still refuted by h false. Every outcome of the checkable
         # inputs is tried (at most CLOSED_CAP of them, 2^k judges); above the cap nothing is claimed.
-        _movable = sorted(_checkable + _choice)                 # a choice still to be made can settle the claim too
+        _movable = sorted(set(_checkable + _choice) | set(_whose))   # a choice, or somebody's deed, can settle the claim too
         if _closed and len(_movable) <= CLOSED_CAP:
             _base = resolved_marking(rows)
             _f = inline_definitions(claim, rows) or claim

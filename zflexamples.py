@@ -694,6 +694,34 @@ EXAMPLES = [
          {"name": "delivered", "means": "the goods arrived",
           "status": "unverified"}],
          "claim": "signed & delivered"}},
+    # ------------------------------------ somebody's decision (whose, 2027-01-01)
+    {"kind": "everyday",
+     "ask_en": "It is paid. The supplier says he will deliver on Friday. Can I count on the deal?",
+     "ask_ru": "Оплачено. Поставщик говорит, что привезёт в пятницу. Можно ли рассчитывать на сделку?",
+     "ask_uk": "Сплачено. Постачальник каже, що привезе в п'ятницю. Чи можна розраховувати на угоду?",
+     "ask_he": "שולם. הספק אומר שיספק ביום שישי. אפשר לסמוך על העסקה?",
+     "ask_de": "Es ist bezahlt. Der Lieferant sagt, er liefert am Freitag. Kann ich auf das Geschäft zählen?",
+     "ask_fr": "C'est payé. Le fournisseur dit qu'il livrera vendredi. Puis-je compter sur l'affaire ?",
+     "ask_es": "Está pagado. El proveedor dice que entregará el viernes. ¿Puedo contar con el trato?",
+     "en": "a decision that is not mine", "ru": "решение, которое не моё", "uk": "рішення, яке не моє", "he": "החלטה שאינה שלי",
+     "de": "eine Entscheidung, die nicht meine ist", "fr": "une décision qui n'est pas la mienne", "es": "una decisión que no es mía",
+     "doc": {"rows": [
+         {"name": "paid", "means": "the invoice is paid", "status": "verified", "ground": "inv-17"},
+         {"name": "delivers", "means": "the supplier delivers on Friday", "status": "unverified", "whose": "the supplier"}],
+         "claim": "paid & delivers"}},
+    {"kind": "everyday",
+     "ask_en": "The crocodile will give the child back exactly if the mother says rightly what he will do. She says: you will not. What can he do?",
+     "ask_ru": "Крокодил вернёт ребёнка, если мать верно скажет, что он сделает. Она говорит: не вернёшь. Что он может?",
+     "ask_uk": "Крокодил поверне дитину, якщо мати правильно скаже, що він зробить. Вона каже: не повернеш. Що він може?",
+     "ask_he": "התנין יחזיר את הילד אם האם תאמר נכון מה יעשה. היא אומרת: לא תחזיר. מה הוא יכול לעשות?",
+     "ask_de": "Das Krokodil gibt das Kind genau dann zurück, wenn die Mutter richtig sagt, was es tun wird. Sie sagt: du gibst es nicht zurück. Was kann es tun?",
+     "ask_fr": "Le crocodile rendra l'enfant si la mère dit juste ce qu'il fera. Elle dit : tu ne le rendras pas. Que peut-il faire ?",
+     "ask_es": "El cocodrilo devolverá al niño si la madre dice con acierto lo que hará. Ella dice: no lo devolverás. ¿Qué puede hacer?",
+     "en": "the crocodile's word", "ru": "слово крокодила", "uk": "слово крокодила", "he": "המילה של התנין",
+     "de": "das Wort des Krokodils", "fr": "la parole du crocodile", "es": "la palabra del cocodrilo",
+     "doc": {"rows": [
+         {"name": "gives", "means": "the crocodile gives the child back", "status": "unverified", "whose": "the crocodile"}],
+         "claim": "gives <-> ~gives"}},
     # ------------------------------------ the world's clock (expires_on)
     # The column exists and the floor computes, but nothing in the
     # catalogue reached them — a capability nobody can stumble upon is a

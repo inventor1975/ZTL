@@ -621,7 +621,7 @@ def judge(text, marking=None, budget=None, search=None, will=None):
     This is the sort a plain truth-check and a proof kernel do NOT give: which
     conclusions ride on something dirty, and exactly which link that is.
 
-    `will` = {name: owner} (DRAFT, 2027-01-01, the curator) names the dirty atoms that are not facts waiting for a check but
+    `will` = {name: owner} (2027-01-01, the curator) names the dirty atoms that are not facts waiting for a check but
     somebody's decision. It changes NO verdict; it adds the field `will` and takes those names off the list to verify: `_with_will`."""
     r = check(text, marking, budget)
     v, g, unv, gone = (r["verdict"], r["grade"],
@@ -738,7 +738,7 @@ _WILL_CAP = 6   # wills whose deeds are tried together: 2^6 = 64 passes; past it
 
 
 def _with_will(out, text, marking, will, budget=None):
-    """W, THE WILL (DRAFT, 2027-01-01; the curator: "a parameter that answers true or false, one only does not know when which"; "it belongs
+    """W, THE WILL (2027-01-01; the curator: "a parameter that answers true or false, one only does not know when which"; "it belongs
     not in the tables but in the judge"). A dirty atom may be a fact nobody has checked, or a decision somebody has yet to make. The old
     advice, "verify it", is empty for the second: there is nothing there to check.
 
@@ -749,7 +749,7 @@ def _with_will(out, text, marking, will, budget=None):
                    same every time, whatever the answer (they are the wills among `if_stable`);
       `deeds`      for every way the wills in the claim can act: EARNED, REFUTED, or still open because of something else.
     IT CANNOT HELP A CLAIM. Verdict, grade and disposition are those of the plain dirty atom (test_will.py compares them on the whole pool), so to call a
-    fact a will in order not to check it gains nothing. It says nothing of motives, of who ought to do what, or of whether a promise will be kept."""
+    fact a will in order not to check it gains nothing. Theorems, zero axioms, lean/ZWill.lean: `mark_moves_nothing`, `a_promise_settles`. It says nothing of motives, of who ought to do what, or of whether a promise will be kept."""
     m = dict(marking or {})
     occ = {}
     _occurrences(formalize(text), occ)
@@ -770,7 +770,7 @@ def _with_will(out, text, marking, will, budget=None):
     if settled:
         say = f"{whose}: whatever is decided, and however often it changes, the verdict stands"
     else:
-        say = f"{whose}: {'a decision' if one else 'decisions'} still to be made, so no check settles {'it' if one else 'them'}; only the deed does"
+        say = f"{whose}: {'a decision' if one else 'decisions'} still to be made; only the {'deed settles it' if one else 'deeds settle them'}"
         if len(names) <= _WILL_CAP:
             w["deeds"] = []
             for c in itertools.product((T, F), repeat=len(names)):
@@ -785,6 +785,7 @@ def _with_will(out, text, marking, will, budget=None):
         elif w["promise"] == []:
             say += f"; no promise is needed: each is asked once, and it is enough that {out['if_stable']} has one value throughout"
     why = out["why"].replace(f"verify {out['unverified']}", f"verify {facts}" if facts else "there is nothing to verify")
+    w["says"] = say
     return {**out, "why": f"{why}; {say}", "will": w}
 
 

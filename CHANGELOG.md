@@ -2,6 +2,18 @@
 
 Changes to what a client of `ztljudge` receives. Announced here before anything is retired.
 
+## 2027-01-01, night — W, somebody's will: a decision is told from a fact nobody has checked
+
+- **New in a ZFL row: `whose`**, the name of whoever decides a statement that is still dirty because nobody has done it yet ("the supplier delivers on Friday").
+  Until now the judge said "verify it", and there is nothing there to verify. `choice` stays what it was: a stipulation the reader makes once.
+- **No verdict, disposition, grade or credit moves.** To call a fact a will in order not to check it gains nothing (`lean/ZWill.lean`, `mark_moves_nothing`).
+- **What comes back:** `judge.will`: `owners`; `deeds`, what each way of deciding would settle (up to 6 wills); `promise`, the rows for which it is enough to be
+  answered the same every time, WHATEVER the answer (a theorem, `a_promise_settles`); `powerless`, when the verdict stands whatever is decided. The row is not
+  in `what_to_check`.
+- `E_WHOSE`: the cell on a row that is not `unverified`, on a quantity, or together with `choice` or `uncheckable`.
+- In Python: `ztljudge.judge(claim, marking, will={name: owner})`. Without `will` the answer is what it was, to the letter.
+- It says nothing of motives, of what anybody ought to do, or of whether a promise will be kept.
+
 ## 2027-01-01, evening — mended after an adversarial review (five readers, one afternoon)
 
 - **PERMANENT and UNREDEEMABLE are said sentence by sentence, and only when no act at all can settle it.** The morning's repair (below) asked for

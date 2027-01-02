@@ -155,6 +155,9 @@ def check(tex, links):
             p = source(have[n]["module"])
             if not os.path.exists(p) or line_of(open(p, encoding="utf-8").read(), n) is None:
                 bad.append(f"{n}: not declared in {have[n]['module']}.lean any more")
+    # MEASURED 2027-01-02: VR's links were published with a commit of ZTL in them, and every one was a 404
+    if "lean_commit" in links and (OWN or HOME == ROOT):
+        bad.append("lean_commit belongs only where the proofs live in another repository")
     labels = re.findall(r"\\label\{([^}]*)\}", tex)
     bad += [f"label {x} twice" for x in sorted({x for x in labels if labels.count(x) > 1})]
     bad += [f"\\uses or \\ref of an unknown label: {x.strip()}" for m in re.findall(r"\\(?:uses|ref)\{([^}]*)\}", tex) for x in m.split(",") if x.strip() not in labels]
@@ -220,7 +223,7 @@ def main():
                         d["agda"] = old["names"][n]["agda"]
                 sha = old.get("agda_commit")
             here = subprocess.run(["git", "-C", ROOT, "rev-parse", "HEAD"], capture_output=True, text=True).stdout.strip()
-            json.dump({"_": "written by inventory/blueprint_links.py --ask; do not edit", **({"lean_commit": here} if HOME != ROOT else {}), "agda_commit": sha, "names": dict(sorted(found.items()))},
+            json.dump({"_": "written by inventory/blueprint_links.py --ask; do not edit", **({"lean_commit": here} if HOME != ROOT and not OWN else {}), "agda_commit": sha, "names": dict(sorted(found.items()))},
                       open(OUT, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
             plain = sum("axioms" not in d for d in found.values())
             print(f"  {len(found)} declarations, all in Lean's environment; {plain} on the empty axiom list; {sum('agda' in d for d in found.values())} with an Agda twin")

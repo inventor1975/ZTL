@@ -1,0 +1,1883 @@
+{
+ "_": "written by inventory/blueprint_links.py --ask; do not edit",
+ "agda_commit": "dd11beeaf0aa3cd731e9034329f2b63a742db4e3",
+ "names": {
+  "Agrippa.Reading": {
+   "module": "Agrippa"
+  },
+  "Agrippa.Sys": {
+   "module": "Agrippa"
+  },
+  "Agrippa.even_two": {
+   "module": "Agrippa"
+  },
+  "Agrippa.forced_one": {
+   "module": "Agrippa"
+  },
+  "Agrippa.knowledge_iff_ground": {
+   "module": "Agrippa"
+  },
+  "Agrippa.no_regress": {
+   "module": "Agrippa"
+  },
+  "Agrippa.odd_zero": {
+   "module": "Agrippa"
+  },
+  "Surprise.ann_known_iff_week_over": {
+   "module": "Surprise"
+  },
+  "Surprise.ann_never_known_before_exam": {
+   "module": "Surprise"
+  },
+  "Surprise.classical_elimination": {
+   "module": "Surprise"
+  },
+  "Surprise.last_step_conditional": {
+   "module": "Surprise"
+  },
+  "Surprise.no_exam_on_credit": {
+   "module": "Surprise"
+  },
+  "Surprise.surprise_guaranteed": {
+   "module": "Surprise"
+  },
+  "Surprise.teacher_keeps_promise": {
+   "module": "Surprise"
+  },
+  "Surprise.today_unknown": {
+   "module": "Surprise"
+  },
+  "Theoremocracy.argue_the_premise": {
+   "module": "Theoremocracy",
+   "agda": {
+    "name": "ZTL.Theoremocracy.argue-the-premise",
+    "path": "ZTL/Theoremocracy.agda",
+    "line": 16
+   }
+  },
+  "Theoremocracy.no_refutation": {
+   "module": "Theoremocracy",
+   "agda": {
+    "name": "ZTL.Theoremocracy.no-refutation",
+    "path": "ZTL/Theoremocracy.agda",
+    "line": 13
+   }
+  },
+  "Theoremocracy.premise_left_open": {
+   "module": "Theoremocracy",
+   "agda": {
+    "name": "ZTL.Theoremocracy.premise-left-open",
+    "path": "ZTL/Theoremocracy.agda",
+    "line": 20
+   }
+  },
+  "Trolley.bridges_refuted_pair": {
+   "module": "Trolley"
+  },
+  "Trolley.count_cannot_split": {
+   "module": "Trolley"
+  },
+  "Trolley.counting_alone_holds": {
+   "module": "Trolley"
+  },
+  "Trolley.means_norm_not_counting": {
+   "module": "Trolley"
+  },
+  "Trolley.means_splits": {
+   "module": "Trolley"
+  },
+  "Trolley.tragic_no_permitted": {
+   "module": "Trolley"
+  },
+  "V": {
+   "module": "ZTL"
+  },
+  "V.Boch.BFm": {
+   "module": "ZBochvar"
+  },
+  "V.Boch.beval": {
+   "module": "ZBochvar"
+  },
+  "V.Boch.external_is_ztl": {
+   "module": "ZBochvar"
+  },
+  "V.Boch.zeta": {
+   "module": "ZBochvar"
+  },
+  "V.Boch.zeta_consequence": {
+   "module": "ZBochvar"
+  },
+  "V.Boch.zeta_exact": {
+   "module": "ZBochvar"
+  },
+  "V.CF": {
+   "module": "ZEvidence"
+  },
+  "V.Cpl.dnf_spec": {
+   "module": "ZComplete"
+  },
+  "V.Cpl.ztl_expressively_complete": {
+   "module": "ZComplete"
+  },
+  "V.Cpl.ztl_interpolation": {
+   "module": "ZComplete"
+  },
+  "V.Detective.Allowed": {
+   "module": "ZDetective"
+  },
+  "V.Detective.common_result_may_strike_a_pair": {
+   "module": "ZDetective"
+  },
+  "V.Detective.common_result_pins_nothing": {
+   "module": "ZDetective"
+  },
+  "V.Detective.door": {
+   "module": "ZDetective"
+  },
+  "V.Detective.earned_says_nothing": {
+   "module": "ZDetective"
+  },
+  "V.Detective.excluded_right": {
+   "module": "ZDetective"
+  },
+  "V.Detective.forced_says_nothing": {
+   "module": "ZDetective"
+  },
+  "V.Detective.hold": {
+   "module": "ZDetective"
+  },
+  "V.Detective.mark_recovered": {
+   "module": "ZDetective"
+  },
+  "V.Detective.or_pins_nothing": {
+   "module": "ZDetective"
+  },
+  "V.Detective.pass": {
+   "module": "ZDetective"
+  },
+  "V.Detective.pass_sound": {
+   "module": "ZDetective"
+  },
+  "V.Detective.pinned_at_most_half": {
+   "module": "ZDetective"
+  },
+  "V.Detective.recovered_right": {
+   "module": "ZDetective"
+  },
+  "V.Detective.someone_moved": {
+   "module": "ZDetective"
+  },
+  "V.Detective.tie_right": {
+   "module": "ZDetective"
+  },
+  "V.Earned": {
+   "module": "ZDirty"
+  },
+  "V.El": {
+   "module": "ZSets"
+  },
+  "V.Enum": {
+   "module": "ZDirty"
+  },
+  "V.Ph": {
+   "module": "ZGround"
+  },
+  "V.PlanKnown.knowing_never_costs_more": {
+   "module": "ZPlanKnown"
+  },
+  "V.PlanKnown.known_done_means": {
+   "module": "ZPlanKnown"
+  },
+  "V.PlanKnown.less_known_done": {
+   "module": "ZPlanKnown"
+  },
+  "V.PlanKnown.optimal": {
+   "module": "ZPlanKnown"
+  },
+  "V.PlanKnown.valid_mono": {
+   "module": "ZPlanKnown"
+  },
+  "V.Refuted": {
+   "module": "ZDirty"
+  },
+  "V.Says": {
+   "module": "ZWill"
+  },
+  "V.Settle.Agrees": {
+   "module": "ZSettle"
+  },
+  "V.Settle.Never": {
+   "module": "ZSettle"
+  },
+  "V.Settle.Settleable": {
+   "module": "ZSettle"
+  },
+  "V.Settle.agree_join": {
+   "module": "ZSettle"
+  },
+  "V.Settle.beside_the_liar": {
+   "module": "ZSettle"
+  },
+  "V.Settle.dropping_loses_nothing": {
+   "module": "ZSettle"
+  },
+  "V.Settle.even_ring_has_two": {
+   "module": "ZSettle"
+  },
+  "V.Settle.largest": {
+   "module": "ZSettle"
+  },
+  "V.Settle.liar_never": {
+   "module": "ZSettle"
+  },
+  "V.Settle.liar_ring": {
+   "module": "ZSettle"
+  },
+  "V.Settle.odd_ring_has_none": {
+   "module": "ZSettle"
+  },
+  "V.Settle.ring_from_first": {
+   "module": "ZSettle"
+  },
+  "V.SignF": {
+   "module": "TableauCert"
+  },
+  "V.SignN": {
+   "module": "TableauCert"
+  },
+  "V.SignP": {
+   "module": "TableauCert"
+  },
+  "V.SignT": {
+   "module": "TableauCert"
+  },
+  "V.Solver.Guess": {
+   "module": "ZSolver"
+  },
+  "V.Solver.Safe": {
+   "module": "ZSolver"
+  },
+  "V.Solver.Yes": {
+   "module": "ZSolver"
+  },
+  "V.Solver.guess_errs": {
+   "module": "ZSolver"
+  },
+  "V.Solver.judge_dominates": {
+   "module": "ZSolver"
+  },
+  "V.Solver.yes_iff_safe": {
+   "module": "ZSolver"
+  },
+  "V.Solver.yes_kept": {
+   "module": "ZSolver"
+  },
+  "V.Speak.EarnedIfStable": {
+   "module": "ZSpeaks"
+  },
+  "V.Speak.OnCredit": {
+   "module": "ZSpeaks"
+  },
+  "V.Speak.Open": {
+   "module": "ZSpeaks"
+  },
+  "V.Speak.RefutedIfStable": {
+   "module": "ZSpeaks"
+  },
+  "V.Speak.StableF": {
+   "module": "ZSpeaks"
+  },
+  "V.Speak.allC_iff": {
+   "module": "ZSpeaks"
+  },
+  "V.Speak.allR_iff": {
+   "module": "ZSpeaks"
+  },
+  "V.Speak.dispositions_partition": {
+   "module": "ZSpeaks"
+  },
+  "V.Speak.earned_of_forced": {
+   "module": "ZSpeaks"
+  },
+  "V.Speak.grant_iff_enum": {
+   "module": "ZSpeaks"
+  },
+  "V.Speak.grant_right_where_substitution_right": {
+   "module": "ZSpeaks"
+  },
+  "V.Speak.grant_strict": {
+   "module": "ZSpeaks"
+  },
+  "V.Speak.judge_speaks_ztl": {
+   "module": "ZSpeaks"
+  },
+  "V.Speak.lnc_earned": {
+   "module": "ZSpeaks"
+  },
+  "V.Speak.lnc_if_stable": {
+   "module": "ZSpeaks"
+  },
+  "V.Stand": {
+   "module": "ZWill"
+  },
+  "V.a_promise_refutes": {
+   "module": "ZWill"
+  },
+  "V.a_promise_settles": {
+   "module": "ZWill"
+  },
+  "V.absorption_needs_ground": {
+   "module": "ZTL",
+   "agda": {
+    "name": "ZTL.CoreRest.absorption-needs-ground",
+    "path": "ZTL/CoreRest.agda",
+    "line": 40
+   }
+  },
+  "V.and_assoc'": {
+   "module": "ZTL",
+   "agda": {
+    "name": "ZTL.Values.and-assoc",
+    "path": "ZTL/Values.agda",
+    "line": 142
+   }
+  },
+  "V.and_comm'": {
+   "module": "ZTL",
+   "agda": {
+    "name": "ZTL.Values.and-comm",
+    "path": "ZTL/Values.agda",
+    "line": 136
+   }
+  },
+  "V.and_distrib": {
+   "module": "ZTL",
+   "agda": {
+    "name": "ZTL.Values.and-distrib",
+    "path": "ZTL/Values.agda",
+    "line": 145
+   }
+  },
+  "V.and_idem_needs_ground": {
+   "module": "ZTL",
+   "agda": {
+    "name": "ZTL.Values.and-idem-needs-ground",
+    "path": "ZTL/Values.agda",
+    "line": 160
+   }
+  },
+  "V.and_self_is_up": {
+   "module": "ZDirty"
+  },
+  "V.and_true_needs_ground": {
+   "module": "ZTL",
+   "agda": {
+    "name": "ZTL.CoreRest.and-true-needs-ground",
+    "path": "ZTL/CoreRest.agda",
+    "line": 42
+   }
+  },
+  "V.atom_thresholds": {
+   "module": "ZExped",
+   "agda": {
+    "name": "ZTL.ZExped.atom-thresholds",
+    "path": "ZTL/ZExped.agda",
+    "line": 149
+   }
+  },
+  "V.ax_not_Z": {
+   "module": "ZTL",
+   "agda": {
+    "name": "ZTL.Values.ax-not-Z",
+    "path": "ZTL/Values.agda",
+    "line": 105
+   }
+  },
+  "V.ax_notnot_Z": {
+   "module": "ZTL",
+   "agda": {
+    "name": "ZTL.Values.ax-notnot-Z",
+    "path": "ZTL/Values.agda",
+    "line": 108
+   }
+  },
+  "V.ax_xnor_ZT": {
+   "module": "ZTL",
+   "agda": {
+    "name": "ZTL.CoreRest.ax-xnor-ZT",
+    "path": "ZTL/CoreRest.agda",
+    "line": 12
+   }
+  },
+  "V.ax_xnor_ZZ": {
+   "module": "ZTL",
+   "agda": {
+    "name": "ZTL.Values.ax-xnor-ZZ",
+    "path": "ZTL/Values.agda",
+    "line": 111
+   }
+  },
+  "V.ax_xor_ZF": {
+   "module": "ZTL",
+   "agda": {
+    "name": "ZTL.CoreRest.ax-xor-ZF",
+    "path": "ZTL/CoreRest.agda",
+    "line": 14
+   }
+  },
+  "V.ax_xor_ZT": {
+   "module": "ZTL",
+   "agda": {
+    "name": "ZTL.CoreRest.ax-xor-ZT",
+    "path": "ZTL/CoreRest.agda",
+    "line": 16
+   }
+  },
+  "V.ax_xor_ZZ": {
+   "module": "ZTL",
+   "agda": {
+    "name": "ZTL.Values.ax-xor-ZZ",
+    "path": "ZTL/Values.agda",
+    "line": 114
+   }
+  },
+  "V.bev": {
+   "module": "ZDirty"
+  },
+  "V.bochvar_is_default_false": {
+   "module": "ZDirty"
+  },
+  "V.bochvar_not_sound": {
+   "module": "ZDirty"
+  },
+  "V.bp_cong_xnor": {
+   "module": "ZAlgebra",
+   "agda": {
+    "name": "ZTL.ZAlgebra.bp-cong-xnor",
+    "path": "ZTL/ZAlgebra.agda",
+    "line": 131
+   }
+  },
+  "V.bp_iv": {
+   "module": "ZAlgebra",
+   "agda": {
+    "name": "ZTL.ZAlgebra.bp-iv",
+    "path": "ZTL/ZAlgebra.agda",
+    "line": 139
+   }
+  },
+  "V.bp_mp": {
+   "module": "ZAlgebra",
+   "agda": {
+    "name": "ZTL.ZAlgebra.bp-mp",
+    "path": "ZTL/ZAlgebra.agda",
+    "line": 106
+   }
+  },
+  "V.bp_refl": {
+   "module": "ZAlgebra",
+   "agda": {
+    "name": "ZTL.ZAlgebra.bp-refl",
+    "path": "ZTL/ZAlgebra.agda",
+    "line": 102
+   }
+  },
+  "V.breaks_every_law": {
+   "module": "ZWill"
+  },
+  "V.carousel_no_model": {
+   "module": "ZTL",
+   "agda": {
+    "name": "ZTL.CoreRest.carousel-no-model",
+    "path": "ZTL/CoreRest.agda",
+    "line": 102
+   }
+  },
+  "V.carousel_period4": {
+   "module": "Facts"
+  },
+  "V.check_scope_is_ztl": {
+   "module": "ZGames"
+  },
+  "V.clEval": {
+   "module": "ZRead"
+  },
+  "V.clash_names_an_idle_atom": {
+   "module": "LabelExact"
+  },
+  "V.cleaning_is_reading": {
+   "module": "ZRead"
+  },
+  "V.cleans": {
+   "module": "ZRead"
+  },
+  "V.closes": {
+   "module": "TableauCert"
+  },
+  "V.closesN_iff": {
+   "module": "TableauCertN",
+   "agda": {
+    "name": "ZTL.TableauCertN.closesN-iff",
+    "path": "ZTL/TableauCertN.agda",
+    "line": 128
+   }
+  },
+  "V.closes_iff": {
+   "module": "TableauCert"
+  },
+  "V.comb": {
+   "module": "ZRead"
+  },
+  "V.contraposition_needs_ground": {
+   "module": "ZTL",
+   "agda": {
+    "name": "ZTL.CoreRest.contraposition-needs-ground",
+    "path": "ZTL/CoreRest.agda",
+    "line": 34
+   }
+  },
+  "V.cover_allF_F": {
+   "module": "ZQuant"
+  },
+  "V.cover_allF_T": {
+   "module": "ZQuant"
+  },
+  "V.cover_exF_F": {
+   "module": "ZQuant"
+  },
+  "V.cover_exF_T": {
+   "module": "ZQuant"
+  },
+  "V.covers_rd": {
+   "module": "ZRead"
+  },
+  "V.crocodile_breaks_his_word": {
+   "module": "ZWill"
+  },
+  "V.curry_homeless": {
+   "module": "Facts",
+   "agda": {
+    "name": "ZTL.Facts.curry-homeless",
+    "path": "ZTL/Facts.agda",
+    "line": 42
+   }
+  },
+  "V.cut_admissible": {
+   "module": "ZSequent"
+  },
+  "V.cval": {
+   "module": "ClassicalAgreement"
+  },
+  "V.dEq_spec": {
+   "module": "ZAlgebra",
+   "agda": {
+    "name": "ZTL.ZAlgebra.dEq-spec",
+    "path": "ZTL/ZAlgebra.agda",
+    "line": 98
+   }
+  },
+  "V.ddt_E": {
+   "module": "ZAlgebra",
+   "agda": {
+    "name": "ZTL.ZAlgebra.ddt-E",
+    "path": "ZTL/ZAlgebra.agda",
+    "line": 85
+   }
+  },
+  "V.deMorgan1_needs_ground": {
+   "module": "ZTL",
+   "agda": {
+    "name": "ZTL.CoreRest.deMorgan1-needs-ground",
+    "path": "ZTL/CoreRest.agda",
+    "line": 30
+   }
+  },
+  "V.deMorgan2_needs_ground": {
+   "module": "ZTL",
+   "agda": {
+    "name": "ZTL.CoreRest.deMorgan2-needs-ground",
+    "path": "ZTL/CoreRest.agda",
+    "line": 32
+   }
+  },
+  "V.default_of_earned": {
+   "module": "ZDirty"
+  },
+  "V.diag_not_member": {
+   "module": "ZExped",
+   "agda": {
+    "name": "ZTL.ZExped.diag-not-member",
+    "path": "ZTL/ZExped.agda",
+    "line": 84
+   }
+  },
+  "V.double_neg_needs_ground": {
+   "module": "ZTL",
+   "agda": {
+    "name": "ZTL.Values.double-neg-needs-ground",
+    "path": "ZTL/Values.agda",
+    "line": 154
+   }
+  },
+  "V.drivable": {
+   "module": "LabelExact"
+  },
+  "V.dt_one_way": {
+   "module": "ZTL",
+   "agda": {
+    "name": "ZTL.CoreRest.dt-one-way",
+    "path": "ZTL/CoreRest.agda",
+    "line": 53
+   }
+  },
+  "V.earnedR": {
+   "module": "ZRead"
+  },
+  "V.earnedR_iff_t": {
+   "module": "ZForced"
+  },
+  "V.earnedR_open": {
+   "module": "ZRead"
+  },
+  "V.earnedR_stable": {
+   "module": "ZRead"
+  },
+  "V.earnedR_verdict": {
+   "module": "ZRead"
+  },
+  "V.earned_dominates_bochvar": {
+   "module": "ZDirty"
+  },
+  "V.eg_mem": {
+   "module": "ZQuant"
+  },
+  "V.eimp_spec": {
+   "module": "ZAlgebra",
+   "agda": {
+    "name": "ZTL.ZAlgebra.eimp-spec",
+    "path": "ZTL/ZAlgebra.agda",
+    "line": 68
+   }
+  },
+  "V.emb": {
+   "module": "ClassicalAgreement"
+  },
+  "V.engines_agree": {
+   "module": "TableauCertN",
+   "agda": {
+    "name": "ZTL.TableauCertN.engines-agree",
+    "path": "ZTL/TableauCertN.agda",
+    "line": 283
+   }
+  },
+  "V.entails_structural": {
+   "module": "ZAlgebra",
+   "agda": {
+    "name": "ZTL.ZAlgebra.entails-structural",
+    "path": "ZTL/ZAlgebra.agda",
+    "line": 168
+   }
+  },
+  "V.enum_of_earned": {
+   "module": "ZDirty"
+  },
+  "V.eqAtom": {
+   "module": "ZSets"
+  },
+  "V.eqStream_apart": {
+   "module": "ZExped",
+   "agda": {
+    "name": "ZTL.ZExped.eqStream-apart",
+    "path": "ZTL/ZExped.agda",
+    "line": 53
+   }
+  },
+  "V.eqStream_never_T": {
+   "module": "ZExped",
+   "agda": {
+    "name": "ZTL.ZExped.eqStream-never-T",
+    "path": "ZTL/ZExped.agda",
+    "line": 29
+   }
+  },
+  "V.equiv_not_identical": {
+   "module": "ZTL",
+   "agda": {
+    "name": "ZTL.CoreRest.equiv-not-identical",
+    "path": "ZTL/CoreRest.agda",
+    "line": 118
+   }
+  },
+  "V.established": {
+   "module": "ZDirty"
+  },
+  "V.evTr": {
+   "module": "ZEvidence"
+  },
+  "V.evalF_agrees": {
+   "module": "ClassicalAgreement",
+   "agda": {
+    "name": "ZTL.Classical.evalF-agrees",
+    "path": "ZTL/Classical.agda",
+    "line": 50
+   }
+  },
+  "V.evalF_classical": {
+   "module": "ZTL",
+   "agda": {
+    "name": "ZTL.Formula.evalF-classical",
+    "path": "ZTL/Formula.agda",
+    "line": 27
+   }
+  },
+  "V.evalF_subst": {
+   "module": "ZAlgebra",
+   "agda": {
+    "name": "ZTL.Formula.evalF-subst",
+    "path": "ZTL/Formula.agda",
+    "line": 62
+   }
+  },
+  "V.evalS": {
+   "module": "ZGround"
+  },
+  "V.evalS_mono": {
+   "module": "ZGround"
+  },
+  "V.fact_binds_nand": {
+   "module": "ZWill"
+  },
+  "V.fact_binds_or": {
+   "module": "ZWill"
+  },
+  "V.fo": {
+   "module": "ZForced"
+  },
+  "V.foC": {
+   "module": "ZForced"
+  },
+  "V.foC_eq_fo": {
+   "module": "ZForced"
+  },
+  "V.fo_conj": {
+   "module": "ZForced"
+  },
+  "V.fo_disj": {
+   "module": "ZForced"
+  },
+  "V.fo_imp": {
+   "module": "ZForced"
+  },
+  "V.fo_neg": {
+   "module": "ZForced"
+  },
+  "V.fo_xnor": {
+   "module": "ZForced"
+  },
+  "V.fo_xor": {
+   "module": "ZForced"
+  },
+  "V.foreign_input_lfp": {
+   "module": "ZGround"
+  },
+  "V.foreign_irrelevant_lfp": {
+   "module": "ZGround"
+  },
+  "V.formula_scope_is_forced": {
+   "module": "ZGames"
+  },
+  "V.grounded_absolute": {
+   "module": "ZGround"
+  },
+  "V.idem_interderivable": {
+   "module": "ZAlgebra",
+   "agda": {
+    "name": "ZTL.ZAlgebra.idem-interderivable",
+    "path": "ZTL/ZAlgebra.agda",
+    "line": 146
+   }
+  },
+  "V.identity_refutable": {
+   "module": "ZSequent"
+  },
+  "V.imp_def": {
+   "module": "ZTL",
+   "agda": {
+    "name": "ZTL.Values.imp-def",
+    "path": "ZTL/Values.agda",
+    "line": 133
+   }
+  },
+  "V.imp_refl_needs_ground": {
+   "module": "ZTL",
+   "agda": {
+    "name": "ZTL.Values.imp-refl-needs-ground",
+    "path": "ZTL/Values.agda",
+    "line": 163
+   }
+  },
+  "V.imp_trans_law": {
+   "module": "ZTL",
+   "agda": {
+    "name": "ZTL.CoreRest.imp-trans-law",
+    "path": "ZTL/CoreRest.agda",
+    "line": 25
+   }
+  },
+  "V.inj_cert_marked": {
+   "module": "ZExped",
+   "agda": {
+    "name": "ZTL.ZExped.inj-cert-marked",
+    "path": "ZTL/ZExped.agda",
+    "line": 102
+   }
+  },
+  "V.isMark": {
+   "module": "ZDirty"
+  },
+  "V.jF": {
+   "module": "ZAlgebra",
+   "agda": {
+    "name": "ZTL.ZAlgebra.jF",
+    "path": "ZTL/ZAlgebra.agda",
+    "line": 22
+   }
+  },
+  "V.jT": {
+   "module": "ZAlgebra",
+   "agda": {
+    "name": "ZTL.ZAlgebra.jT",
+    "path": "ZTL/ZAlgebra.agda",
+    "line": 20
+   }
+  },
+  "V.jumpS_mono": {
+   "module": "ZGround"
+  },
+  "V.k_axiom_needs_ground": {
+   "module": "ZTL",
+   "agda": {
+    "name": "ZTL.CoreRest.k-axiom-needs-ground",
+    "path": "ZTL/CoreRest.agda",
+    "line": 48
+   }
+  },
+  "V.kt_fixed": {
+   "module": "ZGround"
+  },
+  "V.kt_least": {
+   "module": "ZGround"
+  },
+  "V.labF": {
+   "module": "Receipt"
+  },
+  "V.label_exact_linear": {
+   "module": "LabelExact"
+  },
+  "V.lem_needs_ground": {
+   "module": "ZTL",
+   "agda": {
+    "name": "ZTL.Values.lem-needs-ground",
+    "path": "ZTL/Values.agda",
+    "line": 157
+   }
+  },
+  "V.lfp": {
+   "module": "ZGround"
+  },
+  "V.liar_fixed": {
+   "module": "ZLiar",
+   "agda": {
+    "name": "ZTL.ZLiar.liar-fixed",
+    "path": "ZTL/ZLiar.agda",
+    "line": 24
+   }
+  },
+  "V.liar_homeless": {
+   "module": "ZTL",
+   "agda": {
+    "name": "ZTL.Values.liar-homeless",
+    "path": "ZTL/Values.agda",
+    "line": 167
+   }
+  },
+  "V.liar_never_false": {
+   "module": "ZLiar",
+   "agda": {
+    "name": "ZTL.ZLiar.liar-never-false",
+    "path": "ZTL/ZLiar.agda",
+    "line": 40
+   }
+  },
+  "V.liar_never_true": {
+   "module": "ZLiar",
+   "agda": {
+    "name": "ZTL.ZLiar.liar-never-true",
+    "path": "ZTL/ZLiar.agda",
+    "line": 36
+   }
+  },
+  "V.liar_period2": {
+   "module": "Facts",
+   "agda": {
+    "name": "ZTL.Facts.liar-period2",
+    "path": "ZTL/Facts.agda",
+    "line": 33
+   }
+  },
+  "V.lift1": {
+   "module": "ZTL"
+  },
+  "V.lift1_characterized": {
+   "module": "ZDirty"
+  },
+  "V.lift1_classical": {
+   "module": "ZTL",
+   "agda": {
+    "name": "ZTL.Values.lift1-classical",
+    "path": "ZTL/Values.agda",
+    "line": 120
+   }
+  },
+  "V.lift2": {
+   "module": "ZTL"
+  },
+  "V.lift2_characterized": {
+   "module": "ZDirty"
+  },
+  "V.lift2_classical": {
+   "module": "ZTL",
+   "agda": {
+    "name": "ZTL.Values.lift2-classical",
+    "path": "ZTL/Values.agda",
+    "line": 125
+   }
+  },
+  "V.lift_id_is_up": {
+   "module": "ZDirty"
+  },
+  "V.linear_no_loss": {
+   "module": "Linear"
+  },
+  "V.mark_moves_nothing": {
+   "module": "ZWill"
+  },
+  "V.mark_self_not_earned": {
+   "module": "ZExped",
+   "agda": {
+    "name": "ZTL.ZExped.mark-self-not-earned",
+    "path": "ZTL/ZExped.agda",
+    "line": 126
+   }
+  },
+  "V.memL_self": {
+   "module": "ZSets"
+  },
+  "V.memZ": {
+   "module": "ZSets"
+  },
+  "V.modus_ponens": {
+   "module": "ZTL",
+   "agda": {
+    "name": "ZTL.CoreRest.modus-ponens",
+    "path": "ZTL/CoreRest.agda",
+    "line": 27
+   }
+  },
+  "V.nand_lift": {
+   "module": "ZDirty"
+  },
+  "V.never_laxer": {
+   "module": "ZRead"
+  },
+  "V.never_stricter": {
+   "module": "ZRead"
+  },
+  "V.nimp_lift": {
+   "module": "ZDirty"
+  },
+  "V.no_contradiction": {
+   "module": "ZTL",
+   "agda": {
+    "name": "ZTL.Values.no-contradiction",
+    "path": "ZTL/Values.agda",
+    "line": 148
+   }
+  },
+  "V.no_gluts": {
+   "module": "ZTL",
+   "agda": {
+    "name": "ZTL.CoreRest.no-gluts",
+    "path": "ZTL/CoreRest.agda",
+    "line": 96
+   }
+  },
+  "V.nor_lift": {
+   "module": "ZDirty"
+  },
+  "V.not_conversely": {
+   "module": "ClassicalAgreement",
+   "agda": {
+    "name": "ZTL.Classical.not-conversely",
+    "path": "ZTL/Classical.agda",
+    "line": 79
+   }
+  },
+  "V.not_selfextensional": {
+   "module": "ZAlgebra",
+   "agda": {
+    "name": "ZTL.ZAlgebra.not-selfextensional",
+    "path": "ZTL/ZAlgebra.agda",
+    "line": 150
+   }
+  },
+  "V.nxor_lift": {
+   "module": "ZDirty"
+  },
+  "V.or_assoc'": {
+   "module": "ZTL",
+   "agda": {
+    "name": "ZTL.CoreRest.or-assoc'",
+    "path": "ZTL/CoreRest.agda",
+    "line": 21
+   }
+  },
+  "V.or_comm'": {
+   "module": "ZTL",
+   "agda": {
+    "name": "ZTL.Values.or-comm",
+    "path": "ZTL/Values.agda",
+    "line": 139
+   }
+  },
+  "V.or_distrib": {
+   "module": "ZTL",
+   "agda": {
+    "name": "ZTL.CoreRest.or-distrib",
+    "path": "ZTL/CoreRest.agda",
+    "line": 23
+   }
+  },
+  "V.or_false_needs_ground": {
+   "module": "ZTL",
+   "agda": {
+    "name": "ZTL.CoreRest.or-false-needs-ground",
+    "path": "ZTL/CoreRest.agda",
+    "line": 44
+   }
+  },
+  "V.or_idem_needs_ground": {
+   "module": "ZTL",
+   "agda": {
+    "name": "ZTL.CoreRest.or-idem-needs-ground",
+    "path": "ZTL/CoreRest.agda",
+    "line": 38
+   }
+  },
+  "V.over_grant": {
+   "module": "ZRead"
+  },
+  "V.passport_even2": {
+   "module": "Facts",
+   "agda": {
+    "name": "ZTL.Facts.passport-even2",
+    "path": "ZTL/Facts.agda",
+    "line": 57
+   }
+  },
+  "V.peirce_needs_ground": {
+   "module": "ZTL",
+   "agda": {
+    "name": "ZTL.CoreRest.peirce-needs-ground",
+    "path": "ZTL/CoreRest.agda",
+    "line": 46
+   }
+  },
+  "V.phNot": {
+   "module": "ZForced"
+  },
+  "V.phOf": {
+   "module": "ZForced"
+  },
+  "V.promise_is_needed": {
+   "module": "ZWill"
+  },
+  "V.rd": {
+   "module": "ZRead"
+  },
+  "V.rd_mono": {
+   "module": "ZRead"
+  },
+  "V.receipt_complete": {
+   "module": "Receipt"
+  },
+  "V.receipt_complete_greedy": {
+   "module": "Receipt"
+  },
+  "V.refines": {
+   "module": "NoGift"
+  },
+  "V.refusal_witnessed": {
+   "module": "ZRead"
+  },
+  "V.refutedR": {
+   "module": "ZRead"
+  },
+  "V.refutedR_iff_f": {
+   "module": "ZForced"
+  },
+  "V.refutedR_open": {
+   "module": "ZRead"
+  },
+  "V.refutedR_stable": {
+   "module": "ZRead"
+  },
+  "V.refutedR_verdict": {
+   "module": "ZRead"
+  },
+  "V.revenge_bullet": {
+   "module": "ZTL",
+   "agda": {
+    "name": "ZTL.CoreRest.revenge-bullet",
+    "path": "ZTL/CoreRest.agda",
+    "line": 104
+   }
+  },
+  "V.rule_K": {
+   "module": "ZTL",
+   "agda": {
+    "name": "ZTL.CoreRest.rule-K",
+    "path": "ZTL/CoreRest.agda",
+    "line": 85
+   }
+  },
+  "V.rule_and_elim": {
+   "module": "ZTL",
+   "agda": {
+    "name": "ZTL.CoreRest.rule-and-elim",
+    "path": "ZTL/CoreRest.agda",
+    "line": 77
+   }
+  },
+  "V.rule_and_intro": {
+   "module": "ZTL",
+   "agda": {
+    "name": "ZTL.CoreRest.rule-and-intro",
+    "path": "ZTL/CoreRest.agda",
+    "line": 75
+   }
+  },
+  "V.rule_contraposition": {
+   "module": "ZTL",
+   "agda": {
+    "name": "ZTL.CoreRest.rule-contraposition",
+    "path": "ZTL/CoreRest.agda",
+    "line": 71
+   }
+  },
+  "V.rule_disj_syllogism": {
+   "module": "ZTL",
+   "agda": {
+    "name": "ZTL.CoreRest.rule-disj-syllogism",
+    "path": "ZTL/CoreRest.agda",
+    "line": 73
+   }
+  },
+  "V.rule_dn_elim_needs_ground": {
+   "module": "ZTL",
+   "agda": {
+    "name": "ZTL.CoreRest.rule-dn-elim-needs-ground",
+    "path": "ZTL/CoreRest.agda",
+    "line": 91
+   }
+  },
+  "V.rule_dn_intro": {
+   "module": "ZTL",
+   "agda": {
+    "name": "ZTL.CoreRest.rule-dn-intro",
+    "path": "ZTL/CoreRest.agda",
+    "line": 81
+   }
+  },
+  "V.rule_explosion": {
+   "module": "ZTL",
+   "agda": {
+    "name": "ZTL.CoreRest.rule-explosion",
+    "path": "ZTL/CoreRest.agda",
+    "line": 87
+   }
+  },
+  "V.rule_modus_tollens": {
+   "module": "ZTL",
+   "agda": {
+    "name": "ZTL.CoreRest.rule-modus-tollens",
+    "path": "ZTL/CoreRest.agda",
+    "line": 69
+   }
+  },
+  "V.rule_or_intro": {
+   "module": "ZTL",
+   "agda": {
+    "name": "ZTL.CoreRest.rule-or-intro",
+    "path": "ZTL/CoreRest.agda",
+    "line": 79
+   }
+  },
+  "V.rule_resolution": {
+   "module": "ZTL",
+   "agda": {
+    "name": "ZTL.CoreRest.rule-resolution",
+    "path": "ZTL/CoreRest.agda",
+    "line": 89
+   }
+  },
+  "V.rule_taut_concl_needs_ground": {
+   "module": "ZTL",
+   "agda": {
+    "name": "ZTL.CoreRest.rule-taut-concl-needs-ground",
+    "path": "ZTL/CoreRest.agda",
+    "line": 93
+   }
+  },
+  "V.rule_transitivity": {
+   "module": "ZTL",
+   "agda": {
+    "name": "ZTL.CoreRest.rule-transitivity",
+    "path": "ZTL/CoreRest.agda",
+    "line": 83
+   }
+  },
+  "V.russell_grounded": {
+   "module": "ZExped",
+   "agda": {
+    "name": "ZTL.ZExped.russell-grounded",
+    "path": "ZTL/ZExped.agda",
+    "line": 164
+   }
+  },
+  "V.russell_verdicts": {
+   "module": "ZExped",
+   "agda": {
+    "name": "ZTL.ZExped.russell-verdicts",
+    "path": "ZTL/ZExped.agda",
+    "line": 167
+   }
+  },
+  "V.says_iff": {
+   "module": "ZWill"
+  },
+  "V.selfEq_not_forced": {
+   "module": "ZRead"
+  },
+  "V.selfEq_stable": {
+   "module": "ZRead",
+   "agda": {
+    "name": "ZTL.Choice.self-identity-stable",
+    "path": "ZTL/Choice.agda",
+    "line": 178
+   }
+  },
+  "V.seteq_refl_clean": {
+   "module": "ZSets"
+  },
+  "V.seteq_self_marked": {
+   "module": "ZSets"
+  },
+  "V.speaks_as_ztl": {
+   "module": "ZWill"
+  },
+  "V.stableF": {
+   "module": "ZRead"
+  },
+  "V.stableT": {
+   "module": "ZRead"
+  },
+  "V.strong_liar_false": {
+   "module": "ZLiar",
+   "agda": {
+    "name": "ZTL.ZLiar.strong-liar-false",
+    "path": "ZTL/ZLiar.agda",
+    "line": 56
+   }
+  },
+  "V.subL_refl_clean": {
+   "module": "ZSets"
+  },
+  "V.sub_marked_false": {
+   "module": "ZSets"
+  },
+  "V.subs": {
+   "module": "ZTL"
+  },
+  "V.substitution_of_earned": {
+   "module": "ZDirty"
+  },
+  "V.tab_drinker_needs_ground": {
+   "module": "ZQuant"
+  },
+  "V.tab_ui": {
+   "module": "ZQuant"
+  },
+  "V.total": {
+   "module": "ZDirty"
+  },
+  "V.tproves_iff": {
+   "module": "TableauCert"
+  },
+  "V.tr_exact": {
+   "module": "ZEvidence"
+  },
+  "V.truth_equation": {
+   "module": "ZAlgebra",
+   "agda": {
+    "name": "ZTL.ZAlgebra.truth-equation",
+    "path": "ZTL/ZAlgebra.agda",
+    "line": 135
+   }
+  },
+  "V.truthteller_false": {
+   "module": "ZLiar",
+   "agda": {
+    "name": "ZTL.ZLiar.truthteller-false",
+    "path": "ZTL/ZLiar.agda",
+    "line": 46
+   }
+  },
+  "V.truthteller_true": {
+   "module": "ZLiar",
+   "agda": {
+    "name": "ZTL.ZLiar.truthteller-true",
+    "path": "ZTL/ZLiar.agda",
+    "line": 44
+   }
+  },
+  "V.ui_mem": {
+   "module": "ZQuant"
+  },
+  "V.unary_complete": {
+   "module": "ZAlgebra",
+   "agda": {
+    "name": "ZTL.ZAlgebra.unary-complete",
+    "path": "ZTL/ZAlgebra.agda",
+    "line": 58
+   }
+  },
+  "V.up": {
+   "module": "ZDirty"
+  },
+  "V.weakening_admissible": {
+   "module": "ZSequent"
+  },
+  "V.xnor_def": {
+   "module": "ZTL",
+   "agda": {
+    "name": "ZTL.Cover.xnor-def",
+    "path": "ZTL/Cover.agda",
+    "line": 127
+   }
+  },
+  "V.xnor_imps": {
+   "module": "ZTL",
+   "agda": {
+    "name": "ZTL.CoreRest.xnor-imps",
+    "path": "ZTL/CoreRest.agda",
+    "line": 19
+   }
+  },
+  "V.xor_as_not_xnor_needs_ground": {
+   "module": "ZTL",
+   "agda": {
+    "name": "ZTL.CoreRest.xor-as-not-xnor-needs-ground",
+    "path": "ZTL/CoreRest.agda",
+    "line": 36
+   }
+  },
+  "V.xor_def": {
+   "module": "ZTL",
+   "agda": {
+    "name": "ZTL.Cover.xor-def",
+    "path": "ZTL/Cover.agda",
+    "line": 124
+   }
+  },
+  "V.yablo3_unique": {
+   "module": "Facts",
+   "agda": {
+    "name": "ZTL.Facts.yablo3-unique",
+    "path": "ZTL/Facts.agda",
+    "line": 51
+   }
+  },
+  "V.zand": {
+   "module": "ZTL"
+  },
+  "V.zimp": {
+   "module": "ZTL"
+  },
+  "V.znot": {
+   "module": "ZTL"
+  },
+  "V.zor": {
+   "module": "ZTL"
+  },
+  "V.ztl_is_evidence_logic": {
+   "module": "ZEvidence"
+  },
+  "V.ztl_says_evidence": {
+   "module": "ZDirty"
+  },
+  "V.ztl_taut_is_classical": {
+   "module": "ClassicalAgreement",
+   "agda": {
+    "name": "ZTL.Classical.ztl-taut-is-classical",
+    "path": "ZTL/Classical.agda",
+    "line": 71
+   }
+  },
+  "V.zxnor": {
+   "module": "ZTL"
+  },
+  "V.zxor": {
+   "module": "ZTL"
+  },
+  "ZBackward.already_iff": {
+   "module": "ZBackward",
+   "agda": {
+    "name": "ZTL.ZBackward.already-iff",
+    "path": "ZTL/ZBackward.agda",
+    "line": 299
+   }
+  },
+  "ZBackward.exists_minimal": {
+   "module": "ZBackward",
+   "agda": {
+    "name": "ZTL.ZBackward.exists-minimal",
+    "path": "ZTL/ZBackward.agda",
+    "line": 167
+   }
+  },
+  "ZBackward.fam_antichain": {
+   "module": "ZBackward",
+   "agda": {
+    "name": "ZTL.ZBackward.fam-antichain",
+    "path": "ZTL/ZBackward.agda",
+    "line": 155
+   }
+  },
+  "ZBackward.fam_empty_none": {
+   "module": "ZBackward",
+   "agda": {
+    "name": "ZTL.AuditRest.fam-empty-none",
+    "path": "ZTL/AuditRest.agda",
+    "line": 49
+   }
+  },
+  "ZBackward.fam_sound": {
+   "module": "ZBackward",
+   "agda": {
+    "name": "ZTL.ZBackward.fam-sound",
+    "path": "ZTL/ZBackward.agda",
+    "line": 137
+   }
+  },
+  "ZBackward.guaranteedB": {
+   "module": "ZBackward",
+   "agda": {
+    "name": "ZTL.ZBackward.guaranteedB",
+    "path": "ZTL/ZBackward.agda",
+    "line": 192
+   }
+  },
+  "ZBackward.guaranteed_has_possible": {
+   "module": "ZBackward",
+   "agda": {
+    "name": "ZTL.AuditRest.guaranteed-has-possible",
+    "path": "ZTL/AuditRest.agda",
+    "line": 62
+   }
+  },
+  "ZBackward.possibleB": {
+   "module": "ZBackward",
+   "agda": {
+    "name": "ZTL.ZBackward.possibleB",
+    "path": "ZTL/ZBackward.agda",
+    "line": 190
+   }
+  },
+  "ZCards.every_even_set": {
+   "module": "ZCards"
+  },
+  "ZCards.negation_same": {
+   "module": "ZCards"
+  },
+  "ZCards.only_two": {
+   "module": "ZCards"
+  },
+  "ZCards.other_readings": {
+   "module": "ZCards"
+  },
+  "ZCards.parity": {
+   "module": "ZCards"
+  },
+  "ZCards.textbook": {
+   "module": "ZCards"
+  },
+  "ZCeiling.Blind": {
+   "module": "ZCeiling"
+  },
+  "ZCeiling.NoCreditT": {
+   "module": "ZCeiling"
+  },
+  "ZCeiling.earned_attains": {
+   "module": "ZCeiling",
+   "agda": {
+    "name": "ZTL.ZCeiling.earned-attains",
+    "path": "ZTL/ZCeiling.agda",
+    "line": 303
+   }
+  },
+  "ZCeiling.earned_ceiling": {
+   "module": "ZCeiling",
+   "agda": {
+    "name": "ZTL.ZCeiling.earned-ceiling",
+    "path": "ZTL/ZCeiling.agda",
+    "line": 288
+   }
+  },
+  "ZCeiling.stable_takes_credit": {
+   "module": "ZCeiling",
+   "agda": {
+    "name": "ZTL.ZCeiling.stable-takes-credit",
+    "path": "ZTL/ZCeiling.agda",
+    "line": 315
+   }
+  },
+  "ZDiagnose.diagnoses_are_hitting_sets": {
+   "module": "ZDiagnose"
+  },
+  "ZDiagnose.possible_iff_hits": {
+   "module": "ZDiagnose"
+  },
+  "ZLawvere.bool_no_selfref": {
+   "module": "ZLawvere",
+   "agda": {
+    "name": "ZTL.ZLawvere.bool-no-selfref",
+    "path": "ZTL/ZLawvere.agda",
+    "line": 38
+   }
+  },
+  "ZLawvere.cantor": {
+   "module": "ZLawvere",
+   "agda": {
+    "name": "ZTL.ZLawvere.cantor",
+    "path": "ZTL/ZLawvere.agda",
+    "line": 18
+   }
+  },
+  "ZLawvere.lawvere": {
+   "module": "ZLawvere",
+   "agda": {
+    "name": "ZTL.ZLawvere.lawvere",
+    "path": "ZTL/ZLawvere.agda",
+    "line": 13
+   }
+  },
+  "ZLawvere.liar_lands_on_n": {
+   "module": "ZLawvere",
+   "agda": {
+    "name": "ZTL.ZLawvere.liar-lands-on-n",
+    "path": "ZTL/ZLawvere.agda",
+    "line": 54
+   }
+  },
+  "ZLawvere.phase_neg_fixed": {
+   "module": "ZLawvere",
+   "agda": {
+    "name": "ZTL.ZLawvere.phase-neg-fixed",
+    "path": "ZTL/ZLawvere.agda",
+    "line": 46
+   }
+  },
+  "ZLawvere.phase_neg_only_n": {
+   "module": "ZLawvere",
+   "agda": {
+    "name": "ZTL.ZLawvere.phase-neg-only-n",
+    "path": "ZTL/ZLawvere.agda",
+    "line": 49
+   }
+  },
+  "ZLawvere.ztl_table_no_fixed": {
+   "module": "ZLawvere",
+   "agda": {
+    "name": "ZTL.ZLawvere.ztl-table-no-fixed",
+    "path": "ZTL/ZLawvere.agda",
+    "line": 23
+   }
+  },
+  "ZLawvere.ztl_table_no_selfref": {
+   "module": "ZLawvere",
+   "agda": {
+    "name": "ZTL.ZLawvere.ztl-table-no-selfref",
+    "path": "ZTL/ZLawvere.agda",
+    "line": 28
+   }
+  },
+  "ZParamEngine.entails_of_closed": {
+   "module": "ZParamEngine"
+  },
+  "ZParamEngine.entails_of_closed_core": {
+   "module": "ZParamEngine"
+  },
+  "ZParamEngine.run_fallen_bridge": {
+   "module": "ZParamEngine"
+  },
+  "ZParamHintikka.stuck_refutes": {
+   "module": "ZParamHintikka"
+  },
+  "ZPlan.Plan": {
+   "module": "ZPlan"
+  },
+  "ZPlan.Valid": {
+   "module": "ZPlan",
+   "agda": {
+    "name": "ZTL.ZPlan.Valid",
+    "path": "ZTL/ZPlan.agda",
+    "line": 82
+   }
+  },
+  "ZPlan.ex_opt": {
+   "module": "ZPlan",
+   "agda": {
+    "name": "ZTL.ZPlan.ex-opt",
+    "path": "ZTL/ZPlan.agda",
+    "line": 341
+   }
+  },
+  "ZPlan.ex_plan": {
+   "module": "ZPlan",
+   "agda": {
+    "name": "ZTL.ZPlan.ex-plan",
+    "path": "ZTL/ZPlan.agda",
+    "line": 333
+   }
+  },
+  "ZPlan.ex_set_needs_three": {
+   "module": "ZPlan",
+   "agda": {
+    "name": "ZTL.ZPlan.ex-set-needs-three",
+    "path": "ZTL/ZPlan.agda",
+    "line": 337
+   }
+  },
+  "ZPlan.opt": {
+   "module": "ZPlan",
+   "agda": {
+    "name": "ZTL.ZPlan.opt",
+    "path": "ZTL/ZPlan.agda",
+    "line": 261
+   }
+  },
+  "ZPlan.opt_attained": {
+   "module": "ZPlan",
+   "agda": {
+    "name": "ZTL.ZPlan.opt-attained",
+    "path": "ZTL/ZPlan.agda",
+    "line": 287
+   }
+  },
+  "ZPlan.opt_le": {
+   "module": "ZPlan",
+   "agda": {
+    "name": "ZTL.ZPlan.opt-le",
+    "path": "ZTL/ZPlan.agda",
+    "line": 274
+   }
+  },
+  "ZPlan.optimal": {
+   "module": "ZPlan",
+   "agda": {
+    "name": "ZTL.ZPlan.optimal",
+    "path": "ZTL/ZPlan.agda",
+    "line": 314
+   }
+  },
+  "ZPlan.worst": {
+   "module": "ZPlan",
+   "agda": {
+    "name": "ZTL.ZPlan.worst",
+    "path": "ZTL/ZPlan.agda",
+    "line": 119
+   }
+  },
+  "ZQuota.at_most_fails": {
+   "module": "ZQuota"
+  },
+  "ZQuota.coalition": {
+   "module": "ZQuota"
+  },
+  "ZQuota.court": {
+   "module": "ZQuota"
+  },
+  "ZQuota.cycle": {
+   "module": "ZQuota"
+  },
+  "ZQuota.issue_by_issue": {
+   "module": "ZQuota"
+  },
+  "ZQuota.logical_bell": {
+   "module": "ZQuota"
+  },
+  "ZQuota.quota_sharp": {
+   "module": "ZQuota"
+  },
+  "ZQuota.quota_uniform": {
+   "module": "ZQuota"
+  },
+  "ZQuota.quota_witness": {
+   "module": "ZQuota"
+  },
+  "ZYablo.trunc_exists": {
+   "module": "ZYablo"
+  },
+  "ZYablo.trunc_grounded": {
+   "module": "ZYablo"
+  },
+  "ZYablo.trunc_unique": {
+   "module": "ZYablo"
+  },
+  "ZYablo.yablo_greedy_homeless": {
+   "module": "ZYablo"
+  },
+  "ZYablo.yablo_never_determined": {
+   "module": "ZYablo"
+  },
+  "directional_complete": {
+   "module": "ZClone",
+   "agda": {
+    "name": "ZTL.ZClone.directional-complete",
+    "path": "ZTL/ZClone.agda",
+    "line": 498
+   }
+  },
+  "imp_clone_eq": {
+   "module": "ZClone",
+   "agda": {
+    "name": "ZTL.ZClone.imp-clone-eq",
+    "path": "ZTL/ZClone.agda",
+    "line": 310
+   }
+  },
+  "lf": {
+   "module": "ZClone",
+   "agda": {
+    "name": "ZTL.ZClone.lf",
+    "path": "ZTL/ZClone.agda",
+    "line": 407
+   }
+  },
+  "mkF": {
+   "module": "ZClone",
+   "agda": {
+    "name": "ZTL.ZClone.mkF",
+    "path": "ZTL/ZClone.agda",
+    "line": 316
+   }
+  },
+  "nand_cannot_and": {
+   "module": "ZClone",
+   "agda": {
+    "name": "ZTL.ZClone.nand-cannot-and",
+    "path": "ZTL/ZClone.agda",
+    "line": 136
+   }
+  },
+  "nand_cannot_or": {
+   "module": "ZClone",
+   "agda": {
+    "name": "ZTL.ZClone.nand-cannot-or",
+    "path": "ZTL/ZClone.agda",
+    "line": 139
+   }
+  },
+  "negated_lift_constants": {
+   "module": "ZClone",
+   "agda": {
+    "name": "ZTL.ZClone.negated-lift-constants",
+    "path": "ZTL/ZClone.agda",
+    "line": 348
+   }
+  },
+  "negated_lift_differs": {
+   "module": "ZClone",
+   "agda": {
+    "name": "ZTL.ZClone.negated-lift-differs",
+    "path": "ZTL/ZClone.agda",
+    "line": 330
+   }
+  },
+  "nimp_clone_eq": {
+   "module": "ZClone",
+   "agda": {
+    "name": "ZTL.ZClone.nimp-clone-eq",
+    "path": "ZTL/ZClone.agda",
+    "line": 235
+   }
+  },
+  "nondirectional_incomplete": {
+   "module": "ZClone",
+   "agda": {
+    "name": "ZTL.ZClone.nondirectional-incomplete",
+    "path": "ZTL/ZClone.agda",
+    "line": 482
+   }
+  },
+  "nor_cannot_and": {
+   "module": "ZClone",
+   "agda": {
+    "name": "ZTL.ZClone.nor-cannot-and",
+    "path": "ZTL/ZClone.agda",
+    "line": 142
+   }
+  },
+  "nor_cannot_or": {
+   "module": "ZClone",
+   "agda": {
+    "name": "ZTL.ZClone.nor-cannot-or",
+    "path": "ZTL/ZClone.agda",
+    "line": 145
+   }
+  },
+  "two_nands": {
+   "module": "ZClone",
+   "agda": {
+    "name": "ZTL.ZClone.two-nands",
+    "path": "ZTL/ZClone.agda",
+    "line": 351
+   }
+  },
+  "znand": {
+   "module": "ZClone",
+   "agda": {
+    "name": "ZTL.ZClone.znand",
+    "path": "ZTL/ZClone.agda",
+    "line": 11
+   }
+  },
+  "znimp": {
+   "module": "ZClone",
+   "agda": {
+    "name": "ZTL.ZClone.znimp",
+    "path": "ZTL/ZClone.agda",
+    "line": 14
+   }
+  },
+  "znor": {
+   "module": "ZClone",
+   "agda": {
+    "name": "ZTL.ZClone.znor",
+    "path": "ZTL/ZClone.agda",
+    "line": 13
+   }
+  }
+ }
+}

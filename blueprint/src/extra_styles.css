@@ -23,3 +23,13 @@ div.corollary_thmcontent {
 div.proof_content {
 	border-left: .08rem solid grey;
 }
+
+/* 2027-01-02. The buttons were shown only under a mouse, so on a phone nobody could open a proof. */
+div.thm_header_hidden_extras { display: inline-block !important; }
+div.thm_header_extras { color: #1c7a4b; }
+button.modal.lean { font: 600 .85rem system-ui, sans-serif; color: #17407d; background: #eef4fb; border: 1px solid #b4c5db; border-radius: 6px; padding: .15rem .6rem; cursor: pointer; }
+button.modal.lean:hover { background: #dceafb; }
+/* the proof is in the source, one press away: an empty "Proof." under each theorem says nothing */
+div.proof_wrapper { display: none !important; }
+ul.uses li { margin: .35rem 0; overflow-wrap: anywhere; }
+@media (max-width: 700px) { body { font-size: 1.05rem; } }

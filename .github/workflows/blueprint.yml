@@ -18,6 +18,7 @@ on:
       - master
     paths:
       - "blueprint/**"
+      - "inventory/blueprint_links.py"
       - ".github/workflows/blueprint.yml"
   workflow_dispatch:
 
@@ -47,8 +48,17 @@ jobs:
       - name: Install leanblueprint
         run: pip install leanblueprint
 
+      # a name of a theorem that is gone stops the publication (38 of 242 were gone for six weeks, seen 2027-01-02)
+      - name: every name is a declaration that is there
+        run: python3 inventory/blueprint_links.py --check
+
       - name: Build blueprint
         run: leanblueprint web
+
+      # leanblueprint points its buttons at a documentation site we do not build; here they get the line in the source,
+      # at this commit, so that the line cannot drift, and the Agda twin where there is one
+      - name: the buttons lead to the proofs
+        run: python3 inventory/blueprint_links.py --html blueprint/web "$GITHUB_SHA"
 
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3

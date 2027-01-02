@@ -1,28 +1,35 @@
-% ZTL Blueprint: formalization map of the core. All \leanok items are proven in
-% the repository's Lean corpus (lean/) with an empty axiom list. Updated
-% 2026-10-30 against the core as of preprint 2.1.6 (judge vocabulary of
-% 2026-10-29). Every name in a lean tag is checked against the built corpus.
+% ZTL Blueprint: the map of the core. Every name in a \lean tag is checked against Lean's own environment
+% (inventory/blueprint_links.py --ask) and has an empty axiom list; the page is not published otherwise.
 
-\chapter*{About this blueprint}
+\textbf{What this is.} A map of what is proved about ZTL, a logic in which an
+unchecked fact is never itself given the value true. Each box states one result in words.
+Press \emph{Proof} beside it to open the proof, at its line in the source; where
+the same result is also proved in a second system, \emph{(Agda)} opens that one.
+In the \href{dep_graph_document.html}{dependency graph} an arrow goes from what
+is used to what uses it. Every result here is checked by the Lean kernel and
+rests on no axioms: not on the excluded middle, not on choice.
 
-This blueprint is a dependency graph of the \emph{core} of ZTL: the values and
-the one rule that generates every connective, the sixteen lifted tables, the
-agreement with classical logic on verified inputs, the twenty-six laws and the
-rules of inference, the two registers and the judge's dispositions, the
-relation to Bochvar's external logic, and the receipt. Each node names the Lean
-declarations that prove it; it does not try to cover the whole corpus (about
-2800 theorems, most of them about numbers and applications). The human reading
-of the same material is on the site:
-\href{https://ztljudge.com/ztl/rule/}{the rule} and
-\href{https://ztljudge.com/ztl/theorems/}{the theorems}; the preprint is
-\href{https://doi.org/10.5281/zenodo.23776523}{doi:10.5281/zenodo.23776523}.
+\textbf{Where to begin.} If you want the idea, read the first chapter and
+\emph{What the judge says}. If you have unchecked facts of your own, go to
+\emph{What to check next} and \emph{The detective}. For the liar and his
+relatives: \emph{What makes a paradox}. No Lean is needed for any of it. The
+judge itself can be tried at
+\href{https://studio.ztljudge.com}{studio.ztljudge.com}, and the same matter is
+told more slowly at \href{https://ztljudge.com/ztl/rule/}{ztljudge.com}.
+
+\textbf{What this is not.} Not the whole corpus: that has thousands of
+theorems, most of them about numbers and about the programs. Only what the
+rest leans on is here. The quantum part (QZ) and the mathematics (VR,
+\href{https://inventor1975.github.io/VRCycle/}{its own map}) are not repeated.
+Much of this is elementary and some of it well known; the text says so where
+it knows. Written with AI.
 
 \chapter{The values and the rule}
 
 \begin{definition}[Values and the mark]\label{def:values}
   \lean{V}\leanok
-  Truth values are $T$ and $F$; the third symbol $Z$ is a mark for a dirty
-  (dirty) input, not a truth value.
+  Truth values are $T$ and $F$; the third symbol $Z$ is a mark: this input is dirty, nobody has
+  checked it, or it may change between two reads. It is not a truth value.
 \end{definition}
 
 \begin{definition}[Generating principle: the lift]\label{def:lift}
@@ -30,7 +37,9 @@ of the same material is on the site:
   $Z$ has two classical readings, $T$ has one, $F$ has one. For a classical
   connective $f$, its ZTL lift returns $T$ iff $f$ is $T$ under \emph{every}
   classical reading of its arguments (each occurrence of $Z$ read on its own);
-  otherwise $F$. Truth is never granted on credit.
+  otherwise $F$. So no single connective answers $T$ on credit; a compound of
+  several still can, and then the judge says so
+  (Definition~\ref{def:grades}).
 \end{definition}
 
 \begin{definition}[Connectives]\label{def:ops}
@@ -45,6 +54,7 @@ of the same material is on the site:
   $\neg\neg Z=T$, $Z\leftrightarrow Z=F$, $Z\leftrightarrow T=F$,
   $Z\oplus Z=Z\oplus F=Z\oplus T=F$.
 \end{theorem}
+\begin{proof}\leanok\end{proof}
 
 \begin{theorem}[Greediness]\label{thm:greedy}
   \uses{def:ops}\lean{V.lift1_classical, V.lift2_classical, V.evalF_classical}\leanok
@@ -52,6 +62,7 @@ of the same material is on the site:
   classical under every valuation, over the whole formula language: $Z$ lives
   only on atoms.
 \end{theorem}
+\begin{proof}\leanok\end{proof}
 
 \begin{theorem}[The lift is the only decisive, sound and maximal table]\label{thm:liftchar}
   \uses{def:lift}\lean{V.lift1_characterized, V.lift2_characterized}\leanok
@@ -61,6 +72,7 @@ of the same material is on the site:
   it. For unary and binary $g$, a table has all three properties iff it is
   the ZTL lift of $g$.
 \end{theorem}
+\begin{proof}\leanok\end{proof}
 
 \chapter{The sixteen tables}
 
@@ -81,6 +93,7 @@ of the same material is on the site:
   $\neg\oplus$ is $\leftrightarrow$. The lift of the identity is the
   assertion $\uparrow x$ ($T\mapsto T$, else $F$), definable as $x\wedge x$.
 \end{theorem}
+\begin{proof}\leanok\end{proof}
 
 \begin{theorem}[Composite $\neq$ primitive]\label{thm:composite}
   \uses{def:sixteen}\lean{negated_lift_differs, negated_lift_constants, two_nands}\leanok
@@ -91,6 +104,7 @@ of the same material is on the site:
   $\neg(a\circ b)$ is a composition of two lifts, not the lift of the negated
   connective.
 \end{theorem}
+\begin{proof}\leanok\end{proof}
 
 \begin{theorem}[Single-operator completeness]\label{thm:clone}
   \uses{def:sixteen, thm:neglifts}\lean{directional_complete, nondirectional_incomplete, nand_cannot_and, nand_cannot_or, nor_cannot_and, nor_cannot_or, nimp_clone_eq, imp_clone_eq}\leanok
@@ -100,6 +114,7 @@ of the same material is on the site:
   twelve each miss negation or conjunction; in particular lifted NAND and NOR,
   complete classically, are not complete here.
 \end{theorem}
+\begin{proof}\leanok\end{proof}
 
 \chapter{Agreement with classical logic}
 
@@ -116,17 +131,20 @@ of the same material is on the site:
   not enumeration). In particular all twenty-six classical laws of
   Chapter~\ref{chap:laws} hold on verified data.
 \end{theorem}
+\begin{proof}\leanok\end{proof}
 
 \begin{theorem}[No new laws]\label{thm:taut}
   \uses{thm:conservative}\lean{V.ztl_taut_is_classical}\leanok
   A formula that is $T$ under every ZTL valuation is a classical tautology.
 \end{theorem}
+\begin{proof}\leanok\end{proof}
 
 \begin{theorem}[Strictly fewer]\label{thm:notconversely}
   \uses{thm:taut}\lean{V.not_conversely}\leanok
   The inclusion is proper: $p\to p$ is a classical tautology and is $F$ at a
   marked $p$. ZTL is conservative over classical logic, not the same logic.
 \end{theorem}
+\begin{proof}\leanok\end{proof}
 
 \chapter{Laws and rules}\label{chap:laws}
 
@@ -138,6 +156,7 @@ of the same material is on the site:
   $\neg(p\wedge\neg p)=T$; the transitivity law. Each holds at every value,
   the mark included.
 \end{theorem}
+\begin{proof}\leanok\end{proof}
 
 \begin{theorem}[The fourteen laws that need ground]\label{thm:laws14}
   \uses{def:ops}\lean{V.double_neg_needs_ground, V.deMorgan1_needs_ground, V.deMorgan2_needs_ground, V.contraposition_needs_ground, V.xor_as_not_xnor_needs_ground, V.and_idem_needs_ground, V.or_idem_needs_ground, V.absorption_needs_ground, V.and_true_needs_ground, V.or_false_needs_ground, V.lem_needs_ground, V.imp_refl_needs_ground, V.peirce_needs_ground, V.k_axiom_needs_ground}\leanok
@@ -147,11 +166,13 @@ of the same material is on the site:
   marked atom (each with a counterexample, not a silence); on verified data
   they hold (Theorem~\ref{thm:conservative}).
 \end{theorem}
+\begin{proof}\leanok\end{proof}
 
 \begin{theorem}[Modus ponens]\label{thm:mp}
   \uses{def:ops}\lean{V.modus_ponens}\leanok
   From $p=T$ and $p\to q=T$ follows $q=T$: earned truth is transported.
 \end{theorem}
+\begin{proof}\leanok\end{proof}
 
 \begin{theorem}[Rules of inference]\label{thm:rules}
   \uses{thm:mp}\lean{V.rule_modus_tollens, V.rule_contraposition, V.rule_disj_syllogism, V.rule_and_intro, V.rule_and_elim, V.rule_or_intro, V.rule_dn_intro, V.rule_transitivity, V.rule_K, V.rule_explosion, V.rule_resolution}\leanok
@@ -160,6 +181,7 @@ of the same material is on the site:
   $\neg\neg$-introduction, transitivity, K, explosion and resolution are sound
   rules at every value.
 \end{theorem}
+\begin{proof}\leanok\end{proof}
 
 \begin{theorem}[Rules vs laws split]\label{thm:split}
   \uses{thm:rules, thm:laws14}\lean{V.rule_contraposition, V.rule_dn_elim_needs_ground, V.rule_taut_concl_needs_ground, V.dt_one_way}\leanok
@@ -168,63 +190,183 @@ of the same material is on the site:
   The deduction theorem holds in one direction only: $p\vDash p$, yet
   $Z\to Z=F$.
 \end{theorem}
+\begin{proof}\leanok\end{proof}
 
 \begin{theorem}[No gluts]\label{thm:nogluts}
   \uses{def:ops}\lean{V.no_gluts}\leanok
   $v(p)=v(\neg p)=T$ is unsatisfiable: ZTL is paracomplete, not
   paraconsistent.
 \end{theorem}
+\begin{proof}\leanok\end{proof}
 
-\chapter{Two registers and the judge}
+\chapter{What the judge says}\label{chap:judge}
 
-\begin{definition}[The cautious register: strong Kleene]\label{def:kleene}
-  \uses{def:values}\lean{V.knot, V.kand, V.kor, V.k1, V.k2, V.kev, V.k_matches_core}\leanok
-  The lazy register is strong Kleene: $T$ if every reading gives $1$, $F$ if
-  every reading gives $0$, else $Z$. \texttt{kev} evaluates a formula in it.
+\textbf{In plain words.} You ask whether a claim holds while some of its facts
+have not been checked. The judge never fills the gap by a guess. It looks at
+every way the unchecked facts could be read and says what follows: the claim
+is true whatever they are, false whatever they are, or it depends, and then on
+what. This chapter defines those answers and proves that they mean what they
+say.
+
+\begin{definition}[The dirty reading]\label{def:reading}
+  \uses{def:values}\lean{V.comb, V.rd}\leanok
+  Read every \emph{occurrence} of a dirty atom on its own, as true or as
+  false. \texttt{rd} computes in one pass which classical values the formula
+  can reach: a pair of bits, ``can be true'' and ``can be false''.
 \end{definition}
 
-\begin{theorem}[Kleene register]\label{thm:kleene}
-  \uses{def:kleene, thm:liar}\lean{V.kleene_and_monotone, V.eager_and_not_monotone, V.liar_kleene_home}\leanok
-  The lazy register is monotone in the information order and homes the liar
-  ($\neg Z=Z$); the decisive (eager) register is not monotone: grounding and
-  verdicts are done in two different registers.
+\begin{theorem}[ZTL against the dirty reading]\label{thm:dirty}
+  \uses{def:reading, def:ops}\lean{V.covers_rd, V.refusal_witnessed, V.never_stricter, V.never_laxer, V.over_grant}\leanok
+  Every $F$ of ZTL is witnessed by a reading that makes the formula false. What
+  is true under every reading ZTL grants, and what is false under every reading
+  it refuses. The converse of the first fails: $\neg\neg p$ is granted on a
+  dirty $p$, though a reading makes it false.
 \end{theorem}
+\begin{proof}\leanok\end{proof}
 
-\begin{theorem}[The dirty reading is strong Kleene]\label{thm:dirty}
-  \uses{def:kleene, def:ops}\lean{V.rd_is_kleene, V.covers_rd, V.refusal_witnessed, V.never_stricter, V.over_grant}\leanok
-  Read every occurrence of a dirty atom on its own; the resulting semantics is
-  strong Kleene. Every $F$ of ZTL is witnessed by such a reading, and ZTL is
-  never stricter than it; the converse fails: $\neg\neg p$ is granted on a
-  dirty $p$.
-\end{theorem}
+\begin{definition}[EARNED and REFUTED]\label{def:earned}
+  \uses{def:reading}\lean{V.earnedR, V.refutedR}\leanok
+  EARNED: no reading of the occurrences makes the formula false. REFUTED: no
+  reading makes it true.
+\end{definition}
 
-\begin{theorem}[Each connective is Kleene followed by the assertion]\label{thm:upkleene}
-  \uses{def:kleene, thm:neglifts}\lean{V.not_is_up_kleene, V.and_is_up_kleene, V.or_is_up_kleene, V.imp_is_up_kleene, V.xor_is_up_kleene, V.xnor_is_up_kleene}\leanok
-  Every ZTL connective equals the strong Kleene connective followed by the
-  assertion $\uparrow$ ($Z\mapsto F$).
+\begin{theorem}[They agree with the verdict and are never taken back]\label{thm:hereditary}
+  \uses{def:earned, thm:dirty}\lean{V.earnedR_verdict, V.refutedR_verdict, V.rd_mono, V.earnedR_open, V.refutedR_open}\leanok
+  EARNED implies the value $T$, REFUTED the value $F$; and whatever is checked
+  next, an EARNED claim stays EARNED and a REFUTED one stays REFUTED.
 \end{theorem}
+\begin{proof}\leanok\end{proof}
 
-\begin{theorem}[ZTL is the compositional Kleene verdict]\label{thm:uniquecomp}
-  \uses{thm:upkleene}\lean{V.kleene_end_verdict_not_compositional, V.ztl_unique_compositional, V.ztl_is_compositional_kleene_verdict, V.verdict_everywhere_excludes_de_morgan}\leanok
-  Kleene with one verdict at the end is not compositional. Any compositional
-  semantics that gives Kleene's verdict on every single connective applied to
-  atoms agrees with ZTL on every formula, and no such semantics satisfies De
-  Morgan.
-\end{theorem}
+\begin{definition}[The forced outcome]\label{def:forced}
+  \uses{def:reading}\lean{V.Ph, V.phOf, V.fo, V.foC}\leanok
+  \texttt{fo} turns the pair of bits into one of three outcomes: forced true,
+  forced false, undetermined. \texttt{foC} computes it by one rule per
+  connective.
+\end{definition}
 
-\begin{theorem}[Two registers, three properties]\label{thm:registers}
-  \uses{thm:liftchar, def:kleene}\lean{V.kleene_sound_maximal2, V.kleene_not_decisive, V.bochvar_not_sound}\leanok
-  Strong Kleene is sound and maximal but not decisive ($\neg Z=Z$); Bochvar's
-  external connectives are decisive but not sound ($\neg Z=T$, $Z\to F=T$);
-  only the ZTL lift has all three (Theorem~\ref{thm:liftchar}).
+\begin{theorem}[The rules are derived]\label{thm:forcedrules}
+  \uses{def:forced, def:earned}\lean{V.fo_neg, V.fo_conj, V.fo_disj, V.fo_imp, V.fo_xor, V.fo_xnor, V.foC_eq_fo, V.earnedR_iff_t, V.refutedR_iff_f}\leanok
+  The outcome of a compound is a function of the outcomes of its parts, and the
+  one-pass count is exactly the forced outcome; EARNED is ``forced true'',
+  REFUTED is ``forced false''. The tables obtained are those of strong Kleene
+  logic. They are not postulated here: they follow from reading the
+  occurrences.
 \end{theorem}
+\begin{proof}\leanok\end{proof}
 
-\begin{theorem}[What Kleene cannot say]\label{thm:kleenemute}
-  \uses{def:kleene, def:jops}\lean{V.kleene_cannot_jump, V.kleene_cannot_assert, V.kleene_cannot_say_established, V.kleene_cannot_say_mark, V.ztl_says_evidence}\leanok
-  No strong Kleene formula says ``$x$ is established true'', ``$x$ is
-  established'' or ``$x$ is a mark''; ZTL says all three with its own
-  connectives: $p\wedge p$, $p\vee\neg p$, $\neg(p\leftrightarrow p)$.
+\begin{definition}[Cleanings]\label{def:cleaning}
+  \uses{def:values}\lean{V.clEval, V.cleans, V.stableT, V.stableF}\leanok
+  A cleaning gives every dirty atom \emph{one} classical value, the same at all
+  its occurrences. CLASSICALLY TRUE (FALSE): true (false) in every cleaning.
+\end{definition}
+
+\begin{theorem}[Earned truth is classical truth, not conversely]\label{thm:stable}
+  \uses{def:cleaning, def:earned}\lean{V.cleaning_is_reading, V.earnedR_stable, V.refutedR_stable, V.selfEq_not_forced, V.selfEq_stable}\leanok
+  A cleaning is one particular reading, so EARNED implies CLASSICALLY TRUE and
+  REFUTED implies CLASSICALLY FALSE. The step back fails: $p\leftrightarrow p$
+  on a dirty $p$ is classically true and not earned, because its truth rests on
+  $p$ being the same both times it is read.
 \end{theorem}
+\begin{proof}\leanok\end{proof}
+
+\begin{definition}[The six dispositions]\label{def:grades}
+  \uses{def:earned, def:cleaning}\lean{V.refines, V.total, V.Enum, V.Speak.StableF, V.Speak.EarnedIfStable, V.Speak.RefutedIfStable, V.Speak.OnCredit, V.Speak.Open}\leanok
+  EARNED and REFUTED as above.
+  UNEARNED, CLASSICALLY TRUE: not earned, but true in every completion of the
+  dirty atoms; UNEARNED, CLASSICALLY FALSE likewise.
+  ON CREDIT: true now, and the completions disagree.
+  OPEN: not true now, and the completions disagree.
+  The judge has a seventh answer, E, for a claim that rests on something that
+  has no subject; it is assigned by declaration in \texttt{ztljudge.py} and is
+  not formalised in Lean.
+\end{definition}
+
+\begin{theorem}[The dispositions cover every case]\label{thm:partition}
+  \uses{def:grades}\lean{V.Speak.dispositions_partition}\leanok
+  At every valuation each formula receives at least one of the six. (Coverage
+  only: that they exclude one another is not stated by this theorem.)
+\end{theorem}
+\begin{proof}\leanok\end{proof}
+
+\begin{theorem}[The grant is trying every case]\label{thm:grant}
+  \uses{def:grades, thm:conservative}\lean{V.Speak.grant_iff_enum, V.Speak.grant_strict}\leanok
+  The judge says yes (EARNED, or UNEARNED, CLASSICALLY TRUE) exactly when the
+  formula is true in every completion of its dirty atoms. On a dirty $p$ it
+  says yes neither to $p$ nor to $\neg p$.
+\end{theorem}
+\begin{proof}\leanok\end{proof}
+
+\begin{theorem}[The judge dominates every guess]\label{thm:solver}
+  \uses{thm:grant}\lean{V.Solver.Safe, V.Solver.Yes, V.Solver.Guess, V.Solver.yes_iff_safe, V.Solver.yes_kept, V.Solver.guess_errs, V.Solver.judge_dominates}\leanok
+  Call a yes \emph{safe} if no way of giving each unknown one fixed value
+  overturns it. (A value that changes between two reads can still overturn a yes
+  that is not EARNED.) The judge says yes to exactly the safe claims and keeps a yes after any
+  further check. A program that fills in the unknown (``unknown, so false'', or
+  any other way that does not look at the claim) says every safe yes too, but
+  also some yes that a check overturns.
+\end{theorem}
+\begin{proof}\leanok\end{proof}
+
+\begin{definition}[The hereditary grade]\label{def:hereditary}
+  \uses{def:grades}\lean{V.Earned, V.Refuted}\leanok
+  The value $T$ now and under every refinement of the marks. Until preprint
+  2.1.5 this was what the judge called EARNED; it is wider than the present
+  EARNED.
+\end{definition}
+
+\begin{theorem}[Between the two]\label{thm:canerr}
+  \uses{def:hereditary, thm:stable}\lean{V.Speak.earned_of_forced, V.Speak.lnc_earned, V.Speak.lnc_if_stable}\leanok
+  EARNED implies the hereditary grade. They differ:
+  $\neg(p\wedge\neg p)$ is $T$ under every refinement of a dirty $p$, yet a
+  reading of its two occurrences makes it false, so the judge says UNEARNED,
+  CLASSICALLY TRUE.
+\end{theorem}
+\begin{proof}\leanok\end{proof}
+
+\begin{theorem}[Against substitution]\label{thm:dominance}
+  \uses{thm:grant, def:hereditary}\lean{V.default_of_earned, V.substitution_of_earned, V.enum_of_earned, V.Speak.grant_right_where_substitution_right}\leanok
+  What the hereditary grade grants, every classical substitution of the dirty
+  atoms grants, uniform or chosen atom by atom. And wherever one particular
+  substitution answers a claim rightly (yes exactly when it is EARNED), the
+  judge's grant answers it rightly too.
+\end{theorem}
+\begin{proof}\leanok\end{proof}
+
+\begin{theorem}[EARNED is the ceiling]\label{thm:ceiling}
+  \uses{def:earned, thm:stable}\lean{ZCeiling.Blind, ZCeiling.NoCreditT, ZCeiling.earned_ceiling, ZCeiling.earned_attains, ZCeiling.stable_takes_credit}\leanok
+  Take \emph{any} way of giving verdicts that gives no credit on a value (it
+  never says true where some cleaning makes the claim false) and none on
+  identity (it does not count on two occurrences of a dirty atom agreeing).
+  Whatever it calls true is EARNED; and EARNED itself satisfies both. The
+  second condition is a premise: CLASSICALLY TRUE, for instance,
+  gives no credit on a value but does count on the agreement.
+\end{theorem}
+\begin{proof}\leanok\end{proof}
+
+\begin{theorem}[Two adversaries, one principle]\label{thm:games}
+  \uses{def:earned, def:lift}\lean{V.formula_scope_is_forced, V.check_scope_is_ztl}\leanok
+  Let an adversary set every read of a dirty atom so as to make the verdict
+  false. If one strategy runs through the whole formula, what survives is
+  exactly EARNED. If every connective is a separate check, what survives is
+  exactly the value of ZTL.
+\end{theorem}
+\begin{proof}\leanok\end{proof}
+
+\begin{theorem}[ZTL is the classical logic of evidence]\label{thm:evidence}
+  \uses{def:ops}\lean{V.CF, V.evTr, V.tr_exact, V.ztl_is_evidence_logic}\leanok
+  Replace ``$n$ is true'' by ``$n$ is established true'' and ``established
+  false''. A formula is $T$ in ZTL iff its translation is true in ordinary
+  two-valued logic.
+\end{theorem}
+\begin{proof}\leanok\end{proof}
+
+\begin{theorem}[It can say what it does not know]\label{thm:says}
+  \uses{def:jops}\lean{V.up, V.established, V.isMark, V.ztl_says_evidence}\leanok
+  With its own connectives ZTL says ``$x$ is established true''
+  ($p\wedge p$), ``$x$ is established'' ($p\vee\neg p$) and ``$x$ is a mark''
+  ($\neg(p\leftrightarrow p)$).
+\end{theorem}
+\begin{proof}\leanok\end{proof}
 
 \begin{theorem}[Expressive completeness]\label{thm:expcomplete}
   \uses{def:jops, thm:unary}\lean{V.Cpl.dnf_spec, V.Cpl.ztl_expressively_complete}\leanok
@@ -232,70 +374,150 @@ of the same material is on the site:
   of atoms is the value of a ZTL formula (the J-DNF over those atoms, with
   $3^{|\mathrm{atoms}|}$ leaves).
 \end{theorem}
-
-\begin{definition}[Grades and dispositions]\label{def:grades}
-  \uses{def:kleene, thm:dirty}\lean{V.refines, V.Earned, V.Refuted, V.StrictEarned, V.StrictRefuted, V.total, V.Enum, V.Speak.StableF, V.Speak.EarnedIfStable, V.Speak.RefutedIfStable, V.Speak.OnCredit, V.Speak.Open}\leanok
-  The hereditary grade: $T$ under every refinement of the marks. A
-  completion (cleaning) is a total refinement; \texttt{Enum} is ``$T$ in
-  every completion''. The judge's dispositions (2026-10-29):
-  EARNED / REFUTED = strong Kleene $T$ / $F$;
-  UNEARNED, CLASSICALLY TRUE / UNEARNED, CLASSICALLY FALSE = not settled by Kleene, but $T$ / $F$
-  in every completion (each dirty atom read the same at all its
-  occurrences);
-  ON CREDIT = $T$ now, the completions disagree;
-  OPEN = not $T$ now, the completions disagree.
-  The judge's seventh answer, E (the claim rests on something that has no
-  subject), is assigned by declaration in \texttt{ztljudge.py} and is not
-  formalized in the Lean corpus.
-\end{definition}
-
-\begin{theorem}[EARNED and REFUTED are strong Kleene]\label{thm:strictkleene}
-  \uses{def:grades}\lean{V.earned_of_kleene, V.strict_earned_iff_kleene, V.never_laxer, V.strict_refuted_iff_kleene}\leanok
-  The strict dispositions are exactly the strong Kleene values $T$ and $F$:
-  the judge answers the whole-formula question as Kleene does, no more and no
-  less.
-\end{theorem}
-
-\begin{theorem}[The grant is classical enumeration]\label{thm:grant}
-  \uses{def:grades, thm:strictkleene, thm:conservative}\lean{V.Speak.grant_iff_enum, V.Speak.grant_strict}\leanok
-  The judge grants (EARNED or UNEARNED, CLASSICALLY TRUE) exactly when the formula is
-  $T$ in every completion of its dirty atoms. The grant is strict: on a dirty
-  $p$ it grants neither $p$ nor $\neg p$.
-\end{theorem}
-
-\begin{theorem}[Dominance]\label{thm:dominance}
-  \uses{thm:grant, thm:dirty}\lean{V.substitution_of_earned, V.strict_any, V.earned_dominates_enum, V.enum_strict, V.Speak.grant_right_where_substitution_right}\leanok
-  Criterion: a grant is right iff the dirty reading earns it (strong Kleene
-  $T$). Under it the hereditary grade strictly dominates the grant
-  (enumeration): their right grants coincide, every wrong grant of the
-  hereditary grade is a wrong grant of enumeration, and enumeration grants
-  $p\to p$ on a dirty $p$, which the grade refuses. The grant in turn is right
-  wherever any single classical substitution of the dirty atoms is right, and
-  every substitution grants one of $p,\neg p$ that the judge refuses.
-\end{theorem}
-
-\begin{theorem}[The limits of the hereditary grade]\label{thm:canerr}
-  \uses{thm:dominance}\lean{V.judge_can_err, V.Speak.lnc_earned, V.Speak.lnc_if_stable}\leanok
-  The hereditary grade can be wrong under the criterion: $\neg(p\wedge\neg p)$
-  is $T$ under every refinement of a dirty $p$, yet strong Kleene does not
-  give it $T$; the judge reports it as UNEARNED, CLASSICALLY TRUE.
-\end{theorem}
-
-\begin{theorem}[The dispositions cover every case]\label{thm:partition}
-  \uses{def:grades}\lean{V.Speak.dispositions_partition}\leanok
-  At every valuation each formula receives at least one of the six
-  dispositions. (Coverage only: the theorem states the disjunction, not
-  mutual exclusivity.)
-\end{theorem}
+\begin{proof}\leanok\end{proof}
 
 \begin{theorem}[The judge speaks ZTL]\label{thm:speaks}
   \uses{def:grades, thm:expcomplete}\lean{V.Speak.allR_iff, V.Speak.allC_iff, V.Speak.judge_speaks_ztl}\leanok
-  For a fixed formula $\varphi$, each of the six dispositions is decided by
-  strong Kleene and a finite search over the completions of its dirty atoms,
-  and is the $T$-value of a ZTL formula over the atoms of $\varphi$. The
-  judge is not code over ZTL but ZTL about itself (expressible, not cheap: the
-  J-DNF has $3^{|\mathrm{atoms}|}$ leaves).
+  For a fixed formula $\varphi$, each of the six dispositions is the $T$-value
+  of a ZTL formula over the atoms of $\varphi$. The judge is not code over ZTL
+  but ZTL about itself (expressible, not cheap).
 \end{theorem}
+\begin{proof}\leanok\end{proof}
+
+\chapter{What to check next}\label{chap:plan}
+
+\textbf{In plain words.} A claim is not settled and checking costs money or
+time. Which facts are worth checking, and in what order, so that the claim is
+settled whatever the checks show?
+
+\begin{theorem}[The smallest sets of grounds]\label{thm:backward}
+  \uses{def:earned}\lean{ZBackward.possibleB, ZBackward.guaranteedB, ZBackward.fam_sound, ZBackward.fam_antichain, ZBackward.exists_minimal, ZBackward.fam_empty_none, ZBackward.guaranteed_has_possible, ZBackward.already_iff}\leanok
+  A set of grounds is \emph{possible} if some outcome of checking it reaches
+  the target, \emph{guaranteed} if every outcome does. Take the minimal sets: each has the property and no proper subset of it does, none
+  lies inside another, and every set with the property contains one of them;
+  every guaranteed set contains a possible one.
+  An empty answer means that no set will do; the single empty set means that
+  nothing has to be checked. (The program finds them by a faster route, compared
+  with this definition on test cases.)
+\end{theorem}
+\begin{proof}\leanok\end{proof}
+
+\begin{theorem}[Diagnoses]\label{thm:diagnose}
+  \uses{thm:backward}\lean{ZDiagnose.possible_iff_hits, ZDiagnose.diagnoses_are_hitting_sets}\leanok
+  Given a list of conflicts, let a check of some premises succeed if it finds a
+  false one in every conflict. The minimal sets that can succeed are exactly the minimal sets that meet every conflict:
+  the diagnoses.
+\end{theorem}
+\begin{proof}\leanok\end{proof}
+
+\begin{theorem}[The cheapest plan]\label{thm:plan}
+  \uses{def:earned}\lean{ZPlan.Plan, ZPlan.Valid, ZPlan.worst, ZPlan.opt, ZPlan.opt_le, ZPlan.opt_attained, ZPlan.optimal, ZPlan.ex_plan, ZPlan.ex_set_needs_three, ZPlan.ex_opt}\leanok
+  A plan says what to check first and how to go on after each answer; its cost
+  is that of its dearest branch. The recursion \texttt{opt} gives the least
+  cost over \emph{all} plans that end with the claim EARNED or REFUTED, and
+  some plan reaches it. For $(a\wedge b)\vee(\neg a\wedge c)$ the plan ``$a$,
+  then $b$ or $c$'' never needs more than two checks, while checking only $b$ and $c$ may leave the claim
+  open. Cheapest on average is not claimed: it needs
+  chances that nobody has given.
+\end{theorem}
+\begin{proof}\leanok\end{proof}
+
+\begin{theorem}[Knowing more never costs more]\label{thm:planknown}
+  \uses{thm:plan, thm:recovered}\lean{V.PlanKnown.optimal, V.PlanKnown.valid_mono, V.PlanKnown.knowing_never_costs_more, V.PlanKnown.less_known_done, V.PlanKnown.known_done_means}\leanok
+  The same optimum holds for any test of ``done'' that is met once everything is
+  checked. If a result is known from outside, and is right, part of what was to be checked can be computed instead: the optimum
+  is then no dearer than without it.
+\end{theorem}
+\begin{proof}\leanok\end{proof}
+
+\chapter{The detective: from the result back to the facts}\label{chap:detective}
+
+\textbf{In plain words.} The door was found open. It opens with the key or with
+a pick, and the key never left the safe. So a pick was used. The judge reads
+the tables backwards: the result is known, what were the unknown facts? All of
+this stands on the premise that the result is right.
+
+\begin{definition}[The pass]\label{def:pass}
+  \uses{def:ops}\lean{V.Detective.hold, V.Detective.Allowed, V.Detective.pass}\leanok
+  Every input has a list of values it may have. The pass walks up the formula
+  and collects every value the whole can take, and possibly some it cannot;
+  \texttt{hold} fixes one input at
+  one value.
+\end{definition}
+
+\begin{theorem}[What is struck out was not so]\label{thm:recovered}
+  \uses{def:pass}\lean{V.Detective.pass_sound, V.Detective.excluded_right, V.Detective.recovered_right, V.Detective.tie_right, V.Detective.door}\leanok
+  The pass misses no value. So if the result came out and the pass says it
+  could not come out with input $n$ at $x$, then $n$ was not $x$; if every
+  value but one is struck out, the input had that one. Two values struck out
+  together did not occur together. The door above is an instance.
+\end{theorem}
+\begin{proof}\leanok\end{proof}
+
+\begin{theorem}[When the result says nothing]\label{thm:saysnothing}
+  \uses{def:pass, thm:grant}\lean{V.Detective.forced_says_nothing, V.Detective.earned_says_nothing}\leanok
+  A result that comes out whatever the inputs are tells nothing about them. In
+  particular a claim the judge grants over its dirty facts says nothing about
+  those facts.
+\end{theorem}
+\begin{proof}\leanok\end{proof}
+
+\begin{theorem}[A common result pins no single fact]\label{thm:common}
+  \uses{def:pass}\lean{V.Detective.pinned_at_most_half, V.Detective.common_result_pins_nothing, V.Detective.or_pins_nothing, V.Detective.common_result_may_strike_a_pair}\leanok
+  If a result comes out in more than half of the ways to fill in the unknown
+  facts, it determines none of them. So one can tell in advance when no single fact can be
+  recovered. It may still exclude a pair: after $a\vee b$, not both were false.
+\end{theorem}
+\begin{proof}\leanok\end{proof}
+
+\begin{theorem}[Someone moved]\label{thm:moved}
+  \uses{def:pass}\lean{V.Detective.someone_moved, V.Detective.mark_recovered}\leanok
+  If no choice of one value per input gives the result, and the reads gave it
+  all the same, then two reads of one input had different values. And a verdict
+  can give away the mark itself:
+  $\neg\neg a\wedge\neg(a\wedge a)$ is $T$ exactly when $a$ was $Z$.
+\end{theorem}
+\begin{proof}\leanok\end{proof}
+
+\chapter{The will: what somebody decides}\label{chap:will}
+
+\textbf{In plain words.} ``Is the bridge open?'' is a fact nobody has checked.
+``Will he come?'' is somebody's decision: there is nothing to check, and
+today's answer does not bind tomorrow's. The judge marks the second kind W. The
+verdict does not change; the advice does: do not look it up, ask for a promise.
+
+\begin{theorem}[The mark moves nothing]\label{thm:willmark}
+  \uses{def:earned, def:cleaning}\lean{V.Stand, V.mark_moves_nothing}\leanok
+  To call a dirty name a will, or to change whose it is, changes no value, no
+  reading and no disposition.
+\end{theorem}
+\begin{proof}\leanok\end{proof}
+
+\begin{theorem}[What a will can say]\label{thm:willsays}
+  \uses{def:reading}\lean{V.Says, V.says_iff, V.speaks_as_ztl}\leanok
+  Answering anew at every occurrence, a will can give a formula exactly the
+  values of the dirty reading. It can always answer as ZTL does.
+\end{theorem}
+\begin{proof}\leanok\end{proof}
+
+\begin{theorem}[No law binds it, a fact does]\label{thm:willbound}
+  \uses{thm:willsays, def:earned}\lean{V.breaks_every_law, V.fact_binds_or, V.fact_binds_nand}\leanok
+  A formula made of nothing but such names, a law of logic too, can be made
+  true and can be made false. One earned side settles an ``or'', one refuted
+  side settles a ``not both'', whatever the other side answers.
+\end{theorem}
+\begin{proof}\leanok\end{proof}
+
+\begin{theorem}[A promise settles]\label{thm:promise}
+  \uses{thm:willsays, thm:stable}\lean{V.a_promise_settles, V.a_promise_refutes, V.promise_is_needed, V.crocodile_breaks_his_word}\leanok
+  A classically true claim is EARNED as soon as the names that occur more than
+  once are answered the same throughout, \emph{whatever} the answer is; a classically
+  false one is REFUTED in the same way. Without a promise it need not be:
+  $p\to p$ is not earned. The crocodile promised to give the child back if the
+  mother guesses what he will do; she says ``you will not''. Whatever he does,
+  his word is broken.
+\end{theorem}
+\begin{proof}\leanok\end{proof}
 
 \chapter{Bochvar's external logic}
 
@@ -313,6 +535,7 @@ of the same material is on the site:
   hence $\Gamma\vDash\varphi$ in ZTL iff $\zeta\Gamma\vdash\zeta\varphi$ in
   $B^e$.
 \end{theorem}
+\begin{proof}\leanok\end{proof}
 
 \begin{theorem}[ZTL is the two-valued fragment of $B^e$]\label{thm:externalztl}
   \uses{thm:zeta, thm:expcomplete}\lean{V.Boch.external_is_ztl}\leanok
@@ -321,18 +544,22 @@ of the same material is on the site:
   By the functions they compute, ZTL is the two-valued fragment of $B^e$ in
   another basis, up to bare atoms (which carry $Z$ in both).
 \end{theorem}
+\begin{proof}\leanok\end{proof}
 
 \begin{theorem}[Bochvar is the default ``dirty := false'']\label{thm:bochdefault}
-  \uses{def:grades, thm:registers}\lean{V.bochvar_is_default_false, V.earned_dominates_bochvar, V.bochvar_strict}\leanok
+  \uses{def:hereditary, thm:liftchar}\lean{V.bev, V.bochvar_is_default_false, V.earned_dominates_bochvar, V.bochvar_not_sound}\leanok
   Bochvar's external connectives compute the classical value with every dirty
-  atom set to $F$. What the hereditary grade grants, Bochvar grants; on a
-  dirty $p$, Bochvar grants $\neg p$, which the grade and the judge refuse.
+  atom set to $F$. What the hereditary grade grants, Bochvar grants. They are
+  decisive but not sound: $\neg Z=T$ and $Z\to F=T$, though a reading makes each
+  of them false. Only the ZTL lift is decisive, sound and maximal
+  (Theorem~\ref{thm:liftchar}).
 \end{theorem}
+\begin{proof}\leanok\end{proof}
 
 \chapter{The receipt}
 
 \begin{definition}[The label]\label{def:label}
-  \uses{def:kleene}\lean{V.labF}\leanok
+  \uses{def:forced}\lean{V.labF}\leanok
   With every value the judge returns a label: the dirty atoms still holding the
   answer up.
 \end{definition}
@@ -340,10 +567,11 @@ of the same material is on the site:
 \begin{theorem}[The receipt is complete]\label{thm:receipt}
   \uses{def:label, thm:greedy}\lean{V.receipt_complete, V.receipt_complete_greedy}\leanok
   For every formula, valuation and dirty atom: if the label leaves the atom
-  out, setting it to anything changes neither the lazy value nor the greedy
-  verdict. An atom that could change the answer is always on the receipt. The
+  out, setting it to anything changes neither the forced outcome nor the value
+  of ZTL. An atom that could change the answer is always on the receipt. The
   label is a sound over-approximation, not exact in general.
 \end{theorem}
+\begin{proof}\leanok\end{proof}
 
 \begin{theorem}[Exact on linear claims]\label{thm:labelexact}
   \uses{thm:receipt}\lean{V.linear_no_loss, V.drivable, V.label_exact_linear, V.clash_names_an_idle_atom}\leanok
@@ -352,6 +580,7 @@ of the same material is on the site:
   Without linearity this fails: $p\wedge\neg p$ names $p$, which no reading
   moves.
 \end{theorem}
+\begin{proof}\leanok\end{proof}
 
 \chapter{Tableau calculus, certified}
 
@@ -373,33 +602,38 @@ of the same material is on the site:
   The tableau closes iff the signed nodes are unsatisfiable --- for all
   formulas, by induction on weighted size. Zero axioms.
 \end{theorem}
+\begin{proof}\leanok\end{proof}
 
 \begin{theorem}[Entailment certificate]\label{thm:tproves}
   \uses{thm:closesiff}\lean{V.tproves_iff}\leanok
   $\Gamma\vdash\varphi$ by the engine iff every valuation making all
   premises $T$ makes $\varphi$ $T$.
 \end{theorem}
+\begin{proof}\leanok\end{proof}
 
 \begin{theorem}[Native engine agrees]\label{thm:agree}
   \uses{thm:tproves}\lean{V.closesN_iff, V.engines_agree}\leanok
   The engine with native signed rules for $\to,\oplus,\leftrightarrow$
   is certified by the same induction and returns identical verdicts.
 \end{theorem}
+\begin{proof}\leanok\end{proof}
 
-\chapter{Registers and paradoxes}
+\chapter{Loops}
 
 \begin{theorem}[Liar is homeless]\label{thm:liar}
   \uses{def:ops}\lean{V.liar_homeless}\leanok
   Negation has no fixed point: no value seats the liar; quarantine is
   irremovable.
 \end{theorem}
+\begin{proof}\leanok\end{proof}
 
 \begin{theorem}[Carousel and revenge]\label{thm:carousel}
-  \uses{thm:kleene}\lean{V.carousel_no_model, V.revenge_bullet}\leanok
-  The two-sentence cycle has no eager model over all nine value pairs;
+  \uses{thm:liar}\lean{V.carousel_no_model, V.revenge_bullet}\leanok
+  No pair of values, of all nine, fits the two-sentence cycle;
   the revenge sentence's content evaluates to $T$ while the sentence
   stays quarantined --- the price is paid explicitly.
 \end{theorem}
+\begin{proof}\leanok\end{proof}
 
 \begin{theorem}[Dynamics]\label{thm:dynamics}
   \uses{thm:liar}\lean{V.liar_period2, V.carousel_period4, V.curry_homeless, V.yablo3_unique}\leanok
@@ -407,6 +641,7 @@ of the same material is on the site:
   homeless without using negation; the finite Yablo truncation has a
   unique grounded model.
 \end{theorem}
+\begin{proof}\leanok\end{proof}
 
 \chapter{Sets with dirty elements}
 
@@ -421,12 +656,14 @@ of the same material is on the site:
   $\mathrm{mem}(z, S)=F$ for every mark $z$ and every list $S$:
   membership is an existential fold with strict witnesses.
 \end{theorem}
+\begin{proof}\leanok\end{proof}
 
 \begin{theorem}[Identity laws fall on marked sets]\label{thm:marked}
   \uses{thm:memz}\lean{V.sub_marked_false, V.seteq_self_marked}\leanok
   A marked set is not provably a subset of itself; reflexivity of set
   equality fails --- inherited from the tables, not postulated.
 \end{theorem}
+\begin{proof}\leanok\end{proof}
 
 \chapter{The algebraic passport}
 
@@ -443,6 +680,7 @@ of the same material is on the site:
   over all eight target tables. The general case, any finite list of atoms,
   is Theorem~\ref{thm:expcomplete}.
 \end{theorem}
+\begin{proof}\leanok\end{proof}
 
 \begin{theorem}[Full deduction theorem for E]\label{thm:ddt}
   \uses{def:jops, thm:greedy}\lean{V.eimp_spec, V.ddt_E}\leanok
@@ -452,6 +690,7 @@ of the same material is on the site:
   both directions, over the whole language; the primitive arrow stays
   one-way. (This $E$ is a connective, not the judge's disposition E.)
 \end{theorem}
+\begin{proof}\leanok\end{proof}
 
 \begin{theorem}[Blok--Pigozzi witnesses]\label{thm:bp}
   \uses{def:jops}\lean{V.dEq_spec, V.bp_refl, V.bp_mp, V.bp_cong_xnor, V.truth_equation, V.bp_iv}\leanok
@@ -461,6 +700,7 @@ of the same material is on the site:
   ZTL is algebraizable (kinship: Bochvar algebras, Bonzio--Pra Baldi
   2024).
 \end{theorem}
+\begin{proof}\leanok\end{proof}
 
 \begin{theorem}[Not self-extensional]\label{thm:selfext}
   \uses{def:jops}\lean{V.idem_interderivable, V.not_selfextensional, V.equiv_not_identical}\leanok
@@ -468,6 +708,7 @@ of the same material is on the site:
   interderivability is not a congruence --- the same failure that
   builds the detectors.
 \end{theorem}
+\begin{proof}\leanok\end{proof}
 
 \begin{theorem}[Structurality]\label{thm:structural}
   \uses{thm:greedy}\lean{V.evalF_subst, V.entails_structural}\leanok
@@ -476,6 +717,7 @@ of the same material is on the site:
   monotonicity and cut, $\vDash$ is a structural Tarskian consequence
   relation.
 \end{theorem}
+\begin{proof}\leanok\end{proof}
 
 \begin{theorem}[Craig interpolation]\label{thm:interp}
   \uses{thm:expcomplete}\lean{V.Cpl.ztl_interpolation}\leanok
@@ -484,6 +726,7 @@ of the same material is on the site:
   atoms, of ``some value of $\varphi$'s private atoms makes $\varphi$ true''.
   With no shared atom it is a constant.
 \end{theorem}
+\begin{proof}\leanok\end{proof}
 
 \chapter{Proof theory and quantifiers}
 
@@ -494,6 +737,7 @@ of the same material is on the site:
   elimination on top of the engine certificate), weakening admissible,
   identity derivable.
 \end{theorem}
+\begin{proof}\leanok\end{proof}
 
 \begin{theorem}[Parameter tableaux, arbitrary domains]\label{thm:fo}
   \uses{thm:closesiff}\lean{ZParamEngine.entails_of_closed, ZParamEngine.entails_of_closed_core, ZParamEngine.run_fallen_bridge, ZParamHintikka.stuck_refutes}\leanok
@@ -511,6 +755,7 @@ of the same material is on the site:
   lemma, a model over an infinite domain). Undecidability of first-order ZTL (via the J-guard embedding of classical
   FO) is argued.
 \end{theorem}
+\begin{proof}\leanok\end{proof}
 
 \begin{theorem}[Quantifier tableaux, finite domains]\label{thm:quant}
   \uses{thm:closesiff, def:jops}\lean{V.cover_allF_T, V.cover_allF_F, V.cover_exF_T, V.cover_exF_F, V.ui_mem, V.eg_mem, V.tab_ui, V.tab_drinker_needs_ground}\leanok
@@ -520,26 +765,165 @@ of the same material is on the site:
   form; eight battery verdicts are kernel evaluations of the certified
   engine.
 \end{theorem}
+\begin{proof}\leanok\end{proof}
 
 \chapter{Grounding, general}
 
 \begin{theorem}[Quarantine passport]\label{thm:passport}
-  \uses{thm:kleene, thm:dynamics}\lean{V.passport_even2}\leanok
-  Per-component diagnosis of ungroundedness: PARADOX (no classical
-  models --- refusal permanent), UNDERDETERMINED (models exist ---
-  liftable by stipulation), INPUT, DOWNSTREAM with culprits; the
-  stipulation theorem measured totally; parity re-derived $62/62$.
-  The even two-cycle's two classical models are kernel-checked.
+  \uses{thm:dynamics}\lean{V.passport_even2}\leanok
+  ``$a$ is not so'', says $b$; ``$b$ is not so'', says $a$: this loop has two
+  classical models, each the mirror of the other. What is missing is a choice,
+  not consistency. The program's office (\texttt{zpassport.py}) gives every
+  undetermined sentence such a diagnosis; what its words mean is
+  Theorem~\ref{thm:settle}, and the count of models for a ring of any length is
+  Theorem~\ref{thm:parity}.
 \end{theorem}
+\begin{proof}\leanok\end{proof}
 
-\begin{theorem}[Knaster--Tarski for the lazy jump]\label{thm:kt}
-  \uses{thm:kleene}\lean{V.evalK_mono, V.jumpL_mono, V.kt_fixed, V.kt_least, V.grounded_absolute}\leanok
-  For every finite system: lazy evaluation is monotone over the whole
-  language, the jump is monotone, the iteration from $\bot$ stabilizes
+\begin{theorem}[Knaster--Tarski for the stable jump]\label{thm:kt}
+  \uses{def:cleaning}\lean{V.evalS, V.evalS_mono, V.jumpS_mono, V.lfp, V.kt_fixed, V.kt_least, V.grounded_absolute, V.foreign_input_lfp, V.foreign_irrelevant_lfp}\leanok
+  Sentences that speak of one another: a step gives a sentence a value when its
+  definition has that value however the undetermined ones turn out. For every
+  finite system this step is monotone, the iteration from $\bot$ stabilizes
   within $n{+}1$ steps at the least fixed point, and the grounded part
   is identical in every fixed point --- quarantine is well-defined.
   Zero axioms (information-measure pigeonhole, no WF machinery).
 \end{theorem}
+\begin{proof}\leanok\end{proof}
+
+\chapter{What makes a paradox}\label{chap:paradox}
+
+\textbf{In plain words.} ``This sentence is false.'' The best known knot
+has two ingredients: a sentence that speaks of itself, and an operation that
+never comes to rest. (Speaking of oneself is not the only way: in Yablo's row
+below nobody does.) ZTL does not have to forbid the sentence; it says ``not determined'' and names what would settle
+it, or that nothing will.
+
+\begin{theorem}[Two ingredients]\label{thm:lawvere}
+  \uses{def:ops}\lean{ZLawvere.lawvere, ZLawvere.cantor, ZLawvere.ztl_table_no_fixed, ZLawvere.ztl_table_no_selfref, ZLawvere.bool_no_selfref}\leanok
+  Lawvere's theorem: if every predicate can be expressed by some object
+  applied to every object, itself included, every operation on the values has a fixed point. ZTL's
+  negation has none on $T,F,Z$; so no language expresses every ZTL predicate of
+  its own sentences at the level of the tables. For two values the same
+  argument is Tarski's.
+\end{theorem}
+\begin{proof}\leanok\end{proof}
+
+\begin{theorem}[Where the liar comes to rest]\label{thm:liarhome}
+  \uses{thm:lawvere, def:forced, thm:kt}\lean{V.phNot, ZLawvere.phase_neg_fixed, ZLawvere.phase_neg_only_n, ZLawvere.liar_lands_on_n, V.liar_fixed, V.liar_never_true, V.liar_never_false, V.truthteller_true, V.truthteller_false, V.strong_liar_false}\leanok
+  One level up, among the outcomes, negation has exactly one fixed point:
+  ``undetermined''. There the liar stays; it is never true and never false. The
+  truth-teller can be either, so what it lacks is a choice, not consistency. A
+  sentence that says ``I am false and I am true'' comes out false at every fixed
+  point; classically false, since it is read the same both times.
+\end{theorem}
+\begin{proof}\leanok\end{proof}
+
+\begin{theorem}[What an act can settle]\label{thm:settle}
+  \uses{thm:liarhome}\lean{V.Settle.Agrees, V.Settle.Settleable, V.Settle.Never, V.Settle.liar_never, V.Settle.beside_the_liar, V.Settle.agree_join, V.Settle.dropping_loses_nothing, V.Settle.largest}\leanok
+  Call a sentence settleable if values can be given to it, and perhaps to some
+  others, so that each of them gets back from its own definition the value it was
+  given, however the rest turns out. The liar never can, whatever
+  stands beside him. But a sentence that merely mentions the liar may be:
+  ``the liar is true, or $u$'' is settled as soon as $u$ turns out true. Dropping, again and
+  again, the sentences whose definition does not return their value loses no
+  such assignment; what is left when nothing more has to be dropped is the largest
+  one within the values one started from.
+\end{theorem}
+\begin{proof}\leanok\end{proof}
+
+\begin{theorem}[The parity law]\label{thm:parity}
+  \uses{thm:settle}\lean{V.Settle.odd_ring_has_none, V.Settle.even_ring_has_two, V.Settle.ring_from_first, V.Settle.liar_ring}\leanok
+  Put sentences in a ring, each saying of the next that it is true or that it
+  is false. With an odd number of denials no classical assignment fits; with an
+  even number exactly two do, one for each value of the first sentence. Any
+  length. (Well known; here with an empty axiom list.)
+\end{theorem}
+\begin{proof}\leanok\end{proof}
+
+\begin{theorem}[Yablo's endless row]\label{thm:yablo}
+  \uses{def:ops, thm:parity}\lean{ZYablo.yablo_greedy_homeless, ZYablo.yablo_never_determined, ZYablo.trunc_exists, ZYablo.trunc_unique, ZYablo.trunc_grounded}\leanok
+  ``Every later sentence is false'', said by each sentence of an endless row:
+  no assignment of verdicts is admissible, and no sentence is ever determined,
+  though none speaks of itself. Cut the row anywhere and there is exactly one
+  model: the last sentence true, the others false.
+\end{theorem}
+\begin{proof}\leanok\end{proof}
+
+\begin{theorem}[Agrippa's three ways out]\label{thm:agrippa}
+  \uses{def:values}\lean{Agrippa.Sys, Agrippa.Reading, Agrippa.no_regress, Agrippa.forced_one, Agrippa.odd_zero, Agrippa.even_two, Agrippa.knowledge_iff_ground}\leanok
+  Every reason asks for another reason. On a finite stock of statements the
+  chain repeats, so there is no endless regress. A chain that ends in a ground
+  leaves one way to read the statement; a loop with an odd number of denials
+  leaves none; a loop that always returns evenly leaves two. A statement has
+  exactly one reading iff its chain reaches a ground.
+\end{theorem}
+\begin{proof}\leanok\end{proof}
+
+\begin{theorem}[The surprise examination]\label{thm:surprise}
+  \uses{def:reading, def:hereditary}\lean{Surprise.today_unknown, Surprise.surprise_guaranteed, Surprise.ann_never_known_before_exam, Surprise.ann_known_iff_week_over, Surprise.last_step_conditional, Surprise.no_exam_on_credit, Surprise.classical_elimination, Surprise.teacher_keeps_promise}\leanok
+  ``There will be one exam next week and you will not know the day.'' ``Known'' here means: true now and after
+  whatever is seen later. If it were known in advance that there is exactly one exam,
+  the pupils' proof that no day is left would be right. But before the exam
+  that is never known, for it rests on days not yet seen. It becomes known when
+  the week is over; and on the morning of the exam nobody knew it was that day.
+\end{theorem}
+\begin{proof}\leanok\end{proof}
+
+\chapter{Puzzles of the everyday}\label{chap:puzzles}
+
+\begin{theorem}[Four cards]\label{thm:cards}
+  \uses{def:sixteen}\lean{ZCards.parity, ZCards.textbook, ZCards.other_readings, ZCards.every_even_set, ZCards.only_two, ZCards.negation_same}\leanok
+  Wason's task: cards show A, K, 4, 7; which ones must be turned to test ``a
+  vowel has an even number on the other side''? Whatever two-valued connective
+  the rule is taken for, the number of cards to turn is $0$, $2$ or $4$, never
+  one or three. Every even set of cards is right for some reading; the set
+  chosen fixes the reading up to negation. The textbook ``if'' asks for A and 7,
+  the commonest answer, A and 4, is right for another reading.
+\end{theorem}
+\begin{proof}\leanok\end{proof}
+
+\begin{theorem}[When a majority can be trusted on several questions]\label{thm:quota}
+  \uses{def:values}\lean{ZQuota.quota_witness, ZQuota.quota_uniform, ZQuota.quota_sharp, ZQuota.at_most_fails, ZQuota.court, ZQuota.cycle}\leanok
+  Three judges, three questions, each answered by a majority, and together the
+  answers contradict one another: the court paradox, and Condorcet's cycle is
+  the same table. If all the rejections together are fewer than the voters,
+  some \emph{one} voter holds all the accepted sentences, so they cannot
+  contradict. The line is exact: with $k$ voters, each rejecting another one of
+  $k$ sentences, nobody holds them all.
+\end{theorem}
+\begin{proof}\leanok\end{proof}
+
+\begin{theorem}[Voting issue by issue]\label{thm:coalition}
+  \uses{thm:quota}\lean{ZQuota.logical_bell, ZQuota.coalition, ZQuota.issue_by_issue}\leanok
+  If three rules, one for $p$, one for $q$, one for ``both'', never contradict
+  one another and respect unanimity, they are one and the same rule: ``yes iff
+  everybody in a fixed group says yes''. And if the sentences cannot all hold
+  together, the voters who hold them, counted sentence by sentence, are bounded
+  as in the logical Bell inequality of Abramsky and Hardy.
+\end{theorem}
+\begin{proof}\leanok\end{proof}
+
+\begin{theorem}[The trolley]\label{thm:trolley}
+  \uses{def:values}\lean{Trolley.bridges_refuted_pair, Trolley.counting_alone_holds, Trolley.count_cannot_split, Trolley.means_splits, Trolley.means_norm_not_counting, Trolley.tragic_no_permitted}\leanok
+  ``Do what leaves fewer dead'' and ``do not do what kills'' cannot both hold
+  of an act that does both; each alone can. A norm that reads only the number
+  of the dead cannot allow the lever and forbid the push when both leave
+  the same number. One that asks whether
+  somebody is used as a means can, so it reads more than the count. Logic does
+  not say which norm is right.
+\end{theorem}
+\begin{proof}\leanok\end{proof}
+
+\begin{theorem}[Theoremocracy]\label{thm:theoremocracy}
+  \uses{thm:mp}\lean{Theoremocracy.no_refutation, Theoremocracy.argue_the_premise, Theoremocracy.premise_left_open}\leanok
+  Whoever denies the conclusion of a proved $A\to B$ must deny $A$. And that
+  $A$ implies something does not by itself tell whether $A$ holds: no general
+  rule leads from $A\to B$ to $A$, or to its denial. So a dispute moves to the
+  premise, and this theorem does not settle it there. (``A theorem is not argued
+  with'' is our rule of conduct; these facts are what it rests on.)
+\end{theorem}
+\begin{proof}\leanok\end{proof}
 
 \chapter{Expedition twins}
 
@@ -551,14 +935,17 @@ of the same material is on the site:
   reading of two sides (two acts of measurement) a nondegenerate mark does
   not equal itself; atom verdicts are the modal thresholds.
 \end{theorem}
+\begin{proof}\leanok\end{proof}
 
 \begin{theorem}[Russell grounded, kernel-computed]\label{thm:russellkt}
   \uses{thm:kt}\lean{V.russell_grounded, V.russell_verdicts}\leanok
-  With the constants $\top/\bot$ in the certified language, the lazy
-  lfp of the nine-fact membership system computes to
-  $[F,F,T,F,T,F,F,F,Z]$: eight facts grounded, quarantine exactly at
+  With the constants $\top/\bot$ in the certified language, the least
+  fixed point of the nine-fact membership system computes to
+  false, false, true, false, true, false, false, false, undetermined: eight
+  facts are grounded, and what stays undetermined is exactly
   $R\in R$ --- containment instead of explosion, by the kernel.
 \end{theorem}
+\begin{proof}\leanok\end{proof}
 
 \begin{theorem}[Clean sets: C-extension]\label{thm:cleansets}
   \uses{thm:marked}\lean{V.memL_self, V.subL_refl_clean, V.seteq_refl_clean}\leanok
@@ -566,3 +953,4 @@ of the same material is on the site:
   $S \subseteq S$, $S = S$ hold --- the inheritance boundary is drawn
   at the mark, kernel-checked from both sides.
 \end{theorem}
+\begin{proof}\leanok\end{proof}

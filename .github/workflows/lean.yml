@@ -44,6 +44,11 @@ jobs:
       # Lean's environment itself, so that nothing depends on how a theorem is written.
       - name: per-theorem axiom audit
         run: python3 inventory/axiom_audit.py
+      # the same for the blueprint: renaming a theorem it names is red here, and Lean itself is asked, not the text
+      - name: blueprint names
+        run: |
+          python3 inventory/blueprint_links.py --ask
+          python3 inventory/blueprint_links.py --check
       # ENTRY.md names its results by Lean theorem; a rename or a stale page fails here.
       # Only this repository is present in CI: VR and QZ references are listed as "not checked here".
       - name: entry page references
